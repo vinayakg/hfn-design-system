@@ -15,15 +15,4 @@ export default defineConfig({
   css: {
     postcss: './postcss.config.ts',
   },
-  build: {
-    lib: {
-      entry: 'src/main.tsx',
-      name: 'MyUIComponents',
-      fileName: 'main',
-      formats: ['es', 'cjs'],
-    },
-    rollupOptions: {
-      external: ['react', 'react-dom'],
-    },
-  },
 });
