@@ -1,0 +1,8 @@
+@layer components {
+  .btn {
+    @apply px-4 py-2 font-semibold rounded text-white bg-primary;
+  }
+  .btn-outline {
+    @apply border border-primary text-primary bg-transparent;
+  }
+}

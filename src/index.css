@@ -1,19 +1,4 @@
 @import 'tailwindcss';
-/* @import "tw-animate-css"; */
-
-html,
-body,
-#root {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-.border-b {
-  border-bottom-color: #dddbdb;
-}
-
-.custom-sidebar {
-  border-color: #dddbdb; /* example */
-}
+@import './tokens.css';
+@import './base.css';
+@import 'tailwindcss/utilities';
