@@ -1,0 +1,55 @@
+$colors: (
+  // Brand Colors
+  primary: (
+      p50: #e3f2fd,
+      p100: #bbdefb,
+      p200: #90caf9,
+      p300: #64b5f6,
+      p400: #42a5f5,
+      p500: #2196f3,
+      p600: #1e88e5,
+      p700: #1976d2,
+      p800: #1565c0,
+      p900: #0d47a1,
+    ),
+
+  // Semantic Colors
+  semantic: (
+      error: #ef4444,
+      warning: #f59e0b,
+      success: #10b981,
+      info: #3b82f6,
+    ),
+
+  // Text Colors
+  text: (
+      default: #111827,
+      light: #6b7280,
+      dark: #000000,
+      disabled: #9ca3af,
+      inverted: #ffffff,
+    ),
+
+  // Background Colors
+  background: (
+      light: #ffffff,
+      dark: #1f2937,
+      muted: #f9fafb,
+      elevated: #f3f4f6,
+      overlay: rgba(0, 0, 0, 0.5),
+    ),
+
+  // Stroke / Border Colors
+  stroke: (
+      default: #d1d5db,
+      strong: #9ca3af,
+      subtle: #e5e7eb,
+    ),
+
+  // Icon Colors
+  icon: (
+      active: #374151,
+      inactive: #9ca3af,
+      disabled: #d1d5db,
+    )
+);

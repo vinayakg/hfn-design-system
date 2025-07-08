@@ -1,48 +1,29 @@
-import { Separator } from '@/components/ui/separator';
-import {
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger,
-} from '@/components/ui/sidebar';
-import { AppSidebar, type NavItem } from './components/core/app-sidebar';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Install from './app/pages/Install';
 import Home from './app/pages/Home';
-
-const myMenu: NavItem[] = [
-  {
-    title: 'Getting Started',
-    items: [
-      { title: 'Home', url: '/', isActive: false },
-      { title: 'Installation', url: '/install', isActive: false },
-    ],
-  },
-  {
-    title: 'Components',
-    items: [
-      { title: 'Button', url: '/docs/button' },
-      { title: 'Modal', url: '/docs/modal' },
-    ],
-  },
-];
+import Heading from './app/pages/Heading';
+import Layout from './app/components/layout/Base';
+import Button from './app/pages/core/Button';
+import { SidebarLayout } from './app/components/layout/SidebarLayout';
+import Text from './app/pages/Text';
+// import { ThemeProvider } from './context/ThemeContext';
 
 export default function Page() {
   return (
-    <SidebarProvider>
-      <AppSidebar menuData={myMenu} />
-      <SidebarInset>
-        <header className="bg-background sticky top-0 flex h-16 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger className="-ml-1" />
-          <Separator orientation="vertical" className="mr-2 h-4" />
-          <h1 className="font-semibold">Design System</h1>
-        </header>
+    // <ThemeProvider>
+    <SidebarLayout>
+      <Layout>
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/install" element={<Install />} />
+            <Route path="/heading" element={<Heading />} />
+            <Route path="/text" element={<Text />} />
+            <Route path="/core/button" element={<Button />} />
           </Routes>
         </BrowserRouter>
-      </SidebarInset>
-    </SidebarProvider>
+      </Layout>
+    </SidebarLayout>
+    // </ThemeProvider>
   );
 }

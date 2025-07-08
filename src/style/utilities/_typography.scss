@@ -1,0 +1,10 @@
+@use '../tokens/typography' as *;
+// @use "sass:map";
+
+@each $size, $value in $font-sizes {
+  .text-#{$size} {
+    font-size: $value;
+    line-height: map-get($line-heights, $size);
+    font-weight: map-get($font-weights, regular);
+  }
+}

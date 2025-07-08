@@ -1,12 +1,27 @@
 {
-  "name": "hfn-design-system",
-  "private": true,
-  "version": "0.1.0",
+  "name": "design-system-tail",
+  "private": false,
+  "version": "0.2.0",
   "type": "module",
+  "main": "dist/design-system-tail.umd.js",
+  "module": "dist/design-system-tail.es.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/design-system-tail.es.js",
+      "require": "./dist/design-system-tail.umd.js"
+    },
+    "./styles": {
+      "default": "./dist/designsystem.css"
+    }
+  },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "build:css": "npx tailwindcss -i ./src/index.css -o ./dist/design-system.css --minify",
+    "build:css": "sass src/style/main.scss dist/temp.css --style=compressed && postcss dist/temp.css -o dist/designsystem.css && del dist\\temp.css",
+    "build": "npm run build:css && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "prepare": "husky install",
@@ -15,6 +30,7 @@
     "build-storybook": "storybook build --config-dir .storybook"
   },
   "dependencies": {
+    "@fontsource/public-sans": "^5.2.6",
     "@heroicons/react": "^1.0.6",
     "@radix-ui/react-collapsible": "^1.1.11",
     "@radix-ui/react-dialog": "^1.1.14",
@@ -29,6 +45,7 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^7.6.2",
+    "sass": "^1.89.2",
     "tailwind-merge": "^3.3.1",
     "vite": "^6.3.5"
   },
@@ -55,6 +72,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^16.1.1",
     "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.1",
     "prettier": "^3.5.3",
     "tailwindcss": "^4.1.10",
     "tw-animate-css": "^1.3.4",

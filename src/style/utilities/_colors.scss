@@ -1,0 +1,18 @@
+@use '../tokens/colors' as *;
+
+@each $group, $values in $colors {
+  @each $key, $value in $values {
+    .bg-#{$group}-#{$key} {
+      background-color: $value;
+    }
+    .text-#{$group}-#{$key} {
+      color: $value;
+    }
+    .border-#{$group}-#{$key} {
+      border-color: $value;
+    }
+    .fill-#{$group}-#{$key} {
+      fill: $value;
+    }
+  }
+}
