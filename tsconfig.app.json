@@ -30,5 +30,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src", "src/.storybook"]
+  "include": ["src/index.ts", "src/components"],
 }

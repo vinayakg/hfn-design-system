@@ -1,10 +1,10 @@
 function Install() {
   return (
-    <div className="">
-      <h1 className="text-2xl sm:text-3xl font-bold mb-2">Install Page</h1>
-      <p className="text-gray-600 mb-4">
-        This is the Install page of the application.
-      </p>
+    <div className="p-10">
+      <h1 className="hfn-h3 border-b py-4 mb-4">Installation</h1>
+      <div className="flex flex-wrap gap-6">
+        <p>npm install {`[<package-spec> ...]`}</p>
+      </div>
     </div>
   );
 }

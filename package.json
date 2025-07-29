@@ -1,13 +1,15 @@
 {
   "name": "design-system-tail",
   "private": false,
-  "version": "0.2.0",
+  "version": "0.2.2",
   "type": "module",
   "main": "dist/design-system-tail.umd.js",
   "module": "dist/design-system-tail.es.js",
   "types": "dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "src/components",
+    "src/index.ts"
   ],
   "exports": {
     ".": {
@@ -20,8 +22,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build:css": "sass src/style/main.scss dist/temp.css --style=compressed && postcss dist/temp.css -o dist/designsystem.css && del dist\\temp.css",
-    "build": "npm run build:css && tsc -b && vite build",
+    "build:css": "postcss src/style/tailwind-entry.css -o dist/tailwind.css && sass src/style/main.scss dist/scss.css --style=compressed && type dist\\tailwind.css dist\\scss.css > dist\\designsystem.css && del dist\\tailwind.css dist\\scss.css",
+    "build": "npm run build:css && tsc -p tsconfig.build.json && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "prepare": "husky install",

@@ -44,9 +44,8 @@ const buttonVariants = [
 
 export default function Button() {
   return (
-    <main className="p-8 space-y-12">
-      {/* <ThemeToggle /> */}
-      <h1 className="text-3xl font-bold mb-4">Button Component Showcase</h1>
+    <div className="p-10">
+      <h1 className="hfn-h3 border-b pb-4 mb-4">Button</h1>
 
       {buttonVariants.map(({ variant, label, description }) => (
         <section key={variant} className="border border-muted rounded-lg p-6">
@@ -66,6 +65,7 @@ export default function Button() {
           >
             {label}
           </HFNButton>
+          <p>Code: {`<HFNButton variant={${variant}}>${label} </HFNButton>`}</p>
         </section>
       ))}
 
@@ -83,6 +83,6 @@ export default function Button() {
           </HFNButton>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

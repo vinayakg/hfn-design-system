@@ -15,6 +15,9 @@ const myMenu: NavItem[] = [
     items: [
       { title: 'Headings', url: '/heading' },
       { title: 'Text', url: '/text' },
+      { title: 'Icon', url: '/icons' },
+      { title: 'Shadows', url: '/shadows' },
+      { title: 'Spacing', url: '/spacing' },
     ],
   },
   {

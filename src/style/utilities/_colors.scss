@@ -2,17 +2,19 @@
 
 @each $group, $values in $colors {
   @each $key, $value in $values {
-    .bg-#{$group}-#{$key} {
+    .hfn-bg-#{$group}-#{$key} {
       background-color: $value;
     }
-    .text-#{$group}-#{$key} {
+    .hfn-text-#{$group}-#{$key} {
       color: $value;
     }
-    .border-#{$group}-#{$key} {
+    .hfn-border-#{$group}-#{$key} {
       border-color: $value;
     }
-    .fill-#{$group}-#{$key} {
+    .hfn-fill-#{$group}-#{$key} {
       fill: $value;
     }
   }
 }
+
+// bg-primary-P100 text-primary-P500 border-primary-P200

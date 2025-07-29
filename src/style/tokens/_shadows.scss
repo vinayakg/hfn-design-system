@@ -1,0 +1,32 @@
+$shadows: (
+  z1: (
+    shadow: 0px 1px 2px 0px rgba(133, 133, 133, 0.3),
+    background: var(--12-Background-Light-02-Paper, #fff),
+    border-radius: 8px,
+  ),
+  z8: (
+    shadow: 0px 8px 16px 0px rgba(133, 133, 133, 0.12),
+    background: var(--12-Background-Light-02-Paper, #fff),
+    border-radius: 8px,
+  ),
+  z12: (
+    shadow: 0px 12px 24px -4px rgba(133, 133, 133, 0.12),
+    background: var(--12-Background-Light-02-Paper, #fff),
+    border-radius: 8px,
+  ),
+  z16: (
+    shadow: 0px 16px 32px -4px rgba(133, 133, 133, 0.12),
+    background: var(--12-Background-Light-02-Paper, #fff),
+    border-radius: 8px,
+  ),
+  z20: (
+    shadow: 0px 20px 40px -4px rgba(133, 133, 133, 0.12),
+    background: var(--12-Background-Light-02-Paper, #fff),
+    border-radius: 8px,
+  ),
+  z24: (
+    shadow: 0px 24px 48px 0px rgba(133, 133, 133, 0.2),
+    background: var(--12-Background-Light-02-Paper, #fff),
+    border-radius: 8px,
+  ),
+);

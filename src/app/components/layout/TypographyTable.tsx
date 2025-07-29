@@ -12,15 +12,14 @@ type Column<T> = {
   label: string;
 };
 
-type TableProps<T> = {
+type TableProps<T extends { classList?: Record<string, string> }> = {
   columns: Column<T>[];
   data: T[];
 };
 
-export function HFNTable<T extends Record<string, unknown>>({
-  columns,
-  data,
-}: TableProps<T>) {
+export function TypographyTable<
+  T extends { classList?: Record<string, string> },
+>({ columns, data }: TableProps<T>) {
   return (
     <Table>
       <TableHeader>
@@ -31,23 +30,23 @@ export function HFNTable<T extends Record<string, unknown>>({
         </TableRow>
       </TableHeader>
       <TableBody>
-        {data.length > 0 ? (
-          data.map((row, index) => (
-            <TableRow key={index}>
-              {columns.map((column) => (
-                <TableCell key={String(column.accessor)}>
+        {data.map((row, rowIndex) => (
+          <TableRow key={rowIndex}>
+            {columns.map((column) => {
+              // now TS knows row.classList is Record<string,string> | undefined
+              const cls =
+                row.classList && column.accessor === 'title'
+                  ? row.classList[column.accessor as string] // safe
+                  : '';
+
+              return (
+                <TableCell key={String(column.accessor)} className={cls}>
                   {String(row[column.accessor] ?? '-')}
                 </TableCell>
-              ))}
-            </TableRow>
-          ))
-        ) : (
-          <TableRow>
-            <TableCell colSpan={columns.length} className="text-center">
-              No data available
-            </TableCell>
+              );
+            })}
           </TableRow>
-        )}
+        ))}
       </TableBody>
     </Table>
   );

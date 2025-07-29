@@ -1,4 +1,9 @@
-export const typographyHeadingData = [
+import type {
+  TypographyTableColumn,
+  TypographyTableHeadingRow,
+} from 'types/global';
+
+export const typographyHeadingData: TypographyTableHeadingRow[] = [
   {
     classList: { title: 'hfn-page-title' },
     caption: 'Page Title',
@@ -73,16 +78,17 @@ export const typographyHeadingData = [
   },
 ];
 
-export const typographyHeadingColumns = [
-  { accessor: 'caption', label: 'Html Tag' },
-  { accessor: 'title', label: 'Preview' },
-  { accessor: 'token', label: 'Token' },
-  { accessor: 'fontWeight', label: 'Font weight' },
-  { accessor: 'fontSize', label: 'Font size' },
-  { accessor: 'lineHeight', label: 'Line height' },
-];
+export const typographyHeadingColumns: TypographyTableColumn<TypographyTableHeadingRow>[] =
+  [
+    { accessor: 'caption', label: 'Html Tag' },
+    { accessor: 'title', label: 'Preview' },
+    { accessor: 'token', label: 'Token' },
+    { accessor: 'fontWeight', label: 'Font weight' },
+    { accessor: 'fontSize', label: 'Font size' },
+    { accessor: 'lineHeight', label: 'Line height' },
+  ];
 
-export const typographyTextData = [
+export const typographyTextData: TypographyTableHeadingRow[] = [
   {
     classList: { title: 'hfn-subtitle1' },
     title: 'subtitle1',
@@ -157,10 +163,11 @@ export const typographyTextData = [
   },
 ];
 
-export const typographyTextColumns = [
-  { accessor: 'title', label: 'Preview' },
-  { accessor: 'token', label: 'Token' },
-  { accessor: 'fontWeight', label: 'Font weight' },
-  { accessor: 'fontSize', label: 'Font size' },
-  { accessor: 'lineHeight', label: 'Line height' },
-];
+export const typographyTextColumns: TypographyTableColumn<TypographyTableHeadingRow>[] =
+  [
+    { accessor: 'title', label: 'Preview' },
+    { accessor: 'token', label: 'Token' },
+    { accessor: 'fontWeight', label: 'Font weight' },
+    { accessor: 'fontSize', label: 'Font size' },
+    { accessor: 'lineHeight', label: 'Line height' },
+  ];
