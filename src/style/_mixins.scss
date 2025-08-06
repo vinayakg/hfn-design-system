@@ -1,0 +1,47 @@
+// // _mixins.scss
+@mixin generate-typography($class-name, $sizes) {
+  .#{$class-name} {
+    font-size: nth(map-get($sizes, base), 1);
+    line-height: nth(map-get($sizes, base), 2);
+
+    // Optional font-weight
+    @if length(map-get($sizes, base)) > 2 {
+      font-weight: nth(map-get($sizes, base), 3);
+    }
+  }
+
+  // Loop through breakpoints and apply overrides
+  @each $breakpoint, $value in $breakpoints {
+    @if map-has-key($sizes, $breakpoint) {
+      @media (min-width: #{$value}) {
+        .#{$class-name} {
+          font-size: nth(map-get($sizes, $breakpoint), 1);
+          line-height: nth(map-get($sizes, $breakpoint), 2);
+        }
+      }
+    }
+  }
+}
+
+@mixin generate-container($map, $breakpoints) {
+  @each $name, $sizes in $map {
+    // default / "base" rule
+    .#{$name} {
+      max-width: map-get($sizes, base);
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    // for each breakpoint in your sizes map
+    @each $bp, $size in $sizes {
+      @if $bp != base {
+        @media (min-width: map-get($breakpoints, $bp)) {
+          .#{$name} {
+            max-width: $size;
+          }
+        }
+      }
+    }
+  }
+}

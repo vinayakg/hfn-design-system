@@ -5,15 +5,6 @@ import type {
 
 export const typographyHeadingData: TypographyTableHeadingRow[] = [
   {
-    classList: { title: 'hfn-page-title' },
-    caption: 'Page Title',
-    title: 'Sample Text',
-    token: '.hfn-page-title',
-    fontWeight: '700',
-    fontSize: '48px',
-    lineHeight: '64px',
-  },
-  {
     classList: { title: 'hfn-page-title-hero' },
     caption: 'Page Title Hero',
     title: 'Sample Text',
@@ -23,13 +14,23 @@ export const typographyHeadingData: TypographyTableHeadingRow[] = [
     lineHeight: '120px',
   },
   {
+    classList: { title: 'hfn-page-title' },
+    caption: 'Page Title',
+    title: 'Sample Text',
+    token: '.hfn-page-title',
+    fontWeight: '700',
+    fontSize: '48px',
+    lineHeight: '64px',
+  },
+
+  {
     classList: { title: 'hfn-h1' },
     caption: 'H1',
     title: 'Sample Text',
     token: '.hfn-h1',
     fontWeight: '700',
     fontSize: '64px',
-    lineHeight: '120%',
+    lineHeight: '80px',
   },
   {
     classList: { title: 'hfn-h2' },
@@ -90,9 +91,9 @@ export const typographyHeadingColumns: TypographyTableColumn<TypographyTableHead
 
 export const typographyTextData: TypographyTableHeadingRow[] = [
   {
-    classList: { title: 'hfn-subtitle1' },
+    classList: { title: 'subtitle1' },
     title: 'subtitle1',
-    token: '.hfn-subtitle1',
+    token: '.subtitle1',
     fontWeight: '600',
     fontSize: '16px',
     lineHeight: '24px',

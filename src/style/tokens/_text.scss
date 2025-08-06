@@ -1,47 +1,7 @@
-$text-sizes: (
-  'subtitle1': (
-    font-size: 16px,
-    line-height: 22px,
-    font-weight: 600,
-  ),
-  'subtitle2': (
-    font-size: 14px,
-    line-height: 22px,
-    font-weight: 500,
-  ),
-  'body-lg': (
-    font-size: 16px,
-    line-height: 24px,
-    font-weight: 400,
-  ),
-  'body-md': (
-    font-size: 14px,
-    line-height: 22px,
-    font-weight: 400,
-  ),
-  'body-sm': (
-    font-size: 12px,
-    line-height: 22px,
-    font-weight: 400,
-  ),
-  'caption-lg': (
-    font-size: 16px,
-    line-height: 24px,
-    font-weight: 500,
-  ),
-  'caption-md': (
-    font-size: 14px,
-    line-height: 22px,
-    font-weight: 500,
-  ),
-  'caption-sm': (
-    font-size: 12px,
-    line-height: 18px,
-    font-weight: 500,
-  ),
-  'overline': (
-    font-size: 12px,
-    line-height: 18px,
-    font-weight: 600,
-  ),
+// Tailwind-like breakpoints
+$breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
 );

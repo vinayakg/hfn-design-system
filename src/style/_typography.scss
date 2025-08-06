@@ -1,0 +1,156 @@
+// _typography.scss
+$typography-classes: (
+  hfn-body: (
+    base: (
+      12px,
+      22px,
+      400,
+    ),
+    md: (
+      14px,
+      22px,
+      400,
+    ),
+    lg: (
+      16px,
+      24px,
+      400,
+    ),
+  ),
+  hfn-page-title: (
+    base: (
+      40px,
+      64px,
+      400,
+    ),
+    md: (
+      44px,
+      64px,
+      400,
+    ),
+    lg: (
+      48px,
+      64px,
+      400,
+    ),
+  ),
+  hfn-page-title-hero: (
+    base: (
+      38px,
+      44px,
+      700,
+    ),
+    md: (
+      56px,
+      120px,
+      400,
+    ),
+    lg: (
+      64px,
+      120px,
+      400,
+    ),
+  ),
+  hfn-h1: (
+    base: (
+      24px,
+      34px,
+      400,
+    ),
+    md: (
+      58px,
+      80px,
+      400,
+    ),
+    lg: (
+      64px,
+      80px,
+      400,
+    ),
+  ),
+  hfn-h2: (
+    base: (
+      22px,
+      30px,
+      400,
+    ),
+    md: (
+      48px,
+      64px,
+      400,
+    ),
+    lg: (
+      48px,
+      64px,
+      400,
+    ),
+  ),
+  hfn-h3: (
+    base: (
+      18px,
+      24px,
+      400,
+    ),
+    md: (
+      30px,
+      48px,
+      400,
+    ),
+    lg: (
+      32px,
+      48px,
+      400,
+    ),
+  ),
+  hfn-h4: (
+    base: (
+      24px,
+      36px,
+      400,
+    ),
+    md: (
+      24px,
+      36px,
+      400,
+    ),
+    lg: (
+      24px,
+      36px,
+      400,
+    ),
+  ),
+  hfn-h5: (
+    base: (
+      20px,
+      30px,
+      400,
+    ),
+    md: (
+      20px,
+      30px,
+      400,
+    ),
+    lg: (
+      20px,
+      30px,
+      400,
+    ),
+  ),
+  hfn-h6: (
+    base: (
+      18px,
+      26px,
+      400,
+    ),
+    md: (
+      18px,
+      26px,
+      400,
+    ),
+    lg: (
+      18px,
+      26px,
+      400,
+    ),
+  ),
+);

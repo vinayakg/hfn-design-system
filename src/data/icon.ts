@@ -291,6 +291,6 @@ export const ICON_CLASSES = [
   'coin-stack',
   'rocket',
   'plan',
-  'group-2',
   'group-4',
+  'group-7',
 ];

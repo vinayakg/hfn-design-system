@@ -1,11 +1,24 @@
-@use '../tokens/text' as *;
-// @use "sass:map";
+// @use '../tokens/text' as *;
 
-@each $name, $style in $text-sizes {
-  .hfn-#{$name} {
-    @apply not-italic;
-    font-size: map-get($style, font-size);
-    font-weight: map-get($style, font-weight);
-    line-height: map-get($style, line-height);
+@mixin generate-typography($name, $sizes) {
+  .#{$name} {
+    font-size: nth(map-get($sizes, base), 1);
+    line-height: nth(map-get($sizes, base), 2);
+    font-weight: if(
+      length(map-get($sizes, base)) > 2,
+      nth(map-get($sizes, base), 3),
+      null
+    );
+  }
+
+  @each $break, $width in $breakpoints {
+    @if map-has-key($sizes, $break) {
+      @media (min-width: #{$width}) {
+        .#{$name} {
+          font-size: nth(map-get($sizes, $break), 1);
+          line-height: nth(map-get($sizes, $break), 2);
+        }
+      }
+    }
   }
 }
