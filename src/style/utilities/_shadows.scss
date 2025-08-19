@@ -1,9 +1,10 @@
+@use 'sass:map';
 @use '../tokens/shadows' as *;
 
 @each $key, $props in $shadows {
   .hfn-shadow-#{$key} {
-    box-shadow: map-get($props, shadow);
-    background: map-get($props, background);
-    border-radius: map-get($props, border-radius);
+    box-shadow: map.get($props, shadow);
+    background: map.get($props, background);
+    border-radius: map.get($props, border-radius);
   }
 }

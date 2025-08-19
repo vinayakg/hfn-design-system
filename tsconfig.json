@@ -7,12 +7,12 @@
     "emitDeclarationOnly": true,
     "declarationDir": "dist",
     "outDir": "dist",
-    "jsx": "react-jsx",
+    "jsx": "preserve",
     "strict": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "skipLibCheck": true,
-    "baseUrl": ".", 
+    "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
       "types/*": ["types/*"]

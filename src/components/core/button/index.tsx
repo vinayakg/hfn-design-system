@@ -1,49 +1,157 @@
-// components/ui/button.tsx
 import * as React from 'react';
+import type { ButtonHTMLAttributes } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { HFNIcon } from '@/components/core/icon';
 
 const buttonVariants = cva(
-  'inline-flex justify-center items-center font-bold rounded-[8px]',
+  'inline-flex items-center justify-center rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2',
   {
     variants: {
       variant: {
-        primary:
-          'bg-[var(--color-btn-primary)] text-[var(--color-text-primary)] hover:bg-[var(--color-btn-primary-hover)]',
-        secondary:
-          'bg-[var(--color-gray-50)] text-[var(--color-gray-800)] hover:bg-[var(--color-gray-100)]',
-        warning:
-          'bg-[var(--color-warning-300)] text-[var(--color-white)] hover:bg-[var(--color-warning-400)]',
-        success:
-          'bg-[var(--color-accent-300)] text-[var(--color-white)] hover:bg-[var(--color-accent-400)]',
-        error:
-          'bg-[var(--color-error-300)] text-[var(--color-white)] hover:bg-[var(--color-error-400)]',
-        outline:
-          'border border-[var(--color-btn-primary)] text-[var(--color-btn-primary)] hover:bg-[var(--color-btn-outline-hover)]',
-        text: 'text-[var(--color-btn-primary)]',
+        solid: '',
+        outline: '',
+        text: '',
+      },
+      color: {
+        primary: '',
+        secondary: '',
+        warning: '',
+        success: '',
+        error: '',
+        default: '',
       },
       size: {
-        l: 'text-base px-[22px] py-[11px] ',
-        m: 'text-sm px-[16px] py-[6px]',
-        s: 'text-xs px-[10px] py-[4px]',
-        icon: 'h-10 w-10',
+        sm: 'px-2 py-1 text-sm',
+        md: 'px-4 py-2 text-base',
+        lg: 'px-6 py-3 text-lg',
       },
     },
+    compoundVariants: [
+      {
+        variant: 'solid',
+        color: 'primary',
+        class:
+          'bg-[var(--color-primary-300)] text-[var(--color-white)] hover:bg-[var(--color-primary-400)]',
+      },
+      {
+        variant: 'solid',
+        color: 'secondary',
+        class:
+          'bg-[var(--color-secondary-300)] text-[var(--color-white)] hover:bg-[var(--color-secondary-400)]',
+      },
+      {
+        variant: 'solid',
+        color: 'warning',
+        class:
+          'bg-[var(--color-warning-300)] text-[var(--color-white)] hover:bg-[var(--color-warning-400)]',
+      },
+      {
+        variant: 'solid',
+        color: 'success',
+        class:
+          'bg-[var(--color-accent-300)] text-[var(--color-white)] hover:bg-[var(--color-accent-400)]',
+      },
+      {
+        variant: 'solid',
+        color: 'error',
+        class:
+          'bg-[var(--color-error-300)] text-[var(--color-white)] hover:bg-[var(--color-error-400)]',
+      },
+      {
+        variant: 'solid',
+        color: 'default',
+        class:
+          'bg-[var(--color-gray-50)] text-[var(--color-black)] hover:bg-[var(--color-gray-100)]',
+      },
+      // OUTLINE
+      {
+        variant: 'outline',
+        color: 'primary',
+        class:
+          'border border-[var(--color-primary-100)] text-[var(--color-primary-300)] hover:bg-[var(--color-primary-50)] focus:ring-[var(--color-primary-300)]',
+      },
+      {
+        variant: 'outline',
+        color: 'secondary',
+        class:
+          'border border-[var(--color-secondary-200)] text-[var(--color-secondary-300)] hover:bg-[var(--color-secondary-50)] focus:ring-[var(--color-secondary-300)]',
+      },
+      {
+        variant: 'outline',
+        color: 'warning',
+        class:
+          'border border-[var(--color-warning-100)] text-[var(--color-warning-300)] hover:bg-[var(--color-warning-50)] focus:ring-[var(--color-warning-300)]',
+      },
+      {
+        variant: 'outline',
+        color: 'success',
+        class:
+          'border border-[var(--color-accent-100)] text-[var(--color-accent-300)] hover:bg-[var(--color-accent-50)] focus:ring-[var(--color-accent-300)]',
+      },
+      {
+        variant: 'outline',
+        color: 'error',
+        class:
+          'border border-[var(--color-error-100)] text-[var(--color-error-300)] hover:bg-[var(--color-error-50)] focus:ring-[var(--color-error-300)]',
+      },
+      {
+        variant: 'outline',
+        color: 'default',
+        class:
+          'border border-[var(--color-gray-100)] text-[var(--color-gray-300)] hover:bg-[var(--color-gray-50)] focus:ring-[var(--color-gray-300)]',
+      },
+      // TEXT - Varinat
+      {
+        variant: 'text',
+        color: 'primary',
+        class:
+          'text-[var(--color-primary-300)] hover:bg-[var(--color-primary-50)] focus:ring-[var(--color-primary-300)]',
+      },
+      {
+        variant: 'text',
+        color: 'secondary',
+        class:
+          'text-[var(--color-secondary-300)] hover:bg-[var(--color-secondary-50)] focus:ring-[var(--color-secondary-300)]',
+      },
+      {
+        variant: 'text',
+        color: 'warning',
+        class:
+          'text-[var(--color-warning-300)] hover:bg-[var(--color-warning-50)] focus:ring-[var(--color-warning-300)]',
+      },
+      {
+        variant: 'text',
+        color: 'success',
+        class:
+          'text-[var(--color-accent-300)] hover:bg-[var(--color-accent-50)] focus:ring-[var(--color-accent-300)]',
+      },
+      {
+        variant: 'text',
+        color: 'error',
+        class:
+          'text-[var(--color-error-300)] hover:bg-[var(--color-error-50)] focus:ring-[var(--color-error-300)]',
+      },
+      {
+        variant: 'text',
+        color: 'default',
+        class:
+          'text-[var(--color-gray-300)] hover:bg-[var(--color-gray-50)] focus:ring-[var(--color-gray-300)]',
+      },
+    ],
     defaultVariants: {
-      variant: 'primary',
-      size: 'l',
+      variant: 'solid',
+      color: 'primary',
+      size: 'md',
     },
   }
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'color'>,
     VariantProps<typeof buttonVariants> {
   label?: string;
   iconName?: string;
-  iconClass?: string;
   iconPosition?: 'left' | 'right';
 }
 
@@ -52,10 +160,11 @@ const HFNButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
     {
       className,
       variant,
+      color,
       size,
+      disabled,
       label,
       iconName,
-      iconClass = 'text-white',
       iconPosition = 'left',
       children,
       onClick,
@@ -63,14 +172,25 @@ const HFNButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
+    const combinedClassName = cn(
+      buttonVariants({ variant, color, size }),
+      className
+    );
+
+    const textColorClass =
+      combinedClassName.split(' ').find((cls) => cls.startsWith('text-')) ??
+      'text-white';
+
     const icon = iconName ? (
-      <Icon name={iconName} size={16} className={iconClass} />
+      <div className="hfn-px-1">
+        <HFNIcon name={iconName} size={16} color={textColorClass} />
+      </div>
     ) : null;
+
     return (
-      <Button
-        className={cn(buttonVariants({ variant, size }), className)}
-        variant="primary"
-        size="l"
+      <button
+        className={combinedClassName}
+        disabled={disabled}
         ref={ref}
         onClick={onClick}
         {...props}
@@ -78,7 +198,7 @@ const HFNButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {icon && iconPosition === 'left' && icon}
         {children ?? label}
         {icon && iconPosition === 'right' && icon}
-      </Button>
+      </button>
     );
   }
 );

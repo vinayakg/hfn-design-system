@@ -1,0 +1,29 @@
+import {
+  Meta,
+  Title,
+  Subtitle,
+  Description
+} from '@storybook/blocks';
+import { HFNButton } from './index';
+
+<Meta isTemplate/>
+
+<Title>Button</Title>
+<Subtitle>
+  A flexible button component with support for variants, colors, sizes, and optional icons.
+</Subtitle>
+
+<Description>
+HFNButton is your go-to component for all interactive button needs:
+- Variants: `solid`, `outline`, `text`  
+- Colors: `primary`, `secondary`, `warning`, `success`, `error`, `default`  
+- Sizes: `l`, `m`, `s`, `icon`  
+- Icon support with customizable color and position  
+</Description>
+
+## Basic Usage
+
+```tsx
+<HFNButton iconName="star" iconPosition="right" variant="outline" color="secondary">
+    Right Icon
+</HFNButton>

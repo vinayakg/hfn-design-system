@@ -26,6 +26,9 @@ $container-sizes: (
     lg: 1280px,
     xl: 1440px,
   ),
+  container-fluid: (
+    base: 100%,
+  ),
 );
 
 $breakpoints: (

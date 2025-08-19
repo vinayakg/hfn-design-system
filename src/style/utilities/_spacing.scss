@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use '../tokens/spacing' as *;
 
 @each $key, $value in $spacing {
@@ -57,8 +58,8 @@
 
 // Mixin for media queries
 @mixin respond-to($breakpoint) {
-  @if map-has-key($breakpoints, $breakpoint) {
-    @media (min-width: map-get($breakpoints, $breakpoint)) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
       @content;
     }
   }
@@ -80,7 +81,7 @@
 
 // Generate base (mobile-first) column classes
 @for $i from 1 through $columns {
-  .col-#{$i} {
+  .hfn-col-#{$i} {
     width: (100% / $columns) * $i;
   }
 }
@@ -89,7 +90,7 @@
 @each $bp, $min-width in $breakpoints {
   @media (min-width: $min-width) {
     @for $i from 1 through $columns {
-      .col-#{$bp}-#{$i} {
+      .hfn-col-#{$bp}-#{$i} {
         width: (100% / $columns) * $i;
       }
     }

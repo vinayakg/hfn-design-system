@@ -1,8 +1,5 @@
-@use 'tokens';
-@use 'utilities';
 @use 'container';
-@import 'breakpoints';
-@import 'typography';
-@import 'container';
-@import 'mixins';
-@import 'generated';
+@use 'breakpoints';
+@use 'typography';
+@use 'mixins';
+@use 'generated';

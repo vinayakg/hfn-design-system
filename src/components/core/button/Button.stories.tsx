@@ -1,14 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { HFNButton } from '.';
+import { HFNButton } from './index';
+import ButtonTemplate from './Button.docs.mdx';
 
 const meta: Meta<typeof HFNButton> = {
   title: 'Components/Button',
   component: HFNButton,
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      page: ButtonTemplate,
+    },
+  },
   argTypes: {
     label: { control: 'text' },
     disabled: { control: 'boolean' },
-    variant: {
+    color: {
       control: { type: 'select' },
       options: [
         'primary',
@@ -16,20 +22,23 @@ const meta: Meta<typeof HFNButton> = {
         'warning',
         'success',
         'error',
-        'outline',
-        'text',
+        'default',
       ],
+    },
+    variant: {
+      control: { type: 'select' },
+      options: ['solid', 'outline', 'text'],
     },
     size: {
       control: { type: 'select' },
-      options: ['l', 'm', 's', 'icon'],
+      options: ['sm', 'md', 'lg'],
     },
     iconPosition: {
       control: 'radio',
       options: ['left', 'right'],
     },
     iconName: { control: 'text' },
-    iconClass: { control: 'text' },
+    iconColor: { control: 'text' },
     onClick: { action: 'clicked' },
   },
 };
@@ -39,11 +48,11 @@ type Story = StoryObj<typeof HFNButton>;
 
 export const Primary: Story = {
   args: {
-    variant: 'primary',
+    variant: 'solid',
     label: 'Click Me',
     disabled: false,
-    iconName: 'icon-download',
-    iconClass: 'text-white',
+    iconName: 'download',
+    iconColor: 'text-white',
     iconPosition: 'right',
   },
 };
