@@ -1,21 +1,12 @@
 /* sidebar.css */
 
 /* root variables – adjust to match your theme */
-:root {
-  --sidebar-bg: #ffffff;
-  --sidebar-fg: #333333;
-  --sidebar-accent: #f5f5f5;
-  --sidebar-accent-foreground: #111111;
-  --sidebar-border: #e5e7eb;
-}
 
 /* the outer Sidebar wrapper */
 [data-slot='sidebar'] {
   display: flex;
   flex-direction: column;
   height: 100vh;
-  background: var(--sidebar-bg);
-  color: var(--sidebar-fg);
   border-right: 1px solid var(--sidebar-border);
   border-right-color: var(--sidebar-border);
 }

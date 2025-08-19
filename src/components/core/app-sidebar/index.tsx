@@ -34,7 +34,10 @@ export interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
 
 export function AppSidebar({ menuData, ...sidebarProps }: AppSidebarProps) {
   return (
-    <Sidebar {...sidebarProps} className="custom-sidebar">
+    <Sidebar
+      {...sidebarProps}
+      className="custom-sidebar bg-[var(--color-primary)] text-[var(--color-text-primary)]"
+    >
       <SidebarContent className="gap-0">
         {menuData.map((group) => (
           <Collapsible

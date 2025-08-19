@@ -1,12 +1,6 @@
-import type { ProcessOptions } from 'postcss';
-import tailwindcss from '@tailwindcss/postcss';
-import autoprefixer from 'autoprefixer';
-
-const config = {
+module.exports = {
   plugins: {
-    '@tailwindcss/postcss': tailwindcss(),
-    autoprefixer: autoprefixer(),
+    '@tailwindcss/postcss': {},
+    autoprefixer: {},
   },
-} as ProcessOptions;
-
-export default config;
+};

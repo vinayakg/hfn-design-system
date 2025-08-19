@@ -1,0 +1,98 @@
+@use 'sass:map';
+@use '../tokens/spacing' as *;
+
+@each $key, $value in $spacing {
+  .hfn-m-#{$key} {
+    margin: $value;
+  }
+  .hfn-mt-#{$key} {
+    margin-top: $value;
+  }
+  .hfn-mr-#{$key} {
+    margin-right: $value;
+  }
+  .hfn-mb-#{$key} {
+    margin-bottom: $value;
+  }
+  .hfn-ml-#{$key} {
+    margin-left: $value;
+  }
+  .hfn-mx-#{$key} {
+    margin-left: $value;
+    margin-right: $value;
+  }
+
+  .hfn-my-#{$key} {
+    margin-top: $value;
+    margin-bottom: $value;
+  }
+
+  .hfn-p-#{$key} {
+    padding: $value;
+  }
+  .hfn-pt-#{$key} {
+    padding-top: $value;
+  }
+  .hfn-pr-#{$key} {
+    padding-right: $value;
+  }
+  .hfn-pb-#{$key} {
+    padding-bottom: $value;
+  }
+  .hfn-pl-#{$key} {
+    padding-left: $value;
+  }
+  .hfn-px-#{$key} {
+    padding-left: $value;
+    padding-right: $value;
+  }
+  .hfn-py-#{$key} {
+    padding-top: $value;
+    padding-bottom: $value;
+  }
+
+  .hfn-gap-#{$key} {
+    gap: $value;
+  }
+}
+
+// Mixin for media queries
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+}
+
+// Container class
+.hfn-container {
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+
+  @each $key, $width in $container {
+    @media (min-width: $width) {
+      max-width: $width;
+    }
+  }
+}
+
+// Generate base (mobile-first) column classes
+@for $i from 1 through $columns {
+  .hfn-col-#{$i} {
+    width: (100% / $columns) * $i;
+  }
+}
+
+// Generate responsive column classes for each breakpoint
+@each $bp, $min-width in $breakpoints {
+  @media (min-width: $min-width) {
+    @for $i from 1 through $columns {
+      .hfn-col-#{$bp}-#{$i} {
+        width: (100% / $columns) * $i;
+      }
+    }
+  }
+}

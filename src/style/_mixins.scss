@@ -1,0 +1,43 @@
+// // _mixins.scss
+@use 'sass:map';
+@use 'sass:list';
+
+@mixin generate-typography($class-name, $sizes) {
+  .#{$class-name} {
+    font-size: nth(map.get($sizes, base), 1);
+    line-height: nth(map.get($sizes, base), 2);
+
+    // Optional font-weight
+    @if length(map.get($sizes, base)) > 2 {
+      font-weight: nth(map.get($sizes, base), 3);
+    }
+  }
+
+  // Loop through breakpoints and apply overrides
+  @each $breakpoint, $value in $breakpoints {
+    @if map.has-key($sizes, $breakpoint) {
+      @media (min-width: #{$value}) {
+        .#{$class-name} {
+          font-size: nth(map.get($sizes, $breakpoint), 1);
+          line-height: nth(map.get($sizes, $breakpoint), 2);
+        }
+      }
+    }
+  }
+}
+
+@mixin generate-container($sizes, $breakpoints) {
+  @each $container-name, $container-values in $sizes {
+    .#{$container-name} {
+      width: map.get($container-values, base);
+
+      @each $breakpoint, $value in $container-values {
+        @if $breakpoint != base {
+          @media (min-width: map.get($breakpoints, $breakpoint)) {
+            width: $value;
+          }
+        }
+      }
+    }
+  }
+}
