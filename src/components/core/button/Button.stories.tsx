@@ -38,7 +38,6 @@ const meta: Meta<typeof HFNButton> = {
       options: ['left', 'right'],
     },
     iconName: { control: 'text' },
-    iconColor: { control: 'text' },
     onClick: { action: 'clicked' },
   },
 };
@@ -52,7 +51,6 @@ export const Primary: Story = {
     label: 'Click Me',
     disabled: false,
     iconName: 'download',
-    iconColor: 'text-white',
     iconPosition: 'right',
   },
 };
