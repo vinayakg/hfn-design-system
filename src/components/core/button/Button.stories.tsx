@@ -45,7 +45,7 @@ const meta: Meta<typeof HFNButton> = {
 export default meta;
 type Story = StoryObj<typeof HFNButton>;
 
-export const Primary: Story = {
+export const Demo: Story = {
   args: {
     variant: 'solid',
     label: 'Click Me',

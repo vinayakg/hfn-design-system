@@ -2,28 +2,82 @@ import {
   Meta,
   Title,
   Subtitle,
-  Description
+  Description,
+  Canvas,
+  Story,
 } from '@storybook/blocks';
 import { HFNButton } from './index';
 
-<Meta isTemplate/>
+<Meta
+  title="Components/Button"
+  component={HFNButton}
+  args={{
+    children: 'Click me',
+    variant: 'solid',
+    color: 'primary',
+    size: 'm',
+    iconName: '',
+    iconPosition: 'left',
+    disabled: false
+  }}
+  argTypes={{
+    variant: {
+      control: 'select',
+      options: ['solid', 'outline', 'text']
+    },
+    color: {
+      control: 'select',
+      options: ['primary', 'secondary', 'warning', 'success', 'error', 'default']
+    },
+    size: {
+      control: 'select',
+      options: ['l', 'm', 's', 'icon']
+    },
+    iconName: {
+      control: 'text'
+    },
+    iconPosition: {
+      control: 'select',
+      options: ['left', 'right']
+    },
+    disabled: {
+      control: 'boolean'
+    },
+    onClick: {
+      action: 'clicked'
+    }
+  }}
+/>
 
 <Title>Button</Title>
-<Subtitle>
-  A flexible button component with support for variants, colors, sizes, and optional icons.
-</Subtitle>
+<Subtitle>A flexible button component with variants, colors, sizes, and optional icons.</Subtitle>
 
-<Description>
-HFNButton is your go-to component for all interactive button needs:
-- Variants: `solid`, `outline`, `text`  
-- Colors: `primary`, `secondary`, `warning`, `success`, `error`, `default`  
-- Sizes: `l`, `m`, `s`, `icon`  
-- Icon support with customizable color and position  
-</Description>
+## HFN Btn Props:
 
-## Basic Usage
+- Variants: `solid` \| `outline` \| `text`  
+- Colors: `primary` \| `secondary` \| `warning` \| `success` \| `error` \| `default`  
+- Sizes: `lg` \| `md` \| `sm`
+- Icon support with customizable position: `left` \| `right`   
+- Disabled state
 
-```tsx
-<HFNButton iconName="star" iconPosition="right" variant="outline" color="secondary">
-    Right Icon
-</HFNButton>
+## Examples
+
+<Canvas>
+  <Story name="Default">
+    <HFNButton>Default</HFNButton>
+  </Story>
+
+  <Story name="Outline + Right Icon">
+    <HFNButton variant="outline" color="secondary" iconName="star" iconPosition="right">
+      Right Icon
+    </HFNButton>
+  </Story>
+
+  <Story name="Disabled">
+    <HFNButton disabled>Can't click me</HFNButton>
+  </Story>
+
+  <Story name="Icon Only">
+    <HFNButton size="icon" iconName="settings" aria-label="Settings" />
+  </Story>
+</Canvas>

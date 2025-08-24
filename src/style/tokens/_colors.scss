@@ -89,22 +89,36 @@ $colors: (
       E400: #a83027,
       E500: #922922,
     ),
-
+  grey: (
+    50: #e8e8e9,
+    100: #b7b9bb,
+    200: #94979a,
+    300: #63676c,
+    400: #454950,
+    500: #161c24,
+    600: #141921,
+    700: #10141a,
+    800: #0c0f14,
+    900: #090c0f,
+  ),
   // Semantic Colors
   semantic: (
-      error: #ef4444,
-      warning: #f59e0b,
-      success: #10b981,
-      info: #3b82f6,
+      error: #f04438,
+      warning: #f78f08,
+      success: #12b569,
+      success-light: #e7f8f0,
+      error-light: #feedec,
+      warning-light: #fef4e7,
+      white: #fff,
     ),
 
   // Text Colors
   text: (
-      default: #111827,
-      light: #6b7280,
-      dark: #000000,
-      disabled: #9ca3af,
-      inverted: #ffffff,
+      light: #94979a,
+      dark-paragraph: #19212c,
+      disabled: #b7b9bb,
+      normal: #454950,
+      dark: #19212c,
     ),
 
   // Background Colors

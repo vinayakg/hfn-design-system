@@ -2,24 +2,32 @@
 @use 'sass:map';
 @use 'sass:list';
 
-@mixin generate-typography($class-name, $sizes) {
+@mixin generate-typography($class-name, $data) {
+  $weight: map-get($data, weight);
+  $sizes: map-get($data, sizes);
+  // try to fetch a transform key; if it's not there, $transform will be null
+  $transform: map-get($data, transform);
+
   .#{$class-name} {
-    font-size: nth(map.get($sizes, base), 1);
-    line-height: nth(map.get($sizes, base), 2);
-
-    // Optional font-weight
-    @if length(map.get($sizes, base)) > 2 {
-      font-weight: nth(map.get($sizes, base), 3);
+    // only emit text-transform if someone passed a value
+    @if $transform != null {
+      text-transform: $transform;
     }
-  }
 
-  // Loop through breakpoints and apply overrides
-  @each $breakpoint, $value in $breakpoints {
-    @if map.has-key($sizes, $breakpoint) {
-      @media (min-width: #{$value}) {
-        .#{$class-name} {
-          font-size: nth(map.get($sizes, $breakpoint), 1);
-          line-height: nth(map.get($sizes, $breakpoint), 2);
+    @each $breakpoint, $values in $sizes {
+      $font-size: nth($values, 1);
+      $line-height: nth($values, 2);
+      $font-weight: if(length($values) == 3, nth($values, 3), $weight);
+
+      @if $breakpoint == base {
+        font-size: $font-size;
+        line-height: $line-height;
+        font-weight: $font-weight;
+      } @else {
+        @media (min-width: #{map-get($breakpoints, $breakpoint)}) {
+          font-size: $font-size;
+          line-height: $line-height;
+          font-weight: $font-weight;
         }
       }
     }
@@ -39,5 +47,11 @@
         }
       }
     }
+  }
+}
+
+@mixin respond($breakpoint) {
+  @media (min-width: map-get($breakpoints, $breakpoint)) {
+    @content;
   }
 }

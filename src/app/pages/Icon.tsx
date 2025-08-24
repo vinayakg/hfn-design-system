@@ -1,4 +1,5 @@
-import { HFNIcon } from '@/components/core/icon';
+import React from 'react';
+import IconGrid from '../components/IconGrid';
 import { ICON_CLASSES } from '@/data/icon';
 
 function Icons() {
@@ -14,22 +15,7 @@ function Icons() {
       </p>
       <p>{`<Icon name="activity" size={20} className="hfn-text-blue-P300" />`}</p>
       <br />
-      <div className="flex flex-wrap">
-        {ICON_CLASSES?.map((cls) => {
-          return (
-            <div className="p-1 col-4 col-md-2 col-lg-1 text-center bg-white">
-              <div className="flex justify-center">
-                <HFNIcon
-                  name={`${cls}`}
-                  size={20}
-                  className={`hfn-text-blue-P300`}
-                />
-              </div>
-              <h4 className="font-semibold mb-4">{`${cls}`}</h4>
-            </div>
-          );
-        })}
-      </div>
+      <IconGrid icons={ICON_CLASSES} />
     </div>
   );
 }

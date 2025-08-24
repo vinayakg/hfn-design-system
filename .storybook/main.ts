@@ -18,6 +18,7 @@ const config: StorybookConfig = {
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '../src'),
+          '@style': path.resolve(__dirname, '../src/style'),
         },
       },
       css: {

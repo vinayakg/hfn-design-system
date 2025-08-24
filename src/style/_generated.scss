@@ -1,10 +1,8 @@
 @import 'breakpoints';
 @import './typography';
-@import './container';
+@import './grid';
 @import 'mixins';
 
 @each $name, $sizes in $typography-classes {
   @include generate-typography($name, $sizes);
 }
-
-@include generate-container($container-sizes, $breakpoints);
