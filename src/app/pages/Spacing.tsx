@@ -4,7 +4,7 @@ function Spacing() {
       <h1 className="hfn-h3 border-b py-4 mb-4">Spacing</h1>
       <h3>Grid</h3>
       <div className="hfn-container-grid">
-        <div className="row">
+        <div className="hfn-row">
           <div className="grid-col-12 grid-col-md-6 grid-col-lg-6 p-4 bg-red-200">
             Grid 1
           </div>
@@ -16,7 +16,7 @@ function Spacing() {
 
       <h3>Flex</h3>
       <div className="hfn-container-flex">
-        <div className="row">
+        <div className="hfn-row">
           <div className="col-12 col-md-6 col-lg-6 p-4 bg-blue-200">Flex 1</div>
           <div className="col-12 col-md-6 col-lg-6 p-4 bg-green-200">
             Flex 2

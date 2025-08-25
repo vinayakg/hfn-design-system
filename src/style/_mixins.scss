@@ -34,17 +34,28 @@
   }
 }
 
-@mixin generate-container($sizes, $breakpoints) {
-  @each $container-name, $container-values in $sizes {
-    .#{$container-name} {
-      width: map.get($container-values, base);
+@mixin generate-containers($breaks) {
+  .hfn-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 1rem;
 
-      @each $breakpoint, $value in $container-values {
-        @if $breakpoint != base {
-          @media (min-width: map.get($breakpoints, $breakpoint)) {
-            width: $value;
-          }
-        }
+    @each $name, $width in $breaks {
+      @media (min-width: $width) {
+        max-width: $width;
+      }
+    }
+  }
+
+  // Size-specific containers
+  @each $name, $width in $breaks {
+    .hfn-container-#{$name} {
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1rem;
+
+      @media (min-width: $width) {
+        max-width: $width;
       }
     }
   }

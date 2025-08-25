@@ -1,42 +1,30 @@
-import { Meta, Story, Canvas } from '@storybook/blocks';
+import { Meta, Canvas, Story } from '@storybook/blocks';
 import { HFNIcon as Icon } from './index';
 
 <Meta
   title="Components/Icon"
   component={Icon}
-  argTypes={{
-    name: {
-      control: { type: 'text' },
-      description: 'The id of the icon in your SVG sprite (e.g. "home", "search")',
-      table: {
-        type: { summary: 'string' },
-        defaultValue: { summary: '—' },
-      },
-    },
-    size: {
-      control: { type: 'number', min: 8, max: 256, step: 1 },
-      description: 'Width & height in pixels',
-      table: {
-        type: { summary: 'number' },
-        defaultValue: { summary: 32 },
-      },
-    },
-    color: {
-      control: 'color',
-      description: 'SVG color (uses currentColor)',
-      table: {
-        type: { summary: 'string' },
-        defaultValue: { summary: '—' },
-      },
-    },
-  }}
 />
 
 # Icon
 
 The `Icon` component renders an SVG `<use>` against your `/images/icons.svg` sprite.
 
-## Basic Usage
+## Props
 
-```tsx
-<Icon name="home" size={24} color="#333" />
+- **name** (string)  
+  The ID of the icon in your SVG sprite (e.g. `"home"`, `"search"`). Required.
+
+- **size** (number)  
+  Width & height in pixels. Default: `32`.
+
+- **color** (string)  
+  SVG fill color (uses `currentColor`). Accepts any valid CSS color. Optional.
+
+## Example
+
+<Canvas>
+  <Story name="Home Icon">
+    <Icon name="home" size={32} color="#333" />
+  </Story>
+</Canvas>

@@ -12,12 +12,12 @@ interface IconGridProps {
 const IconGrid: React.FC<IconGridProps> = ({
   icons,
   size = 20,
-  containerClassName = 'hfn-container-grid grid',
-  itemClassName = 'p-1 col-span-2 hfn-md-col-3 hfn-lg-col-2 text-center bg-white',
+  containerClassName = 'hfn-container-grid',
+  itemClassName = 'p-1 grid-col-4 grid-col-md-3 grid-col-lg-2 text-center bg-white',
   iconClassName = 'hfn-text-blue-P300',
 }) => (
   <div className={containerClassName}>
-    <div className="row">
+    <div className="hfn-row">
       {icons.map((name) => (
         <div key={name} className={itemClassName}>
           <div className="flex justify-center">

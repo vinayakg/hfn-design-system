@@ -17,9 +17,7 @@ export default {
       control: { type: 'select' },
       options: ['home', 'user', 'settings', 'search', 'logout'],
     },
-    size: {
-      control: { type: 'range', min: 8, max: 128, step: 1 },
-    },
+    size: { control: { type: 'range', min: 8, max: 128, step: 1 } },
     color: { control: 'color' },
   },
   args: {
@@ -30,19 +28,23 @@ export default {
 } as Meta<IconProps>;
 
 const Template: StoryFn<IconProps> = (args) => <HFNIcon {...args} />;
+export const Default = Template.bind({});
+Default.storyName = 'Demo'; // optional rename
+Default.args = {
+  name: 'home',
+  size: 32,
+  color: '#000000',
+};
 
-// new “Grid” story using your IconGrid component
 export const AllIcons: StoryFn = () => (
   <IconGrid icons={ICON_CLASSES} size={24} />
 );
-
-// disable ALL controls for this story
 AllIcons.parameters = {
   controls: {
     disable: true,
-    // if you don’t want the “There are no controls for this story” message:
     hideNoControlsWarning: true,
   },
+  docs: {
+    disable: true,
+  },
 };
-
-export const Demo = Template.bind({});

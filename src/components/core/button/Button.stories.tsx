@@ -48,6 +48,8 @@ type Story = StoryObj<typeof HFNButton>;
 export const Demo: Story = {
   args: {
     variant: 'solid',
+    color: 'primary',
+    size: 'md',
     label: 'Click Me',
     disabled: false,
     iconName: 'download',

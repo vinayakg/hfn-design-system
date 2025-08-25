@@ -6,3 +6,5 @@
 @each $name, $sizes in $typography-classes {
   @include generate-typography($name, $sizes);
 }
+
+@include generate-containers($breakpoints);

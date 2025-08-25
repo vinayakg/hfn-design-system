@@ -20,20 +20,20 @@ export const GridLayout: Story = {
   name: 'Grid Layout',
   render: () => (
     <div className="hfn-container-grid">
-      <div className="row">
-        <div className="grid-col-12 grid-col-md-6 grid-col-lg-6 p-4 bg-red-200">
+      <div className="hfn-row">
+        <div className="grid-col-12 grid-col-md-6 grid-col-lg-6 hfn-p-4 hfn-bg-blue-P50">
           Grid 1
         </div>
-        <div className="grid-col-12 grid-col-md-6 grid-col-lg-6 p-4 bg-red-300">
+        <div className="grid-col-12 grid-col-md-6 grid-col-lg-6 hfn-p-4 hfn-bg-blue-P75">
           Grid 2
         </div>
-        <div className="grid-col-12 grid-col-md-4 grid-col-lg-4 p-4 bg-red-300">
+        <div className="grid-col-12 grid-col-md-4 grid-col-lg-4 hfn-p-4 hfn-bg-blue-P100">
           Grid 3
         </div>
-        <div className="grid-col-12 grid-col-md-4 grid-col-lg-4 p-4 bg-red-300">
+        <div className="grid-col-12 grid-col-md-4 grid-col-lg-4 hfn-p-4 hfn-bg-blue-P200">
           Grid 4
         </div>
-        <div className="grid-col-12 grid-col-md-4 grid-col-lg-4 p-4 bg-red-300">
+        <div className="grid-col-12 grid-col-md-4 grid-col-lg-4 hfn-p-4 hfn-bg-blue-P300">
           Grid 5
         </div>
       </div>
@@ -46,9 +46,13 @@ export const FlexLayout: Story = {
   name: 'Flex Layout',
   render: () => (
     <div className="hfn-container-flex">
-      <div className="row">
-        <div className="col-12 col-md-6 col-lg-6 p-4 bg-blue-200">Flex 1</div>
-        <div className="col-12 col-md-6 col-lg-6 p-4 bg-green-200">Flex 2</div>
+      <div className="hfn-row">
+        <div className="col-12 col-md-6 col-lg-6 hfn-p-4 hfn-bg-burgundy-S100">
+          Flex 1
+        </div>
+        <div className="col-12 col-md-6 col-lg-6 hfn-p-4 hfn-bg-burgundy-S200">
+          Flex 2
+        </div>
       </div>
     </div>
   ),

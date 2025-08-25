@@ -4,7 +4,7 @@ import {
   Subtitle,
   Description,
   Canvas,
-  Story,
+  Story
 } from '@storybook/blocks';
 import { HFNButton } from './index';
 
@@ -22,26 +22,27 @@ import { HFNButton } from './index';
   }}
   argTypes={{
     variant: {
-      control: 'select',
+      control: { type: 'select' },
       options: ['solid', 'outline', 'text']
     },
     color: {
-      control: 'select',
+      control: { type: 'select' },
       options: ['primary', 'secondary', 'warning', 'success', 'error', 'default']
     },
     size: {
-      control: 'select',
+      control: { type: 'select' },
       options: ['l', 'm', 's', 'icon']
     },
     iconName: {
-      control: 'text'
+      control: { type: 'text' },
+      description: 'See Icon story for valid names'
     },
     iconPosition: {
-      control: 'select',
+      control: { type: 'select' },
       options: ['left', 'right']
     },
     disabled: {
-      control: 'boolean'
+      control: { type: 'boolean' }
     },
     onClick: {
       action: 'clicked'
@@ -49,16 +50,21 @@ import { HFNButton } from './index';
   }}
 />
 
-<Title>Button</Title>
-<Subtitle>A flexible button component with variants, colors, sizes, and optional icons.</Subtitle>
+# Button
 
-## HFN Btn Props:
+A flexible button component with variants, colors, sizes, and optional icons.
 
-- Variants: `solid` \| `outline` \| `text`  
-- Colors: `primary` \| `secondary` \| `warning` \| `success` \| `error` \| `default`  
-- Sizes: `lg` \| `md` \| `sm`
-- Icon support with customizable position: `left` \| `right`   
-- Disabled state
+### Props
+
+- **variant**: `'solid'` \| `'outline'` \| `'text'`  
+- **color**: `'primary'` \| `'secondary'` \| `'warning'` \| `'success'` \| `'error'` \| `'default'`  
+- **size**: `'l'` \| `'m'` \| `'s'` \| `'icon'`  
+- **iconName**: `string` — the name of the icon to render (see Icon story)  
+- **iconPosition**: `'left'` \| `'right'`  
+- **disabled**: `boolean`  
+- **onClick**: `(event) => void` — click handler (logged in the Actions panel - Ref Demo Page)
+
+---
 
 ## Examples
 
@@ -68,7 +74,12 @@ import { HFNButton } from './index';
   </Story>
 
   <Story name="Outline + Right Icon">
-    <HFNButton variant="outline" color="secondary" iconName="star" iconPosition="right">
+    <HFNButton
+      variant="outline"
+      color="secondary"
+      iconName="star"
+      iconPosition="right"
+    >
       Right Icon
     </HFNButton>
   </Story>
@@ -78,6 +89,10 @@ import { HFNButton } from './index';
   </Story>
 
   <Story name="Icon Only">
-    <HFNButton size="icon" iconName="settings" aria-label="Settings" />
+    <HFNButton
+      size="icon"
+      iconName="settings"
+      aria-label="Settings"
+    />
   </Story>
 </Canvas>
