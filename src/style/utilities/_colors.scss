@@ -6,7 +6,7 @@
     .hfn-bg-#{$group}-#{$key} {
       background-color: $value;
     }
-    .hfn-text-#{$group}-#{$key} {
+    .hfn-#{$group}-#{$key} {
       color: $value;
     }
     .hfn-border-#{$group}-#{$key} {

@@ -2,42 +2,67 @@
 @use 'sass:map';
 @use 'sass:list';
 
-@mixin generate-typography($class-name, $sizes) {
+@mixin generate-typography($class-name, $data) {
+  $weight: map-get($data, weight);
+  $sizes: map-get($data, sizes);
+  // try to fetch a transform key; if it's not there, $transform will be null
+  $transform: map-get($data, transform);
+
   .#{$class-name} {
-    font-size: nth(map.get($sizes, base), 1);
-    line-height: nth(map.get($sizes, base), 2);
-
-    // Optional font-weight
-    @if length(map.get($sizes, base)) > 2 {
-      font-weight: nth(map.get($sizes, base), 3);
+    // only emit text-transform if someone passed a value
+    @if $transform != null {
+      text-transform: $transform;
     }
-  }
 
-  // Loop through breakpoints and apply overrides
-  @each $breakpoint, $value in $breakpoints {
-    @if map.has-key($sizes, $breakpoint) {
-      @media (min-width: #{$value}) {
-        .#{$class-name} {
-          font-size: nth(map.get($sizes, $breakpoint), 1);
-          line-height: nth(map.get($sizes, $breakpoint), 2);
+    @each $breakpoint, $values in $sizes {
+      $font-size: nth($values, 1);
+      $line-height: nth($values, 2);
+      $font-weight: if(length($values) == 3, nth($values, 3), $weight);
+
+      @if $breakpoint == base {
+        font-size: $font-size;
+        line-height: $line-height;
+        font-weight: $font-weight;
+      } @else {
+        @media (min-width: #{map-get($breakpoints, $breakpoint)}) {
+          font-size: $font-size;
+          line-height: $line-height;
+          font-weight: $font-weight;
         }
       }
     }
   }
 }
 
-@mixin generate-container($sizes, $breakpoints) {
-  @each $container-name, $container-values in $sizes {
-    .#{$container-name} {
-      width: map.get($container-values, base);
+@mixin generate-containers($breaks) {
+  .hfn-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 1rem;
 
-      @each $breakpoint, $value in $container-values {
-        @if $breakpoint != base {
-          @media (min-width: map.get($breakpoints, $breakpoint)) {
-            width: $value;
-          }
-        }
+    @each $name, $width in $breaks {
+      @media (min-width: $width) {
+        max-width: $width;
       }
     }
+  }
+
+  // Size-specific containers
+  @each $name, $width in $breaks {
+    .hfn-container-#{$name} {
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1rem;
+
+      @media (min-width: $width) {
+        max-width: $width;
+      }
+    }
+  }
+}
+
+@mixin respond($breakpoint) {
+  @media (min-width: map-get($breakpoints, $breakpoint)) {
+    @content;
   }
 }

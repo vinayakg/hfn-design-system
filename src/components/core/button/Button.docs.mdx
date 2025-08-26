@@ -2,28 +2,97 @@ import {
   Meta,
   Title,
   Subtitle,
-  Description
+  Description,
+  Canvas,
+  Story
 } from '@storybook/blocks';
 import { HFNButton } from './index';
 
-<Meta isTemplate/>
+<Meta
+  title="Components/Button"
+  component={HFNButton}
+  args={{
+    children: 'Click me',
+    variant: 'solid',
+    color: 'primary',
+    size: 'm',
+    iconName: '',
+    iconPosition: 'left',
+    disabled: false
+  }}
+  argTypes={{
+    variant: {
+      control: { type: 'select' },
+      options: ['solid', 'outline', 'text']
+    },
+    color: {
+      control: { type: 'select' },
+      options: ['primary', 'secondary', 'warning', 'success', 'error', 'default']
+    },
+    size: {
+      control: { type: 'select' },
+      options: ['l', 'm', 's', 'icon']
+    },
+    iconName: {
+      control: { type: 'text' },
+      description: 'See Icon story for valid names'
+    },
+    iconPosition: {
+      control: { type: 'select' },
+      options: ['left', 'right']
+    },
+    disabled: {
+      control: { type: 'boolean' }
+    },
+    onClick: {
+      action: 'clicked'
+    }
+  }}
+/>
 
-<Title>Button</Title>
-<Subtitle>
-  A flexible button component with support for variants, colors, sizes, and optional icons.
-</Subtitle>
+# Button
 
-<Description>
-HFNButton is your go-to component for all interactive button needs:
-- Variants: `solid`, `outline`, `text`  
-- Colors: `primary`, `secondary`, `warning`, `success`, `error`, `default`  
-- Sizes: `l`, `m`, `s`, `icon`  
-- Icon support with customizable color and position  
-</Description>
+A flexible button component with variants, colors, sizes, and optional icons.
 
-## Basic Usage
+### Props
 
-```tsx
-<HFNButton iconName="star" iconPosition="right" variant="outline" color="secondary">
-    Right Icon
-</HFNButton>
+- **variant**: `'solid'` \| `'outline'` \| `'text'`  
+- **color**: `'primary'` \| `'secondary'` \| `'warning'` \| `'success'` \| `'error'` \| `'default'`  
+- **size**: `'l'` \| `'m'` \| `'s'` \| `'icon'`  
+- **iconName**: `string` — the name of the icon to render (see Icon story)  
+- **iconPosition**: `'left'` \| `'right'`  
+- **disabled**: `boolean`  
+- **onClick**: `(event) => void` — click handler (logged in the Actions panel - Ref Demo Page)
+
+---
+
+## Examples
+
+<Canvas>
+  <Story name="Default">
+    <HFNButton>Default</HFNButton>
+  </Story>
+
+  <Story name="Outline + Right Icon">
+    <HFNButton
+      variant="outline"
+      color="secondary"
+      iconName="star"
+      iconPosition="right"
+    >
+      Right Icon
+    </HFNButton>
+  </Story>
+
+  <Story name="Disabled">
+    <HFNButton disabled>Can't click me</HFNButton>
+  </Story>
+
+  <Story name="Icon Only">
+    <HFNButton
+      size="icon"
+      iconName="settings"
+      aria-label="Settings"
+    />
+  </Story>
+</Canvas>
