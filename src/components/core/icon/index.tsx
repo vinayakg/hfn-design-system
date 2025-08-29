@@ -16,6 +16,6 @@ const HFNIcon = React.forwardRef<SVGSVGElement, IconProps>(
   }
 );
 
-HFNIcon.displayName = 'Icon';
+HFNIcon.displayName = 'HFNIcon';
 
 export { HFNIcon };

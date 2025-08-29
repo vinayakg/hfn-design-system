@@ -1,9 +1,10 @@
 import { Meta, Canvas, Story } from '@storybook/blocks';
-import { HFNIcon as Icon } from './index';
+import { HFNIcon } from './index';
 
 <Meta
   title="Components/Icon"
-  component={Icon}
+  component={HFNIcon}
+  includeStories={['Default']}
 />
 
 # Icon
@@ -12,19 +13,22 @@ The `Icon` component renders an SVG `<use>` against your `/images/icons.svg` spr
 
 ## Props
 
-- **name** (string)  
-  Name of the icon. Refer to the All Icons story page for more details. (e.g. `"home"`, `"search"`). Required.
+- **name**: Name of the icon. Refer to the All Icons story page for more details. (e.g. `"home"`, `"search"`). Required.
 
-- **size** (number)  
-  Width & height in pixels. Default: `32`.
+- **size**: Width & height in pixels. Default: `32`.
 
-- **color** (string)  
-  Accepts any valid CSS color. Optional.
+- **color**: Accepts any valid CSS color. Optional.
+
+## Import
+
+To use the `HFNIcon` in your application, import it like this:
+
+ `import { HFNIcon } from 'your-ui-library/path/to/icon';`
 
 ## Example
 
 <Canvas>
   <Story name="Home Icon">
-    <Icon name="home" size={32} color="#333" />
+    <HFNIcon>Default</HFNIcon>
   </Story>
 </Canvas>

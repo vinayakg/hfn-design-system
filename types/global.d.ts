@@ -12,7 +12,7 @@ export interface TypographyBreakpoint {
 export type TypographyTableHeadingRow = {
   classList: { title: string };
   caption?: string;
-  title: string;
+  title?: string;
   token: string;
   fontWeight: number;
   fontSize: string;

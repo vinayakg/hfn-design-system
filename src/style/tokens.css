@@ -157,18 +157,3 @@
   --color-white: #fff;
   --color-border: var(--color-gray-100);
 }
-
-@layer base {
-  * {
-    border-color: var(--color-border);
-  }
-  input,
-  textarea,
-  select {
-    @apply border border-gray-100 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500;
-    &:focus {
-      --tw-ring-shadow: none;
-      box-shadow: none;
-    }
-  }
-}

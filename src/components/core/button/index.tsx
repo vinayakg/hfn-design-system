@@ -210,6 +210,6 @@ const HFNButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
   }
 );
 
-HFNButton.displayName = 'Button';
+HFNButton.displayName = 'HFNButton';
 
 export { HFNButton };

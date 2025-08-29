@@ -13,7 +13,7 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        order: ['Introduction', 'Tokens', 'Components'],
+        order: ['Introduction', 'Tokens', 'Layout', 'Components'],
       },
     },
   },
