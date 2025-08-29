@@ -20,10 +20,13 @@
       "default": "./dist/designsystem.css"
     }
   },
- "scripts": {
+"scripts": {
   "dev": "vite",                        
-  "build": "vite build",                
-  "build:lib": "vite build -c vite.config.lib.ts", 
+  "build": "npm run build:css && vite build",                
+  "build:lib": "npm run build:css && vite build -c vite.config.lib.ts", 
+  "build:css:windows": "postcss src/style/tailwind-entry.css -o dist/tailwind.css && sass src/style/main.scss dist/scss.css --style=compressed && type dist\\tailwind.css dist\\scss.css > dist\\designsystem.css && del dist\\tailwind.css dist\\scss.css",
+  "build:css:unix": "postcss src/style/tailwind-entry.css -o dist/tailwind.css && sass src/style/main.scss dist/scss.css --style=compressed && cat dist/tailwind.css dist/scss.css > dist/designsystem.css && rm dist/tailwind.css dist/scss.css",
+  "build:css": "node -e \"require('os').platform() === 'win32' ? require('child_process').execSync('npm run build:css:windows', { stdio: 'inherit' }) : require('child_process').execSync('npm run build:css:unix', { stdio: 'inherit' })\"",
   "storybook": "storybook dev -p 6006",
   "build-storybook": "storybook build"
 },
