@@ -14,7 +14,7 @@ function Icons() {
           Use the Icon component by passing the desired icon name and optional
           size:
         </p>
-        <p>{`<Icon name="activity" size={20} className="hfn-text-blue-P300" />`}</p>
+        <p>{`<HFNIcon name="activity" size={20} className="hfn-text-blue-P300" />`}</p>
         <br />
         <IconGrid icons={ICON_CLASSES} />
       </div>

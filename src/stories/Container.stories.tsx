@@ -43,6 +43,8 @@ const boxStyle: React.CSSProperties = {
 
 export const Variants: React.FC = () => (
   <div style={wrapperStyle}>
+    <h1 className="hfn-h3">Container Classes</h1>
+    <hr className="hr-h3" />
     <div className="hfn-container-sm" style={boxStyle}>
       <h4>hfn-container-sm</h4>
       <p>max-width: 640px</p>

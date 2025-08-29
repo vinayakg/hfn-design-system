@@ -1,11 +1,27 @@
-// src/stories/Colors.stories.tsx
-import React, { useState, useEffect } from 'react';
-import { Meta } from '@storybook/react';
-// import '../style/utilities/index.scss';
+import React from 'react';
+import { Meta, StoryFn } from '@storybook/react';
+import ColorBox, { ColorBoxProps } from '@/components/demo/ColorBox';
 
 export default {
   title: 'Tokens/Colors',
-} as Meta;
+  component: ColorBox,
+  argTypes: {
+    bgClass: {
+      control: { type: 'text' },
+      description: 'HFN Design system background color class',
+    },
+    textClass: {
+      control: { type: 'text' },
+      description: 'HFN Design system text color class',
+    },
+    children: {
+      control: { type: 'text' },
+      description: 'Content inside the box',
+    },
+  },
+} as Meta<ColorBoxProps>;
+
+const Template: StoryFn<ColorBoxProps> = (args) => <ColorBox {...args} />;
 
 // your tokens map
 const tokens: Record<string, string[]> = {
@@ -42,8 +58,10 @@ function getCustomProp(name: string): string {
 }
 
 // your existing “AllColors” story
-export const AllColors: React.FC = () => (
+export const AllColors: StoryFn = () => (
   <div style={{ padding: 16, fontFamily: 'sans-serif' }}>
+    <h1 className="hfn-h3">Color Palette</h1>
+    <hr className="hr-h3" />
     {Object.entries(tokens).map(([group, shades]) => (
       <section key={group} style={{ marginBottom: 32 }}>
         <h2 style={{ textTransform: 'capitalize', marginBottom: 8 }}>
@@ -93,10 +111,18 @@ export const AllColors: React.FC = () => (
   </div>
 );
 
+AllColors.parameters = {
+  controls: {
+    disable: true,
+  },
+};
+
 // NEW: a story to demo class‐based variants (text, background, border)
-export const BgClassVariants: React.FC = () => {
+export const BgClassVariants: StoryFn = () => {
   return (
     <div style={{ padding: 16, fontFamily: 'sans-serif' }}>
+      <h1 className="hfn-h3">Background Classes</h1>
+      <hr className="hr-h3" />
       {Object.entries(tokens).map(([group, shades]) => (
         <section key={group} style={{ marginBottom: 32 }}>
           <h3
@@ -163,9 +189,17 @@ export const BgClassVariants: React.FC = () => {
   );
 };
 
-export const TextClassVariants: React.FC = () => {
+BgClassVariants.parameters = {
+  controls: {
+    disable: true,
+  },
+};
+
+export const TextClassVariants: StoryFn = () => {
   return (
     <div style={{ padding: 16, fontFamily: 'sans-serif' }}>
+      <h1 className="hfn-h3">Text Color Classes</h1>
+      <hr className="hr-h3" />
       {Object.entries(textToken).map(([group, shades]) => (
         <section key={group} style={{ marginBottom: 32 }}>
           <h3
@@ -234,101 +268,15 @@ export const TextClassVariants: React.FC = () => {
   );
 };
 
-export const Demo: React.FC = () => {
-  // start with first available group/shade/text
-  const bgGroups = Object.keys(tokens);
-  const textVariants = textToken.text;
+TextClassVariants.parameters = {
+  controls: {
+    disable: true,
+  },
+};
 
-  const [bgGroup, setBgGroup] = useState(bgGroups[0]);
-  const [bgShade, setBgShade] = useState(tokens[bgGroups[0]][0]);
-  const [textVariant, setTextVariant] = useState(textVariants[0]);
-
-  // whenever bgGroup changes, reset the shade to its first
-  useEffect(() => {
-    setBgShade(tokens[bgGroup][0]);
-  }, [bgGroup]);
-
-  return (
-    <div style={{ padding: 16, fontFamily: 'sans-serif' }}>
-      <h2 className="hfn-h3">Color Playground</h2>
-      <hr
-        style={{
-          width: '100%',
-          border: 'none',
-          borderTop: '1px solid #e0e0e0',
-          margin: '16px 0 24px',
-        }}
-      />
-      <div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
-        <div>
-          <label>
-            BG Group:
-            <select
-              value={bgGroup}
-              onChange={(e) => setBgGroup(e.target.value)}
-              style={{ marginLeft: 8 }}
-            >
-              {bgGroups.map((g) => (
-                <option key={g} value={g}>
-                  {g}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        {/* Background shade */}
-        <div>
-          <label>
-            BG Shade:
-            <select
-              value={bgShade}
-              onChange={(e) => setBgShade(e.target.value)}
-              style={{ marginLeft: 8 }}
-            >
-              {tokens[bgGroup].map((sh) => (
-                <option key={sh} value={sh}>
-                  {sh}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        {/* Text variant */}
-        <div>
-          <label>
-            Text Variant:
-            <select
-              value={textVariant}
-              onChange={(e) => setTextVariant(e.target.value)}
-              style={{ marginLeft: 8 }}
-            >
-              {textVariants.map((tv) => (
-                <option key={tv} value={tv}>
-                  {tv}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-      </div>
-
-      {/* Preview box */}
-      <div
-        className={`hfn-bg-${bgGroup}-${bgShade} hfn-text-${textVariant}`}
-        style={{
-          padding: 40,
-          borderRadius: 4,
-          border: '1px solid #ddd',
-          width: 300,
-          textAlign: 'center',
-          fontSize: 18,
-          marginTop: 20,
-        }}
-      >
-        {`hfn-bg-${bgGroup}-${bgShade}  +  hfn-text-${textVariant}`}
-      </div>
-    </div>
-  );
+export const Demo = Template.bind({});
+Demo.args = {
+  bgClass: 'hfn-bg-blue-P100',
+  textClass: 'hfn-text-dark-paragraph',
+  children: 'Hello Storybook!',
 };

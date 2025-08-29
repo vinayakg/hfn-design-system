@@ -54,7 +54,7 @@ import { HFNButton } from './index';
 
 A flexible button component with variants, colors, sizes, and optional icons.
 
-### Props
+## Props
 
 - **variant**: `'solid'` \| `'outline'` \| `'text'`  
 - **color**: `'primary'` \| `'secondary'` \| `'warning'` \| `'success'` \| `'error'` \| `'default'`  
@@ -66,33 +66,18 @@ A flexible button component with variants, colors, sizes, and optional icons.
 
 ---
 
+## Import
+
+To use the `HFNButton` in your application, import it like this:
+
+ `import { HFNButton } from 'your-ui-library/path/to/button';`
+
+---
+
 ## Examples
 
 <Canvas>
   <Story name="Default">
     <HFNButton>Default</HFNButton>
-  </Story>
-
-  <Story name="Outline + Right Icon">
-    <HFNButton
-      variant="outline"
-      color="secondary"
-      iconName="star"
-      iconPosition="right"
-    >
-      Right Icon
-    </HFNButton>
-  </Story>
-
-  <Story name="Disabled">
-    <HFNButton disabled>Can't click me</HFNButton>
-  </Story>
-
-  <Story name="Icon Only">
-    <HFNButton
-      size="icon"
-      iconName="settings"
-      aria-label="Settings"
-    />
   </Story>
 </Canvas>
