@@ -19,17 +19,21 @@
     "./styles": {
       "default": "./dist/designsystem.css"
     }
+  },  
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:css && vite build",                
+    "build:lib": "npm run build:css && tsc -p tsconfig.build.json && vite build -c vite.config.lib.ts", 
+    "build:css:windows": "postcss src/style/tailwind-entry.css -o dist/tailwind.css && sass src/style/main.scss dist/scss.css --style=compressed && type dist\\tailwind.css dist\\scss.css > dist\\designsystem.css && del dist\\tailwind.css dist\\scss.css",
+    "build:css:unix": "postcss src/style/tailwind-entry.css -o dist/tailwind.css && sass src/style/main.scss dist/scss.css --style=compressed && cat dist/tailwind.css dist/scss.css > dist/designsystem.css && rm dist/tailwind.css dist/scss.css",
+    "build:css": "node -e \"require('os').platform() === 'win32' ? require('child_process').execSync('npm run build:css:windows', { stdio: 'inherit' }) : require('child_process').execSync('npm run build:css:unix', { stdio: 'inherit' })\"",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "prepare": "husky install",
+    "lint-staged": "lint-staged",
+    "storybook": "storybook dev -p 6006 --config-dir .storybook",
+    "build-storybook": "storybook build --config-dir .storybook"
   },
-"scripts": {
-  "dev": "vite",                        
-  "build": "npm run build:css && vite build",                
-  "build:lib": "npm run build:css && vite build -c vite.config.lib.ts", 
-  "build:css:windows": "postcss src/style/tailwind-entry.css -o dist/tailwind.css && sass src/style/main.scss dist/scss.css --style=compressed && type dist\\tailwind.css dist\\scss.css > dist\\designsystem.css && del dist\\tailwind.css dist\\scss.css",
-  "build:css:unix": "postcss src/style/tailwind-entry.css -o dist/tailwind.css && sass src/style/main.scss dist/scss.css --style=compressed && cat dist/tailwind.css dist/scss.css > dist/designsystem.css && rm dist/tailwind.css dist/scss.css",
-  "build:css": "node -e \"require('os').platform() === 'win32' ? require('child_process').execSync('npm run build:css:windows', { stdio: 'inherit' }) : require('child_process').execSync('npm run build:css:unix', { stdio: 'inherit' })\"",
-  "storybook": "storybook dev -p 6006",
-  "build-storybook": "storybook build"
-},
   "dependencies": {
     "@fontsource/public-sans": "^5.2.6",
     "@heroicons/react": "^1.0.6",
