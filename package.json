@@ -19,11 +19,11 @@
     "./styles": {
       "default": "./dist/designsystem.css"
     }
-  },  
+  },
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:css && vite build",                
-    "build:lib": "npm run build:css && tsc -p tsconfig.build.json && vite build -c vite.config.lib.ts", 
+    "build": "npm run build:css && vite build",
+    "build:lib": "npm run build:css && tsc -p tsconfig.build.json && vite build -c vite.config.lib.ts",
     "build:css:windows": "postcss src/style/tailwind-entry.css -o dist/tailwind.css && sass src/style/main.scss dist/scss.css --style=compressed && type dist\\tailwind.css dist\\scss.css > dist\\designsystem.css && del dist\\tailwind.css dist\\scss.css",
     "build:css:unix": "postcss src/style/tailwind-entry.css -o dist/tailwind.css && sass src/style/main.scss dist/scss.css --style=compressed && cat dist/tailwind.css dist/scss.css > dist/designsystem.css && rm dist/tailwind.css dist/scss.css",
     "build:css": "node -e \"require('os').platform() === 'win32' ? require('child_process').execSync('npm run build:css:windows', { stdio: 'inherit' }) : require('child_process').execSync('npm run build:css:unix', { stdio: 'inherit' })\"",
@@ -42,6 +42,7 @@
     "@radix-ui/react-label": "^2.1.7",
     "@radix-ui/react-separator": "^1.1.7",
     "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-toast": "^1.2.15",
     "@radix-ui/react-tooltip": "^1.2.7",
     "@tailwindcss/vite": "^4.1.10",
     "class-variance-authority": "^0.7.1",
