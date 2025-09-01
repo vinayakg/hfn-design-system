@@ -23,7 +23,7 @@ const IconGrid: React.FC<IconGridProps> = ({
           <div className="flex justify-center">
             <HFNIcon name={name} size={size} className={iconClassName} />
           </div>
-          <h4 className="font-semibold mb-4">{name}</h4>
+          <span className="hfn-mb-4">{name}</span>
         </div>
       ))}
     </div>
