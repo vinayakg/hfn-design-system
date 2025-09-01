@@ -1,0 +1,39 @@
+import {
+  Meta,
+  Canvas,
+  Story
+} from '@storybook/blocks';
+import { Toaster as HFNToaster } from './index';
+
+<Meta
+  title="Components/Toaster"
+  component={HFNToaster}
+/>
+
+# HFNToaster
+
+The `HFNToaster` component displays a brief notification. It supports five severities, an optional detail attribute, and a one-time display trigger.
+
+---
+
+## Props
+
+- **severity**: `'default'` \| `'success'` \| `'error'` \| `'warning'` \| `'info'`  
+
+- **summary**: `string` Primary message or title of the toast.
+
+- **detail**: `string` Optional secondary message below the summary.
+
+- **display**: `'true'` \| `'false'` \` When `true`, the toast will fire once (on the flip from `false` → `true`).
+
+- **bordered**:  `'true'` \| `'false'` \` Adds a 1px border matching the variant color.
+
+---
+
+## Example
+
+<Canvas>
+  <Story name="Default">
+    <HFNToaster>Default</HFNToaster>
+  </Story>
+</Canvas>
