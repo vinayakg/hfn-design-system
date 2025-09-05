@@ -6,7 +6,7 @@ import { HFNIcon } from '@/components/core/icon';
 
 interface ButtonVariant {
   variant?: 'solid' | 'outline' | 'text';
-  color: 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'default';
+  color?: 'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'default';
   label: string;
   description: string;
   disabled?: boolean;
@@ -15,7 +15,6 @@ interface ButtonVariant {
 
 const buttonVariants: ButtonVariant[] = [
   {
-    color: 'primary',
     label: 'Primary',
     description: 'Primary action Button with prominent styling.',
   },
@@ -73,8 +72,8 @@ export default function Button() {
           <HFNButton
             color={color}
             variant={variant}
-            onClick={(e) => {
-              console.log('clicked', e);
+            onClick={() => {
+              // console.log('clicked', e);
             }}
             iconName="download"
             iconPosition="right"

@@ -68,6 +68,12 @@ export const Headings = () => (
   </div>
 );
 
+Headings.parameters = {
+  controls: {
+    disable: true,
+  },
+};
+
 export const TextVariants = () => (
   <div style={{ padding: 20 }}>
     <h1 className="hfn-h3">Text Classes</h1>
@@ -87,6 +93,12 @@ export const TextVariants = () => (
     ))}
   </div>
 );
+
+TextVariants.parameters = {
+  controls: {
+    disable: true,
+  },
+};
 
 export const Demo = Template.bind({});
 Demo.args = {

@@ -1,4 +1,6 @@
 import * as React from 'react';
+import { Sprite } from './Sprite';
+import spriteContent from '../../../../public/images/icons.svg?raw';
 
 export interface IconProps extends React.HTMLAttributes<HTMLDivElement> {
   name: string;
@@ -7,11 +9,22 @@ export interface IconProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const HFNIcon = React.forwardRef<SVGSVGElement, IconProps>(
-  ({ name, size = 32, color = '' }, ref) => {
+  ({ name, size = 32, color }, ref) => {
+    const iconColor = color ?? 'var(--theme-color-primary)';
+
     return (
-      <svg ref={ref} width={size} height={size} style={{ color }} fill="none">
-        <use href={`/images/icons.svg#${name}`} />
-      </svg>
+      <>
+        <Sprite spriteContent={spriteContent} />
+        <svg
+          ref={ref}
+          width={size}
+          height={size}
+          style={{ color: iconColor }}
+          fill="none"
+        >
+          <use href={`#${name}`} />
+        </svg>
+      </>
     );
   }
 );
