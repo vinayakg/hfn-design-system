@@ -1,19 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import dts from 'vite-plugin-dts';
 
 export default defineConfig({
-  plugins: [
-    react(),
-    dts({
-      tsconfigPath: path.resolve(__dirname, 'tsconfig.build.json'),
-      entryRoot: 'src',
-      outDir: 'dist',
-      copyDtsFiles: false,
-      rollupTypes: true,
-    }),
-  ],
+  plugins: [react()],
   resolve: {
     alias: { '@': path.resolve(__dirname, './src') },
   },
@@ -21,7 +11,7 @@ export default defineConfig({
     lib: {
       entry: path.resolve(__dirname, 'src/index.ts'),
       name: 'DesignSystem',
-      fileName: (format) => `fs-coreui.${format}.js`,
+      fileName: (format) => `design-system-tail.${format}.js`,
     },
     rollupOptions: {
       external: ['react', 'react-dom'],
@@ -32,7 +22,7 @@ export default defineConfig({
         },
       },
     },
-    outDir: 'dist', // separate folder so it doesn’t overwrite app
-    emptyOutDir: true,
+    outDir: 'dist/lib', // separate folder so it doesn’t overwrite app
+    emptyOutDir: false,
   },
 });
