@@ -40,7 +40,7 @@ const buttonVariants = cva(
         variant: 'solid',
         color: 'primary',
         class:
-          'bg-[var(--theme-color-primary-300)] text-[var(--color-white)] hover:bg-[var(--theme-color-primary-400)]',
+          'bg-[var(--color-primary-300)] text-[var(--color-white)] hover:bg-[var(--color-primary-400)]',
       },
       {
         variant: 'solid',
@@ -202,6 +202,8 @@ const HFNButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
       buttonVariants({ variant, color, size }),
       className
     );
+
+    console.log(combinedClassName);
 
     const textColorClass =
       combinedClassName.split(' ').find((cls) => cls.startsWith('text-')) ??
