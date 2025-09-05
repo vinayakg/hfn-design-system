@@ -1,0 +1,7 @@
+src/
+node_modules/
+.storybook/
+dist/storybook/
+*.log
+vite.config.ts
+vite.config.lib.ts

@@ -9,7 +9,7 @@ export default defineConfig({
     alias: { '@': path.resolve(__dirname, './src') },
   },
   build: {
-    outDir: 'dist', // output React app in dist/
-    emptyOutDir: true, // clear before build
+    outDir: 'dist',
+    emptyOutDir: true,
   },
 });

@@ -1,20 +1,16 @@
+// src/components/core/toaster/Toaster.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
 import React from 'react';
+import { action } from '@storybook/addon-actions';
 import ToasterDocs from './Toaster.docs.mdx';
 
-import { ToasterProvider, ToasterProps } from './index';
+import { ToasterProps } from './index';
 import { HFNToaster } from '@/index';
 
 const meta: Meta<ToasterProps> = {
   title: 'Components/Toaster',
   component: HFNToaster,
-  decorators: [
-    (Story) => (
-      <ToasterProvider>
-        <Story />
-      </ToasterProvider>
-    ),
-  ],
+  decorators: [(Story) => <Story />],
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -44,6 +40,16 @@ const meta: Meta<ToasterProps> = {
       description: 'Adds a 1px border matching the variant color',
       control: 'boolean',
     },
+    position: {
+      description: 'Where on screen the toast will appear',
+      control: 'select',
+      options: ['top', 'bottom'],
+    },
+    onClose: {
+      description: 'Callback fired when the toast is closed',
+      action: 'onClose',
+      control: false,
+    },
   },
   args: {
     severity: 'default',
@@ -51,6 +57,7 @@ const meta: Meta<ToasterProps> = {
     detail: 'Use the controls panel to toggle display & other props',
     display: false,
     bordered: true,
+    onClose: action('onClose'),
   },
 };
 

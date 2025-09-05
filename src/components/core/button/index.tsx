@@ -9,7 +9,7 @@ const buttonVariants = cva(
     'inline-flex items-center justify-center',
     'rounded-md font-medium',
     'transition-colors',
-    'focus:outline-none focus:ring-2 focus:ring-offset-2',
+    'focus:outline-none',
     'cursor-pointer',
     'disabled:opacity-50 disabled:cursor-not-allowed',
   ].join(' '),
@@ -21,6 +21,7 @@ const buttonVariants = cva(
         text: '',
       },
       color: {
+        auto: '',
         primary: '',
         secondary: '',
         warning: '',
@@ -39,7 +40,7 @@ const buttonVariants = cva(
         variant: 'solid',
         color: 'primary',
         class:
-          'bg-[var(--color-primary-300)] text-[var(--color-white)] hover:bg-[var(--color-primary-400)]',
+          'bg-[var(--theme-color-primary-300)] text-[var(--color-white)] hover:bg-[var(--theme-color-primary-400)]',
       },
       {
         variant: 'solid',
@@ -76,79 +77,97 @@ const buttonVariants = cva(
         variant: 'outline',
         color: 'primary',
         class:
-          'border border-[var(--color-primary-100)] text-[var(--color-primary-300)] hover:bg-[var(--color-primary-50)] focus:ring-[var(--color-primary-300)]',
+          'border border-[var(--theme-color-primary-100)] text-[var(--theme-color-primary-300)] hover:bg-[var(--theme-color-primary-50)] focus:outline-none',
       },
       {
         variant: 'outline',
         color: 'secondary',
         class:
-          'border border-[var(--color-secondary-200)] text-[var(--color-secondary-300)] hover:bg-[var(--color-secondary-50)] focus:ring-[var(--color-secondary-300)]',
+          'border border-[var(--color-secondary-200)] text-[var(--color-secondary-300)] hover:bg-[var(--color-secondary-50)] focus:outline-none',
       },
       {
         variant: 'outline',
         color: 'warning',
         class:
-          'border border-[var(--color-warning-100)] text-[var(--color-warning-300)] hover:bg-[var(--color-warning-50)] focus:ring-[var(--color-warning-300)]',
+          'border border-[var(--color-warning-100)] text-[var(--color-warning-300)] hover:bg-[var(--color-warning-50)] focus:outline-none',
       },
       {
         variant: 'outline',
         color: 'success',
         class:
-          'border border-[var(--color-accent-100)] text-[var(--color-accent-300)] hover:bg-[var(--color-accent-50)] focus:ring-[var(--color-accent-300)]',
+          'border border-[var(--color-accent-100)] text-[var(--color-accent-300)] hover:bg-[var(--color-accent-50)] focus:outline-none',
       },
       {
         variant: 'outline',
         color: 'error',
         class:
-          'border border-[var(--color-error-100)] text-[var(--color-error-300)] hover:bg-[var(--color-error-50)] focus:ring-[var(--color-error-300)]',
+          'border border-[var(--color-error-100)] text-[var(--color-error-300)] hover:bg-[var(--color-error-50)] focus:outline-none',
       },
       {
         variant: 'outline',
         color: 'default',
         class:
-          'border border-[var(--color-gray-100)] text-[var(--color-gray-300)] hover:bg-[var(--color-gray-50)] focus:ring-[var(--color-gray-300)]',
+          'border border-[var(--color-gray-100)] text-[var(--color-gray-300)] hover:bg-[var(--color-gray-50)] focus:outline-none',
       },
       // TEXT - Varinat
       {
         variant: 'text',
         color: 'primary',
         class:
-          'text-[var(--color-primary-300)] hover:bg-[var(--color-primary-50)] focus:ring-[var(--color-primary-300)]',
+          'text-[var(--theme-color-primary-300)] hover:bg-[var(--theme-color-primary-50)] focus:outline-none',
       },
       {
         variant: 'text',
         color: 'secondary',
         class:
-          'text-[var(--color-secondary-300)] hover:bg-[var(--color-secondary-50)] focus:ring-[var(--color-secondary-300)]',
+          'text-[var(--color-secondary-300)] hover:bg-[var(--color-secondary-50)] focus:outline-none',
       },
       {
         variant: 'text',
         color: 'warning',
         class:
-          'text-[var(--color-warning-300)] hover:bg-[var(--color-warning-50)] focus:ring-[var(--color-warning-300)]',
+          'text-[var(--color-warning-300)] hover:bg-[var(--color-warning-50)] focus:outline-none',
       },
       {
         variant: 'text',
         color: 'success',
         class:
-          'text-[var(--color-accent-300)] hover:bg-[var(--color-accent-50)] focus:ring-[var(--color-accent-300)]',
+          'text-[var(--color-accent-300)] hover:bg-[var(--color-accent-50)] focus:outline-none',
       },
       {
         variant: 'text',
         color: 'error',
         class:
-          'text-[var(--color-error-300)] hover:bg-[var(--color-error-50)] focus:ring-[var(--color-error-300)]',
+          'text-[var(--color-error-300)] hover:bg-[var(--color-error-50)] focus:outline-none',
       },
       {
         variant: 'text',
         color: 'default',
         class:
-          'text-[var(--color-gray-300)] hover:bg-[var(--color-gray-50)] focus:ring-[var(--color-gray-300)]',
+          'text-[var(--color-gray-300)] hover:bg-[var(--color-gray-50)] focus:outline-none',
+      },
+
+      {
+        variant: 'solid',
+        color: 'auto',
+        class:
+          'bg-[var(--theme-color-primary)] text-[var(--theme-color-primary-text)] hover:bg-[var(--theme-color-primary-hover)]',
+      },
+      {
+        variant: 'outline',
+        color: 'auto',
+        class:
+          'border border-[var(--theme-color-primary)] text-[var(--theme-color-primary)] hover:bg-[var(--theme-color-primary-bg-hover,transparent)]',
+      },
+      {
+        variant: 'text',
+        color: 'auto',
+        class: 'text-[var(--theme-color-primary)] hover:underline',
       },
     ],
     defaultVariants: {
       variant: 'solid',
-      color: 'primary',
+      color: 'auto',
       size: 'md',
     },
   }

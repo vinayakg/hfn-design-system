@@ -25,6 +25,7 @@ export type ToastOptions = {
   description?: string;
   variant?: ToastVariant;
   border?: boolean;
+  onClose?: () => void;
 };
 
 let _toast: ((opts: ToastOptions) => void) | null = null;
@@ -36,7 +37,7 @@ function show(opts: ToastOptions) {
   if (_toast) {
     _toast(opts);
   } else {
-    console.warn('Toaster not mounted. Wrap your app in <ToasterProvider />');
+    console.warn('Toaster not mounted. Wrap your app in <Toaster />');
   }
 }
 
@@ -62,44 +63,85 @@ const VARIANT_ICON: Record<ToastVariant, string> = {
   info: '#003399',
 };
 
-// This is your existing provider
-export function ToasterProvider({
-  children,
-  position = 'top',
-}: {
-  children: React.ReactNode;
-  /**
-   * position of the toasts on screen
-   * @default "top-right"
-   */
+export type ToasterProps = {
+  /** If provided, this toaster will trigger a toast */
+  severity?: ToastVariant;
+  summary?: string;
+  detail?: string;
+  display?: boolean;
+  bordered?: boolean;
   position?: ToastPosition;
-}) {
+  onClose?: (opts: ToastOptions) => void;
+};
+/**
+ * Toaster is a self-contained component that both
+ * provides the toast system *and* can declaratively trigger a toast.
+ */
+export function Toaster({
+  severity,
+  summary,
+  detail,
+  display = false,
+  bordered = true,
+  position = 'top',
+  onClose,
+}: ToasterProps) {
   const [toasts, setToasts] = React.useState<
     Array<{ id: number } & ToastOptions>
   >([]);
   const toastCount = React.useRef(0);
 
-  const toast = React.useCallback((opts: ToastOptions) => {
-    const id = ++toastCount.current;
-    setToasts((prev) => [...prev, { id, ...opts }]);
-    // auto-dismiss
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 50000);
-  }, []);
+  // declarative triggering
+  const didShow = React.useRef(false);
+  React.useEffect(() => {
+    if (display && !didShow.current && severity && summary) {
+      didShow.current = true;
+      toaster[severity](summary, detail, bordered);
+    }
+    if (!display) {
+      didShow.current = false;
+    }
+  }, [display, severity, summary, detail, bordered]);
+
+  const handleClose = React.useCallback(
+    (id: number) => {
+      setToasts((prev) => {
+        const removing = prev.find((t) => t.id === id);
+        const next = prev.filter((t) => t.id !== id);
+
+        // per-toast callback
+        if (removing?.onClose) {
+          removing.onClose();
+        }
+
+        // notify parent if provided
+        if (onClose && removing) {
+          onClose(removing);
+        }
+
+        return next;
+      });
+    },
+    [onClose]
+  );
+
+  const toast = React.useCallback(
+    (opts: ToastOptions) => {
+      const id = ++toastCount.current;
+      setToasts((prev) => [...prev, { id, ...opts }]);
+      setTimeout(() => {
+        handleClose(id); // <-- now fires onClose correctly
+      }, 5000);
+    },
+    [handleClose]
+  );
 
   React.useEffect(() => {
     setToastFn(toast);
   }, [toast]);
 
-  const handleClose = (id: number) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
-  };
-
   return (
     <ToastProvider>
-      {children}
-
       {toasts.map((t) => {
         const iconColor = VARIANT_ICON[t.variant ?? 'default'];
         let customClass =
@@ -112,11 +154,13 @@ export function ToasterProvider({
                 : t.variant === 'info'
                   ? 'border-[#039] bg-[#E6EBF5]'
                   : 'border-[#E8E8E9] bg-white';
-        customClass = `${customClass} ${t.border ? ` border` : ` border-none`} `;
+        customClass = `${customClass} ${t.border ? `border` : `border-none`}`;
+
         return (
-          <Toast key={t.id} duration={50000} className={customClass}>
+          <Toast key={t.id} duration={5000} className={customClass}>
+            {/* your toast inner UI exactly as before */}
             <div className="flex items-start space-x-3">
-              {/* <HFNIcon name="compass" color={iconColor} size={18} className="mt-1" />  */}
+              {/* icon + title + description + close */}
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="18"
@@ -160,40 +204,6 @@ export function ToasterProvider({
       <ToastViewport className={`${POSITION_CLASSES[position]} z-[100]`} />
     </ToastProvider>
   );
-}
-
-// Here’s your new declarative component:
-export type ToasterProps = {
-  severity: ToastVariant;
-  summary: string;
-  detail?: string;
-  display: boolean;
-  bordered?: boolean;
-};
-
-export function Toaster({
-  severity,
-  summary,
-  detail,
-  display,
-  bordered = true,
-}: ToasterProps) {
-  // keep track so we only fire once per display = true
-  const didShow = React.useRef(false);
-
-  React.useEffect(() => {
-    if (display && !didShow.current) {
-      didShow.current = true;
-      // pick the right method on toaster
-      toaster[severity](summary, detail, bordered);
-    }
-    // reset when display goes back to false
-    if (!display) {
-      didShow.current = false;
-    }
-  }, [display, severity, summary, detail, bordered]);
-
-  return null;
 }
 
 Toaster.displayName = 'HFNToaster';

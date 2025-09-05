@@ -1,4 +1,3 @@
-import { ToasterProvider } from '@/components/core/toaster';
 import React from 'react';
 import type { ReactNode } from 'react';
 
@@ -7,11 +6,7 @@ interface LayoutProps {
 }
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
-  return (
-    <div>
-      <ToasterProvider>{children}</ToasterProvider>
-    </div>
-  );
+  return <div>{children}</div>;
 };
 
 export default Layout;

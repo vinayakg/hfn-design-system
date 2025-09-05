@@ -1,0 +1,38 @@
+import { Meta, Story, Canvas } from '@storybook/addon-docs';
+import { Checkbox } from './index';
+import { Checkbox as HFNCheckbox } from './index';
+
+<Meta title="Elements/Checkbox" component={Checkbox} />
+
+# Checkbox
+
+---
+
+A control that allows the user to toggle between checked and not checked.
+
+
+## Props
+
+- **label**: `string` - Text displayed next to the checkbox.
+
+- **size**: `"sm"` \| `"md"` \| `"lg"` - Controls the checkbox dimensions.
+
+- **defaultChecked**: `"true"` \| `"false"` - Initial checked state (uncontrolled mode).
+
+- **disabled**: `"true"` \| `"false"` - If `true`, the checkbox is non-interactive.
+
+- **className**: `string` - Optional extra class names for the root element.
+
+## Import
+
+To use the `HFNCheckbox` in your application, import it like this:
+
+ `import { HFNCheckbox } from 'fs-coreui';`
+
+## Examples
+
+<Canvas>
+  <Story name="Default">
+    <HFNCheckbox label="Accept terms and conditions" />
+  </Story>
+</Canvas>
