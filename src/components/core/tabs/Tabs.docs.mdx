@@ -1,5 +1,5 @@
 import { Meta, Canvas, Story } from '@storybook/addon-docs'
-import { HFNTab } from './index'
+import { Tabs as HFNTab } from './index';
 
 <Meta
   title="Components/Tab"
@@ -23,24 +23,24 @@ than manually composing `<Trigger>` + `<Content>`.
   - `triggerProps?: RadixTabs.TriggerProps`  
   - `contentProps?: RadixTabs.ContentProps`
 
-- **defaultValue?**: `string`  
-  The value of the tab to select by default.
+- **defaultValue**: `string`  
+  The value of the tab to select by default (Optional).
 
-- **onValueChange?**: `(value: string) => void`  
-  Callback fired when the active tab changes.
+- **onValueChange**: `(value: string) => void`  
+  Callback fired when the active tab changes (Optional).
 
-- **orientation?**: `'horizontal' | 'vertical'`  
-  Layout direction (default: `horizontal`).
+- **orientation**: `'horizontal' | 'vertical'`  
+   Optional Layout direction (default: `horizontal`).
 
-- **activationMode?**: `'automatic' | 'manual'`  
-  Whether tabs activate on focus or click (default: `automatic`).
+- **activationMode**: `'automatic' | 'manual'`  
+  Whether tabs activate on focus or click (default: `automatic`) - Optional.
 
-- **dir?**: `'ltr' | 'rtl'`  
-  Text‐direction of the tabs (default: `ltr`).
+- **dir**: `'ltr' | 'rtl'`  
+   Optional Text‐direction of the tabs (default: `ltr`).
 
 
-- **listProps?**: `RadixTabs.ListProps`  
-  Props forwarded to the `<RadixTabs.List>` wrapper.
+- **listProps**: `RadixTabs.ListProps`  
+  Props forwarded to the `<RadixTabs.List>` wrapper (Optional).
 
 
 ## Import

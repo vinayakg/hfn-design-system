@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from '@storybook/react';
-import { HFNTab, HFNTabItem, HFNTabProps } from './index';
+import { Tabs as HFNTab, HFNTabItem, HFNTabProps } from './index';
 import TabTemplate from './Tabs.docs.mdx';
 
 // some default items so your args table has something to show

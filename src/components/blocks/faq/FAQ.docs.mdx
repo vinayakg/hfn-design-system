@@ -1,0 +1,45 @@
+import { Meta, Story, Canvas } from '@storybook/addon-docs';
+import { FAQ } from './index'
+import { FAQ as HFNFAQ } from './index';
+
+<Meta title="Blocks/FAQ" component={FAQ} />
+
+# FAQ
+
+An accordion component for rendering a list of frequently asked questions.
+
+## Props
+
+- **items**  
+  type: `{ value: string; header: string; content: React.ReactNode }[]`  
+  _Required._  
+  Array of FAQ entries.
+
+- **defaultValue**  
+  type: `string[]`  
+  Default: `[]`  
+  Which FAQ items (by `value`) should be expanded on first render.
+
+- **emptyMessage**  
+  type: `string`  
+  Default: `''`  
+  Text to show when `items` is empty.
+
+- **className**  
+  type: `string`  
+  Default: `''`  
+  Additional CSS class names to attach to the root element.
+
+## Import
+
+To use the `HFNFAQ` in your application, import it like this:
+
+ `import { HFNFAQ } from 'fs-coreui';`
+
+## Examples
+
+<Canvas>
+  <Story name="Default">
+    <HFNFAQ />
+  </Story>
+</Canvas>
