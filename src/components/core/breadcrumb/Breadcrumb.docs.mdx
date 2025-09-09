@@ -1,0 +1,33 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs/blocks';
+import { Breadcrumb } from './index';
+import { Breadcrumb as HFNBreadcrumb } from './index';
+
+<Meta title="Components/Breadcrumb" component={Breadcrumb} />
+
+# Breadcrumb
+
+A simple accessible breadcrumb.
+
+---
+
+## Props
+
+- **items** <span className="required">*</span>: `{ title: string; href?: string; current?: boolean }[]`
+
+- **separatorType**: `'arrow'` \| `'slash'` \| `'dash'`
+
+- **className**: `string` - Optional extra class names for the root element.
+
+## Import
+
+To use the `HFNBreadcrumb` in your application, import it like this:
+
+ `import { HFNBreadcrumb } from 'fs-coreui';`
+
+## Examples
+
+<Canvas>
+  <Story name="Default">
+    <HFNBreadcrumb />
+  </Story>
+</Canvas>

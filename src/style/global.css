@@ -18,3 +18,7 @@
     @apply border-t border-gray-100 my-6;
   }
 }
+
+.required {
+  color: red;
+}

@@ -51,10 +51,10 @@ const DEFAULT_COLORS: Required<TabColors> = {
   thumb: '#D1D5DB',
 };
 
-export const HFNTab = forwardRef<
+export const Tabs = forwardRef<
   React.ElementRef<typeof RadixTabs.Root>,
   HFNTabProps
->(function HFNTab(
+>(function Tabs(
   {
     items,
     listProps,
@@ -106,8 +106,8 @@ export const HFNTab = forwardRef<
   const triggerVariants: Record<TabVariant, string> = {
     line: clsx(
       isVertical
-        ? 'min-w min-w-[160px] border-r-4 border-[var(--tab-borderDefault)] data-[state=active]:border-[var(--tab-activeBg)]'
-        : 'border-b-3 border-[var(--tab-borderDefault)] data-[state=active]:border-[var(--tab-activeBg)]',
+        ? 'min-w min-w-[160px] border-r-1 border-[var(--tab-borderDefault)] data-[state=active]:border-[var(--tab-activeBg)] data-[state=active]:border-r-2'
+        : 'border-b-1 border-[var(--tab-borderDefault)] data-[state=active]:border-[var(--tab-activeBg)] data-[state=active]:border-b-2',
       'data-[state=active]:text-[var(--tab-activeBg)]'
     ),
 
@@ -191,4 +191,4 @@ export const HFNTab = forwardRef<
   );
 });
 
-HFNTab.displayName = 'HFNTab';
+Tabs.displayName = 'HFNTab';

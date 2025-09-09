@@ -14,3 +14,14 @@ export {
   Checkbox as HFNCheckbox,
   type CheckboxProps,
 } from './components/core/checkbox';
+
+export { Tabs as HFNTab } from './components/core/tabs';
+
+export {
+  Accordion as HFNAccordion,
+  type AccordionItem,
+} from './components/core/accordion';
+
+export { Breadcrumb as HFNBreadcrumb } from './components/core/breadcrumb';
+
+export { FAQ as HFNFAQ, type FAQProps } from './components/blocks/faq';
