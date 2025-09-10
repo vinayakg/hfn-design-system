@@ -25,3 +25,13 @@ export {
 export { Breadcrumb as HFNBreadcrumb } from './components/core/breadcrumb';
 
 export { FAQ as HFNFAQ, type FAQProps } from './components/blocks/faq';
+
+export {
+  ConfirmDialog as HFNConfirmDialog,
+  type ConfirmDialogProps,
+} from './components/core/confirm-dialog';
+
+export {
+  Dialog as HFNDialog,
+  type DialogProps,
+} from './components/core/dialog';

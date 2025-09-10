@@ -1,0 +1,55 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs'
+import { ConfirmDialog } from './index'
+
+<Meta
+  title="Components/Confirm Dialog"
+  component={ConfirmDialog}
+  parameters={{
+    docs: {
+      content: {
+        component: 'A modal dialog component for confirming critical user actions.',
+      },
+    },
+  }}
+/>
+
+# ConfirmDialog
+
+Use the `Confirm Dialog` to ask users to confirm or cancel potentially destructive actions.
+
+## Props
+
+- **trigger** (ReactNode)  
+  The element (button, link, etc.) that will open the dialog when clicked.  
+- **title** (string)  
+  The header text displayed at the top of the dialog.  
+- **icon** (ReactNode)  
+  An optional icon to display alongside the title.  
+- **content** (ReactNode \| string)  
+  The body content of the dialog. Can be text or any React node.  
+- **buttonsAlign** ('center' \| 'right')  
+  Alignment of the action buttons at the bottom.  
+- **confirmButtonProps** (ButtonProps)  
+  Props to spread onto the “Confirm” button.  
+- **cancelButtonProps** (ButtonProps)  
+  Props to spread onto the “Cancel” button.  
+- **open** (boolean)  
+  Controlled prop. Shows (`true`) or hides (`false`) the dialog.  
+- **defaultOpen** (boolean)  
+  Initial open state when the component is used uncontrolled.  
+- **onOpenChange** ((open: boolean) => void)  
+  Callback fired whenever the open state changes.  
+- **onConfirm** (() => void)  
+  Callback fired when the user clicks “Confirm.”  
+- **onCancel** (() => void)  
+  Callback fired when the user clicks “Cancel.”  
+- **onClose** (() => void)  
+  Callback fired when the dialog is closed by any means.
+
+---
+
+## Example
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>

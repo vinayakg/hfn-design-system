@@ -77,7 +77,7 @@ const buttonVariants = cva(
         variant: 'outline',
         color: 'primary',
         class:
-          'border border-[var(--theme-color-primary-100)] text-[var(--theme-color-primary-300)] hover:bg-[var(--theme-color-primary-50)] focus:outline-none',
+          'border border-[var(--color-primary-100)] text-[var(--color-primary-300)] hover:bg-[var(--color-primary-50)] focus:outline-none',
       },
       {
         variant: 'outline',
@@ -114,7 +114,7 @@ const buttonVariants = cva(
         variant: 'text',
         color: 'primary',
         class:
-          'text-[var(--theme-color-primary-300)] hover:bg-[var(--theme-color-primary-50)] focus:outline-none',
+          'text-[var(--color-primary-300)] hover:bg-[var(--color-primary-50)] focus:outline-none',
       },
       {
         variant: 'text',
@@ -151,13 +151,13 @@ const buttonVariants = cva(
         variant: 'solid',
         color: 'auto',
         class:
-          'bg-[var(--theme-color-primary)] text-[var(--theme-color-primary-text)] hover:bg-[var(--theme-color-primary-hover)]',
+          'bg-[var(--theme-color-primary)] text-[var(--theme-color-secondary-text)] hover:bg-[var(--theme-color-primary-hover)]',
       },
       {
         variant: 'outline',
         color: 'auto',
         class:
-          'border border-[var(--theme-color-primary)] text-[var(--theme-color-primary)] hover:bg-[var(--theme-color-primary-bg-hover,transparent)]',
+          'border border-[var(--theme-color-primary)] text-[var(--theme-secondary-primary)] hover:bg-[var(--theme-color-primary-hover)] hover:text-[var(--theme-color-secondary-text)]',
       },
       {
         variant: 'text',
@@ -186,7 +186,7 @@ const HFNButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
     {
       className,
       variant,
-      color,
+      color = 'auto',
       size,
       disabled,
       label,
@@ -202,8 +202,6 @@ const HFNButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
       buttonVariants({ variant, color, size }),
       className
     );
-
-    console.log(combinedClassName);
 
     const textColorClass =
       combinedClassName.split(' ').find((cls) => cls.startsWith('text-')) ??

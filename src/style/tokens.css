@@ -83,7 +83,8 @@
 [data-theme='primary'] {
   --theme-color-primary: #003399;
   --theme-color-primary-hover: #00246b;
-  --theme-color-primary-text: #fff;
+  --theme-color-primary-text: #003399;
+  --theme-color-secondary-text: #fff;
   --tab-border: #94979a;
   --tab-hover-bg: #f3f4f6;
 }
@@ -92,7 +93,8 @@
 [data-theme='primary-teel'] {
   --theme-color-primary: #005f5f;
   --theme-color-primary-hover: #004343;
-  --theme-color-primary-text: #fff;
+  --theme-color-primary-text: #005f5f;
+  --theme-color-secondary-text: #fff;
   --tab-border: #94979a;
   --tab-hover-bg: #f3f4f6;
 }

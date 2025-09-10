@@ -24,6 +24,7 @@ type Story = StoryObj<CheckboxProps>;
 export const Demo: Story = {
   args: {
     size: 'md',
+    color: 'default',
     label: 'Accept Terms & Conditions',
     disabled: false,
     defaultChecked: false,

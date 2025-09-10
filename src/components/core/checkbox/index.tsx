@@ -1,16 +1,12 @@
+// src/components/core/checkbox/index.tsx
 import { cva } from 'class-variance-authority';
 import * as React from 'react';
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 import { CheckIcon } from 'lucide-react';
 
 const checkboxStyles = cva(
-  [
-    'rounded border border-[#B7B9BB]',
-    'hover:border-[#039] hover:bg-[#E6EBF5]',
-    'focus:outline-none focus:border-[#95AAD5]',
-    'data-[state=checked]:bg-[#E6EBF5]',
-    'data-[state=checked]:border-[#039]',
-  ],
+  // base styles for shape, layout, focus‐outline, etc
+  ['rounded', 'focus:outline-none'],
   {
     variants: {
       size: {
@@ -18,9 +14,28 @@ const checkboxStyles = cva(
         md: 'h-5 w-5',
         lg: 'h-6 w-6',
       },
+      color: {
+        // "primary" is exactly your original colors
+        default: [
+          'border border-[#B7B9BB]',
+          'hover:border-[#039] hover:bg-[#E6EBF5]',
+          'focus:border-[#95AAD5]',
+          'data-[state=checked]:bg-[#E6EBF5]',
+          'data-[state=checked]:border-[#039]',
+          'data-[state=checked]:text-[#039]',
+        ],
+        // add as many other named colors as you like:
+        auto: [
+          'border border-[#B7B9BB]',
+          'hover:border-[#fff] hover:bg-[var(--theme-color-primary)]',
+          'data-[state=checked]:bg-[var(--theme-color-primary)]',
+          'data-[state=checked]:text-[var(--theme-color-secondary-text)]',
+        ],
+      },
     },
     defaultVariants: {
       size: 'md',
+      color: 'auto',
     },
   }
 );
@@ -31,25 +46,20 @@ export interface CheckboxProps
   defaultChecked?: boolean;
   disabled?: boolean;
   size?: 'sm' | 'md' | 'lg';
+  color?: 'auto' | 'default';
 }
 
 export const Checkbox = React.forwardRef<
   React.ElementRef<typeof CheckboxPrimitive.Root>,
   CheckboxProps
->(({ className, label, size, ...props }, ref) => (
+>(({ className, label, size, color, ...props }, ref) => (
   <label className="inline-flex items-center space-x-2 cursor-pointer">
     <CheckboxPrimitive.Root
       ref={ref}
-      className={checkboxStyles({ size, className })}
+      className={checkboxStyles({ size, color, className })}
       {...props}
     >
-      <CheckboxPrimitive.Indicator
-        className="
-          flex items-center justify-center
-          text-transparent
-          data-[state=checked]:text-[#039]
-        "
-      >
+      <CheckboxPrimitive.Indicator className="flex items-center justify-center">
         <CheckIcon className="h-4 w-4" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
