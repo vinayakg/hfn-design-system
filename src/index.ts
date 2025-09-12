@@ -1,5 +1,3 @@
-// src/index.ts
-
 // button exports
 export { HFNButton, type ButtonProps } from './components/core/button';
 
@@ -25,3 +23,15 @@ export {
 export { Breadcrumb as HFNBreadcrumb } from './components/core/breadcrumb';
 
 export { FAQ as HFNFAQ, type FAQProps } from './components/blocks/faq';
+
+export {
+  ConfirmDialog as HFNConfirmDialog,
+  type ConfirmDialogProps,
+} from './components/core/confirm-dialog';
+
+export {
+  AlertModal as HFNAlertModal,
+  type AlertModalProps,
+} from './components/core/alert-modal';
+
+export { Modal as HFNModal, type ModalProps } from './components/core/modal';

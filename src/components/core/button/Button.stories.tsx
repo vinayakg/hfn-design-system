@@ -17,6 +17,7 @@ const meta: Meta<typeof HFNButton> = {
     color: {
       control: { type: 'select' },
       options: [
+        'auto',
         'primary',
         'secondary',
         'warning',
@@ -48,7 +49,7 @@ type Story = StoryObj<typeof HFNButton>;
 export const Demo: Story = {
   args: {
     variant: 'solid',
-    color: 'primary',
+    color: 'auto',
     size: 'md',
     label: 'Click Me',
     disabled: false,

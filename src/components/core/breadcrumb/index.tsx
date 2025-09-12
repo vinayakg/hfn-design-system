@@ -7,6 +7,8 @@ export interface BreadcrumbItem {
   title: ReactNode;
   href?: string;
   active?: boolean;
+  icon?: string;
+  iconSize?: number;
 }
 
 export interface BreadcrumbProps {
@@ -15,7 +17,9 @@ export interface BreadcrumbProps {
   className?: string;
 }
 
-const defaultSep = <HFNIcon name="chevron-right" size={18} />;
+const defaultSep = (
+  <HFNIcon name="chevron-right" size={18} color="currentColor" />
+);
 
 function getSep(type: SeparatorType) {
   switch (type) {
@@ -42,19 +46,30 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
 
             return (
               <li key={key} className="flex items-center">
-                {idx > 0 && <span className="px-1">{sep}</span>}
-                {item.href && !isCurrent ? (
-                  <a
-                    href={item.href}
-                    className="focus:outline-none rounded px-1"
-                  >
-                    {item.title}
-                  </a>
-                ) : (
-                  <span aria-current={isCurrent ? 'page' : undefined}>
-                    {item.title}
-                  </span>
-                )}
+                {idx > 0 && <span className="px-2">{sep}</span>}
+                <div className="flex items-center">
+                  {item?.icon && (
+                    <span className="hfn-mr-1">
+                      <HFNIcon
+                        name={item.icon}
+                        size={item?.iconSize || 16}
+                        color="currentColor"
+                      />
+                    </span>
+                  )}
+                  {item.href && !isCurrent ? (
+                    <a
+                      href={item.href}
+                      className="focus:outline-none rounded px-1"
+                    >
+                      {item.title}
+                    </a>
+                  ) : (
+                    <span aria-current={isCurrent ? 'page' : undefined}>
+                      {item.title}
+                    </span>
+                  )}
+                </div>
               </li>
             );
           })}
