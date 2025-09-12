@@ -1,74 +1,40 @@
-// src/components/core/dialog/index.tsx
 import React from 'react';
 import * as RadixDialog from '@radix-ui/react-dialog';
 import { HFNIcon } from '../icon';
-import { ButtonProps, HFNButton } from '../button';
-import clsx from 'clsx';
 
-export type Align = 'left' | 'center';
-
-export type DialogProps = {
+export type ModalProps = {
   trigger?: React.ReactNode;
   title?: React.ReactNode;
   icon?: string;
   children?: React.ReactNode;
   defaultHeader?: boolean;
-  defaultFooter?: boolean;
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  onCancel?: () => void;
   onClose?: () => void;
   closeOnInteractOutside?: boolean;
   closeOnEscapeKeyDown?: boolean;
-  cancelButtonProps?: Omit<ButtonProps, 'onClick'>;
   showCloseButton?: boolean;
-  footerVariant?: 'default' | 'full-w';
-  align?: Align;
 };
 
-export const Dialog: React.FC<DialogProps> = ({
+export const Modal: React.FC<ModalProps> = ({
   trigger,
   title,
   icon,
   children,
   defaultHeader = true,
-  defaultFooter = true,
   open,
   defaultOpen,
-  onCancel,
   onOpenChange,
   onClose,
-  cancelButtonProps = {},
   showCloseButton = true,
   closeOnInteractOutside = true,
   closeOnEscapeKeyDown = true,
-  footerVariant = 'default',
-  align = 'left',
 }) => {
   // Handle controlled/uncontrolled open  fire onClose when it actually closes.
   const handleOpenChange = (isOpen: boolean) => {
     onOpenChange?.(isOpen);
     if (!isOpen) onClose?.();
-  };
-
-  // root container for default footer buttons
-  const rootClass = clsx('flex gap-2 p-6', {
-    'flex-col': footerVariant === 'full-w',
-    'justify-end': footerVariant === 'default' && align === 'left',
-    'justify-center': footerVariant === 'default' && align === 'center',
-  });
-
-  const btnWidthClass = {
-    default: '',
-    'full-w': 'w-full',
-    'half-w': 'w-1/2',
-  }[footerVariant];
-
-  // default button props (we Omit<'onClick'> above)
-  const defaultCancel: Omit<ButtonProps, 'onClick'> = {
-    label: 'Cancel',
-    variant: 'outline',
   };
 
   return (
@@ -101,14 +67,9 @@ export const Dialog: React.FC<DialogProps> = ({
           {/* HEADER */}
           {defaultHeader && (title || icon) && (
             <RadixDialog.Title asChild>
-              <div className="relative p-6 font-medium text-[16px] w-full">
+              <div className="flex items-center justify-between p-6 w-full font-medium text-[16px]">
                 {/* the title  icon flex is now purely centered if align==='center' */}
-                <div
-                  className={clsx('flex items-center gap-2', {
-                    'justify-start': align === 'left',
-                    'justify-center': align === 'center',
-                  })}
-                >
+                <div className={'flex items-center gap-2'}>
                   {icon && (
                     <HFNIcon name={icon} size={18} color="currentColor" />
                   )}
@@ -119,7 +80,7 @@ export const Dialog: React.FC<DialogProps> = ({
                   <RadixDialog.Close asChild>
                     <button
                       aria-label="Close"
-                      className="absolute top-6 right-6 inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-200 focus:outline-none"
+                      className="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-200 focus:outline-none"
                     >
                       <HFNIcon name="x" size={16} color="currentColor" />
                     </button>
@@ -131,33 +92,12 @@ export const Dialog: React.FC<DialogProps> = ({
 
           {/* CONTENT */}
           <RadixDialog.Description asChild>
-            <div
-              className={clsx('text-sm text-gray-700', {
-                'text-left': align === 'left',
-                'text-center': align === 'center',
-              })}
-            >
-              {children}
-            </div>
+            <div className="text-sm text-gray-700">{children}</div>
           </RadixDialog.Description>
-
-          {/* DEFAULT FOOTER (only when no custom footer) */}
-          {defaultFooter && (
-            <div className={rootClass}>
-              <HFNButton
-                {...defaultCancel}
-                {...cancelButtonProps}
-                className={clsx(btnWidthClass, cancelButtonProps.className)}
-                onClick={() => onCancel?.()}
-              >
-                {cancelButtonProps.children ?? 'Cancel'}
-              </HFNButton>
-            </div>
-          )}
         </RadixDialog.Content>
       </RadixDialog.Portal>
     </RadixDialog.Root>
   );
 };
 
-Dialog.displayName = 'HFNDialog';
+Modal.displayName = 'HFNModal';

@@ -1,0 +1,54 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs'
+import { Modal } from './index'
+
+<Meta title="Components/Modal" component={Modal} />
+
+# Modal
+
+General-purpose container for content that requires user focus.
+
+Can contain forms, settings, images, or any custom content.
+
+Dismissible: Users can usually close it by clicking outside, pressing <kbd>Esc</kbd>, or clicking a close button.
+
+Example use cases: Editing profile details, Viewing a larger image, Multi-step form
+
+## Props
+
+- **trigger?** (React.ReactNode)  
+  Custom trigger element (e.g. a button) to open the modal.
+- **title?** (React.ReactNode)  
+  Title or heading content shown in the header.
+- **icon?** (string)  
+  Name of the icon to display next to the title.
+- **children?** (React.ReactNode)  
+  Main content of the modal.
+- **defaultHeader?** (boolean)  
+  Show the default header (title + optional close button). Default `true`.
+- **open?** (boolean)  
+  Controlled open state.
+- **defaultOpen?** (boolean)  
+  Uncontrolled initial open state.
+- **onOpenChange?** ((open: boolean) => void)  
+  Called whenever the open state changes (before `onClose`).
+- **onClose?** (() => void)  
+  Called only when the modal actually closes.
+- **closeOnInteractOutside?** (boolean)  
+  Whether clicking outside closes the modal. Default `true`.
+- **closeOnEscapeKeyDown?** (boolean)  
+  Whether pressing Escape closes the modal. Default `true`.
+
+---
+
+## Import
+
+To use the `HFNModal` in your application, import it like this:
+
+ `import { HFNModal } from 'fs-coreui';`
+
+## Examples
+
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>

@@ -32,6 +32,8 @@ export {
 } from './components/core/confirm-dialog';
 
 export {
-  Dialog as HFNDialog,
-  type DialogProps,
-} from './components/core/dialog';
+  AlertModal as HFNAlertModal,
+  type AlertModalProps,
+} from './components/core/alert-modal';
+
+export { Modal as HFNModal, type ModalProps } from './components/core/modal';

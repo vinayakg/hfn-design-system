@@ -1,12 +1,12 @@
 import React from 'react';
 import { Meta, StoryObj } from '@storybook/react';
-import { Dialog, DialogProps } from './index';
+import { AlertModal, AlertModalProps } from './index';
 import { HFNButton } from '../button';
-import DialogTemplate from './Dialog.stories.mdx';
+import AlertModalTemplate from './AlertModal.stories.mdx';
 
-const meta: Meta<DialogProps> = {
-  title: 'Components/Dialog',
-  component: Dialog,
+const meta: Meta<AlertModalProps> = {
+  title: 'Components/Alert Modal',
+  component: AlertModal,
   argTypes: {
     trigger: { control: { disable: true } },
     title: { control: 'text' },
@@ -19,8 +19,6 @@ const meta: Meta<DialogProps> = {
     onOpenChange: { action: 'openChanged' },
     onCancel: { action: 'canceled' },
     onClose: { action: 'closed' },
-    closeOnInteractOutside: { control: 'boolean' },
-    closeOnEscapeKeyDown: { control: 'boolean' },
     cancelButtonProps: { control: 'object' },
     showCloseButton: { control: 'boolean' },
     footerVariant: {
@@ -31,23 +29,23 @@ const meta: Meta<DialogProps> = {
   tags: ['autodocs'],
   parameters: {
     docs: {
-      page: DialogTemplate,
+      page: AlertModalTemplate,
     },
   },
 };
 
 export default meta;
 
-type Story = StoryObj<DialogProps>;
+type Story = StoryObj<AlertModalProps>;
 
 export const Demo: Story = {
   args: {
-    trigger: <HFNButton>Open Dialog</HFNButton>,
-    title: 'Dialog Title',
+    trigger: <HFNButton>Open Alert Modal</HFNButton>,
+    title: 'Alert Modal Title',
     icon: 'check-circle',
     children: (
       <p className="hfn-px-6">
-        This is the dialog content. You can put any ReactNode here.
+        This is the Alert Modal content. You can put any ReactNode here.
       </p>
     ),
     defaultHeader: true,

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import IconGrid from '../components/IconGrid';
 import { ICON_CLASSES } from '@/data/icon';
-import { HFNDialog } from '@/index';
+import { HFNAlertModal } from '@/index';
 
 function Icons() {
   const [isDialogOpen, setIsDialogOpen] = useState(true);
@@ -10,7 +10,7 @@ function Icons() {
       <div>
         <h3 className="hfn-h3 border-b py-4 mb-4">Icons</h3>
         <IconGrid icons={ICON_CLASSES} />
-        <HFNDialog
+        <HFNAlertModal
           open={isDialogOpen}
           title="Sample Dialog"
           icon="codesandbox"
@@ -24,7 +24,7 @@ function Icons() {
             help you relax, focus, and grow in harmony with yourself and the
             world around you.
           </p>
-        </HFNDialog>
+        </HFNAlertModal>
       </div>
     </div>
   );

@@ -1,22 +1,30 @@
 import { Meta, Canvas, Story } from '@storybook/addon-docs'
-import { Dialog } from './index'
+import { AlertModal } from './index'
 
-<Meta title="Components/Dialog" component={Dialog} />
+<Meta title="Components/Alert Modal" component={AlertModal} />
 
-# Dialog
+# Alert Modal
 
-A flexible, Radix-based dialog component with optional header, footer, custom trigger, and full control over behavior.
+Specialized modal for critical, destructive, or high-impact actions.
+
+Not easily dismissible:
+
+Requires the user to explicitly choose an action.
+
+Pressing <kbd>Esc</kbd> or clicking outside will not just close it (to prevent accidental dismissal).
+
+Always conveys destructive or irreversible consequences.
 
 ## Props
 
 - **trigger?** (React.ReactNode)  
-  Custom trigger element (e.g. a button) to open the dialog.
+  Custom trigger element (e.g. a button) to open the Alert Modal.
 - **title?** (React.ReactNode)  
   Title or heading content shown in the header.
 - **icon?** (string)  
   Name of the icon to display next to the title.
 - **children?** (React.ReactNode)  
-  Main content of the dialog.
+  Main content of the Alert Modal.
 - **footer?** (React.ReactNode)  
   Custom footer. If provided, `defaultFooter` is ignored.
 - **defaultHeader?** (boolean)  
@@ -32,11 +40,7 @@ A flexible, Radix-based dialog component with optional header, footer, custom tr
 - **onCancel?** (() => void)  
   Callback when the Cancel button is clicked.
 - **onClose?** (() => void)  
-  Called only when the dialog actually closes.
-- **closeOnInteractOutside?** (boolean)  
-  Whether clicking outside closes the dialog. Default `true`.
-- **closeOnEscapeKeyDown?** (boolean)  
-  Whether pressing Escape closes the dialog. Default `true`.
+  Called only when the Alert Modal actually closes.
 - **showCloseButton?** (boolean) 
   Show the close button in the header. Default `true`.
 - **cancelButtonProps?** ButtonProps
@@ -49,6 +53,12 @@ A flexible, Radix-based dialog component with optional header, footer, custom tr
   Layout strategy for the default footer. Default `'default'`.
 
 ---
+
+## Import
+
+To use the `HFNAlertModal` in your application, import it like this:
+
+ `import { HFNAlertModal } from 'fs-coreui';`
 
 ## Examples
 
