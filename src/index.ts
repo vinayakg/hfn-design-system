@@ -1,5 +1,3 @@
-// src/index.ts
-
 // button exports
 export { HFNButton, type ButtonProps } from './components/core/button';
 
