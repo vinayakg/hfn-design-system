@@ -1,0 +1,94 @@
+import React from 'react'
+import { Meta, Story, Canvas } from '@storybook/addon-docs'
+import { Header } from './index'
+
+// --- Story Metadata --------------------------------------------------------
+<Meta
+  title="Components/Core/Header"
+  component={Header}
+/>
+
+# Header
+
+The `Header` component renders your site’s logo, navigation links, language selector,
+account actions and the mobile slide-out menu.
+
+---
+
+## Props
+
+- **logo**: React.ReactNode  
+  The logo element—typically an `<img />`, `<svg />`, or a `<Link>` wrapping an image.
+
+- **navItems**: NavItem[]  
+  Array of navigation items. Each item object should have at least:
+  - `label: string`  
+  - `href: string`
+
+- **languages**: string[]  
+  List of supported language codes (e.g. `['en', 'fr', 'es']`).
+
+- **currentLanguage**: string  
+  The currently selected language code.
+
+- **onLanguageChange**: (lang: string) => void  
+  Callback fired when the user picks a different language.
+
+- **user**: User \| null  
+  The current user object (e.g. `{ name: string; avatarUrl: string; }`).  
+  If `null`, the “Login” button is shown instead.
+
+- **onLogin**: () => void  
+  Callback fired when the user clicks “Login.”
+
+- **onLogout**: () => void  
+  Callback fired when the user clicks “Logout.”
+
+- **onProfile**: () => void  
+  Callback fired when the user clicks “Profile.”
+
+---
+
+## Examples
+
+### Default (not signed-in)
+
+<Canvas>
+  <Story name="Default">
+    <Header
+      logo={<img src="/logo.svg" alt="My Logo" />}
+      navItems={[
+        { label: 'Home',    href: '/' },
+        { label: 'About',   href: '/about' },
+        { label: 'Contact', href: '/contact' },
+      ]}
+      currentLanguage="en"
+      onLanguageChange={(lang) => console.log('Language:', lang)}
+      user={null}
+      onLogin={() => console.log('Login clicked')}
+      onLogout={() => console.log('Logout clicked')}
+      onProfile={() => console.log('Profile clicked')}
+    />
+  </Story>
+</Canvas>
+
+### Logged-In View
+
+<Canvas>
+  <Story name="Logged In">
+    <Header
+      logo={<img src="/logo.svg" alt="My Logo" />}
+      navItems={[
+        { label: 'Dashboard', href: '/dashboard' },
+        { label: 'Settings',  href: '/settings' },
+      ]}
+      languages={['en', 'es', 'fr']}
+      currentLanguage="fr"
+      onLanguageChange={(lang) => console.log('Language:', lang)}
+      user={{ name: 'Jane Doe', avatarUrl: '/avatar.jpg' }}
+      onLogin={() => console.log('Login clicked')}
+      onLogout={() => console.log('Logout clicked')}
+      onProfile={() => console.log('Profile clicked')}
+    />
+  </Story>
+</Canvas>
