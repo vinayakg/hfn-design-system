@@ -1,94 +1,55 @@
-import React from 'react'
-import { Meta, Story, Canvas } from '@storybook/addon-docs'
-import { Header } from './index'
+import { Meta, Canvas, Story } from "@storybook/blocks";
+import { Header } from "./index";
 
-// --- Story Metadata --------------------------------------------------------
-<Meta
-  title="Components/Core/Header"
-  component={Header}
-/>
+<Meta title="Components/Header" component={Header} />
 
 # Header
 
-The `Header` component renders your site’s logo, navigation links, language selector,
-account actions and the mobile slide-out menu.
-
----
+A site header with logo, navigation, locale selector and user actions.
 
 ## Props
 
-- **logo**: React.ReactNode  
-  The logo element—typically an `<img />`, `<svg />`, or a `<Link>` wrapping an image.
+- **logo?** (object)  
+  ‣ url: string – image source  
+  ‣ alt?: string – alt text  
+  ‣ width?: number – image width in px  
+  ‣ height?: number – image height in px  
 
-- **navItems**: NavItem[]  
-  Array of navigation items. Each item object should have at least:
-  - `label: string`  
-  - `href: string`
+- **menuItems?** (MenuItem[])  
+  ‣ id: number – unique identifier  
+  ‣ text: string – link text  
+  ‣ url: string – link URL  
+  ‣ newTab?: boolean – open in new tab  
+  ‣ subItems?: MenuItem[] – nested menu items  
 
-- **languages**: string[]  
-  List of supported language codes (e.g. `['en', 'fr', 'es']`).
+- **locales?** (Locale[])  
+  ‣ code: string – locale key (e.g. "en")  
+  ‣ label: string – display label  
+  ‣ icon?: ReactNode | string – optional icon  
+  ‣ link: string – link URL  
+  ‣ newTab?: boolean – open in new tab 
 
-- **currentLanguage**: string  
-  The currently selected language code.
+- **selectedLocale?** (string) – currently active locale code  
+- **onLocaleChange?** (code: string) => void – handler when user picks a locale  
+- **onSignIn?** () => void – called when “Sign In” is clicked  
+- **onSignOut?** () => void – called when “Sign Out” is clicked  
 
-- **onLanguageChange**: (lang: string) => void  
-  Callback fired when the user picks a different language.
-
-- **user**: User \| null  
-  The current user object (e.g. `{ name: string; avatarUrl: string; }`).  
-  If `null`, the “Login” button is shown instead.
-
-- **onLogin**: () => void  
-  Callback fired when the user clicks “Login.”
-
-- **onLogout**: () => void  
-  Callback fired when the user clicks “Logout.”
-
-- **onProfile**: () => void  
-  Callback fired when the user clicks “Profile.”
+- **user?** (User | null)  
+  ‣ name: string – user’s full name  
+  ‣ email: string – user’s email  
+  ‣ photo_url?: string – avatar URL  
+  ‣ abhyas_stage?: string – custom user stage  
 
 ---
 
+## Import
+
+To use the `HFNHeader` in your application, import it like this:
+
+ `import { HFNHeader } from 'fs-coreui';`
+
 ## Examples
 
-### Default (not signed-in)
-
 <Canvas>
-  <Story name="Default">
-    <Header
-      logo={<img src="/logo.svg" alt="My Logo" />}
-      navItems={[
-        { label: 'Home',    href: '/' },
-        { label: 'About',   href: '/about' },
-        { label: 'Contact', href: '/contact' },
-      ]}
-      currentLanguage="en"
-      onLanguageChange={(lang) => console.log('Language:', lang)}
-      user={null}
-      onLogin={() => console.log('Login clicked')}
-      onLogout={() => console.log('Logout clicked')}
-      onProfile={() => console.log('Profile clicked')}
-    />
-  </Story>
-</Canvas>
-
-### Logged-In View
-
-<Canvas>
-  <Story name="Logged In">
-    <Header
-      logo={<img src="/logo.svg" alt="My Logo" />}
-      navItems={[
-        { label: 'Dashboard', href: '/dashboard' },
-        { label: 'Settings',  href: '/settings' },
-      ]}
-      languages={['en', 'es', 'fr']}
-      currentLanguage="fr"
-      onLanguageChange={(lang) => console.log('Language:', lang)}
-      user={{ name: 'Jane Doe', avatarUrl: '/avatar.jpg' }}
-      onLogin={() => console.log('Login clicked')}
-      onLogout={() => console.log('Logout clicked')}
-      onProfile={() => console.log('Profile clicked')}
-    />
-  </Story>
+  <Story name="Default" />
 </Canvas>

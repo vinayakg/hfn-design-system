@@ -1,13 +1,16 @@
 // Header.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
 import { Header, HeaderProps } from './index';
+import HeaderTemplate from './Header.stories.mdx';
 
 const meta: Meta<typeof Header> = {
   title: 'Components/Header',
   component: Header,
   tags: ['autodocs'],
   parameters: {
-    layout: 'fullscreen',
+    docs: {
+      page: HeaderTemplate,
+    },
   },
 };
 
@@ -49,9 +52,9 @@ const menuItems: HeaderProps['menuItems'] = [
 ];
 
 const locales: HeaderProps['locales'] = [
-  { code: 'en', label: 'English' },
-  { code: 'fr', label: 'Français' },
-  { code: 'de', label: 'Deutsch' },
+  { code: 'en', label: 'English', link: '/en', newTab: false },
+  { code: 'fr', label: 'Français', link: '/fr', newTab: false },
+  { code: 'de', label: 'Deutsch', link: '/dt', newTab: false },
 ];
 
 export const Demo: Story = {

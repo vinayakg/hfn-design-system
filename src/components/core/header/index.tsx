@@ -16,6 +16,8 @@ type Locale = {
   code: string;
   label: string;
   icon?: ReactNode | string;
+  link?: string;
+  newTab?: boolean;
 };
 
 export interface User {
@@ -175,17 +177,27 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
               <select
                 className="border rounded px-2 py-1 text-sm uppercase"
                 value={selectedLocale}
-                onChange={(e) => onLocaleChange?.(e.target.value)}
+                onChange={(e) => {
+                  const code = e.target.value;
+                  const locale = locales.find((l) => l.code === code);
+                  if (locale?.link) {
+                    if (locale.newTab) {
+                      window.open(locale.link, '_blank');
+                    } else {
+                      window.location.href = locale.link;
+                    }
+                  } else {
+                    onLocaleChange?.(code);
+                  }
+                }}
               >
                 {locales.map((locale) => (
                   <option key={locale.code} value={locale.code}>
-                    {locale?.icon}
                     {locale.code}
                   </option>
                 ))}
               </select>
             )}
-
             {/* User / Auth */}
             {!user ? (
               <button

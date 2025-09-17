@@ -1,8 +1,7 @@
 import { Meta, Canvas, Story } from "@storybook/blocks";
 import { Footer } from "./index";
-import * as FooterStories from "./Footer.stories";
 
-<Meta of={FooterStories} />
+<Meta title="Components/Footer" component={Footer} />
 
 # Footer
 
@@ -47,8 +46,15 @@ The main data object passed to the `Footer`.
 
 ---
 
+## Import
+
+To use the `HFNFooter` in your application, import it like this:
+
+ `import { HFNFooter } from 'fs-coreui';`
+
+
 ## Example
 
 <Canvas>
-  <Story of={FooterStories.Default} />
+  <Story name="Default" />
 </Canvas>
