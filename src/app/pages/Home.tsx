@@ -11,9 +11,13 @@ function Home() {
         alt="right icon"
         className="absolute top-0 right-0 w-80 h-auto"
       />
-      <h1 className="hfn-h1 w-160 text-center px-4">
-        HFN Design System for Shared Components.
-      </h1>
+      <div>
+        <h1 className="hfn-h1 text-center px-4">HFN UiCore</h1>
+        <br />
+        <h2 className="hfn-h2 text-center px-4">
+          Design system for heartfulness
+        </h2>
+      </div>
     </div>
   );
 }

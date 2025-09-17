@@ -6,17 +6,17 @@ import AccordionTemplate from './Accordion.stories.mdx';
 
 const defaultItems: AccordionItem[] = [
   {
-    value: 'item-1',
+    id: 'item-1',
     header: 'First panel',
     content: 'Hello from panel one.',
   },
   {
-    value: 'item-2',
+    id: 'item-2',
     header: 'Second panel',
     content: 'Hello from panel two.',
   },
   {
-    value: 'item-3',
+    id: 'item-3',
     header: 'Third panel',
     content: 'Hello from panel three.',
   },
@@ -51,8 +51,8 @@ type Story = StoryObj<typeof Accordion>;
 export const Demo: Story = {
   args: {
     items: defaultItems,
-    defaultValue: ['item-1'],
-    type: 'multiple',
+    defaultValue: 'item-1',
+    type: 'single',
     variant: 'card',
   },
 };

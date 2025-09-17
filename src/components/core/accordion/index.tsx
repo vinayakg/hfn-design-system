@@ -9,7 +9,7 @@ import type {
 import { ChevronUp } from 'lucide-react';
 
 export interface AccordionItem {
-  value: string;
+  id: string;
   header: React.ReactNode;
   content: React.ReactNode;
   icon?: React.ReactNode;
@@ -89,8 +89,8 @@ const _Accordion = forwardRef<
   const renderItems = () =>
     items.map((item) => (
       <RadixAccordion.Item
-        key={item.value}
-        value={item.value}
+        key={item.id}
+        value={item.id}
         disabled={item.disabled}
         className={ITEM_STYLES[variant]}
       >

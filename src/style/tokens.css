@@ -77,24 +77,63 @@
   --color-gray-900: #090c0f;
   --color-white: #fff;
   --color-black: #000;
+  --color-border: #dadbde;
   --color-border-primary: #e5e7eb;
+  --color-text-primary: #090c0f;
 }
 
 /* primary theme */
 [data-theme='primary'] {
-  --theme-color-primary: #003399;
-  --theme-color-primary-hover: #00246b;
-  --theme-color-primary-text: #003399;
+  --theme-color-primary: var(--color-primary-300);
+  --theme-color-primary-hover: var(--color-primary-400);
+  --theme-color-primary-text: var(--color-primary-300);
   --theme-color-secondary-text: #fff;
   --tab-border: #94979a;
   --tab-hover-bg: #f3f4f6;
 }
 
-/* primary teel theme */
-[data-theme='primary-teel'] {
-  --theme-color-primary: #005f5f;
-  --theme-color-primary-hover: #004343;
-  --theme-color-primary-text: #005f5f;
+[data-theme='teel'] {
+  --theme-color-primary: var(--color-primary-teel-300);
+  --theme-color-primary-hover: var(--color-primary-teel-400);
+  --theme-color-primary-text: var(--color-primary-teel-300);
+  --theme-color-secondary-text: #fff;
+  --tab-border: #94979a;
+  --tab-hover-bg: #f3f4f6;
+}
+
+/* primary theme */
+[data-theme='secondary'] {
+  --theme-color-primary: var(--color-secondary-300);
+  --theme-color-primary-hover: var(--color-secondary-400);
+  --theme-color-primary-text: var(--color-secondary-300);
+  --theme-color-secondary-text: #fff;
+  --tab-border: #94979a;
+  --tab-hover-bg: #f3f4f6;
+}
+
+[data-theme='burugundy'] {
+  --theme-color-primary: var(--color-secondary-alt-300);
+  --theme-color-primary-hover: var(--color-secondary-alt-400);
+  --theme-color-primary-text: var(--color-secondary-alt-300);
+  --theme-color-secondary-text: #fff;
+  --tab-border: #94979a;
+  --tab-hover-bg: #f3f4f6;
+}
+
+/* primary theme */
+[data-theme='warm'] {
+  --theme-color-primary: var(--color-warning-300);
+  --theme-color-primary-hover: var(--color-warning-400);
+  --theme-color-primary-text: var(--color-warning-300);
+  --theme-color-secondary-text: #fff;
+  --tab-border: #94979a;
+  --tab-hover-bg: #f3f4f6;
+}
+
+[data-theme='black'] {
+  --theme-color-primary: var(--color-gray-500);
+  --theme-color-primary-hover: var(--color-gray-600);
+  --theme-color-primary-text: var(--color-gray-500);
   --theme-color-secondary-text: #fff;
   --tab-border: #94979a;
   --tab-hover-bg: #f3f4f6;

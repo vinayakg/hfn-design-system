@@ -37,12 +37,15 @@ interface DemoBoxProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const DemoBox: React.FC<DemoBoxProps> = ({ className = '', ...rest }) => {
+  console.log(rest);
   return (
     <div
       className="grid-col-4 grid-col-md-3 grid-col-lg-3 hfn-bg-blue-P50 hfn-p-2 text-center"
       {...rest}
     >
-      <span>{className}</span>
+      <span>
+        {className} ({rest?.step * 4}px)
+      </span>
     </div>
   );
 };
@@ -52,14 +55,14 @@ export const Margins: React.FC = () => (
   <div className="hfn-container-grid">
     <div className="hfn-row">
       {/* all sides */}
-      <h3 className="grid-col-12 hfn-h3">Margin Classes (all sides)</h3>
+      <h3 className="grid-col-12 hfn-h4">Margin Classes (all sides)</h3>
       <hr className="grid-col-12" />
       {SIZES.map((s) => (
         <DemoBox key={`m-${s}`} step={s} className={`hfn-m-${s}`} />
       ))}
 
       {/* x axis */}
-      <h3 className="grid-col-12 hfn-h3 hfn-mt-10">
+      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">
         Margin-X Classes (left + right)
       </h3>
       <hr className="grid-col-12" />
@@ -68,7 +71,7 @@ export const Margins: React.FC = () => (
       ))}
 
       {/* y axis */}
-      <h3 className="grid-col-12 hfn-h3 hfn-mt-10">
+      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">
         Margin-Y Classes (top + bottom)
       </h3>
       <hr className="grid-col-12" />
@@ -77,25 +80,25 @@ export const Margins: React.FC = () => (
       ))}
 
       {/* single sides */}
-      <h3 className="grid-col-12 hfn-h3 hfn-mt-10">Margin-Top Classes</h3>
+      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Margin-Top Classes</h3>
       <hr className="grid-col-12" />
       {SIZES.map((s) => (
         <DemoBox key={`mt-${s}`} step={s} className={`hfn-mt-${s}`} />
       ))}
 
-      <h3 className="grid-col-12 hfn-h3 hfn-mt-10">Margin-Right Classes</h3>
+      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Margin-Right Classes</h3>
       <hr className="grid-col-12" />
       {SIZES.map((s) => (
         <DemoBox key={`mr-${s}`} step={s} className={`hfn-mr-${s}`} />
       ))}
 
-      <h3 className="grid-col-12 hfn-h3 hfn-mt-10">Margin-Bottom Classes</h3>
+      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Margin-Bottom Classes</h3>
       <hr className="grid-col-12" />
       {SIZES.map((s) => (
         <DemoBox key={`mb-${s}`} step={s} className={`hfn-mb-${s}`} />
       ))}
 
-      <h3 className="grid-col-12 hfn-h3 hfn-mt-10">Margin-Left Classes</h3>
+      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Margin-Left Classes</h3>
       <hr className="grid-col-12" />
       {SIZES.map((s) => (
         <DemoBox key={`ml-${s}`} step={s} className={`hfn-ml-${s}`} />
@@ -109,14 +112,14 @@ export const Paddings: React.FC = () => (
   <div className="hfn-container-grid">
     <div className="hfn-row">
       {/* all sides */}
-      <h3 className="grid-col-12 hfn-h3">Padding Classes (all sides)</h3>
+      <h3 className="grid-col-12 hfn-h4">Padding Classes (all sides)</h3>
       <hr className="grid-col-12" />
       {SIZES.map((s) => (
         <DemoBox key={`p-${s}`} step={s} className={`hfn-p-${s}`} />
       ))}
 
       {/* x axis */}
-      <h3 className="grid-col-12 hfn-h3 hfn-mt-10">
+      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">
         Padding-X Classes (left + right)
       </h3>
       <hr className="grid-col-12" />
@@ -125,7 +128,7 @@ export const Paddings: React.FC = () => (
       ))}
 
       {/* y axis */}
-      <h3 className="grid-col-12 hfn-h3 hfn-mt-10">
+      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">
         Padding-Y Classes (top + bottom)
       </h3>
       <hr className="grid-col-12" />
@@ -134,25 +137,25 @@ export const Paddings: React.FC = () => (
       ))}
 
       {/* single sides */}
-      <h3 className="grid-col-12 hfn-h3 hfn-mt-10">Padding-Top Classes</h3>
+      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Padding-Top Classes</h3>
       <hr className="grid-col-12" />
       {SIZES.map((s) => (
         <DemoBox key={`pt-${s}`} step={s} className={`hfn-pt-${s}`} />
       ))}
 
-      <h3 className="grid-col-12 hfn-h3 hfn-mt-10">Padding-Right Classes</h3>
+      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Padding-Right Classes</h3>
       <hr className="grid-col-12" />
       {SIZES.map((s) => (
         <DemoBox key={`pr-${s}`} step={s} className={`hfn-pr-${s}`} />
       ))}
 
-      <h3 className="grid-col-12 hfn-h3 hfn-mt-10">Padding-Bottom Classes</h3>
+      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Padding-Bottom Classes</h3>
       <hr className="grid-col-12" />
       {SIZES.map((s) => (
         <DemoBox key={`pb-${s}`} step={s} className={`hfn-pb-${s}`} />
       ))}
 
-      <h3 className="grid-col-12 hfn-h3 hfn-mt-10">Padding-Left Classes</h3>
+      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Padding-Left Classes</h3>
       <hr className="grid-col-12" />
       {SIZES.map((s) => (
         <DemoBox key={`pl-${s}`} step={s} className={`hfn-pl-${s}`} />

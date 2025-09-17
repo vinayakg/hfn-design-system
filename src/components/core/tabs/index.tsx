@@ -10,7 +10,7 @@ type TriggerProps = React.ComponentProps<typeof RadixTabs.Trigger>;
 type ContentProps = React.ComponentProps<typeof RadixTabs.Content>;
 
 export interface HFNTabItem {
-  value: string;
+  id: string;
   label: React.ReactNode;
   content: React.ReactNode;
   title?: string;
@@ -45,7 +45,7 @@ export interface HFNTabProps extends Omit<RootProps, 'children'> {
 const DEFAULT_COLORS: Required<TabColors> = {
   border: 'var(--tab-border, #94979a)',
   activeBorder: 'var(--tab-active-border, #003399)',
-  activeText: 'var(--theme-color-primary-text, #fff)',
+  activeText: 'var(--theme-color-secondary-text, #fff)',
   hoverBg: 'var(--tab-hover-bg, #F3F4F6)',
   activeBg: 'var(--theme-color-primary, #003399)',
   thumb: '#D1D5DB',
@@ -106,27 +106,27 @@ export const Tabs = forwardRef<
   const triggerVariants: Record<TabVariant, string> = {
     line: clsx(
       isVertical
-        ? 'min-w min-w-[160px] border-r-1 border-[var(--tab-borderDefault)] data-[state=active]:border-[var(--tab-activeBg)] data-[state=active]:border-r-2'
+        ? 'min-w min-w-[120px] border-r-1 border-[var(--tab-borderDefault)] data-[state=active]:border-[var(--tab-activeBg)] data-[state=active]:border-r-2'
         : 'border-b-1 border-[var(--tab-borderDefault)] data-[state=active]:border-[var(--tab-activeBg)] data-[state=active]:border-b-2',
       'data-[state=active]:text-[var(--tab-activeBg)]'
     ),
 
     enclosed: clsx(
       isVertical
-        ? 'min-w min-w-[160px] border-r border-[var(--tab-borderDefault)] hover:bg-[var(--tab-hoverBg)]'
+        ? 'min-w min-w-[120px] border-r border-[var(--tab-borderDefault)] hover:bg-[var(--tab-hoverBg)]'
         : 'border-b border-[var(--tab-borderDefault)] hover:bg-[var(--tab-hoverBg)]',
       'data-[state=active]:bg-[var(--tab-activeBg)] data-[state=active]:text-[var(--tab-activeText)]',
       isVertical
-        ? 'min-w min-w-[160px] rounded-l-[8px] data-[state=active]:border data-[state=active]:border-r-0 data-[state=active]:border-[var(--tab-activeBorder)]'
+        ? 'min-w min-w-[120px] rounded-l-[8px] data-[state=active]:border data-[state=active]:border-r-0 data-[state=active]:border-[var(--tab-activeBorder)]'
         : 'rounded-t-[8px] data-[state=active]:border data-[state=active]:border-b-0 data-[state=active]:border-[var(--tab-activeBorder)]'
     ),
 
     'solid-rounded': clsx(
       isVertical
-        ? 'min-w min-w-[160px] hover:bg-[var(--tab-hoverBg)]'
+        ? 'min-w min-w-[120px] hover:bg-[var(--tab-hoverBg)]'
         : 'hover:bg-[var(--tab-hoverBg)]',
       'data-[state=active]:bg-[var(--tab-activeBg)] data-[state=active]:text-[var(--tab-activeText)] rounded-[8px]',
-      isVertical ? 'min-w min-w-[160px] mb-2' : 'mr-2'
+      isVertical ? 'min-w min-w-[120px] mb-2' : 'mr-2'
     ),
   };
 
@@ -149,8 +149,8 @@ export const Tabs = forwardRef<
           };
           return (
             <RadixTabs.Trigger
-              key={item.value}
-              value={item.value}
+              key={item.id}
+              value={item.id}
               title={item.title}
               disabled={isDisabled}
               {...item.triggerProps}
@@ -179,8 +179,8 @@ export const Tabs = forwardRef<
 
       {items.map((item) => (
         <RadixTabs.Content
-          key={item.value}
-          value={item.value}
+          key={item.id}
+          value={item.id}
           {...item.contentProps}
           className={clsx(contentCN, item.contentProps?.className)}
         >

@@ -5,20 +5,20 @@ import TabTemplate from './Tabs.docs.mdx';
 // some default items so your args table has something to show
 const defaultItems: HFNTabItem[] = [
   {
-    value: 'tab1',
+    id: 'tab1',
     label: 'Tab 1',
     content: 'This is content 1',
     icon: 'activity',
   },
-  { value: 'tab2', label: 'Tab 2', content: 'This is content 2', icon: 'cast' },
+  { id: 'tab2', label: 'Tab 2', content: 'This is content 2', icon: 'cast' },
   {
-    value: 'tab3',
+    id: 'tab3',
     label: 'Tab 3',
     content: 'This is content 3',
     icon: 'inbox',
   },
   {
-    value: 'tab4',
+    id: 'tab4',
     label: 'Tab 4',
     content: 'This is content 3',
     icon: 'map-pin',
@@ -80,7 +80,7 @@ const meta: Meta<HFNTabProps> = {
     items: defaultItems,
     listProps: { 'aria-label': 'Demo Tabs' },
     size: 'md',
-    triggerMinWidth: '140px',
+    triggerMinWidth: '120px',
   },
 };
 
