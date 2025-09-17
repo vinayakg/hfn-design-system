@@ -38,7 +38,7 @@
   .hfn-container {
     width: 100%;
     margin: 0 auto;
-    padding: 0 1rem;
+    // padding: 0 1rem;
 
     @each $name, $width in $breaks {
       @media (min-width: $width) {
@@ -52,7 +52,7 @@
     .hfn-container-#{$name} {
       width: 100%;
       margin: 0 auto;
-      padding: 0 1rem;
+      // padding: 0 1rem;
 
       @media (min-width: $width) {
         max-width: $width;

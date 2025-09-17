@@ -3,7 +3,7 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 
 export function Header() {
   return (
-    <header className="bg-white text-[var(--color-text-primary)] sticky top-0 flex h-16 shrink-0 items-center gap-2 border-b px-4">
+    <header className="bg-white text-[var(--color-text-primary)] sticky top-0 flex h-16 shrink-0 items-center gap-2 border-b px-4 z-[1]">
       <SidebarTrigger className="-ml-1" />
       <Separator orientation="vertical" className="mr-2 h-4" />
       <a href="/">

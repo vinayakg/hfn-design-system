@@ -1,0 +1,10 @@
+a:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+@media (max-width: 639px) {
+  .hfn-logo {
+    width: 120px;
+  }
+}

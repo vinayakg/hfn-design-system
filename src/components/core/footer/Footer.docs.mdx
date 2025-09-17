@@ -1,0 +1,60 @@
+import { Meta, Canvas, Story } from "@storybook/blocks";
+import { Footer } from "./index";
+
+<Meta title="Components/Footer" component={Footer} />
+
+# Footer
+
+The `Footer` component is used as the global site footer.  
+It supports **menus, social links, store links, and custom link handling** via `SmartLink`.
+
+---
+
+## Props
+
+### `data` (required)
+The main data object passed to the `Footer`.
+
+- **playStoreUrl**: `string` → URL of the Play Store app.  
+- **appStoreUrl**: `string` → URL of the App Store app.  
+- **copyRightText**: `string` → text shown in the bottom bar.  
+- **termsLink**: `string | null` → URL for Terms of Use link.  
+- **privacyLink**: `string | null` → URL for Privacy link.  
+- **footerLogo**: `{ url: string; width: number; height: number; alternativeText?: string }` → Logo shown in footer.  
+- **playStoreLogo**: `{ url: string; width: number; height: number; alternativeText?: string }` → Play Store badge image.  
+- **appStoreLogo**: `{ url: string; width: number; height: number; alternativeText?: string }` → App Store badge image.  
+- **footerMenus**: `FooterMenu[]` → Array of grouped footer menu sections.  
+- **socialMenu?**: `SocialMenu` → Section for social media links.  
+
+---
+
+## Nested Types
+
+### `FooterMenu`
+- **title**: `string` → Section title (e.g., “About Us”).  
+- **menuItem**: `menuItem[]` → List of menu items.  
+
+### `MenuItem`
+- **text**: `string` → Display text.  
+- **url**: `string` → Navigation URL.  
+- **newTab**: `boolean | null` → Whether the link opens in a new tab.  
+- **icon?**: `{ url: string; alternativeText?: string }` → Optional icon.  
+
+### `SocialMenu`
+- **title**: `string` → Section title (e.g., “Follow Us”).  
+- **menuItem**: `MenuItem[]` → Social links with icons.  
+
+---
+
+## Import
+
+To use the `HFNFooter` in your application, import it like this:
+
+ `import { HFNFooter } from 'fs-coreui';`
+
+
+## Example
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>

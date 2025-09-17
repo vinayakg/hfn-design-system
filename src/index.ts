@@ -35,3 +35,13 @@ export {
 } from './components/core/alert-modal';
 
 export { Modal as HFNModal, type ModalProps } from './components/core/modal';
+
+export {
+  Header as HFNHeader,
+  type HeaderProps,
+} from './components/core/header';
+
+export {
+  Footer as HFNFooter,
+  type FooterProps,
+} from './components/core/footer';
