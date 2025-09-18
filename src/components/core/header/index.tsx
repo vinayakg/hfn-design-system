@@ -54,12 +54,16 @@ const DesktopMenu: React.FC<{ items: MenuItem[] }> = ({ items }) => {
               {item.text}
               <ChevronDown className="ml-1 h-4 w-4" />
             </button>
-            <div className="absolute left-0 mt-2 w-48 rounded-md bg-white shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+            <div
+              key={item?.id}
+              className="absolute left-0 mt-2 w-48 rounded-md bg-white shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all"
+            >
               <DesktopMenu items={item.subItems} /> {/* recursion here */}
             </div>
           </div>
         ) : (
           <SmartLink
+            key={item?.id}
             href={item.url}
             newTab={item.newTab || false}
             className="block px-3 py-2 text-sm font-medium hover:bg-[#c0daee]"
@@ -175,7 +179,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
             {/* Locale selector */}
             {locales.length > 0 && (
               <select
-                className="border rounded px-2 py-1 text-sm uppercase"
+                className="border rounded hfn-p-1 hfn-mx-1 text-sm uppercase"
                 value={selectedLocale}
                 onChange={(e) => {
                   const code = e.target.value;

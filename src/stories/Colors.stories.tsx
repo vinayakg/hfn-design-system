@@ -5,6 +5,11 @@ import ColorBox, { ColorBoxProps } from '@/components/demo/ColorBox';
 export default {
   title: 'Tokens/Colors',
   component: ColorBox,
+  parameters: {
+    options: {
+      showPanel: false,
+    },
+  },
   argTypes: {
     bgClass: {
       control: { type: 'text' },
@@ -112,6 +117,7 @@ export const AllColors: StoryFn = () => (
 );
 
 AllColors.parameters = {
+  options: { showPanel: false },
   controls: {
     disable: true,
   },
