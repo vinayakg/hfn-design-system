@@ -14,13 +14,13 @@ const ColorBox: React.FC<ColorBoxProps> = ({
   const bgColor = bgClass?.includes('hfn-bg') ? bgClass : 'hfn-bg-blue-P100';
   const textColor = textClass?.includes('hfn-text')
     ? textClass
-    : 'hfn-text-dark-paragraph';
+    : 'hfn-text-semi-dark';
   return (
     <div className="hfn-container-grid">
       <div className="hfn-row">
         <div className="grid-col-12 grid-col-md-6 grid-col-lg-6 hfn-p-4">
           <h4 className="hfn-h4">Demo For Background</h4>
-          <hr className="hr-h3" />
+          <hr className="title-br" />
           <div
             className={`p-10 rounded border border-gray-300 text-center text-lg ${bgColor}`}
           >
@@ -29,7 +29,7 @@ const ColorBox: React.FC<ColorBoxProps> = ({
         </div>
         <div className="grid-col-12 grid-col-md-6 grid-col-lg-6 hfn-p-4">
           <h4 className="hfn-h4">Demo For Text Color</h4>
-          <hr className="hr-h3" />
+          <hr className="title-br" />
           <div
             className={`p-10 rounded border border-gray-300 text-center text-lg bg-white ${textColor}`}
           >

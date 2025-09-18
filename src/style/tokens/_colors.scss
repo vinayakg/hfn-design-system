@@ -114,11 +114,14 @@ $colors: (
 
   // Text Colors
   text: (
-      light: #94979a,
-      dark-paragraph: #19212c,
-      disabled: #b7b9bb,
-      normal: #454950,
-      dark: #19212c,
+      light: var(--color-gray-200, #94979a),
+      semi-dark: var(--color-gray-300, #63676c),
+      disabled: var(--color-gray-100, #94979a),
+      normal: var(--color-gray-400, #454950),
+      dark: (
+        --color-gray-900,
+        #090c0f,
+      ),
     ),
 
   // Background Colors

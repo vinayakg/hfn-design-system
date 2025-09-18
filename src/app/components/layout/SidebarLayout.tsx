@@ -6,24 +6,21 @@ const myMenu: NavItem[] = [
   {
     title: 'Getting Started',
     items: [
-      { title: 'Home', url: '/', isActive: false },
-      { title: 'Installation', url: '/install', isActive: false },
+      { title: 'Developers', url: '#', isActive: false },
+      { title: 'Designers', url: '#', isActive: false },
+      { title: 'Content writers', url: '#', isActive: false },
     ],
   },
-  {
-    title: 'Typography',
-    items: [
-      { title: 'Headings', url: '/heading' },
-      { title: 'Text', url: '/text' },
-      { title: 'Icon', url: '/icons' },
-      { title: 'Shadows', url: '/shadows' },
-      { title: 'Spacing', url: '/spacing' },
-    ],
-  },
-  {
-    title: 'Core Component',
-    items: [{ title: 'Button', url: '/core/button' }],
-  },
+  { title: 'Installation', url: '#' },
+  { title: 'Tokens', url: '#' },
+  { title: 'Layout', url: '#' },
+  { title: 'Core Components', url: '#' },
+  { title: 'Blocks', url: '#' },
+  { title: 'Elements', url: '#' },
+  { title: 'Inspiration', url: '#' },
+  { title: 'VSCode', url: '#' },
+  { title: 'Help', url: '#' },
+  { title: 'Report Issues', url: '#' },
 ];
 
 interface SidebarLayoutProps {

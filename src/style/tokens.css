@@ -77,13 +77,13 @@
   --color-gray-900: #090c0f;
   --color-white: #fff;
   --color-black: #000;
-  --color-border: #dadbde;
+  --color-border: #c5c5c5;
   --color-border-primary: #e5e7eb;
   --color-text-primary: #090c0f;
 }
 
 /* primary theme */
-[data-theme='primary'] {
+[data-theme='theme-primary'] {
   --theme-color-primary: var(--color-primary-300);
   --theme-color-primary-hover: var(--color-primary-400);
   --theme-color-primary-text: var(--color-primary-300);
@@ -92,7 +92,7 @@
   --tab-hover-bg: #f3f4f6;
 }
 
-[data-theme='teel'] {
+[data-theme='theme-teal'] {
   --theme-color-primary: var(--color-primary-teel-300);
   --theme-color-primary-hover: var(--color-primary-teel-400);
   --theme-color-primary-text: var(--color-primary-teel-300);
@@ -102,7 +102,7 @@
 }
 
 /* primary theme */
-[data-theme='secondary'] {
+[data-theme='theme-secondary'] {
   --theme-color-primary: var(--color-secondary-300);
   --theme-color-primary-hover: var(--color-secondary-400);
   --theme-color-primary-text: var(--color-secondary-300);
@@ -111,7 +111,7 @@
   --tab-hover-bg: #f3f4f6;
 }
 
-[data-theme='burugundy'] {
+[data-theme='theme-burugundy'] {
   --theme-color-primary: var(--color-secondary-alt-300);
   --theme-color-primary-hover: var(--color-secondary-alt-400);
   --theme-color-primary-text: var(--color-secondary-alt-300);
@@ -121,7 +121,7 @@
 }
 
 /* primary theme */
-[data-theme='warm'] {
+[data-theme='theme-warm'] {
   --theme-color-primary: var(--color-warning-300);
   --theme-color-primary-hover: var(--color-warning-400);
   --theme-color-primary-text: var(--color-warning-300);
@@ -130,7 +130,7 @@
   --tab-hover-bg: #f3f4f6;
 }
 
-[data-theme='black'] {
+[data-theme='theme-black'] {
   --theme-color-primary: var(--color-gray-500);
   --theme-color-primary-hover: var(--color-gray-600);
   --theme-color-primary-text: var(--color-gray-500);

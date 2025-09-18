@@ -1,3 +1,4 @@
+// src/stories/Colors.stories.tsx
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import ColorBox, { ColorBoxProps } from '@/components/demo/ColorBox';
@@ -6,9 +7,7 @@ export default {
   title: 'Tokens/Colors',
   component: ColorBox,
   parameters: {
-    options: {
-      showPanel: false,
-    },
+    options: { showPanel: false },
   },
   argTypes: {
     bgClass: {
@@ -26,10 +25,15 @@ export default {
   },
 } as Meta<ColorBoxProps>;
 
-const Template: StoryFn<ColorBoxProps> = (args) => <ColorBox {...args} />;
+// simple helper to read the CSS var we dumped from SCSS
+function getCustomProp(name: string): string {
+  return getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
+}
 
 // your tokens map
-const tokens: Record<string, string[]> = {
+const colorTokens: Record<string, string[]> = {
   blue: ['P50', 'P75', 'P100', 'P200', 'P300', 'P400', 'P500'],
   teel: ['P50', 'P75', 'P100', 'P200', 'P300', 'P400', 'P500'],
   violet: ['S50', 'S75', 'S100', 'S200', 'S300', 'S400', 'S500'],
@@ -50,64 +54,74 @@ const tokens: Record<string, string[]> = {
   ],
 };
 
-// your tokens map
-const textToken: Record<string, string[]> = {
-  text: ['light', 'dark-paragraph', 'disabled', 'normal', 'dark'],
+// text tokens
+const textTokens: Record<string, string[]> = {
+  text: ['light', 'semi-dark', 'disabled', 'normal', 'dark'],
 };
 
-// helper to read the CSS var we dumped from SCSS
-function getCustomProp(name: string): string {
-  return getComputedStyle(document.documentElement)
-    .getPropertyValue(name)
-    .trim();
+// reusable swatch card
+interface SwatchProps {
+  label: string;
+  bgClass?: string;
+  textClass?: string;
+  children?: React.ReactNode;
+  hex?: string;
 }
+const Swatch: React.FC<SwatchProps> = ({
+  label,
+  bgClass = '',
+  textClass = '',
+  children,
+  hex,
+}) => (
+  <div className="w-[150px] flex flex-col items-center">
+    <div
+      className={`
+        ${bgClass}
+        ${textClass}
+        w-full
+        min-h-[60px]
+        hfn-p-2
+        border border-gray-100
+        rounded
+        flex items-center justify-center
+      `}
+    >
+      {children && <span className="text-sm">{children}</span>}
+    </div>
 
-// your existing “AllColors” story
+    <div className="mt-1.5 text-xs text-center font-mono break-all">
+      {label}
+    </div>
+
+    {hex && <div className="text-gray-600 text-xs">{hex}</div>}
+  </div>
+);
+
+// --------- AllColors ---------
+
 export const AllColors: StoryFn = () => (
-  <div style={{ padding: 16, fontFamily: 'sans-serif' }}>
-    <h1 className="hfn-h3">Color Palette</h1>
-    <hr className="hr-h3" />
-    {Object.entries(tokens).map(([group, shades]) => (
-      <section key={group} style={{ marginBottom: 32 }}>
-        <h2 style={{ textTransform: 'capitalize', marginBottom: 8 }}>
-          {group}
-        </h2>
+  <div>
+    <h3 className="hfn-h4">Color Palette</h3>
+    <hr className="title-br" />
 
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 12,
-          }}
-        >
+    {Object.entries(colorTokens).map(([group, shades]) => (
+      <section key={group} className="mb-8">
+        <h4 className="hfn-h5 my-2 capitalize">{group}</h4>
+
+        <div className="flex flex-wrap gap-3">
           {shades.map((shade) => {
             const varName = `--hfn-color-${group}-${shade}`;
             const hex = getCustomProp(varName);
+            const bgClass = `hfn-bg-${group}-${shade}`;
 
             return (
-              <div
+              <Swatch
                 key={varName}
-                style={{
-                  width: 150,
-                  textAlign: 'center',
-                  fontSize: 12,
-                }}
-              >
-                <div
-                  className={`hfn-bg-${group}-${shade}`}
-                  style={{
-                    height: 80,
-                    borderRadius: 4,
-                    border: '1px solid #ddd',
-                  }}
-                />
-                <div style={{ marginTop: 4 }}>
-                  <code>
-                    {group}-{shade}
-                  </code>
-                </div>
-                <div style={{ color: '#555' }}>{hex}</div>
-              </div>
+                label={`${group}-${shade}`}
+                bgClass={bgClass}
+                hex={hex}
+              />
             );
           })}
         </div>
@@ -115,174 +129,79 @@ export const AllColors: StoryFn = () => (
     ))}
   </div>
 );
-
 AllColors.parameters = {
+  controls: { disable: true },
   options: { showPanel: false },
-  controls: {
-    disable: true,
-  },
 };
 
-// NEW: a story to demo class‐based variants (text, background, border)
-export const BgClassVariants: StoryFn = () => {
-  return (
-    <div style={{ padding: 16, fontFamily: 'sans-serif' }}>
-      <h1 className="hfn-h3">Background Classes</h1>
-      <hr className="hr-h3" />
-      {Object.entries(tokens).map(([group, shades]) => (
-        <section key={group} style={{ marginBottom: 32 }}>
-          <h3
-            style={{
-              textTransform: 'capitalize',
-              margin: '0 0 8px 4px',
-              fontSize: 18,
-            }}
-          >
-            {group}
-          </h3>
+// --------- BgClassVariants ---------
 
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: 16,
-            }}
-          >
-            {shades.map((shade) => {
-              const className = `hfn-bg-${group}-${shade}`;
-              return (
-                <div
-                  key={shade}
-                  style={{
-                    width: 150,
-                    // keep squares if you want fixed aspect ratio:
-                    // height: 100,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                  }}
-                >
-                  {/* Color swatch */}
-                  <div
-                    className={`${className} hfn-text-inverse`}
-                    style={{
-                      width: '100%',
-                      height: 60,
-                      borderRadius: 4,
-                      border: '1px solid #ddd',
-                    }}
-                  />
+export const BgClassVariants: StoryFn = () => (
+  <div>
+    <h3 className="hfn-h4">Background Classes</h3>
+    <hr className="title-br" />
 
-                  {/* Class name caption */}
-                  <div
-                    style={{
-                      marginTop: 6,
-                      fontSize: 12,
-                      textAlign: 'center',
-                      fontFamily: 'monospace',
-                      wordBreak: 'break-all',
-                    }}
-                  >
-                    {className}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      ))}
-    </div>
-  );
-};
+    {Object.entries(colorTokens).map(([group, shades]) => (
+      <section key={group} className="mb-8">
+        <h4 className="capitalize mb-2 text-lg">{group}</h4>
 
+        <div className="flex flex-wrap gap-4">
+          {shades.map((shade) => {
+            const cls = `hfn-bg-${group}-${shade} hfn-text-inverse`;
+            const label = `hfn-bg-${group}-${shade}`;
+
+            return <Swatch key={shade} label={label} bgClass={cls} />;
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+);
 BgClassVariants.parameters = {
-  controls: {
-    disable: true,
-  },
+  controls: { disable: true },
 };
 
-export const TextClassVariants: StoryFn = () => {
-  return (
-    <div style={{ padding: 16, fontFamily: 'sans-serif' }}>
-      <h1 className="hfn-h3">Text Color Classes</h1>
-      <hr className="hr-h3" />
-      {Object.entries(textToken).map(([group, shades]) => (
-        <section key={group} style={{ marginBottom: 32 }}>
-          <h3
-            style={{
-              textTransform: 'capitalize',
-              margin: '0 0 8px 4px',
-              fontSize: 18,
-            }}
-          >
-            {group}
-          </h3>
+// --------- TextClassVariants ---------
 
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: 16,
-            }}
-          >
-            {shades.map((shade) => {
-              const className = `hfn-${group}-${shade}`;
-              return (
-                <div
-                  key={shade}
-                  style={{
-                    width: 150,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                  }}
-                >
-                  <div
-                    className={className}
-                    style={{
-                      width: '100%',
-                      height: 60,
-                      border: '1px solid #ddd',
-                      borderRadius: 4,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
-                    Text sample
-                  </div>
+export const TextClassVariants: StoryFn = () => (
+  <div>
+    <h3 className="hfn-h4">Text Color Classes</h3>
+    <hr className="title-br" />
 
-                  {/* Class name caption */}
-                  <div
-                    style={{
-                      marginTop: 6,
-                      fontSize: 12,
-                      textAlign: 'center',
-                      fontFamily: 'monospace',
-                      wordBreak: 'break-all',
-                    }}
-                  >
-                    {className}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      ))}
-    </div>
-  );
-};
+    {Object.entries(textTokens).map(([group, shades]) => (
+      <section key={group} className="mb-8">
+        <div className="flex flex-wrap gap-4">
+          {shades.map((shade) => {
+            const cls = `hfn-${group}-${shade}`;
+            const label = cls;
 
+            return (
+              <Swatch key={shade} label={label} textClass={cls}>
+                <h3 className="hfn-h3">What is Lorem?</h3>
+                <p>
+                  Lorem Ipsum is simply dummy text of the printing and
+                  typesetting industry. Lorem Ipsum has been the industry's
+                  standard dummy text ever since the 1500s
+                </p>
+              </Swatch>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+);
 TextClassVariants.parameters = {
-  controls: {
-    disable: true,
-  },
+  controls: { disable: true },
 };
+
+// --------- Demo ---------
+
+const Template: StoryFn<ColorBoxProps> = (args) => <ColorBox {...args} />;
 
 export const Demo = Template.bind({});
 Demo.args = {
   bgClass: 'hfn-bg-blue-P100',
-  textClass: 'hfn-text-dark-paragraph',
+  textClass: 'hfn-text-semi-dark',
   children: 'Hello Storybook!',
 };

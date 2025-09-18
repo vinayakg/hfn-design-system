@@ -1,4 +1,6 @@
+// src/components/core/app-sidebar/index.tsx
 import * as React from 'react';
+import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import {
   Collapsible,
@@ -26,8 +28,11 @@ export interface SubItem {
 
 export interface NavItem {
   title: string;
-  items: SubItem[];
+  url?: string;
+  isActive?: boolean;
+  items?: SubItem[];
 }
+
 export interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
   menuData: NavItem[];
 }
@@ -39,40 +44,65 @@ export function AppSidebar({ menuData, ...sidebarProps }: AppSidebarProps) {
       className="custom-sidebar bg-[var(--color-primary)] text-[var(--color-text-primary)]"
     >
       <SidebarContent className="gap-0">
-        {menuData.map((group) => (
-          <Collapsible
-            key={group.title}
-            title={group.title}
-            defaultOpen
-            className="group/collapsible"
-          >
-            <SidebarGroup>
-              <SidebarGroupLabel
-                asChild
-                className="group/label text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-sm"
-              >
-                <CollapsibleTrigger>
-                  {group.title}{' '}
-                  <ChevronRight className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
-                </CollapsibleTrigger>
-              </SidebarGroupLabel>
+        {menuData.map((group) => {
+          // plain link if no submenu
+          if (group.url && !(group.items && group.items.length)) {
+            return (
+              <SidebarMenu key={group.title}>
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild isActive={group.isActive}>
+                    <Link to={group.url}>{group.title}</Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            );
+          }
 
-              <CollapsibleContent>
-                <SidebarGroupContent>
-                  <SidebarMenu>
-                    {group.items.map((item) => (
-                      <SidebarMenuItem key={item.title}>
-                        <SidebarMenuButton asChild isActive={item.isActive}>
-                          <a href={item.url}>{item.title}</a>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    ))}
-                  </SidebarMenu>
-                </SidebarGroupContent>
-              </CollapsibleContent>
-            </SidebarGroup>
-          </Collapsible>
-        ))}
+          // collapsible group
+          return (
+            <Collapsible
+              key={group.title}
+              title={group.title}
+              defaultOpen
+              className="group/collapsible"
+            >
+              <SidebarGroup>
+                <SidebarGroupLabel
+                  asChild
+                  className="group/label text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-sm"
+                >
+                  <CollapsibleTrigger asChild>
+                    {group.url ? (
+                      <Link to={group.url} className="flex items-center w-full">
+                        {group.title}
+                        <ChevronRight className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
+                      </Link>
+                    ) : (
+                      <div className="flex items-center w-full">
+                        {group.title}
+                        <ChevronRight className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
+                      </div>
+                    )}
+                  </CollapsibleTrigger>
+                </SidebarGroupLabel>
+
+                <CollapsibleContent>
+                  <SidebarGroupContent>
+                    <SidebarMenu>
+                      {group.items?.map((item) => (
+                        <SidebarMenuItem key={item.title}>
+                          <SidebarMenuButton asChild isActive={item.isActive}>
+                            <Link to={item.url}>{item.title}</Link>
+                          </SidebarMenuButton>
+                        </SidebarMenuItem>
+                      ))}
+                    </SidebarMenu>
+                  </SidebarGroupContent>
+                </CollapsibleContent>
+              </SidebarGroup>
+            </Collapsible>
+          );
+        })}
       </SidebarContent>
 
       <SidebarRail />

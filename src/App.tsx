@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import Install from './app/pages/Install';
 import Home from './app/pages/Home';
 import Heading from './app/pages/Heading';
@@ -17,19 +17,17 @@ export default function Page() {
     // <ThemeProvider>
     <SidebarLayout>
       <Layout>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/install" element={<Install />} />
-            <Route path="/heading" element={<Heading />} />
-            <Route path="/text" element={<Text />} />
-            <Route path="/icons" element={<Icons />} />
-            <Route path="/shadows" element={<Shadows />} />
-            <Route path="/spacing" element={<Spacing />} />
-            <Route path="/color/semantic" element={<Semantic />} />
-            <Route path="/core/button" element={<Button />} />
-          </Routes>
-        </BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/install" element={<Install />} />
+          <Route path="/heading" element={<Heading />} />
+          <Route path="/text" element={<Text />} />
+          <Route path="/icons" element={<Icons />} />
+          <Route path="/shadows" element={<Shadows />} />
+          <Route path="/spacing" element={<Spacing />} />
+          <Route path="/color/semantic" element={<Semantic />} />
+          <Route path="/core/button" element={<Button />} />
+        </Routes>
       </Layout>
     </SidebarLayout>
     // </ThemeProvider>
