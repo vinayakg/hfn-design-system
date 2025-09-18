@@ -14,9 +14,6 @@
       box-shadow: none;
     }
   }
-  .title-br {
-    @apply border-t border-gray-200 my-4;
-  }
 }
 
 .required {

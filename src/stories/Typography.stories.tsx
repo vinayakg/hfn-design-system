@@ -62,7 +62,7 @@ const defaultText = `Lorem Ipsum is simply dummy text of the printing and typese
 export const Headings = () => (
   <div>
     <h1 className="hfn-h4">Heading Classes</h1>
-    <hr className="title-br" />
+    <hr />
     {typographyHeadingData.map((row) => (
       <div key={row.token} style={boxStyle}>
         <div style={sampleBoxStyle} className={row.classList.title}>
@@ -91,7 +91,7 @@ Headings.parameters = {
 export const TextVariants = () => (
   <div>
     <h1 className="hfn-h4">Text Classes</h1>
-    <hr className="title-br" />
+    <hr />
     {typographyTextData.map((row) => (
       <div key={row.token} style={boxStyle}>
         <div style={sampleBoxStyle} className={row.classList.title}>

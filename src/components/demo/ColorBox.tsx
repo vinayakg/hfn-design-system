@@ -20,7 +20,7 @@ const ColorBox: React.FC<ColorBoxProps> = ({
       <div className="hfn-row">
         <div className="grid-col-12 grid-col-md-6 grid-col-lg-6 hfn-p-4">
           <h4 className="hfn-h4">Demo For Background</h4>
-          <hr className="title-br" />
+          <hr />
           <div
             className={`p-10 rounded border border-gray-300 text-center text-lg ${bgColor}`}
           >
@@ -29,7 +29,7 @@ const ColorBox: React.FC<ColorBoxProps> = ({
         </div>
         <div className="grid-col-12 grid-col-md-6 grid-col-lg-6 hfn-p-4">
           <h4 className="hfn-h4">Demo For Text Color</h4>
-          <hr className="title-br" />
+          <hr />
           <div
             className={`p-10 rounded border border-gray-300 text-center text-lg bg-white ${textColor}`}
           >

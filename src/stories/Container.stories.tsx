@@ -39,7 +39,7 @@ const boxStyle: React.CSSProperties = {
 export const Variants: React.FC = () => (
   <div>
     <h1 className="hfn-h4">Container Classes</h1>
-    <hr className="title-br" />
+    <hr />
     <div className="hfn-container-sm" style={boxStyle}>
       <h4>hfn-container-sm</h4>
       <p>max-width: 640px</p>

@@ -103,7 +103,7 @@ const Swatch: React.FC<SwatchProps> = ({
 export const AllColors: StoryFn = () => (
   <div>
     <h3 className="hfn-h4">Color Palette</h3>
-    <hr className="title-br" />
+    <hr />
 
     {Object.entries(colorTokens).map(([group, shades]) => (
       <section key={group} className="mb-8">
@@ -139,7 +139,7 @@ AllColors.parameters = {
 export const BgClassVariants: StoryFn = () => (
   <div>
     <h3 className="hfn-h4">Background Classes</h3>
-    <hr className="title-br" />
+    <hr />
 
     {Object.entries(colorTokens).map(([group, shades]) => (
       <section key={group} className="mb-8">
@@ -166,7 +166,7 @@ BgClassVariants.parameters = {
 export const TextClassVariants: StoryFn = () => (
   <div>
     <h3 className="hfn-h4">Text Color Classes</h3>
-    <hr className="title-br" />
+    <hr />
 
     {Object.entries(textTokens).map(([group, shades]) => (
       <section key={group} className="mb-8">

@@ -10,7 +10,7 @@ const variants = ['z1', 'z8', 'z12', 'z16', 'z20', 'z24'];
 export const AllShadows: React.FC = () => (
   <>
     <h1 className="hfn-h4">Shadows Classes</h1>
-    <hr className="title-br" />
+    <hr />
     <div
       style={{
         display: 'grid',
