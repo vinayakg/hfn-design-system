@@ -2,6 +2,7 @@
 
 @layer base {
   * {
+    border-style: solid;
     border-color: var(--color-border);
   }
   input,
@@ -12,10 +13,6 @@
       --tw-ring-shadow: none;
       box-shadow: none;
     }
-  }
-
-  .hr-h3 {
-    @apply border-t border-gray-100 my-6;
   }
 }
 

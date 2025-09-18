@@ -45,3 +45,8 @@ export {
   Footer as HFNFooter,
   type FooterProps,
 } from './components/core/footer';
+
+export {
+  Select as HFNSelect,
+  type SelectProps,
+} from './components/core/select';

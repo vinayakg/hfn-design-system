@@ -17,7 +17,7 @@ than manually composing `<Trigger>` + `<Content>`.
 
 - **items**: `HFNTabItem[]`  
   Array of tabs. Each item must have:
-  - `value: string`  
+  - `id: string`  
   - `label: React.ReactNode`  
   - `content: React.ReactNode`  
   - `triggerProps?: RadixTabs.TriggerProps`  
@@ -56,17 +56,17 @@ To use the `HFNTab` in your application, import it like this:
     <HFNTab
       items={[
         {
-          value: 'tab1',
+          id: 'tab1',
           label: 'Tab One',
           content: <div style={{ padding: 16 }}>This is the first tab’s content.</div>,
         },
         {
-          value: 'tab2',
+          id: 'tab2',
           label: 'Tab Two',
           content: <div style={{ padding: 16 }}>Here’s some more content in tab two.</div>,
         },
         {
-          value: 'tab3',
+          id: 'tab3',
           label: 'Tab Three',
           content: <div style={{ padding: 16 }}>And this is tab three!</div>,
         },

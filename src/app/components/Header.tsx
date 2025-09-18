@@ -9,7 +9,7 @@ export function Header() {
       <a href="/">
         <img src="/hfn-logo.svg" alt="heartfulness" className="w-40 h-auto" />
       </a>
-      <h4 className="font-semibold ml-4 hfn-h4">Design System</h4>
+      <h4 className="font-semibold ml-4 hfn-h4">HFN UiCore</h4>
     </header>
   );
 }

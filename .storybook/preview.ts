@@ -13,8 +13,12 @@ const preview: Preview = {
       toolbar: {
         icon: 'paintbrush',
         items: [
-          { value: 'primary', title: 'Primary (blue)' },
-          { value: 'primary-teel', title: 'Primary‐Teel' },
+          { value: 'primary', title: 'Primary (Royal Blue)' },
+          { value: 'teel', title: 'Deep Teal' },
+          { value: 'secondary', title: 'Secondary (Vivid Violet)' },
+          { value: 'burugundy', title: 'Burugundy' },
+          { value: 'warm', title: 'Warm' },
+          { value: 'black', title: 'Black' },
         ],
         showName: true,
       },

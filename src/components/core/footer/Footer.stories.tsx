@@ -1,3 +1,4 @@
+// src/components/core/footer/Footer.stories.tsx
 import type { Meta, StoryObj } from '@storybook/react';
 import { Footer, FooterProps } from './index';
 import FooterTemplate from './Footer.docs.mdx';
@@ -102,6 +103,20 @@ const meta: Meta<typeof Footer> = {
       page: FooterTemplate,
     },
   },
+  argTypes: {
+    // <--- Add containerSize here
+    containerSize: {
+      control: {
+        type: 'inline-radio',
+      },
+      options: ['sm', 'md', 'lg', 'xl'],
+      description: 'Adjusts the max width of the footer container',
+      table: {
+        type: { summary: 'sm | md | lg | xl' },
+        defaultValue: { summary: 'xl' },
+      },
+    },
+  },
 };
 
 export default meta;
@@ -111,5 +126,6 @@ type Story = StoryObj<typeof Footer>;
 export const Demo: Story = {
   args: {
     data: sampleData,
+    containerSize: 'xl', // <--- Default containerSize
   },
 };
