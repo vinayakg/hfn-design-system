@@ -74,7 +74,7 @@ const Swatch: React.FC<SwatchProps> = ({
   children,
   hex,
 }) => (
-  <div className="w-[150px] flex flex-col items-center">
+  <div className="min-w-[150px] max-w-[200px] flex flex-col items-center">
     <div
       className={`
         ${bgClass}

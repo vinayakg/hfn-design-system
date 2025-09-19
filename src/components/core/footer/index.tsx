@@ -83,7 +83,7 @@ export const Footer = forwardRef<HTMLDivElement, FooterProps>(
           <Container size={containerSize} className="flex flex-col hfn-py-12">
             <div className="hfn-row hfn-px-4">
               {/* ── Left Column ── */}
-              <div className="grid-col-md-3 mb-8 md:mb-0">
+              <div className="grid-col-12 grid-col-md-3 mb-8 md:mb-0">
                 {footerLogo?.url && (
                   <img
                     src={footerLogo.url}
@@ -152,7 +152,7 @@ export const Footer = forwardRef<HTMLDivElement, FooterProps>(
               </div>
 
               {/* ── Center Columns ── */}
-              <div className="grid-col-md-9 flex sm:gap-12 gap-3 flex-wrap sm:justify-center">
+              <div className="grid-col-12 grid-col-md-9 flex sm:gap-12 gap-3 flex-wrap sm:justify-center">
                 {groupedFooterItems.map((section, idx) => (
                   <div key={idx} className="hfn-p-2">
                     <h3 className="font-medium mb-4">{section.title}</h3>
