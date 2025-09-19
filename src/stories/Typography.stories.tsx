@@ -26,9 +26,20 @@ const Template: StoryFn<typeof TypographyBox> = (args) => (
 
 const boxStyle: React.CSSProperties = {
   marginBottom: 24,
-  padding: 12,
   border: '1px #eee solid',
   borderRadius: 4,
+  overflow: 'hidden',
+};
+
+// New styles for the two subsections
+const sampleBoxStyle: React.CSSProperties = {
+  background: '#f9f9f9',
+  padding: 16,
+  borderBottom: '1px solid #eee',
+};
+
+const detailBoxStyle: React.CSSProperties = {
+  padding: 12,
 };
 
 type fontDetailsType = {
@@ -39,7 +50,7 @@ type fontDetailsType = {
 
 const getFontDetail = (rowData: fontDetailsType, screen = '') => {
   return (
-    <p style={{ marginTop: 6, fontSize: 12 }}>
+    <p style={{ marginTop: 6, fontSize: 14 }}>
       {screen || 'lg'} / Font Weight: {rowData.fontWeight} / Size:{' '}
       {rowData.fontSize} / Line Height: {rowData.lineHeight}
     </p>
@@ -49,13 +60,16 @@ const getFontDetail = (rowData: fontDetailsType, screen = '') => {
 const defaultText = `Lorem Ipsum is simply dummy text of the printing and typesetting industry.`;
 
 export const Headings = () => (
-  <div style={{ padding: 20 }}>
-    <h1 className="hfn-h3">Heading Classes</h1>
-    <hr className="hr-h3" />
+  <div>
+    <h1 className="hfn-h4">Heading Classes</h1>
+    <hr />
     {typographyHeadingData.map((row) => (
       <div key={row.token} style={boxStyle}>
-        <div className={row.classList.title}>{row.title || defaultText}</div>
-        <div className="hfn-p-2">
+        <div style={sampleBoxStyle} className={row.classList.title}>
+          {row.title || defaultText}
+        </div>
+
+        <div style={detailBoxStyle} className="hfn-p-2">
           <p>
             Class Name: <b>{row.classList.title}</b>
           </p>
@@ -75,14 +89,20 @@ Headings.parameters = {
 };
 
 export const TextVariants = () => (
-  <div style={{ padding: 20 }}>
-    <h1 className="hfn-h3">Text Classes</h1>
-    <hr className="hr-h3" />
+  <div>
+    <h1 className="hfn-h4">Text Classes</h1>
+    <hr />
     {typographyTextData.map((row) => (
       <div key={row.token} style={boxStyle}>
-        <div className={row.classList.title}>{row.title || defaultText}</div>
-        <div className="hfn-p-2">
-          <p style={{ marginTop: 6, fontSize: 12 }}>
+        <div style={sampleBoxStyle} className={row.classList.title}>
+          <p>
+            {row.title || defaultText}: Lorem Ipsum is simply dummy text of the
+            printing and typesetting industry. …
+          </p>
+        </div>
+
+        <div style={detailBoxStyle} className="hfn-p-2">
+          <p style={{ marginTop: 6, fontSize: 14 }}>
             Class Name: <b>{row.classList.title}</b>
           </p>
           {getFontDetail(row)}
