@@ -11,7 +11,6 @@ export interface FAQProps {
 export const FAQ: React.FC<FAQProps> = ({
   items,
   className,
-  defaultValue = [],
   emptyMessage = 'No FAQs available.',
 }) => {
   if (!items || items.length === 0) {
@@ -20,12 +19,7 @@ export const FAQ: React.FC<FAQProps> = ({
 
   return (
     <div className={className}>
-      <HFNAccordion
-        type="multiple"
-        defaultValue={defaultValue as string[]}
-        items={items}
-        variant="list"
-      />
+      <HFNAccordion type="single" items={items} variant="list" />
     </div>
   );
 };
