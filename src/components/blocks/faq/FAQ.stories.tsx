@@ -5,17 +5,17 @@ import FAQTemplate from './FAQ.docs.mdx';
 // Sample data for the FAQ items
 const sampleItems = [
   {
-    value: 'q1',
+    id: 'q1',
     header: 'What is your return policy?',
     content: 'You can return within 30 days.',
   },
   {
-    value: 'q2',
+    id: 'q2',
     header: 'Do you ship internationally?',
     content: 'Yes, we ship to most countries.',
   },
   {
-    value: 'q3',
+    id: 'q3',
     header: 'How long does delivery take?',
     content: 'Delivery takes 3–5 business days.',
   },
