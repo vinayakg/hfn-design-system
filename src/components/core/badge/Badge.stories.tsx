@@ -1,6 +1,8 @@
 import { Meta, StoryObj } from '@storybook/react';
 import { Badge, BadgeProps } from './index';
 import DocsPage from './Badge.stories.mdx';
+import { HFNIcon } from '../icon';
+import React, { ReactNode } from 'react';
 
 const meta: Meta<BadgeProps> = {
   title: 'Components/Badge',
@@ -12,28 +14,29 @@ const meta: Meta<BadgeProps> = {
   },
   tags: ['autodocs'],
   argTypes: {
+    size: {
+      control: 'select',
+      options: ['sm', 'md', 'lg'],
+      description: 'Controls padding and font-size',
+    },
     color: {
       control: 'select',
-      options: [
-        'gray',
-        'blue',
-        'red',
-        'green',
-        'yellow',
-        'purple',
-        'indigo',
-        'pink',
-      ],
+      options: ['auto', 'gray', 'primary', 'red', 'green', 'yellow'],
     },
     variant: {
       control: 'radio',
       options: ['solid', 'subtle', 'outline'],
     },
     startDecorator: {
-      control: false, // we'll use a boolean toggle in our template
+      control: 'text', // we'll use a boolean toggle in our template
     },
     endDecorator: {
-      control: false,
+      control: 'text',
+    },
+    iconOnly: {
+      control: 'boolean',
+      description:
+        'If true, hide children & endDecorator, render only the startDecorator icon',
     },
     children: {
       control: 'text',
@@ -43,15 +46,17 @@ const meta: Meta<BadgeProps> = {
 
 export default meta;
 type Story = StoryObj<
-  BadgeProps & { startDecorator?: boolean; endDecorator?: boolean }
+  BadgeProps & { startDecorator?: ReactNode; endDecorator?: ReactNode }
 >;
 
 export const Demo: Story = {
   args: {
-    color: 'gray',
+    color: 'primary',
     variant: 'solid',
-    startDecorator: false,
-    endDecorator: false,
-    children: 'Badge',
+    size: 'md',
+    startDecorator: <HFNIcon name="plus" size={16} />,
+    endDecorator: '',
+    children: 'Label',
+    iconOnly: false,
   },
 };

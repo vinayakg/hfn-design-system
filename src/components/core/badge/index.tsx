@@ -1,18 +1,13 @@
+// src/components/core/badge/index.tsx
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import clsx from 'clsx';
 
-type Color =
-  | 'gray'
-  | 'blue'
-  | 'red'
-  | 'green'
-  | 'yellow'
-  | 'purple'
-  | 'indigo'
-  | 'pink';
+type Color = 'auto' | 'gray' | 'primary' | 'red' | 'green' | 'yellow';
 
 type Variant = 'solid' | 'subtle' | 'outline';
+
+type Size = 'sm' | 'md' | 'lg';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   /**
@@ -26,6 +21,11 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
    */
   variant?: Variant;
   /**
+   * one of three sizes: small / medium / large
+   * @default 'md'
+   */
+  size?: Size;
+  /**
    * rendered before the text
    */
   startDecorator?: React.ReactNode;
@@ -37,49 +37,53 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
    * optional text/children inside the badge
    */
   children?: React.ReactNode;
+  iconOnly?: boolean;
 }
 
 const colorStyles: Record<Color, Record<Variant, string>> = {
-  gray: {
-    solid: 'bg-gray-600 text-white',
-    subtle: 'bg-gray-100 text-gray-800',
-    outline: 'border border-gray-600 text-gray-600 bg-transparent',
+  auto: {
+    solid:
+      'bg-[var(--theme-notification-bg)] text-[var(--theme-color-primary)]',
+    subtle: 'bg-[var(--theme-color-primary)] text-[var(--color-white)]',
+    outline:
+      'border border-[var(--theme-notification-bg)] text-[var(--theme-notification-bg)] bg-[var(--color-white)]',
   },
-  blue: {
-    solid: 'bg-blue-600 text-white',
-    subtle: 'bg-blue-100 text-blue-800',
-    outline: 'border border-blue-600 text-blue-600 bg-transparent',
+  gray: {
+    solid: 'bg-[var(--color-gray-50)] hfn-text-normal',
+    subtle: 'bg-[var(--color-gray-800)] text-[var(--color-white)]',
+    outline:
+      'border border-[var(--color-gray-800)] text-[var(--color-gray-800)] bg-[var(--color-white)]',
+  },
+  primary: {
+    solid: 'bg-[var(--color-primary-50)] text-[var(--color-primary-300)]',
+    subtle: 'bg-[var(--color-primary-300)] text-[var(--color-white)]',
+    outline:
+      'border border-[var(--color-primary-300)] text-[var(--color-primary-300)] bg-[var(--color-white)]',
   },
   red: {
-    solid: 'bg-red-600 text-white',
-    subtle: 'bg-red-100 text-red-800',
-    outline: 'border border-red-600 text-red-600 bg-transparent',
+    solid: 'bg-[var(--color-error-50)] text-[var(--color-error-300)]',
+    subtle: 'bg-[var(--color-error-300)] text-[var(--color-white)]',
+    outline:
+      'border border-[var(--color-error-300)] text-[var(--color-error-300)] bg-[var(--color-white)]',
   },
   green: {
-    solid: 'bg-green-600 text-white',
-    subtle: 'bg-green-100 text-green-800',
-    outline: 'border border-green-600 text-green-600 bg-transparent',
+    solid: 'bg-[var(--color-accent-50)] text-[var(--color-accent-300)]',
+    subtle: 'bg-[var(--color-accent-300)] text-[var(--color-white)]',
+    outline:
+      'border border-[var(--color-accent-300)] text-[var(--color-accent-300)] bg-[var(--color-white)]',
   },
   yellow: {
-    solid: 'bg-yellow-500 text-white',
-    subtle: 'bg-yellow-100 text-yellow-800',
-    outline: 'border border-yellow-500 text-yellow-500 bg-transparent',
+    solid: 'bg-[var(--color-warning-50)] text-[var(--color-warning-300)]',
+    subtle: 'bg-[var(--color-warning-300)] text-[var(--color-white)]',
+    outline:
+      'border border-[var(--color-warning-300)] text-[var(--color-warning-300)] bg-[var(--color-white)]',
   },
-  purple: {
-    solid: 'bg-purple-600 text-white',
-    subtle: 'bg-purple-100 text-purple-800',
-    outline: 'border border-purple-600 text-purple-600 bg-transparent',
-  },
-  indigo: {
-    solid: 'bg-indigo-600 text-white',
-    subtle: 'bg-indigo-100 text-indigo-800',
-    outline: 'border border-indigo-600 text-indigo-600 bg-transparent',
-  },
-  pink: {
-    solid: 'bg-pink-600 text-white',
-    subtle: 'bg-pink-100 text-pink-800',
-    outline: 'border border-pink-600 text-pink-600 bg-transparent',
-  },
+};
+
+const sizeStyles: Record<Size, string> = {
+  sm: 'text-xs px-2 py-0.5', // 10px font, slimmer padding
+  md: 'text-sm px-2.5 py-0.5', // 12px font
+  lg: 'text-base px-3 py-1', // 14px font, more padding
 };
 
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
@@ -87,43 +91,47 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
     const {
       color = 'gray',
       variant = 'solid',
+      size = 'md',
       startDecorator,
       endDecorator,
       children,
+      iconOnly = false,
       className,
       ...rest
     } = props;
 
     const variantClass = colorStyles[color][variant];
+    const sizeClass = sizeStyles[size];
+    const radiusClass = iconOnly ? 'rounded-full icon-only' : 'rounded-2xl';
 
     return (
       <span
         ref={forwardedRef}
         className={clsx(
-          'inline-flex items-center rounded-full text-xs font-medium',
-          'select-none whitespace-nowrap px-2 py-0.5',
+          'inline-flex items-center select-none whitespace-nowrap',
+          radiusClass,
           variantClass,
+          sizeClass,
           className
         )}
         {...rest}
       >
-        {/* if you want the decorator to inherit the font-size & color, wrap it in a Slot */}
+        {/* If you want the decorator to inherit font-size & color, wrap it in a Slot */}
         {startDecorator && (
-          <Slot className="mr-1 inline-flex items-center">
+          <Slot className="mr-2 inline-flex items-center">
             {startDecorator}
           </Slot>
         )}
 
-        {children && <span>{children}</span>}
+        {children && !iconOnly && <span className="mx-1">{children}</span>}
 
         {endDecorator && (
-          <Slot className="ml-1 inline-flex items-center">{endDecorator}</Slot>
+          <Slot className="ml-2 inline-flex items-center">{endDecorator}</Slot>
         )}
       </span>
     );
   }
 );
 
-Badge.displayName = 'Badge';
-
+Badge.displayName = 'HFNBadge';
 export default Badge;

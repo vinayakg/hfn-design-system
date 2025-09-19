@@ -50,3 +50,5 @@ export {
   Select as HFNSelect,
   type SelectProps,
 } from './components/core/select';
+
+export { Badge as HFNBadge, type BadgeProps } from './components/core/badge';

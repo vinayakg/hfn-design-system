@@ -1,7 +1,7 @@
 import { Meta, Title, Subtitle, Description, Canvas, Story } from '@storybook/addon-docs'
-import { Badge } from './index'
+import { Badge as HFNBadge} from './index'
 
-<Meta title="Components/Badge" component={Badge} />
+<Meta title="Components/Badge" component={HFNBadge} />
 
 # Badge
 
@@ -33,17 +33,25 @@ A small label or counter with optional icons/decorators.
     The badge label or content.
   </li>
   <li>
+    <strong>iconOnly</strong> <em>(boolean = false)</em><br />
+    When true, only the <code>startDecorator</code> icon is rendered and <code>children</code> are visually hidden (for compact icon-only badges).
+  </li>
+  <li>
     <strong>…props</strong> <em>(HTMLSpanElement attributes)</em><br />
     Any other native <code>&lt;span&gt;</code> props (className, style, etc).
   </li>
 </ul>
 
----
+## Import
 
-## Demo
+To use the `HFNBadge` in your application, import it like this:
+
+ `import { HFNBadge } from 'fs-coreui';`
+
+## Examples
 
 <Canvas>
   <Story name="Default">
-    <Badge />
+    <HFNBadge />
   </Story>
 </Canvas>
