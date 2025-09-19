@@ -155,7 +155,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
         className="sticky top-0 z-50 bg-white border-b-2 border-[var(--color-border-primary)]"
         {...props}
       >
-        <div className="flex h-16 items-center justify-between px-4">
+        <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           {logo && (
             <div className="cursor-pointer">
