@@ -12,9 +12,9 @@ function Home() {
         className="absolute top-0 right-0 w-80 h-auto"
       />
       <div>
-        <h1 className="text-center px-4 font-black text-[70px]">HFN UiCore</h1>
+        <h1 className="text-center px-4 !font-black hfn-h1">HFN UiCore</h1>
         <br />
-        <h2 className="text-center px-4 font-semibold text-[50px]">
+        <h2 className="text-center px-4 font-semibold hfn-h2 ">
           Design system for heartfulness
         </h2>
       </div>
