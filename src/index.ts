@@ -53,4 +53,7 @@ export {
 
 export { Badge as HFNBadge, type BadgeProps } from './components/core/badge';
 
-export { Card as HFNCard, type CardProps } from './components/core/card';
+export {
+  Card as HFNCard,
+  type CardProps as HFNCardProps,
+} from './components/core/card';

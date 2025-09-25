@@ -1,0 +1,99 @@
+import React from 'react';
+import type { Meta } from '@storybook/react';
+import DonationCard from './DonationCard';
+import ProfileCard from './ProfileCard';
+import NewsCard from './NewsCard';
+
+const meta: Meta<typeof DonationCard> = {
+  title: 'Blocks/Card',
+};
+
+export default meta;
+
+export const Variant = () => {
+  return (
+    <div className="">
+      <h3 className="hfn-h4">Donation Card</h3>
+      <hr />
+      <DonationCard
+        title={<p className="font-bold">Tiny Drops Make a Mighty Ocean</p>}
+        subtitle={<p>How Fifty Rupees a Day Can Change Hundreds of Lives.</p>}
+        description={
+          <p>
+            Like drops in an ocean, your daily kindness builds a sea of hope and
+            change with Heartfulness.
+          </p>
+        }
+        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        imageAlt="Scenic landscape"
+        width="360px"
+        contentPosition="bottom"
+        cardContentClassName="hfn-p-6"
+        overlayIcons={[
+          {
+            name: 'heart',
+            onClick: () => {},
+            bgClassName: 'hfn-bg-blue-P300',
+            colorClassName: '#fff',
+            className: 'shadow-lg cursor-pointer z-10',
+            position: 'bottom-right',
+            shapeClassName: 'rounded',
+            size: 20,
+          },
+        ]}
+        statData={{
+          icon: { name: 'home', size: 24 },
+          title: 'Presence in Countries',
+          value: '160+',
+        }}
+        readMoreLabel="Read More"
+        readMoreNewTab
+        readMoreUrl="/test"
+      />
+      <div className="hfn-mt-6">
+        <h3 className="hfn-h4">Profile Card</h3>
+        <hr />
+        <ProfileCard
+          imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+          title={
+            <div>
+              <p className="font-bold">Shri Ram Nath Kovind</p>
+              <p className="font-semibold hfn-pt-1">
+                Former President of India
+              </p>
+            </div>
+          }
+          description={
+            <p>
+              "Daaji's insights empower us to find inner peace amidst life’s
+              dualities, offering a timeless path to clarity and resilience in
+              our complex world."
+            </p>
+          }
+          width="360px"
+          cardContentClassName="hfn-p-4 hfn-mb-4"
+        />
+      </div>
+      <div className="hfn-mt-6">
+        <h3 className="hfn-h4">News Card</h3>
+        <hr />
+        <NewsCard
+          imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+          title={<p className="font-bold">Gym Facilities for practitioners</p>}
+          description={
+            <p>
+              "Kanha Gym is equipped with world-class fitness facilities. Gym
+              offers the options to workout plans, including weight training…"
+            </p>
+          }
+          readMoreLabel="Read More"
+          date="June 20, 2024"
+          readMoreNewTab
+          readMoreUrl="/test"
+          width="360px"
+          cardContentClassName="hfn-p-4 hfn-mb-4"
+        />
+      </div>
+    </div>
+  );
+};

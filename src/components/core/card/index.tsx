@@ -46,9 +46,11 @@ export interface CardProps
   rating?: number;
   actions?: ActionIcon[];
   description?: React.ReactNode;
+  moreContent?: React.ReactNode;
   width?: string | number;
-  contentPosition?: 'top' | 'left' | 'right' | 'bottom';
   cardContentClassName?: string;
+  showProfileIcon?: boolean;
+  contentPosition?: 'top' | 'left' | 'right' | 'bottom';
 }
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(
@@ -57,7 +59,6 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       width,
       contentPosition = 'bottom',
       className,
-      cardContentClassName,
       imageSrc = 'https://via.placeholder.com/400x240',
       imageAlt = '',
       overlays = [],
@@ -66,6 +67,9 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       rating,
       actions = [],
       description,
+      moreContent,
+      cardContentClassName,
+      showProfileIcon,
       ...rest
     },
     ref
@@ -164,6 +168,22 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
                 </div>
               )
             )}
+            {showProfileIcon && (
+              <div
+                className={clsx(
+                  'absolute bg-white hfn-p-2 hfn-shadow-z1',
+                  'bottom-7 right-10',
+                  'translate-y-full'
+                )}
+              >
+                <HFNIcon
+                  name="opening-double-quotes"
+                  fill="#F79009"
+                  color="#F79009"
+                  size={30}
+                />
+              </div>
+            )}
           </div>
         )}
 
@@ -209,6 +229,9 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
               {description}
             </div>
           )}
+
+          {/* 4) More */}
+          {moreContent && <>{moreContent}</>}
         </div>
       </div>
     );
