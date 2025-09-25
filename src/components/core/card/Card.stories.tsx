@@ -33,6 +33,7 @@ const meta: Meta<CardProps> = {
     description: { control: 'text' },
     // hide native html props
     className: { table: { disable: true } },
+    cardContentClassName: { table: { disable: true } },
   },
   tags: ['autodocs'],
   parameters: {

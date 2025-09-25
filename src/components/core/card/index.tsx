@@ -36,21 +36,19 @@ export interface OverlayIcon {
   className?: string;
 }
 
-export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface CardProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   imageSrc?: string;
   imageAlt?: string;
   overlays?: OverlayConfig[];
   overlayIcons?: OverlayIcon[];
-  title?: string;
+  title?: string | React.ReactNode;
   rating?: number;
   actions?: ActionIcon[];
   description?: React.ReactNode;
-
-  /** NEW: fixed or fluid width, e.g. `300px`, `100%`, `20rem` */
   width?: string | number;
-
-  /** NEW: where to render the content block relative to the image */
   contentPosition?: 'top' | 'left' | 'right' | 'bottom';
+  cardContentClassName?: string;
 }
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(
@@ -59,6 +57,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       width,
       contentPosition = 'bottom',
       className,
+      cardContentClassName,
       imageSrc = 'https://via.placeholder.com/400x240',
       imageAlt = '',
       overlays = [],
@@ -101,7 +100,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         ref={ref}
         {...rest}
       >
-        {/* 1) IMAGE + OVERLAYS */}
+        {/* 1) IMAGE  OVERLAYS */}
         {imageSrc && (
           <div className="card-image relative">
             <img
@@ -156,28 +155,22 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
                   className={clsx(
                     'absolute p-2',
                     cornerMap[position],
-                    // use our new prop or fall back to default
                     bgClassName ?? 'bg-white bg-white/90',
                     shapeClassName ?? 'rounded-full',
                     className
                   )}
                 >
-                  <HFNIcon
-                    name={name}
-                    size={size}
-                    // pass the color down to the icon
-                    color={colorClassName}
-                  />
+                  <HFNIcon name={name} size={size} color={colorClassName} />
                 </div>
               )
             )}
           </div>
         )}
 
-        <div className="card-content">
-          {/* 2) TITLE + RATING */}
+        <div className={clsx('card-content', cardContentClassName)}>
+          {/* 2) TITLE  RATING */}
           <div className="flex items-center justify-between hfn-pt-4">
-            {title && <h3 className="text-2xl font-semibold m-0">{title}</h3>}
+            {title}
             {rating != null && (
               <div className="flex items-center space-x-1 ml-2">
                 <HFNIcon
