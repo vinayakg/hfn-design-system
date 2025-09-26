@@ -1,10 +1,10 @@
-import React, { FC, memo } from 'react';
+import React, { memo, useMemo, FC } from 'react';
 import { HFNCard, HFNCardProps, HFNIcon } from '../../../index';
 import { SmartLink } from '@/components/shared/SmartLink';
 
 export interface NewsCardProps
   extends Omit<HFNCardProps, 'title' | 'description' | 'actions'> {
-  title: string | React.ReactNode;
+  title: React.ReactNode;
   subtitle?: React.ReactNode;
   description?: React.ReactNode;
   readMoreUrl?: string;
@@ -17,67 +17,80 @@ const CardDescription: FC<{
   subtitle?: React.ReactNode;
   description?: React.ReactNode;
   readMoreUrl?: string;
-  readMoreNewTab?: boolean;
-  readMoreLabel?: string;
-}> = ({
-  subtitle,
-  description,
-  readMoreUrl,
-  readMoreNewTab,
-  readMoreLabel,
-}) => {
-  return (
+  readMoreNewTab: boolean;
+  readMoreLabel: string;
+}> = memo(
+  ({ subtitle, description, readMoreUrl, readMoreNewTab, readMoreLabel }) => (
     <div>
-      <div className="opacity-70">
-        {subtitle}
-        {description && <div>{description}</div>}
-      </div>
+      {(subtitle || description) && (
+        <div className="opacity-70">
+          {subtitle}
+          {description && <div>{description}</div>}
+        </div>
+      )}
+
       {readMoreUrl && (
         <SmartLink
           href={readMoreUrl}
-          newTab={readMoreNewTab || false}
+          newTab={readMoreNewTab}
           className="font-bold text-[var(--theme-color-primary)] flex justify-end hfn-pt-2"
         >
           {readMoreLabel}
         </SmartLink>
       )}
     </div>
-  );
-};
+  )
+);
 CardDescription.displayName = 'CardDescription';
 
-const NewsCard: FC<NewsCardProps> = memo(
-  ({ title, description, date, ...cardProps }) => {
-    const formattedDate =
-      typeof date === 'string' ? date : date.toLocaleDateString();
-    const newTitle = (
-      <div>
-        <div className="flex items-center hfn-py-2">
-          <HFNIcon name="calendar" size={20} />
-          <div>
+export const NewsCard: FC<NewsCardProps> = memo(
+  ({
+    title,
+    subtitle,
+    description,
+    date,
+    readMoreUrl,
+    readMoreNewTab = false,
+    readMoreLabel = 'Read More',
+    ...rest
+  }) => {
+    // only recalc when date changes
+    const formattedDate = useMemo(
+      () => (typeof date === 'string' ? date : date.toLocaleDateString()),
+      [date]
+    );
+
+    // only rebuild this JSX if either date or title changes
+    const cardTitle = useMemo(
+      () => (
+        <div>
+          <div className="flex items-center hfn-py-2">
+            <HFNIcon name="calendar" size={20} />
             <p className="hfn-pl-2">{formattedDate}</p>
           </div>
+          {title}
         </div>
-        {title}
-      </div>
+      ),
+      [formattedDate, title]
     );
 
     return (
       <HFNCard
-        {...cardProps}
-        title={newTitle}
+        {...rest}
+        title={cardTitle}
         description={
           <CardDescription
+            subtitle={subtitle}
             description={description}
-            readMoreUrl={cardProps.readMoreUrl}
-            readMoreNewTab={cardProps.readMoreNewTab}
-            readMoreLabel={cardProps.readMoreLabel}
+            readMoreUrl={readMoreUrl}
+            readMoreNewTab={readMoreNewTab}
+            readMoreLabel={readMoreLabel}
           />
         }
       />
     );
   }
 );
+NewsCard.displayName = 'HFNNewsCard';
 
-NewsCard.displayName = 'NewsCard';
 export default NewsCard;

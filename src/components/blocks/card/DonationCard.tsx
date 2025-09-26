@@ -1,5 +1,4 @@
-// src/components/blocks/card/variants.tsx
-import React, { FC, memo } from 'react';
+import React, { FC, memo, useMemo, ReactNode } from 'react';
 import {
   ButtonProps,
   HFNButton,
@@ -23,137 +22,155 @@ export interface StatDataProps {
   value: string | number;
 }
 
-// Extend your card props with read-more link props
 export interface DonationCardProps
   extends Omit<HFNCardProps, 'actions' | 'description' | 'moreContent'> {
-  subtitle?: React.ReactNode;
+  subtitle?: ReactNode;
+  description?: ReactNode;
+
+  // new read-more props
+  readMoreUrl?: string;
+  readMoreNewTab?: boolean;
+  readMoreLabel?: string;
+
   statData?: StatDataProps;
   buttonProps?: ButtonProps;
-  description?: React.ReactNode;
-
-  // new read-more props:
-  readMoreUrl?: string;
-  readMoreNewTab?: boolean;
-  readMoreLabel?: string;
 }
 
-// CardDescription knows how to render subtitle, description and optional read-more link
-const CardDescription: FC<{
-  subtitle?: React.ReactNode;
-  description?: React.ReactNode;
+// -----------------------------------------------------------------------------
+// CardDescription
+// -----------------------------------------------------------------------------
+interface CardDescriptionProps {
+  subtitle?: ReactNode;
+  description?: ReactNode;
   readMoreUrl?: string;
   readMoreNewTab?: boolean;
-  readMoreLabel?: string;
-}> = ({
-  subtitle,
-  description,
-  readMoreUrl,
-  readMoreNewTab,
-  readMoreLabel,
-}) => {
-  if (!subtitle && !description && !readMoreUrl) return null;
+  readMoreLabel: string;
+}
 
-  return (
-    <div>
-      <div className="opacity-70">
-        {subtitle}
+const CardDescription: FC<CardDescriptionProps> = memo(
+  ({ subtitle, description, readMoreUrl, readMoreNewTab, readMoreLabel }) => {
+    if (!(subtitle || description || readMoreUrl)) return null;
+
+    return (
+      <div className="text-gray-700 space-y-2">
+        {subtitle && <div>{subtitle}</div>}
+
         {description && (
           <>
-            <hr className="my-4 border-gray-200" />
-            {description}
+            <hr className="border-gray-200 my-2" />
+            <div>{description}</div>
           </>
         )}
+
+        {readMoreUrl && (
+          <SmartLink
+            href={readMoreUrl}
+            newTab={readMoreNewTab}
+            className="font-bold text-[var(--theme-color-primary)] justify-start"
+          >
+            {readMoreLabel}
+          </SmartLink>
+        )}
       </div>
-      {readMoreUrl && (
-        <SmartLink
-          href={readMoreUrl}
-          newTab={readMoreNewTab || false}
-          className="font-bold text-[var(--theme-color-primary)] !opacity-100"
-        >
-          {readMoreLabel}
-        </SmartLink>
-      )}
-    </div>
-  );
-};
+    );
+  }
+);
 CardDescription.displayName = 'CardDescription';
 
-// unchanged CardMoreContent...
-const CardMoreContent: FC<{
+// -----------------------------------------------------------------------------
+// CardMoreContent
+// -----------------------------------------------------------------------------
+interface CardMoreProps {
   statData?: StatDataProps;
   buttonProps: ButtonProps;
-}> = ({ statData, buttonProps }) => (
-  <>
-    {statData && (
-      <div className="flex w-[300px] items-center justify-center hfn-pt-6">
-        {statData.icon?.name && (
-          <HFNIcon
-            name={statData.icon.name}
-            size={statData.icon.size}
-            className={statData?.icon?.className || 'hfn-p-2'}
-          />
-        )}
-        {statData.icon?.url && (
-          <img
-            src={statData.icon.url}
-            alt="no-img"
-            width={statData.icon.width || 40}
-            height={statData.icon.height || 40}
-            className={statData.icon.className || 'hfn-p-2'}
-          />
-        )}
-        <div className="flex flex-col hfn-ml-4">
-          <span className="font-semibold text-black">{statData.title}</span>
-          <span className="text-3xl font-semibold text-primary text-[var(--theme-color-primary)]">
-            {statData.value}
-          </span>
+}
+
+const CardMoreContent: FC<CardMoreProps> = memo(({ statData, buttonProps }) => {
+  return (
+    <div className="px-6 pb-6 space-y-4">
+      {statData && (
+        <div className="flex items-center justify-center space-x-4 pt-4">
+          {statData.icon?.name ? (
+            <HFNIcon
+              name={statData.icon.name}
+              size={statData.icon.size}
+              className={statData.icon.className ?? 'p-2'}
+            />
+          ) : statData.icon?.url ? (
+            <img
+              src={statData.icon.url}
+              alt=""
+              width={statData.icon.width ?? 40}
+              height={statData.icon.height ?? 40}
+              className={statData.icon.className ?? 'p-2'}
+            />
+          ) : null}
+
+          <div className="flex flex-col">
+            <span className="font-semibold text-black">{statData.title}</span>
+            <span className="text-3xl font-semibold text-primary">
+              {statData.value}
+            </span>
+          </div>
         </div>
-      </div>
-    )}
-    <div className="flex justify-center">
+      )}
+
       <HFNButton
         {...buttonProps}
         label={buttonProps.label ?? 'Donate'}
         color={buttonProps.color ?? 'primary'}
-        className={clsx('w-full mt-6 uppercase', buttonProps.className)}
+        className={clsx('w-full uppercase', buttonProps.className)}
       />
     </div>
-  </>
-);
+  );
+});
 CardMoreContent.displayName = 'CardMoreContent';
 
-const DonationCard: FC<DonationCardProps> = memo(
+// -----------------------------------------------------------------------------
+// DonationCard
+// -----------------------------------------------------------------------------
+export const DonationCard: FC<DonationCardProps> = memo(
   ({
     title,
     subtitle,
     description,
     readMoreUrl,
     readMoreNewTab = false,
-    readMoreLabel,
+    readMoreLabel = 'Read more',
     statData,
     buttonProps = {},
     ...cardProps
   }) => {
+    // memoize description so it only re-renders when these props change
+    const descriptionNode = useMemo(
+      () => (
+        <CardDescription
+          subtitle={subtitle}
+          description={description}
+          readMoreUrl={readMoreUrl}
+          readMoreNewTab={readMoreNewTab}
+          readMoreLabel={readMoreLabel}
+        />
+      ),
+      [subtitle, description, readMoreUrl, readMoreNewTab, readMoreLabel]
+    );
+
+    // memoize moreContent so it only re-renders when statData or buttonProps change
+    const moreContentNode = useMemo(
+      () => <CardMoreContent statData={statData} buttonProps={buttonProps} />,
+      [statData, buttonProps.label, buttonProps.color, buttonProps.className]
+    );
+
     return (
       <HFNCard
         {...cardProps}
         title={title}
-        description={
-          <CardDescription
-            subtitle={subtitle}
-            description={description}
-            readMoreUrl={readMoreUrl}
-            readMoreNewTab={readMoreNewTab}
-            readMoreLabel={readMoreLabel}
-          />
-        }
-        moreContent={
-          <CardMoreContent statData={statData} buttonProps={buttonProps} />
-        }
+        description={descriptionNode}
+        moreContent={moreContentNode}
       />
     );
   }
 );
-DonationCard.displayName = 'DonationCard';
 
+DonationCard.displayName = 'HFNDonationCard';
 export default DonationCard;

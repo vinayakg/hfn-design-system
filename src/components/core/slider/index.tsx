@@ -1,30 +1,31 @@
-// src/components/core/slider/index.tsx
 import React from 'react';
 import * as SliderPrimitive from '@radix-ui/react-slider';
 
 export interface RangeSliderProps {
-  value: [number, number];
-  onChange: (val: [number, number]) => void;
+  /** if range=false, value is a single number.  
+      if range=true, value is [minVal, maxVal] */
+  value: number | [number, number];
 
-  // Radix slider props
+  /** callback matches the shape of value */
+  onChange: (val: number | [number, number]) => void;
+
   min?: number;
   max?: number;
   step?: number;
 
-  // styling
   trackColor?: string;
   rangeColor?: string;
   thumbColor?: string;
 
-  // NEW:
-  // showValueLabel: permanently show the value below each thumb
   showValueLabel?: boolean;
+  labelPosition?: 'top' | 'bottom';
+  valueLabelClassName?: string;
 
-  // If you still want the animated tooltip on press
   tooltip?: boolean;
   tooltipClassName?: string;
-  valueLabelClassName?: string;
-  range: boolean;
+
+  /** default=false */
+  range?: boolean;
 }
 
 type SliderRef = React.ElementRef<typeof SliderPrimitive.Root>;
@@ -37,26 +38,40 @@ export const Slider = React.forwardRef<SliderRef, RangeSliderProps>(
       min = 0,
       max = 100,
       step = 1,
-
       trackColor = 'bg-[#E4E7EC]',
       rangeColor = 'bg-[var(--theme-color-primary)]',
       thumbColor = 'bg-white border border-[var(--theme-color-primary)]',
 
-      // NEW:
       showValueLabel = true,
-      // tooltip = false,
-      // tooltipClassName = "px-2 py-1 text-xs rounded-md bg-gray-800 text-white",
+      labelPosition = 'top',
       valueLabelClassName = 'mt-1 text-xs text-gray-700',
+
+      tooltip = false,
+      tooltipClassName = 'px-2 py-1 rounded bg-white text-black border border-[#c6c6c6] w-10 text-center text-xs',
+
+      range = false,
     },
     ref
   ) => {
-    // const [activeThumb, setActiveThumb] = React.useState<number | null>(null);
+    // Normalize to an array of numbers for Radix
+    const sliderValues: number[] = range
+      ? (value as [number, number])
+      : [value as number];
+
+    // When Radix tells us the thumbs moved, call onChange with the right shape
+    const handleValueChange = (vals: number[]) => {
+      if (range) {
+        onChange(vals as [number, number]);
+      } else {
+        onChange(vals[0]);
+      }
+    };
 
     return (
       <SliderPrimitive.Root
         ref={ref}
-        value={value}
-        onValueChange={(val) => onChange(val as [number, number])}
+        value={sliderValues}
+        onValueChange={handleValueChange}
         min={min}
         max={max}
         step={step}
@@ -73,39 +88,39 @@ export const Slider = React.forwardRef<SliderRef, RangeSliderProps>(
         </SliderPrimitive.Track>
 
         {/* Thumbs */}
-        {value.map((val, idx) => (
+        {sliderValues.map((val, idx) => (
           <SliderPrimitive.Thumb
             key={idx}
-            // onPointerDown={() => setActiveThumb(idx)}
-            // onPointerUp={() => setActiveThumb(null)}
-            className={`relative z-10 flex items-center justify-center w-6 h-6 rounded-full cursor-pointer ${thumbColor}`}
+            className={`group relative z-10 flex items-center justify-center w-6 h-6 rounded-full cursor-pointer ${thumbColor}`}
           >
-            {/* 1) Permanently show value below thumb if requested */}
-            {showValueLabel && (
+            {tooltip ? (
               <div
-                className={`absolute top-full left-1/2 -translate-x-1/2 ${valueLabelClassName}`}
+                className={[
+                  'absolute left-1/2 -translate-x-1/2',
+                  'pointer-events-none transition-opacity',
+                  labelPosition === 'bottom'
+                    ? 'top-full mt-1'
+                    : 'bottom-full mb-1',
+                  tooltipClassName,
+                ].join(' ')}
               >
                 {val}
               </div>
+            ) : (
+              showValueLabel && (
+                <div
+                  className={[
+                    'absolute left-1/2 -translate-x-1/2',
+                    labelPosition === 'bottom'
+                      ? 'top-full mt-1'
+                      : 'bottom-full mb-1',
+                    valueLabelClassName,
+                  ].join(' ')}
+                >
+                  {val}
+                </div>
+              )
             )}
-
-            {/* 2) Optional animated tooltip on press */}
-            {/* {tooltip && (
-              <AnimatePresence>
-                {activeThumb === idx && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 5 }}
-                    animate={{ opacity: 1, y: -30 }}
-                    exit={{ opacity: 0, y: 5 }}
-                    transition={{ duration: 0.2 }}
-                    style={{ pointerEvents: "none" }}
-                    className={`absolute left-1/2 -translate-x-1/2 ${tooltipClassName}`}
-                  >
-                    {val}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            )} */}
           </SliderPrimitive.Thumb>
         ))}
       </SliderPrimitive.Root>

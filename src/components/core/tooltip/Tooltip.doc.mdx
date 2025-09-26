@@ -1,0 +1,54 @@
+import { Meta, Story, Canvas } from '@storybook/addon-docs/blocks';
+import { Tooltip } from './index';
+
+<Meta 
+  title="Components/Tooltip" 
+  component={Tooltip} 
+  parameters={{ docs: { description: { component: 'A simple tooltip component based on Radix UI.' } } }} 
+/>
+
+# Tooltip
+
+`Tooltip` wraps any element and shows a popup on hover/focus. You can customize its content, style, position and offset.
+
+---
+
+## Props
+
+- **children**: React.ReactNode  
+  The element that triggers the tooltip on hover or focus.
+
+- **content**: React.ReactNode  
+  The main, bold tooltip text.
+
+- **supportText** _optional_: React.ReactNode  
+  Smaller, secondary text displayed below the main content.
+
+- **variant** _optional_: `"default"` \| `"black"` \| `"white"`  
+  Color scheme of the tooltip.  
+  Defaults to `"black"`.
+
+- **side** _optional_: `"top"` \| `"right"` \| `"bottom"` \| `"left"`  
+  Which side of the trigger the tooltip appears on.  
+  Defaults to `"top"`.
+
+- **sideOffset** _optional_: number  
+  Distance in pixels between the trigger and the tooltip.  
+  Defaults to `6`.
+
+## Import
+
+To use the `HFNTooltip` in your application, import it like this:
+
+ `import { HFNTooltip } from 'fs-coreui';`
+
+
+## Examples
+
+<Canvas>
+  <Story name="Default">
+    <Tooltip content="Hello, I am a tooltip!">
+      <button style={{ padding: '8px 12px' }}>Hover me</button>
+    </Tooltip>
+  </Story>
+</Canvas>

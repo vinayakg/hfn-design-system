@@ -1,0 +1,15 @@
+$unit: 4px;
+
+// generate .w-1 … .w-12
+@for $i from 1 through 12 {
+  .w-#{$i} {
+    width: $unit * $i;
+  }
+}
+
+// if you also want .h-1 … .h-12
+@for $i from 1 through 12 {
+  .h-#{$i} {
+    height: $unit * $i;
+  }
+}

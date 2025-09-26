@@ -2,10 +2,17 @@
 import React from 'react';
 import { Meta, StoryObj } from '@storybook/react';
 import { Tooltip, TooltipProps } from './index';
+import TooltipTemplate from './Tooltip.doc.mdx';
 
 const meta: Meta<TooltipProps> = {
   title: 'Components/Tooltip',
   component: Tooltip,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      page: TooltipTemplate,
+    },
+  },
   argTypes: {
     content: { control: 'text' },
     supportText: { control: 'text' },

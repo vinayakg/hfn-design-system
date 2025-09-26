@@ -19,20 +19,20 @@ export const Tooltip: React.FC<TooltipProps> = ({
   children,
   content,
   supportText,
-  variant = 'default',
+  variant = 'black',
   side = 'top',
   sideOffset = 6,
 }) => {
   // background + text colors
   const variantStyles: Record<string, string> = {
-    default: 'bg-gray-800 text-white',
+    default: 'bg-[var(--theme-color-primary)] text-white',
     black: 'bg-black text-white',
-    white: 'bg-white text-gray-800 border border-gray-200',
+    white: 'bg-white text-gray-800',
   };
 
   // arrow fill color (must match the bg)
   const arrowStyles: Record<string, string> = {
-    default: 'fill-gray-800',
+    default: 'fill-[var(--theme-color-primary)]',
     black: 'fill-black',
     white: 'fill-white',
   };
@@ -49,14 +49,14 @@ export const Tooltip: React.FC<TooltipProps> = ({
             sideOffset={sideOffset}
             className={`
                 ${variantStyles[variant]}
-                rounded-md px-3 py-2 text-sm max-w-xs
+                rounded-lg hfn-p-3 text-s max-w-xs
                 shadow-lg flex flex-col items-start
-                animate-in fade-in-0 zoom-in-0
+                animate-in fade-in-0 zoom-in-0 leading-none
                 `}
           >
-            <div>{content}</div>
+            <div className="font-semibold">{content}</div>
             {supportText && (
-              <div className="mt-1 text-xs opacity-80">{supportText}</div>
+              <div className="mt-1 opacity-80 leading-snug">{supportText}</div>
             )}
             <RadixTooltip.Arrow className={arrowStyles[variant]} />
           </RadixTooltip.Content>
@@ -65,3 +65,5 @@ export const Tooltip: React.FC<TooltipProps> = ({
     </RadixTooltip.Provider>
   );
 };
+
+Tooltip.displayName = 'HFNTooltip';

@@ -2,10 +2,17 @@
 import React from 'react';
 import { Meta, StoryObj } from '@storybook/react';
 import { RangeSliderProps, Slider } from './index';
+import SliderTemplate from './Slider.stories.mdx';
 
 const meta: Meta<typeof Slider> = {
   title: 'Components/Slider',
   component: Slider,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      page: SliderTemplate,
+    },
+  },
   argTypes: {
     min: { control: 'number' },
     max: { control: 'number' },
@@ -14,7 +21,7 @@ const meta: Meta<typeof Slider> = {
     rangeColor: { control: 'text' },
     thumbColor: { control: 'text' },
     tooltip: { control: 'boolean' },
-    range: { control: 'boolean' },
+    range: { control: false },
   },
 };
 export default meta;

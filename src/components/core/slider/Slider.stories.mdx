@@ -1,0 +1,102 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs'
+import { Slider } from './index'
+
+<Meta
+  title="Components/Slider"
+  component={Slider}
+  parameters={{
+    docs: {
+      description: {
+        component: 'A customizable slider component with optional range support, tooltips, and value labels.',
+      },
+    },
+  }}
+/>
+
+# Slider
+
+An input where the user selects a value from within a given range.
+
+---
+
+## Props
+
+- **value**: `number | [number, number]`  
+  • If `range=false`, a single number.  
+  • If `range=true`, a two-element array `[minVal, maxVal]`.
+
+- **onChange**: `(val: number | [number, number]) => void`  
+  Callback invoked with the new slider value (or range).
+
+- **min?**: `number`  
+  Minimum allowed value (default: `0`).
+
+- **max?**: `number`  
+  Maximum allowed value (default: `100`).
+
+- **step?**: `number`  
+  Increment step (default: `1`).
+
+- **trackColor?**: `string`  
+  Tailwind (or custom) class for the track (default: `'bg-[#E4E7EC]'`).
+
+- **rangeColor?**: `string`  
+  Class for the filled range track (default: `'bg-[var(--theme-color-primary)]'`).
+
+- **thumbColor?**: `string`  
+  Class(es) for the draggable thumb(s) (default: `'bg-white border border-[var(--theme-color-primary)]'`).
+
+- **showValueLabel?**: `boolean`  
+  Render the numeric label above/below the thumb when not using tooltips (default: `true`).
+
+- **labelPosition?**: `'top' | 'bottom'`  
+  Position for the value label (default: `'top'`).
+
+- **valueLabelClassName?**: `string`  
+  Additional classes for the non-tooltip value label (default: `'mt-1 text-xs text-gray-700'`).
+
+- **tooltip?**: `boolean`  
+  Show a floating tooltip on hover/drag instead of the static label (default: `false`).
+
+- **tooltipClassName?**: `string`  
+  Classes applied to the tooltip box (default: `'px-2 py-1 rounded bg-white text-black border border-[#c6c6c6] w-10 text-center text-xs'`).
+
+- **range?**: `boolean`  
+  Enable two-thumb range selection (default: `false`).
+
+## Import
+
+To use the `HFNSlider` in your application, import it like this:
+
+ `import { HFNSlider } from 'fs-coreui';`
+
+## Examples
+
+<Canvas>
+  <Story name="Default">
+    <Slider value={30} onChange={(val) => console.log('Single value:', val)} />
+  </Story>
+
+  <Story name="Range">
+    <Slider
+      range
+      value={[20, 80]}
+      onChange={(val) => console.log('Range value:', val)}
+    />
+  </Story>
+
+  <Story name="Custom Colors & Tooltips">
+    <Slider
+      min={0}
+      max={200}
+      step={10}
+      value={50}
+      onChange={(val) => console.log(val)}
+      trackColor="bg-gray-300"
+      rangeColor="bg-green-500"
+      thumbColor="bg-white border border-green-500"
+      tooltip
+      tooltipClassName="bg-black text-white"
+    />
+  </Story>
+</Canvas>
