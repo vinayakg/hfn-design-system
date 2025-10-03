@@ -1,15 +1,13 @@
-// src/components/core/avatar/index.tsx
 import React from 'react';
 import * as RadixAvatar from '@radix-ui/react-avatar';
 import './style.scss';
+import { HFNIcon } from '../icon';
 
 // available sizes
 export type AvatarSize = 'sm' | 'md' | 'lg' | 'xl';
-
 // status types
 export type AvatarStatus = 'online' | 'offline' | 'away';
 
-// maps
 const sizeMap: Record<AvatarSize, string> = {
   sm: 'w-8 h-8',
   md: 'w-10 h-10',
@@ -34,6 +32,7 @@ type DefaultProps = Omit<
   size?: AvatarSize;
   status?: AvatarStatus;
   className?: string;
+  placeholder?: boolean; // ← new prop
   // forbid group & withLabel keys
   children?: never;
   max?: number;
@@ -71,6 +70,7 @@ type WithLabelProps = {
   size?: AvatarSize;
   count?: number;
   status?: AvatarStatus;
+  placeholder?: boolean;
   // forbid default & group keys
   children?: never;
   max?: never;
@@ -120,7 +120,16 @@ export const Avatar: React.FC<AvatarProps> = (props) => {
 
   // 2) withLabel variant
   if (props.variant === 'withLabel') {
-    const { name, email, src, alt, fallbackText, size, status } = props;
+    const {
+      name,
+      email,
+      src,
+      alt,
+      fallbackText,
+      size,
+      status,
+      placeholder = false,
+    } = props;
     return (
       <div className="flex items-center space-x-3">
         <Avatar
@@ -130,10 +139,11 @@ export const Avatar: React.FC<AvatarProps> = (props) => {
           fallbackText={fallbackText}
           size={size}
           status={status}
+          placeholder={placeholder}
         />
         <div className="flex flex-col leading-tight">
-          <span className="text-sm font-medium">{name}</span>
-          {email && <span className="text-xs text-gray-500">{email}</span>}
+          <span className="text-base font-medium">{name}</span>
+          {email && <span className="text-sm text-gray-500">{email}</span>}
         </div>
       </div>
     );
@@ -147,9 +157,10 @@ export const Avatar: React.FC<AvatarProps> = (props) => {
     size = 'md',
     status,
     className = '',
+    placeholder = false,
     ...rest
   } = props as DefaultProps;
-
+  // build initials if needed
   const initials =
     fallbackText ||
     alt
@@ -164,27 +175,42 @@ export const Avatar: React.FC<AvatarProps> = (props) => {
         className={`relative inline-block overflow-hidden rounded-full ${sizeMap[size]} ${className}`}
         {...rest}
       >
-        {src && (
+        {/* if placeholder=true we never render an <img> */}
+        {!placeholder && src && (
           <RadixAvatar.Image
             src={src}
             alt={alt}
             className="object-cover w-full h-full"
           />
         )}
+
         <RadixAvatar.Fallback
-          delayMs={600}
-          className="flex items-center font-bold justify-center bg-[var(--theme-notification-bg)] text-[var(--theme-color-primary)] w-full h-full"
+          delayMs={placeholder ? 0 : 600}
+          className="
+            flex items-center justify-center
+            bg-[var(--theme-notification-bg,#E5E7EB)]
+            text-[var(--theme-color-primary,#1F2937)]
+            w-full h-full
+          "
         >
-          {initials}
+          {placeholder ? (
+            <HFNIcon
+              name="user"
+              className="w-2/3 h-2/3 text-gray-400"
+              size={20}
+            />
+          ) : (
+            initials
+          )}
         </RadixAvatar.Fallback>
       </RadixAvatar.Root>
 
       {status && (
         <span
           className={`
-            w-4 h-4
+            w-3 h-3
             absolute
-            -bottom-1 right-1
+            bottom-0 right-1
             -translate-y-1/2
             translate-x-1/2
             rounded-full
@@ -196,4 +222,4 @@ export const Avatar: React.FC<AvatarProps> = (props) => {
   );
 };
 
-Avatar.displayName = 'Avatar';
+Avatar.displayName = 'HFNAvatar';

@@ -3,6 +3,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Avatar } from './index';
 import type { AvatarProps, AvatarSize, AvatarStatus } from './index';
+import AvatarTemplate from './Avatar.stories.mdx';
 
 /**
  * We add a temporary `count` prop to drive how many children
@@ -13,8 +14,14 @@ type StoryProps = AvatarProps & {
 };
 
 const meta: Meta<StoryProps> = {
-  title: 'Core/Avatar',
+  title: 'Components/Avatar',
   component: Avatar,
+  parameters: {
+    docs: {
+      page: AvatarTemplate,
+    },
+  },
+  tags: ['autodocs'],
   argTypes: {
     variant: {
       name: 'Variant',
@@ -24,7 +31,7 @@ const meta: Meta<StoryProps> = {
       description: 'Pick one of the three modes',
     },
 
-    // common to default + withLabel
+    // common to default  withLabel
     size: {
       control: 'select',
       options: ['sm', 'md', 'lg', 'xl'] as AvatarSize[],
@@ -36,7 +43,11 @@ const meta: Meta<StoryProps> = {
       // show on default AND withLabel
       // if: { arg: 'variant', eq: ['default', 'withLabel'] },
     },
-
+    placeholder: {
+      control: 'boolean',
+      defaultValue: false,
+      description: 'Render the avatar as a placeholder',
+    },
     // default‐only props
     src: {
       control: 'text',
@@ -87,9 +98,12 @@ type Story = StoryObj<StoryProps>;
 
 export const Demo: Story = {
   args: {
-    variant: 'default',
-    size: 'md',
+    variant: 'withLabel',
+    size: 'lg',
     status: 'online',
+
+    // placeholder toggle
+    placeholder: false,
 
     // default
     src: '',
@@ -101,7 +115,6 @@ export const Demo: Story = {
     email: 'jane@acme.com',
 
     // group
-    max: 3,
     count: 5,
   },
 
@@ -122,7 +135,9 @@ export const Demo: Story = {
       );
     }
 
-    // default & withLabel fall back to direct spread
-    return <Avatar {...(args as AvatarProps)} />;
+    // default & withLabel
+    // Now we spread placeholder as well!
+    const { placeholder, ...rest } = args;
+    return <Avatar {...rest} placeholder={placeholder} />;
   },
 };

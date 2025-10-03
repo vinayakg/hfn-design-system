@@ -1,0 +1,44 @@
+import { Meta, Story, Canvas } from '@storybook/addon-docs/blocks';
+import { Toggle } from './index';
+
+<Meta title="Elements/Toggle" component={Toggle} />
+
+# Toggle
+
+---
+A simple on/off switch built on top of Radix’s Switch. Use it to toggle boolean states.
+
+
+## Props
+
+- **size**  
+  • Type: `'md' | 'lg'`  
+  • Default: `'md'`  
+  • Controls the overall track and thumb dimensions.
+
+- **variant**  
+  • Type: `'default' | 'auto'`  
+  • Default: `'default'`  
+  • Chooses the color scheme when toggled on.
+
+- **onCheckedChange**  
+  • Type: `(checked: boolean) => void`  
+  • Invoked every time the toggle is clicked. Receives the new boolean state.
+
+- **disabled**  
+  • Type: `boolean`  
+  • Default: `false`  
+  • When `true`, the toggle is visually muted and does not fire clicks.
+
+## Import
+
+To use the `HFNToggle` in your application, import it like this:
+
+ `import { HFNToggle } from 'fs-coreui';`
+  
+## Examples
+
+<Canvas>
+  <Story name="Default">
+  </Story>
+</Canvas>

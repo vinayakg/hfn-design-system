@@ -1,0 +1,37 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs'
+
+<Meta title="Elements/Input Text" />
+
+# Input Text
+
+An extended input component with built-in label, hint text, tooltip, validation, uppercase option, etc.
+
+## Props
+
+- name (string, required): element name/id
+- placeholder (string): native placeholder
+- error (string): error message below the input
+- validationPattern `({ value: RegExp|boolean; message: string })`
+- setError ((error: string)=>void)
+- onChange ((value:any)=>void)
+- onBlur ((value:any)=>void)
+- inputType ('text'|'number')
+- leading (React.ReactNode): Renders an element or icon on the left side of input.
+- trailing (React.ReactNode): Renders an element or icon on the right side of input.
+- min, max (number)
+- uppercase (boolean)
+- disabled (boolean)
+- className (string)
+
+## Import
+
+To use the `HFNInputText` in your application, import it like this:
+
+ `import { HFNInputText } from 'fs-coreui';`
+
+## Example
+
+<Canvas>
+  <Story name="Default">
+  </Story>
+</Canvas>

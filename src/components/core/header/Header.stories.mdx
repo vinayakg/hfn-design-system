@@ -40,6 +40,8 @@ A site header with logo, navigation, locale selector and user actions.
   ‣ photo_url?: string – avatar URL  
   ‣ abhyas_stage?: string – custom user stage  
 
+-  **LinkComponent**   - Optional override for link rendering. Pass your own link component (e.g. React-Router `<Link>` or Next.js `<Link>`).
+
 ---
 
 ## Import
@@ -53,3 +55,64 @@ To use the `HFNHeader` in your application, import it like this:
 <Canvas>
   <Story name="Default" />
 </Canvas>
+
+
+## NextJS Examples
+
+```jsx
+import Link from "next/link";
+
+<HFNHeader
+  locales={[]}
+  logo={{
+    alt: 'Demo Logo',
+    height: 40,
+    url: './images/hfn-logo.svg',
+    width: 140
+  }}
+  menuItems={[
+    {
+      id: 1,
+      text: 'Home',
+      url: '/'
+    },
+    {
+      id: 2,
+      subItems: [
+        {
+          id: 21,
+          text: 'Our Team',
+          url: '/about/team'
+        },
+        {
+          id: 22,
+          text: 'Our Vision',
+          url: '/about/vision'
+        }
+      ],
+      text: 'About',
+      url: '/about'
+    },
+  ]}
+   LinkComponent={({ href, children, ...props }) => (
+      <Link href={href} {...props}>
+        {children}
+      </Link>
+    )}
+/>
+
+```
+
+## ReactJS Examples
+```jsx
+import { Link } from "react-router-dom";
+
+<HFNHeader
+  /* same props as above */
+  LinkComponent={({ href, children, ...props }) => (
+    <Link href={href} {...props}>
+      {children}
+    </Link>
+  )}
+/>
+```

@@ -10,7 +10,7 @@ export interface IconProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const HFNIcon = React.forwardRef<SVGSVGElement, IconProps>(
-  ({ name, size = 32, color, fill }, ref) => {
+  ({ name, size = 18, color, fill }, ref) => {
     const iconColor = color ?? 'var(--theme-color-primary)';
 
     return (

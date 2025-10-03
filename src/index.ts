@@ -73,4 +73,27 @@ export {
   type ProfileCardProps as HFNProfileCardProps,
 } from './components/blocks/card/ProfileCard';
 
-export { Tooltip as HFNTooltip } from './components/core/tooltip';
+export {
+  Tooltip as HFNTooltip,
+  type TooltipProps as HFNTooltipProps,
+} from './components/core/tooltip';
+
+export {
+  Avatar as HFNAvatar,
+  type AvatarProps as HFNAvatarProps,
+} from './components/core/avatar';
+
+export {
+  InputText as HFNInputText,
+  type InputTextProps as HFNInputTextProps,
+} from './components/core/input-text';
+
+export {
+  PhoneInput as HFNPhoneInput,
+  type PhoneInputProps as HFNPhoneInputProps,
+} from './components/core/phone';
+
+export {
+  Textarea as HFNTextarea,
+  type TextareaProps as TextareaProps,
+} from './components/core/textarea';

@@ -1,0 +1,36 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs'
+import * as Stories from './radio.stories'
+
+<Meta title="Core/Radio" />
+
+# Radio & RadioGroup
+
+---
+
+A set of mutually exclusive options. Use `RadioGroup` to wrap one or more `Radio` items.
+
+## Props
+
+- **orientation?** `"horizontal" | "vertical"` (default: `"horizontal"`) — layout direction  
+- **value?** `string` — controlled selected value  
+- **defaultValue?** `string` — initial selected value  
+- **onValueChange?** `(value: string) => void` — callback when selection changes  
+- **disabled?** `boolean` — disables all radios  
+- **className?** `string` — extra Tailwind classes  
+
+- **value** `string` — unique value for each `Radio`  
+- **label?** `React.ReactNode` — optional label text/node  
+- **disabled?** `boolean` — disable this radio  
+- **className?** `string` — extra Tailwind classes  
+
+## Import
+
+To use the `HFNRadio` in your application, import it like this:
+
+ `import { HFNRadio } from 'fs-coreui';`
+
+## Example
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>

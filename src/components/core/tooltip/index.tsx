@@ -4,7 +4,7 @@ import * as RadixTooltip from '@radix-ui/react-tooltip';
 export type TooltipProps = {
   children: React.ReactNode;
   /** The main tooltip text */
-  content: React.ReactNode;
+  content?: React.ReactNode;
   /** Optional smaller support text below */
   supportText?: React.ReactNode;
   /** color variant */
