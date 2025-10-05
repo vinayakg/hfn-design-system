@@ -107,7 +107,7 @@ export const Radio = React.forwardRef<
           // size
           itemSize,
           // base styles
-          'rounded-full border flex items-center justify-center',
+          'rounded-full border flex items-center justify-center cursor-pointer',
           'transition-colors duration-150 ease-in-out',
           // state styles
           'border-gray-300 bg-white',

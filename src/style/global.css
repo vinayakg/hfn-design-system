@@ -15,7 +15,9 @@
     }
   }
 }
-
+.hoverStyles:hover {
+  background-color: var(--theme-notification-bg, #c0daee);
+}
 .required {
   color: red;
 }

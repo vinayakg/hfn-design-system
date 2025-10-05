@@ -162,6 +162,7 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
                   placeholder="Search country"
                   value={searchTerm}
                   onValueChange={setSearchTerm}
+                  className="border-0"
                 />
                 <CommandList>
                   {filteredCountries.map((country) => (

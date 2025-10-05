@@ -34,8 +34,7 @@ const meta: Meta<TextareaProps> = {
 export default meta;
 type Story = StoryObj<typeof Textarea>;
 
-// a simple playground
-export const Playground: Story = {
+export const Demo: Story = {
   args: {
     placeholder: 'Type something here…',
     rows: 6,
