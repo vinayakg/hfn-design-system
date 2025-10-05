@@ -1,0 +1,218 @@
+import React, { forwardRef } from 'react';
+import clsx from 'clsx';
+import { HFNIcon } from '../icon';
+
+export type CornerPosition =
+  | 'top-left'
+  | 'top-right'
+  | 'bottom-left'
+  | 'bottom-right';
+export type OverlayPosition = CornerPosition | 'top-full' | 'bottom-full';
+
+export interface OverlayConfig {
+  content: React.ReactNode;
+  position?: OverlayPosition;
+  bgClassName?: string;
+  textClassName?: string;
+  className?: string;
+}
+
+export interface ActionIcon {
+  name: string;
+  title?: string;
+  onClick?: () => void;
+  size?: number;
+  colorClassName?: string;
+}
+
+export interface OverlayIcon {
+  name: string;
+  position?: CornerPosition;
+  size?: number;
+  colorClassName?: string;
+  onClick?: () => void;
+  bgClassName?: string;
+  shapeClassName?: string;
+  className?: string;
+}
+
+export interface CardProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+  imageSrc?: string;
+  imageAlt?: string;
+  overlays?: OverlayConfig[];
+  overlayIcons?: OverlayIcon[];
+  title?: string | React.ReactNode;
+  rating?: number;
+  actions?: ActionIcon[];
+  description?: React.ReactNode;
+  width?: string | number;
+  contentPosition?: 'top' | 'left' | 'right' | 'bottom';
+  cardContentClassName?: string;
+}
+
+export const Card = forwardRef<HTMLDivElement, CardProps>(
+  (
+    {
+      width,
+      contentPosition = 'bottom',
+      className,
+      cardContentClassName,
+      imageSrc = 'https://via.placeholder.com/400x240',
+      imageAlt = '',
+      overlays = [],
+      overlayIcons = [],
+      title,
+      rating,
+      actions = [],
+      description,
+      ...rest
+    },
+    ref
+  ) => {
+    // map corners to Tailwind absolute positions
+    const cornerMap: Record<CornerPosition, string> = {
+      'top-left': 'top-2 left-2',
+      'top-right': 'top-2 right-2',
+      'bottom-left': 'bottom-2 left-2',
+      'bottom-right': 'bottom-2 right-2',
+    };
+    // map full-width positions
+    const fullMap: Record<'top-full' | 'bottom-full', string> = {
+      'top-full': 'top-0 left-0 w-full',
+      'bottom-full': 'bottom-0 left-0 w-full',
+    };
+
+    const isHorizontal =
+      contentPosition === 'left' || contentPosition === 'right';
+    const flexDir = isHorizontal
+      ? contentPosition === 'left'
+        ? 'flex-row-reverse'
+        : 'flex-row'
+      : contentPosition === 'top'
+        ? 'flex-col-reverse'
+        : 'flex-col';
+
+    return (
+      <div
+        className={clsx('card', 'flex hfn-shadow-z8', flexDir, className)}
+        style={{ width }}
+        ref={ref}
+        {...rest}
+      >
+        {/* 1) IMAGE  OVERLAYS */}
+        {imageSrc && (
+          <div className="card-image relative">
+            <img
+              src={imageSrc}
+              alt={imageAlt}
+              className="w-full h-auto object-cover rounded-t-lg"
+            />
+
+            {/* dynamic overlays */}
+            {overlays.map((ovl, i) => {
+              // pick position class
+              const pos =
+                ovl.position && ovl.position.endsWith('-full')
+                  ? fullMap[ovl.position as 'top-full' | 'bottom-full']
+                  : cornerMap[ovl.position as CornerPosition] ||
+                    fullMap['bottom-full'];
+
+              return (
+                <div
+                  key={i}
+                  className={clsx(
+                    'absolute px-4 py-2',
+                    pos,
+                    ovl.bgClassName || 'bg-black bg-opacity-60',
+                    ovl.textClassName || 'text-white',
+                    ovl.className
+                  )}
+                >
+                  {ovl.content}
+                </div>
+              );
+            })}
+
+            {/* legacy corner icons (optional) */}
+            {overlayIcons.map(
+              (
+                {
+                  name,
+                  position = 'top-left',
+                  size,
+                  colorClassName,
+                  bgClassName,
+                  shapeClassName,
+                  onClick,
+                  className,
+                },
+                i
+              ) => (
+                <div
+                  key={i}
+                  onClick={onClick}
+                  className={clsx(
+                    'absolute p-2',
+                    cornerMap[position],
+                    bgClassName ?? 'bg-white bg-white/90',
+                    shapeClassName ?? 'rounded-full',
+                    className
+                  )}
+                >
+                  <HFNIcon name={name} size={size} color={colorClassName} />
+                </div>
+              )
+            )}
+          </div>
+        )}
+
+        <div className={clsx('card-content', cardContentClassName)}>
+          {/* 2) TITLE  RATING */}
+          <div className="flex items-center justify-between hfn-pt-4">
+            {title}
+            {rating != null && (
+              <div className="flex items-center space-x-1 ml-2">
+                <HFNIcon
+                  name="star"
+                  size={16}
+                  className="inline-block text-yellow-500"
+                />
+                <span>{rating.toFixed(1)}</span>
+              </div>
+            )}
+          </div>
+
+          {/* 3) ACTION ICONS */}
+          {actions.length > 0 && (
+            <div className="flex items-center justify-center hfn-pt-4">
+              {actions.map(
+                ({ name, title, onClick, size, colorClassName }, i) => (
+                  <div key={i} className="flex flex-col items-center mx-2">
+                    <button
+                      onClick={onClick}
+                      type="button"
+                      className="hfn-p-1 cursor-pointer rounded"
+                    >
+                      <HFNIcon name={name} size={size} color={colorClassName} />
+                    </button>
+                    {title && <span className="mt-1 text-sm">{title}</span>}
+                  </div>
+                )
+              )}
+            </div>
+          )}
+
+          {/* 4) DESCRIPTION */}
+          {description && (
+            <div className="text-gray-700 text-base flex-grow hfn-pt-4">
+              {description}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+);
+
+Card.displayName = 'Card';
