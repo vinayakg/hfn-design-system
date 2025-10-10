@@ -1,41 +1,44 @@
 // components/SmartLink.tsx
-import React from 'react';
+import React, { ComponentType } from 'react';
 
 export interface SmartLinkProps
   extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
   children: React.ReactNode;
+  /**
+   * If you pass a custom Link component (eg. Next.js’s Link),
+   * this component must accept these props and render an <a> under the hood.
+   */
+  LinkComponent?: ComponentType<LinkComponentProps>;
   newTab?: boolean;
 }
 
-const isExternal = (href: string): boolean => {
-  return /^(https?:)?\/\//.test(href) || href.startsWith('mailto:');
-};
+export type LinkComponentProps = {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+} & React.AnchorHTMLAttributes<HTMLAnchorElement>;
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-require-imports
-let NextLink: any = null;
+/** very similar to your regex, detects `http://`, `https://`, `//` or `mailto:` */
+const isExternal = (href: string): boolean =>
+  /^(https?:)?\/\//.test(href) || href.startsWith('mailto:');
 
-try {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  // NextLink = require('next/link').default;
-} catch {
-  NextLink = null;
-}
-
-export const SmartLink: React.FC<SmartLinkProps> = ({
-  href,
-  children,
-  target,
-  rel,
-  newTab = false,
-  ...rest
-}) => {
+export const SmartLink: React.FC<SmartLinkProps> = (props) => {
+  const {
+    href,
+    children,
+    newTab = false,
+    LinkComponent,
+    target,
+    rel,
+    ...rest
+  } = props;
   const external = isExternal(href);
   const finalTarget = newTab ? '_blank' : target;
   const finalRel = newTab ? 'noopener noreferrer' : rel;
 
-  // Use <a> for external links or if Next.js not available
-  if (external || !NextLink) {
+  // Always spread rest onto the anchor
+  if (external || !LinkComponent) {
     return (
       <a href={href} target={finalTarget} rel={finalRel} {...rest}>
         {children}
@@ -43,12 +46,12 @@ export const SmartLink: React.FC<SmartLinkProps> = ({
     );
   }
 
-  // Internal link with Next.js <Link>
+  // Internal link via custom LinkComponent (e.g. Next.js Link)
+  // We assume LinkComponent will render an <a> for us, so we pass
+  // all the anchor props to it directly.
   return (
-    <NextLink href={href} passHref legacyBehavior>
-      <a target={finalTarget} rel={finalRel} {...rest}>
-        {children}
-      </a>
-    </NextLink>
+    <LinkComponent href={href} target={finalTarget} rel={finalRel} {...rest}>
+      {children}
+    </LinkComponent>
   );
 };

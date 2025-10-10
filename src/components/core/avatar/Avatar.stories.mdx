@@ -1,0 +1,99 @@
+import { Meta, Story, Canvas } from '@storybook/addon-docs';
+import { Avatar as HFNAvatar } from './index';
+
+<Meta title="Components/Avatar" component={HFNAvatar} />
+
+# Avatar
+
+The `Avatar` component supports three variants:
+
+- **default**: a standalone avatar with optional image, initials fallback and status badge.
+- **group**: a stacked list of avatars with overflow count and optional “add” button.
+- **withLabel**: an avatar plus a text label (name and optional email).
+
+---
+
+## Props
+
+Below is a flat list of all props available across the three variants. Where a prop only applies to a specific variant, we note that in parentheses.
+
+ ## Props
+
+- **variant** (`"default" | "group" | "withLabel"`)  
+  Applies to: all variants  
+  Which avatar variation to render.  
+  Default: `"default"`
+
+- **src** (`string`)  
+  Applies to: default, withLabel  
+  Image URL to show in the avatar.
+
+- **alt** (`string`)  
+  Applies to: default, withLabel  
+  Alt text for the image; also used to generate initials if `fallbackText` is missing.
+
+- **placeholder** (`string`)  
+  Applies to: default, withLabel  
+  Placeholder text to display when no image is available.
+
+- **fallbackText** (`string`)  
+  Applies to: default, withLabel  
+  Custom text to show when the image fails or is loading. Overrides initials.
+
+- **size** (`"sm" | "md" | "lg" | "xl"`)  
+  Applies to: all variants  
+  Controls the width/height of the avatar.  
+  Default: `"md"`
+
+- **status** (`"online" | "offline" | "away"`)  
+  Applies to: default, withLabel  
+  Renders a small status dot at the bottom-right.
+
+- **className** (`string`)  
+  Applies to: default only  
+  Additional Tailwind or CSS classes on the root.
+
+- **onClick** (`(event: MouseEvent) => void`)  
+  Applies to: default only  
+  Click handler for the default avatar.
+
+- **children** (`ReactElement<DefaultProps>[]`)  
+  Applies to: group only  
+  A list of `<Avatar variant="default" />` elements to display in the stack.
+
+- **max** (`number`)  
+  Applies to: group only  
+  Maximum number of avatars to show before collapsing into a “+N” overflow.  
+  Default: `3`
+
+- **onAdd** (`() => void`)  
+  Applies to: group only  
+  If provided, renders an extra “add” avatar icon at the end and calls this callback when clicked.
+
+- **count** (`number`)  
+  Applies to: group, withLabel  
+  (Reserved for future use; not currently rendered by the component.)
+
+- **name** (`string`)  
+  Applies to: withLabel only  
+  Primary label text shown to the right of the avatar.
+
+- **email** (`string`)  
+  Applies to: withLabel only  
+  Secondary label text (optional).
+
+---
+
+## Import
+
+To use the `HFNAvatar` in your application, import it like this:
+
+ `import { HFNAvatar } from 'fs-coreui';`
+
+## Examples
+
+<Canvas>
+ <Story name="Default">
+    <HFNAvatar />
+  </Story>
+</Canvas>

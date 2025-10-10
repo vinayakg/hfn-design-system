@@ -1,4 +1,5 @@
-import React, { forwardRef, ReactNode, useState } from 'react';
+// src/components/core/header/index.tsx
+import React, { ComponentType, forwardRef, ReactNode, useState } from 'react';
 import { ChevronDown, Menu } from 'lucide-react';
 import UserProfile from './UserProfile';
 import { SmartLink } from '@/components/shared/SmartLink';
@@ -27,6 +28,12 @@ export interface User {
   abhyas_stage?: string;
 }
 
+export type LinkComponentProps = {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+} & React.AnchorHTMLAttributes<HTMLAnchorElement>;
+
 export type HeaderProps = {
   logo?: {
     url: string;
@@ -41,86 +48,89 @@ export type HeaderProps = {
   onSignIn?: () => void;
   onSignOut?: () => void;
   user?: User | null;
+  /** Optional override for link rendering */
+  LinkComponent?: ComponentType<LinkComponentProps>;
 } & React.HTMLAttributes<HTMLElement>;
 
-// Recursive renderer for desktop
-const DesktopMenu: React.FC<{ items: MenuItem[] }> = ({ items }) => {
-  return (
-    <>
-      {items.map((item) =>
-        item.subItems && item.subItems.length > 0 ? (
-          <div key={item.id} className="relative group">
-            <button className="flex items-center px-3 py-2 text-sm font-medium hover:bg-[#c0daee]">
-              {item.text}
-              <ChevronDown className="ml-1 h-4 w-4" />
-            </button>
-            <div
-              key={item?.id}
-              className="absolute left-0 mt-2 w-48 rounded-md bg-white shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all"
-            >
-              <DesktopMenu items={item.subItems} /> {/* recursion here */}
-            </div>
-          </div>
-        ) : (
-          <SmartLink
-            key={item?.id}
-            href={item.url}
-            newTab={item.newTab || false}
-            className="block px-3 py-2 text-sm font-medium hover:bg-[#c0daee]"
-          >
+// Recursive renderer for desktop menus
+const DesktopMenu: React.FC<{
+  items: MenuItem[];
+  LinkComponent?: ComponentType<LinkComponentProps>;
+}> = ({ items, LinkComponent }) => (
+  <>
+    {items.map((item) =>
+      item.subItems && item.subItems.length > 0 ? (
+        <div key={item.id} className="relative group">
+          <button className="flex items-center px-3 py-2 text-sm font-medium hover:bg-[#c0daee]">
             {item.text}
-          </SmartLink>
-        )
-      )}
-    </>
-  );
-};
+            <ChevronDown className="ml-1 h-4 w-4" />
+          </button>
+          <div className="absolute left-0 mt-2 w-48 rounded-md bg-white shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+            <DesktopMenu items={item.subItems} LinkComponent={LinkComponent} />
+          </div>
+        </div>
+      ) : (
+        <SmartLink
+          key={item.id}
+          href={item.url}
+          newTab={item.newTab || false}
+          className="block px-3 py-2 text-sm font-medium hover:bg-[#c0daee]"
+          LinkComponent={LinkComponent}
+        >
+          {item.text}
+        </SmartLink>
+      )
+    )}
+  </>
+);
 
-// Recursive renderer for mobile
+// Recursive renderer for mobile menus
 const MobileMenu: React.FC<{
   items: MenuItem[];
   openSubMenus: string[];
   toggleSubMenu: (id: string) => void;
-}> = ({ items, openSubMenus, toggleSubMenu }) => {
-  return (
-    <>
-      {items.map((item) =>
-        item.subItems && item.subItems.length > 0 ? (
-          <div key={item.id}>
-            <button
-              className="w-full flex justify-between items-center px-4 py-2 text-sm font-medium hover:bg-[#c0daee]"
-              onClick={() => toggleSubMenu(String(item.id))}
-            >
-              {item.text}
-              <ChevronDown
-                className={`h-4 w-4 transition-transform ${
-                  openSubMenus.includes(String(item.id)) ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-            {openSubMenus.includes(String(item.id)) && (
-              <div className="pl-6">
-                <MobileMenu
-                  items={item.subItems}
-                  openSubMenus={openSubMenus}
-                  toggleSubMenu={toggleSubMenu}
-                />
-              </div>
-            )}
-          </div>
-        ) : (
-          <SmartLink
-            href={item.url}
-            newTab={item.newTab || false}
-            className="block px-4 py-2 text-sm hover:bg-[#c0daee]"
+  LinkComponent?: ComponentType<LinkComponentProps>;
+}> = ({ items, openSubMenus, toggleSubMenu, LinkComponent }) => (
+  <>
+    {items.map((item) =>
+      item.subItems && item.subItems.length > 0 ? (
+        <div key={item.id}>
+          <button
+            className="w-full flex justify-between items-center px-4 py-2 text-sm font-medium hover:bg-[#c0daee]"
+            onClick={() => toggleSubMenu(String(item.id))}
           >
             {item.text}
-          </SmartLink>
-        )
-      )}
-    </>
-  );
-};
+            <ChevronDown
+              className={`h-4 w-4 transition-transform ${
+                openSubMenus.includes(String(item.id)) ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+          {openSubMenus.includes(String(item.id)) && (
+            <div className="pl-6">
+              <MobileMenu
+                items={item.subItems}
+                openSubMenus={openSubMenus}
+                toggleSubMenu={toggleSubMenu}
+                LinkComponent={LinkComponent}
+              />
+            </div>
+          )}
+        </div>
+      ) : (
+        <SmartLink
+          key={item.id}
+          href={item.url}
+          newTab={item.newTab || false}
+          className="block px-4 py-2 text-sm hover:bg-[#c0daee]"
+          LinkComponent={LinkComponent}
+        >
+          {item.text}
+        </SmartLink>
+      )
+    )}
+  </>
+);
 
 /**
  * Minimal reusable Header component with forwardRef.
@@ -136,6 +146,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
       onSignIn,
       onSignOut,
       user,
+      LinkComponent,
       ...props
     },
     ref
@@ -171,7 +182,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
 
           {/* Desktop nav */}
           <nav className="hidden md:flex items-center gap-2">
-            <DesktopMenu items={menuItems} />
+            <DesktopMenu items={menuItems} LinkComponent={LinkComponent} />
           </nav>
 
           {/* Right section */}
@@ -202,6 +213,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
                 ))}
               </select>
             )}
+
             {/* User / Auth */}
             {!user ? (
               <button
@@ -213,9 +225,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
             ) : (
               <UserProfile
                 user={user}
-                onSignOut={() => {
-                  onSignOut?.();
-                }}
+                onSignOut={() => onSignOut?.()}
                 onMyAccount={() => {}}
               />
             )}
@@ -238,6 +248,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
               items={menuItems}
               openSubMenus={openSubMenus}
               toggleSubMenu={toggleSubMenu}
+              LinkComponent={LinkComponent}
             />
           </div>
         )}
@@ -247,5 +258,4 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
 );
 
 Header.displayName = 'HFNHeader';
-
 export default Header;

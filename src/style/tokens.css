@@ -80,6 +80,13 @@
   --color-border: #c5c5c5;
   --color-border-primary: #e5e7eb;
   --color-text-primary: #090c0f;
+  --theme-color-primary: var(--color-primary-300);
+  --theme-color-primary-hover: var(--color-primary-400);
+  --theme-color-primary-text: var(--color-primary-300);
+  --theme-notification-bg: var(--color-primary-50);
+  --theme-color-secondary-text: #fff;
+  --tab-border: #94979a;
+  --tab-hover-bg: #f3f4f6;
 }
 
 /* primary theme */

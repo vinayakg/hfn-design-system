@@ -293,4 +293,5 @@ export const ICON_CLASSES = [
   'plan',
   'group-4',
   'group-7',
+  'opening-double-quotes',
 ];

@@ -53,4 +53,47 @@ export {
 
 export { Badge as HFNBadge, type BadgeProps } from './components/core/badge';
 
-export { Card as HFNCard, type CardProps } from './components/core/card';
+export {
+  Card as HFNCard,
+  type CardProps as HFNCardProps,
+} from './components/core/card';
+
+export {
+  DonationCard as HFNDonationCard,
+  type DonationCardProps as HFNDonationCardProps,
+} from './components/blocks/card/DonationCard';
+
+export {
+  NewsCard as HFNNewsCard,
+  type NewsCardProps as HFNNewsCardProps,
+} from './components/blocks/card/NewsCard';
+
+export {
+  ProfileCard as HFNProfileCard,
+  type ProfileCardProps as HFNProfileCardProps,
+} from './components/blocks/card/ProfileCard';
+
+export {
+  Tooltip as HFNTooltip,
+  type TooltipProps as HFNTooltipProps,
+} from './components/core/tooltip';
+
+export {
+  Avatar as HFNAvatar,
+  type AvatarProps as HFNAvatarProps,
+} from './components/core/avatar';
+
+export {
+  InputText as HFNInputText,
+  type InputTextProps as HFNInputTextProps,
+} from './components/core/input-text';
+
+export {
+  PhoneInput as HFNPhoneInput,
+  type PhoneInputProps as HFNPhoneInputProps,
+} from './components/core/phone';
+
+export {
+  Textarea as HFNTextarea,
+  type TextareaProps as TextareaProps,
+} from './components/core/textarea';

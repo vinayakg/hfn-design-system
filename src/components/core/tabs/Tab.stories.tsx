@@ -29,7 +29,7 @@ const defaultItems: HFNTabItem[] = [
 const meta: Meta<HFNTabProps> = {
   title: 'Components/Tab',
   component: HFNTab,
-  tags: ['autodocs'], // enable automatic docs via ArgsTable
+  tags: ['autodocs'],
   parameters: {
     docs: {
       page: TabTemplate,

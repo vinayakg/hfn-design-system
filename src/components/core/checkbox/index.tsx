@@ -6,7 +6,7 @@ import { CheckIcon } from 'lucide-react';
 
 const checkboxStyles = cva(
   // base styles for shape, layout, focus‐outline, etc
-  ['rounded', 'focus:outline-none'],
+  ['rounded', 'focus:outline-none', 'cursor-pointer'],
   {
     variants: {
       size: {
