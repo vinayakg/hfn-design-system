@@ -47,8 +47,8 @@ export {
 } from './components/core/footer';
 
 export {
-  Select as HFNSelect,
-  type SelectProps,
+  InputSelect as HFNSelect,
+  type InputSelectProps,
 } from './components/core/select';
 
 export { Badge as HFNBadge, type BadgeProps } from './components/core/badge';
