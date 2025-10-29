@@ -27,7 +27,7 @@ export default meta;
 type Story = StoryObj<CityAutocompleteProps>;
 
 // this is a *real* React component, so hooks are OK
-function DemoWrapper(args: CityAutocompleteProps) {
+function HFNCityAutocomplete(args: CityAutocompleteProps) {
   const [value, setValue] = useState<City | null>(null);
   return (
     <div style={{ margin: '2rem' }}>
@@ -43,5 +43,5 @@ export const Demo: Story = {
     name: 'city',
     allowClear: false,
   },
-  render: (args) => <DemoWrapper {...args} />,
+  render: (args) => <HFNCityAutocomplete {...args} />,
 };

@@ -14,7 +14,7 @@ const options: SelectOption[] = [
 
 // === 1) Create proper React components for your stories ===
 type InputSelectProps = ComponentProps<typeof InputSelect>;
-const SingleSelectStory: React.FC<InputSelectProps> = (args) => {
+const HFNSelect: React.FC<InputSelectProps> = (args) => {
   const [selected, setSelected] = useState<SelectOption | undefined>();
   return (
     <div>
@@ -50,7 +50,7 @@ const MultiSelectStory: React.FC<InputSelectProps> = (args) => {
 
 // === 2) Export your Meta + Stories ===
 const meta: Meta<typeof InputSelect> = {
-  title: 'Elements/InputSelect',
+  title: 'Elements/Input Select',
   component: InputSelect,
   tags: ['autodocs'],
   parameters: { docs: { page: DocsPage } },
@@ -59,7 +59,7 @@ const meta: Meta<typeof InputSelect> = {
 export default meta;
 
 export const SingleSelect: StoryObj<typeof InputSelect> = {
-  render: (args) => <SingleSelectStory {...args} />,
+  render: (args) => <HFNSelect {...args} />,
   args: {
     options,
     multiple: false,
@@ -72,7 +72,7 @@ export const MultiSelect: StoryObj<typeof InputSelect> = {
   args: {
     options,
     multiple: true,
-    placeholder: 'Select one or more fruits',
+    placeholder: 'Select one or more country',
     fetchProps: {
       baseUrl: 'https://static-api.qa.heartfulness.org/countries/all.json',
       queryParam: '',
