@@ -1,0 +1,58 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs';
+
+<Meta
+  title="Elements/City Autocomplete"
+/>
+
+# City Autocomplete
+
+An input + popover component that fetches and autocompletes city names.
+
+## Props
+
+
+- **name?**: `string`  
+  Optional input `name` attribute.
+
+- **className?**: `string`  
+  Additional CSS class(es) to apply to the root container.
+
+- **label?**: `string`  
+  Optional label text (not currently rendered by default—reserve for future use).
+
+- **required?**: `boolean`  
+  If true, marks the field as required (no visual indicator by default).
+
+- **error?**: `string`  
+  Optional error message to display below the field (no built-in UI—reserve for future use).
+
+- **defaultCountry?**: `string`  
+  ISO country code to scope search results (prepended to API path).
+
+- **defaultValue?**: `City \| null`  
+  Initial city selection. If provided, it will fetch full data for that city on mount.
+
+- **value?**: `City \| null`  
+  Controlled current value. Use together with `onChange` to fully control the selection.
+
+- **onChange?**: `(city: City) => void`  
+  Callback invoked when the user selects (or clears) a city.
+
+- **dataFetchUrl**: `string` (required)  
+  Base URL for your cities API endpoints (e.g. `"/api"`).
+
+- **allowClear?**: `boolean`  
+  When true, shows an “×” clear button once a city is selected.
+
+
+## Import
+
+To use the `HFNCityAutocomplete` in your application, import it like this:
+
+ `import { HFNCityAutocomplete } from 'fs-coreui';`
+
+## Example
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>
