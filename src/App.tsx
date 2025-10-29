@@ -10,6 +10,12 @@ import Icons from './app/pages/Icon';
 import Shadows from './app/pages/Shadows';
 import Spacing from './app/pages/Spacing';
 import Semantic from './app/pages/color/Semantic';
+import Tokens from './app/pages/Tokens';
+import Layouts from './app/pages/Layouts';
+import CoreComponents from './app/pages/CoreComponents';
+import Blocks from './app/pages/Blocks';
+import Elements from './app/pages/Elements';
+import GettingStarted from './app/pages/GettingStarted';
 // import { ThemeProvider } from './context/ThemeContext';
 
 export default function Page() {
@@ -27,6 +33,12 @@ export default function Page() {
           <Route path="/spacing" element={<Spacing />} />
           <Route path="/color/semantic" element={<Semantic />} />
           <Route path="/core/button" element={<Button />} />
+          <Route path="/tokens" element={<Tokens />} />
+          <Route path="/layouts" element={<Layouts />} />
+          <Route path="/components" element={<CoreComponents />} />
+          <Route path="/blocks" element={<Blocks />} />
+          <Route path="/elements" element={<Elements />} />
+          <Route path="/getting-started" element={<GettingStarted />} />
         </Routes>
       </Layout>
     </SidebarLayout>
