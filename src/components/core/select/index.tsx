@@ -58,6 +58,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
   disabled = false,
   className,
 }) => {
+  console.log(multiple);
   //
   // 1) Controlled vs Uncontrolled into a single array
   //

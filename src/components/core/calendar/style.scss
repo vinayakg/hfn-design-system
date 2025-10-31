@@ -1,0 +1,39 @@
+.rdp-root {
+  background: #fff;
+}
+.rdp-button_previous,
+.rdp-button_next {
+  cursor: pointer;
+}
+div#radix-\:r0\: {
+  background-color: #fff;
+}
+
+.rdp-day {
+  // make it a square block
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 12px;
+  margin: 0.25rem;
+  padding: 0; // reset default
+  border-radius: 50%; // full circle
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--theme-notification-bg, #e6ebf5);
+  }
+  &.rdp-selected {
+    background-color: var(--theme-color-primary, #003399);
+    color: var(--theme-color-secondary-text, #fff);
+    border: none !important;
+  }
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
