@@ -6,9 +6,21 @@ const myMenu: NavItem[] = [
   {
     title: 'Getting Started',
     items: [
-      { title: 'Developers', url: '#', isActive: false },
-      { title: 'Designers', url: '#', isActive: false },
-      { title: 'Content writers', url: '#', isActive: false },
+      {
+        title: 'Developers',
+        url: '/getting-started#developers',
+        isActive: false,
+      },
+      {
+        title: 'Designers',
+        url: '/getting-started#designers',
+        isActive: false,
+      },
+      {
+        title: 'Content writers',
+        url: '/getting-started#content-writer',
+        isActive: false,
+      },
     ],
     url: '/getting-started',
   },
