@@ -18,11 +18,11 @@ function CoreComponents() {
     },
   ];
   return (
-    <div className="hfn-container-lg hfn-my-6">
-      <Breadcrumb className="hfn-my-6" items={breadCrumbItems} />
-      <div className="hfn-my-6">
+    <>
+      <Breadcrumb className="mb-6" items={breadCrumbItems} />
+      <div className="mb-8">
         <h3 className="hfn-h3">Core Components</h3>
-        <p className="hfn-display-3-sm border-b py-4 hfn-mb-16">
+        <p className="hfn-display-3-sm border-b py-4 mb-12">
           Build consistent and scalable UIs faster with our shared design
           components. These building blocks follow our internal design system to
           ensure reusability, clarity, and speed across all projects.
@@ -40,7 +40,7 @@ function CoreComponents() {
                 <HFNCard
                   className="hfn-p-2"
                   contentPosition="bottom"
-                  description={<p>{data?.description}</p>}
+                  description={data?.description}
                   imageAlt={data?.imageAlt}
                   imageSrc={data?.imageSrc}
                   title={data?.title}
@@ -51,7 +51,7 @@ function CoreComponents() {
           ))}
         </div>
       </div>
-    </div>
+    </>
   );
 }
 

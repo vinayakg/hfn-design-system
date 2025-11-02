@@ -20,11 +20,11 @@ function Tokens() {
   ];
 
   return (
-    <div className="hfn-container-lg hfn-my-6">
-      <Breadcrumb className="hfn-my-6" items={breadCrumbItems} />
-      <div className="hfn-my-6">
+    <>
+      <Breadcrumb className="mb-6" items={breadCrumbItems} />
+      <div className="mb-8">
         <h3 className="hfn-h3">Tokens</h3>
-        <p className="hfn-display-3-sm border-b py-4 hfn-mb-16">
+        <p className="hfn-display-3-sm border-b py-4 mb-12">
           Enhance your development speed and maintain consistency with our
           shared UI components. Explore reusable building blocks designed to
           unify design and functionality across all projects.
@@ -39,7 +39,7 @@ function Tokens() {
                 <HFNCard
                   className="hfn-p-4"
                   contentPosition="bottom"
-                  description={<p>{token?.description}</p>}
+                  description={token?.description}
                   imageAlt={token?.imageAlt}
                   imageSrc={token?.imageSrc}
                   title={token?.title}
@@ -50,7 +50,7 @@ function Tokens() {
           ))}
         </div>
       </div>
-    </div>
+    </>
   );
 }
 

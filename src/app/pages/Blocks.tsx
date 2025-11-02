@@ -19,11 +19,11 @@ function Blocks() {
     },
   ];
   return (
-    <div className="hfn-container-lg hfn-my-6">
-      <Breadcrumb className="hfn-my-6" items={breadCrumbItems} />
-      <div className="hfn-my-4">
+    <>
+      <Breadcrumb className="mb-6" items={breadCrumbItems} />
+      <div className="mb-8">
         <h3 className="hfn-h3">Blocks</h3>
-        <p className="hfn-display-3-sm border-b py-4 hfn-mb-16">
+        <p className="hfn-display-3-sm border-b py-4 mb-12">
           Reusable content sections or layout modules that help structure pages
           consistently across the application.
         </p>
@@ -37,7 +37,7 @@ function Blocks() {
                 <HFNCard
                   className="hfn-p-4"
                   contentPosition="bottom"
-                  description={<p>{block?.description}</p>}
+                  description={block?.description}
                   imageAlt={block?.imageAlt}
                   imageSrc={block?.imageSrc}
                   title={block?.title}
@@ -48,7 +48,7 @@ function Blocks() {
           ))}
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
