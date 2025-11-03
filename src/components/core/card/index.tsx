@@ -190,7 +190,13 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         <div className={clsx('card-content', cardContentClassName)}>
           {/* 2) TITLE  RATING */}
           <div className="flex items-center justify-between hfn-pt-4">
-            {title}
+            {typeof title === 'string' ? (
+              <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                {title}
+              </h3>
+            ) : (
+              title
+            )}
             {rating != null && (
               <div className="flex items-center space-x-1 ml-2">
                 <HFNIcon
@@ -225,7 +231,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
 
           {/* 4) DESCRIPTION */}
           {description && (
-            <div className="text-gray-700 text-base flex-grow hfn-pt-4">
+            <div className="text-gray-600 dark:text-gray-400 text-sm font-normal flex-grow hfn-pt-3">
               {description}
             </div>
           )}

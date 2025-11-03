@@ -19,11 +19,11 @@ function Elements() {
     },
   ];
   return (
-    <div className="hfn-container-lg hfn-my-6">
-      <Breadcrumb className="hfn-my-6" items={breadCrumbItems} />
-      <div className="hfn-my-4">
+    <>
+      <Breadcrumb className="mb-6" items={breadCrumbItems} />
+      <div className="mb-8">
         <h3 className="hfn-h3">Elements</h3>
-        <p className="hfn-display-3-sm border-b py-4 hfn-mb-16">
+        <p className="hfn-display-3-sm border-b py-4 mb-12">
           Basic building blocks of the interface, such as buttons, inputs, and
           icons, used to construct UI components.
         </p>
@@ -37,7 +37,7 @@ function Elements() {
                 <HFNCard
                   className="hfn-p-4"
                   contentPosition="bottom"
-                  description={<p>{element?.description}</p>}
+                  description={element?.description}
                   imageAlt={element?.imageAlt}
                   imageSrc={element?.imageSrc}
                   title={element?.title}
@@ -48,7 +48,7 @@ function Elements() {
           ))}
         </div>
       </div>
-    </div>
+    </>
   );
 }
 

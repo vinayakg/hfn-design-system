@@ -19,11 +19,11 @@ function Layouts() {
     },
   ];
   return (
-    <div className="hfn-container-lg hfn-my-6">
-      <Breadcrumb className="hfn-my-6" items={breadCrumbItems} />
-      <div className="hfn-my-6">
+    <>
+      <Breadcrumb className="mb-6" items={breadCrumbItems} />
+      <div className="mb-8">
         <h3 className="hfn-h3">Layouts</h3>
-        <p className="hfn-display-3-sm border-b py-4 hfn-mb-16">
+        <p className="hfn-display-3-sm border-b py-4 mb-12">
           Build consistent and scalable UIs faster with our shared design
           components. These building blocks follow our internal design system to
           ensure reusability, clarity, and speed across all projects.
@@ -38,7 +38,7 @@ function Layouts() {
                 <HFNCard
                   className="hfn-p-4"
                   contentPosition="bottom"
-                  description={<p>{layout?.description}</p>}
+                  description={layout?.description}
                   imageAlt={layout?.imageAlt}
                   imageSrc={layout?.imageSrc}
                   title={layout?.title}
@@ -49,7 +49,7 @@ function Layouts() {
           ))}
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
