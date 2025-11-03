@@ -8,17 +8,25 @@ import {
 } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { CalendarDays } from 'lucide-react';
+import type { DateRange } from 'react-day-picker';
 import './style.scss';
 
+type SingleValue = string;
+type RangeValue = [string, string];
+
 interface Props {
-  value?: string; // controlled value (ISO string)
-  defaultValue?: Date; // uncontrolled initial
-  onChange?: (iso: string) => void;
+  /** Single‐date ISO string or range of two ISO strings */
+  value?: SingleValue | RangeValue;
+  /** Uncontrolled default value – Date or [Date, Date] */
+  defaultValue?: Date | [Date, Date];
+  onChange?: (iso: SingleValue | RangeValue) => void;
   placeholder?: string;
   disabled?: boolean;
   minDate?: Date;
   maxDate?: Date;
-  formatStr?: string; // new: date‐fns format string
+  formatStr?: string;
+  /** Choose between single date or date‐range */
+  mode?: 'single' | 'range';
 }
 
 const InputCalendar = React.forwardRef<HTMLButtonElement, Props>(
@@ -27,48 +35,54 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, Props>(
       value,
       defaultValue,
       onChange,
-      placeholder = 'Select a date',
+      placeholder = 'Select date',
       disabled,
       minDate,
       maxDate,
-      formatStr = 'MM/dd/yyyy', // default format
+      formatStr = 'MM/dd/yyyy',
+      mode = 'single',
     },
     ref
   ) => {
-    // Are we controlled by props.value or self‐managed?
     const isControlled = value !== undefined;
-
-    // local state used only if uncontrolled
-    const [internalDate, setInternalDate] = React.useState<Date | undefined>(
-      defaultValue
-    );
-
-    // Popover open state is still always internal
     const [isOpen, setIsOpen] = React.useState(false);
 
-    // Decide what date to show as "selected"
-    const selectedDate = React.useMemo<Date | undefined>(() => {
-      if (isControlled) {
-        const d = new Date(value!);
+    const initialValue = React.useMemo<Date | DateRange | undefined>(() => {
+      if (!defaultValue) return undefined;
+      if (Array.isArray(defaultValue)) {
+        const [from, to] = defaultValue;
+        return { from, to }; // Convert tuple → DateRange
+      }
+      return defaultValue; // single date
+    }, [defaultValue]);
+
+    // internal state for uncontrolled use
+    const [internal, setInternal] = React.useState<
+      Date | DateRange | undefined
+    >(initialValue);
+
+    // parse controlled value into Date(s)
+    const parsedControlled = React.useMemo<Date | DateRange | undefined>(() => {
+      if (!isControlled) return undefined;
+      if (mode === 'single') {
+        const d = new Date(value as string);
         return isNaN(d.getTime()) ? undefined : d;
+      } else {
+        const [start, end] = value as RangeValue;
+        const s = start ? new Date(start) : undefined;
+        const e = end ? new Date(end) : undefined;
+        return s && e ? { from: s, to: e } : undefined;
       }
-      return internalDate;
-    }, [isControlled, value, internalDate]);
+    }, [isControlled, value, mode]);
 
-    // Common handler for any calendar pick
-    const handleSelect = (date: Date | undefined) => {
-      if (!date) return;
-      if (!isControlled) {
-        setInternalDate(date);
-      }
-      onChange?.(date.toISOString());
-      setIsOpen(false);
-    };
+    // selected value for Calendar
+    const selected = isControlled ? parsedControlled : internal;
 
-    // disables dates outside [minDate, maxDate]
-    const isDateDisabled = (d: Date) => {
-      const day = new Date(d);
+    // disable min/max dates
+    const isDateDisabled = (date: Date): boolean => {
+      const day = new Date(date);
       day.setHours(0, 0, 0, 0);
+
       if (minDate) {
         const mn = new Date(minDate);
         mn.setHours(0, 0, 0, 0);
@@ -82,31 +96,69 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, Props>(
       return false;
     };
 
-    // formatting helper
-    const displayValue = selectedDate
-      ? format(selectedDate, formatStr)
-      : placeholder;
+    // handle date change
+    const handleSelect = (date: Date | DateRange | undefined) => {
+      if (!date) return;
+      if (mode === 'single') {
+        const d = date as Date;
+        if (!isControlled) setInternal(d);
+        onChange?.(d.toISOString());
+      } else {
+        const range = date as DateRange;
+        if (!range.from || !range.to) return;
+        if (!isControlled) setInternal(range);
+        onChange?.([range.from.toISOString(), range.to.toISOString()]);
+      }
+      setIsOpen(false);
+    };
+
+    // formatted display value
+    const displayValue =
+      selected && mode === 'single'
+        ? format(selected as Date, formatStr)
+        : selected && mode === 'range'
+          ? (() => {
+              const range = selected as DateRange;
+              if (!range.from || !range.to) return placeholder;
+              return `${format(range.from, formatStr)} – ${format(
+                range.to,
+                formatStr
+              )}`;
+            })()
+          : placeholder;
 
     return (
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger
           ref={ref}
-          className="w-full cursor-pointer"
+          asChild
           disabled={disabled}
+          className="w-full cursor-pointer"
         >
-          <div className="relative flex items-center justify-between p-2 border rounded">
+          <div className="relative flex items-center justify-between p-2 border rounded bg-white">
             <span>{displayValue}</span>
-            <CalendarDays />
+            <CalendarDays className="w-4 h-4 opacity-70" />
           </div>
         </PopoverTrigger>
-        <PopoverContent side="bottom">
-          <Calendar
-            mode="single"
-            selected={selectedDate}
-            defaultMonth={selectedDate || new Date()}
-            onSelect={handleSelect}
-            disabled={isDateDisabled}
-          />
+        <PopoverContent side="bottom" className="bg-white p-0 calendar-wrapper">
+          {mode === 'single' ? (
+            <Calendar
+              mode="single"
+              selected={selected as Date | undefined}
+              defaultMonth={(selected as Date) ?? new Date()}
+              onSelect={(d) => handleSelect(d as Date)}
+              disabled={isDateDisabled}
+            />
+          ) : (
+            <Calendar
+              mode="range"
+              selected={selected as DateRange | undefined}
+              defaultMonth={(selected as DateRange)?.from ?? new Date()}
+              onSelect={(range) => handleSelect(range as DateRange)}
+              disabled={isDateDisabled}
+              numberOfMonths={2}
+            />
+          )}
         </PopoverContent>
       </Popover>
     );

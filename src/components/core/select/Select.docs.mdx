@@ -1,7 +1,14 @@
 import { Meta, Story, Canvas, Source } from '@storybook/addon-docs';
-import * as SelectStories from './Select.stories';
+import { InputSelect } from './index';
+import { SingleSelect } from './Select.stories'
 
-<Meta title="Elements/Input Select"  />
+<Meta
+  title="Elements/Input Select"
+  component={InputSelect}
+  parameters={{ 
+    docs: { source: { type: 'code' } } 
+  }}
+/>
 
 # Input Select
 
@@ -57,8 +64,8 @@ To use the `HFNSelect` in your application, import it like this:
 
 ## Example
 
-Use `multiple={false}` to enable a standard dropdown with single selection.
+A quick preview of the single-select mode.  
 
 <Canvas>
-  <Story of={SelectStories.SingleSelect} />
+  <Story of={SingleSelect} />
 </Canvas>

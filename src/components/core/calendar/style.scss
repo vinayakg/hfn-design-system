@@ -1,6 +1,3 @@
-.rdp-root {
-  background: #fff;
-}
 .rdp-button_previous,
 .rdp-button_next {
   cursor: pointer;
@@ -15,9 +12,9 @@ div#radix-\:r0\: {
   align-items: center;
   justify-content: center;
 
-  width: 1.5rem;
-  height: 1.5rem;
-  font-size: 12px;
+  width: 2rem;
+  height: 2rem;
+  font-size: 14px;
   margin: 0.25rem;
   padding: 0; // reset default
   border-radius: 50%; // full circle
@@ -36,4 +33,8 @@ div#radix-\:r0\: {
     outline: none;
     box-shadow: none;
   }
+}
+
+.calendar-wrapper {
+  width: auto;
 }

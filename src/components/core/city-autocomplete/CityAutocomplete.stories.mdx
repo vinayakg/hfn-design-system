@@ -1,8 +1,11 @@
 import { Meta, Canvas, Story } from '@storybook/addon-docs';
+import { Demo } from './CityAutocomplete.stories';
 
 <Meta
   title="Elements/City Autocomplete"
+  component={Demo}
 />
+
 
 # City Autocomplete
 
@@ -54,5 +57,7 @@ To use the `HFNCityAutocomplete` in your application, import it like this:
 ## Example
 
 <Canvas>
-  <Story id="elements-city-autocomplete--demo" />
+  {/* the `Demo` story will render the live widget  
+      and Storybook will automatically show the source code */}
+  <Story name="Demo" />
 </Canvas>
