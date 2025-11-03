@@ -47,7 +47,7 @@ function GettingStarted() {
           <div
             key={section.id}
             id={section.id}
-            className="scroll-mt-24 rounded-xl overflow-hidden transition-all duration-300 hover:bg-purple-50 dark:hover:bg-purple-900/10 hover:shadow-lg bg-white dark:bg-gray-800"
+            className="scroll-mt-24 rounded-xl overflow-hidden transition-all duration-300 bg-purple-50 dark:bg-purple-900/10 shadow-lg"
           >
             <div className="flex flex-col sm:flex-row items-stretch">
               {/* Image Section */}
