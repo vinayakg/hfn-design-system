@@ -15,8 +15,6 @@ const meta: Meta<typeof InputCalendar> = {
     mode: {
       control: { type: 'select' },
       options: ['single', 'range'],
-      description: 'Picker mode — single or date range',
-      table: { type: { summary: "'single' | 'range'" } },
     },
     defaultValue: {
       control: 'object',

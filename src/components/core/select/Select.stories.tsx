@@ -59,16 +59,15 @@ const meta: Meta<typeof InputSelect> = {
 export default meta;
 
 export const SingleSelect: StoryObj<typeof InputSelect> = {
-  render: (args) => <HFNSelect {...args} />,
   args: {
     options,
     multiple: false,
     placeholder: 'Select a fruit',
   },
+  render: (args) => <HFNSelect {...args} />,
 };
 
 export const MultiSelect: StoryObj<typeof InputSelect> = {
-  render: (args) => <MultiSelectStory {...args} />,
   args: {
     options,
     multiple: true,
@@ -82,4 +81,5 @@ export const MultiSelect: StoryObj<typeof InputSelect> = {
       headers: {},
     },
   },
+  render: (args) => <MultiSelectStory {...args} />,
 };

@@ -148,6 +148,7 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, Props>(
               defaultMonth={(selected as Date) ?? new Date()}
               onSelect={(d) => handleSelect(d as Date)}
               disabled={isDateDisabled}
+              captionLayout="dropdown"
             />
           ) : (
             <Calendar
@@ -157,6 +158,7 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, Props>(
               onSelect={(range) => handleSelect(range as DateRange)}
               disabled={isDateDisabled}
               numberOfMonths={2}
+              captionLayout="dropdown"
             />
           )}
         </PopoverContent>
