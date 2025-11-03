@@ -62,10 +62,50 @@ To use the `HFNSelect` in your application, import it like this:
 
  `import { HFNSelect } from 'fs-coreui';`
 
-## Example
+## Single/Multi Select with static value
 
-A quick preview of the single-select mode.  
+<Source
+  language="tsx"
+  code={`<HFNSelect
+  onChange={() => {}}
+  multiple={true}
+  options={[
+    {
+      label: 'Apple',
+      value: 'apple'
+    },
+    {
+      label: 'Banana',
+      value: 'banana'
+    },
+    {
+      label: 'Cherry',
+      value: 'cherry'
+    },
+    {
+      label: 'Date',
+      value: 'date'
+    }
+  ]}
+  placeholder="Select a fruit"
+/>`}
+/>
 
-<Canvas>
-  <Story of={SingleSelect} />
-</Canvas>
+## Select with dynamic value
+
+<Source
+  language="tsx"
+  code={`<HFNSelect
+  onChange={() => {}}
+  multiple={true}
+  fetchProps: {
+      baseUrl: 'https://static-api.qa.heartfulness.org/countries/all.json',
+      queryParam: '',
+      dataPath: '',
+      optionLabelKey: 'name',
+      optionValueKey: 'id',
+      headers: {},
+    },
+  placeholder="Select country"
+/>`}
+/>
