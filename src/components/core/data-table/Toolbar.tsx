@@ -1,0 +1,415 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React, {
+  useState,
+  useRef,
+  forwardRef,
+  useImperativeHandle,
+} from 'react';
+import { HFNButton } from '../button';
+import { InputSelect, SelectOption } from '../select';
+import { InputText } from '../input-text';
+import FilterModal from './FilterModal';
+import { List, Grid3x3, Plus, Download, Search, Filter } from 'lucide-react';
+import { ToolBarBtnOptions } from './options';
+
+interface ToolbarProps {
+  tableRef?: any;
+  tableColumns?: any[];
+  enableSelection?: boolean;
+  selections?: any[] | null;
+  tableItems?: any[];
+  toolBarOptions?: ToolBarBtnOptions;
+  access?: any;
+  enableCardsView?: boolean;
+  layout?: 'list' | 'grid';
+  activeTab?: string;
+  searchValue?: string;
+  handleTableState?: (stateName: string, value: any) => void;
+  onTabChange?: (value: string) => void;
+  onSearchChange?: (value: string) => void;
+  onFilterApply?: (filters: Record<string, any>) => void;
+  filterModalConfig?: any;
+}
+
+export interface ToolbarHandle {
+  resetStatus: () => void;
+  getSelections: () => { selections: any[] | null; status: string | null };
+}
+
+const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
+  const {
+    toolBarOptions,
+    enableSelection,
+    enableCardsView,
+    layout,
+    activeTab,
+    searchValue,
+    handleTableState,
+    onTabChange,
+    onSearchChange,
+    onFilterApply,
+    filterModalConfig,
+  } = props;
+
+  const csvRef = useRef<HTMLAnchorElement>(null);
+  const [status, setStatus] = useState<string | null>(null);
+  const [fileName, setFileName] = useState<string>('');
+  const [data, setData] = useState<any[]>([]);
+  const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
+
+  useImperativeHandle(ref, () => ({
+    resetStatus: () => {
+      setStatus(null);
+    },
+    getSelections: () => ({
+      selections: props.selections || null,
+      status: status,
+    }),
+  }));
+
+  const handleFilterClick = () => {
+    setIsFilterModalOpen(true);
+  };
+
+  const handleFilterClose = () => {
+    setIsFilterModalOpen(false);
+  };
+
+  const handleFilterApply = (filters: Record<string, any>) => {
+    setIsFilterModalOpen(false);
+    onFilterApply?.(filters);
+  };
+
+  const exportSelectionToCSV = () => {
+    const reportBtnsOptions = toolBarOptions?.selection?.reportBtnsOptions;
+    if (!reportBtnsOptions || !props.selections) return;
+
+    let fileName = reportBtnsOptions.fileName;
+    let reportData = props.selections || [];
+
+    try {
+      if (reportBtnsOptions.timestampSuffix) {
+        const timestampSuffix = new Date().toISOString();
+        if (timestampSuffix) {
+          fileName += '_' + timestampSuffix;
+        }
+      }
+      fileName += reportBtnsOptions.fileExtension;
+
+      if (typeof reportBtnsOptions.generateReportData === 'function') {
+        reportData = reportBtnsOptions.generateReportData(reportData);
+      }
+
+      setFileName(fileName);
+      setData(reportData);
+
+      setTimeout(() => {
+        if (csvRef.current) {
+          csvRef.current.click();
+        }
+      });
+    } catch {
+      setData([]);
+    }
+  };
+
+  const convertToCSV = (data: any[], headers: any[]) => {
+    if (!data || data.length === 0) return '';
+
+    const headerRow = headers.map((h) => h.label).join(',');
+    const rows = data.map((row) => {
+      return headers
+        .map((header) => {
+          const value = row[header.key] || '';
+          return `"${String(value).replace(/"/g, '""')}"`;
+        })
+        .join(',');
+    });
+
+    return [headerRow, ...rows].join('\n');
+  };
+
+  const downloadCSV = () => {
+    const reportBtnsOptions = toolBarOptions?.selection?.reportBtnsOptions;
+    if (!reportBtnsOptions || !data) return;
+
+    const csv = convertToCSV(data, reportBtnsOptions.headers || []);
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+
+    link.setAttribute('href', url);
+    link.setAttribute('download', fileName);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const renderTabs = () => {
+    // Check visibility flag
+    if (toolBarOptions?.showTabs === false) return null;
+    if (!toolBarOptions?.tabs || toolBarOptions.tabs.length === 0) return null;
+
+    return (
+      <div className="flex flex-wrap items-center gap-1">
+        {toolBarOptions.tabs.map((tab) => (
+          <button
+            key={tab.value}
+            className={`border-b-2 px-2 py-2 text-sm font-medium transition-colors sm:px-4 ${
+              activeTab === tab.value
+                ? 'border-blue-600 font-bold text-gray-900'
+                : 'border-transparent text-gray-500 hover:text-gray-700'
+            }`}
+            style={{
+              borderBottomColor:
+                activeTab === tab.value ? '#003399' : 'transparent',
+              borderBottomWidth: activeTab === tab.value ? '2px' : '0px',
+              backgroundColor: 'transparent',
+              outline: 'none',
+            }}
+            onClick={() => onTabChange?.(tab.value)}
+          >
+            {tab.label}
+            {tab.count !== undefined && (
+              <span className="ml-1 text-xs opacity-75 sm:ml-2">
+                ({tab.count})
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+    );
+  };
+
+  const renderSearchAndFilters = () => {
+    const showLayoutToggle = toolBarOptions?.showLayoutToggle !== false;
+    const showSearch = toolBarOptions?.showSearch !== false;
+    const showFilter = toolBarOptions?.showFilter !== false;
+    const showActionButtons = toolBarOptions?.showActionButtons !== false;
+
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        {/* Layout Switch */}
+        {showLayoutToggle && enableCardsView && (
+          <div className="inline-flex items-center overflow-hidden rounded-md bg-gray-100">
+            <button
+              className={`flex h-9 w-9 items-center justify-center rounded-l-md transition-colors ${
+                layout === 'grid'
+                  ? 'hfn-bg-blue-P400 text-white'
+                  : 'bg-gray-100 text-gray-700'
+              }`}
+              onClick={() => handleTableState?.('layout', 'grid')}
+            >
+              <Grid3x3 className="h-4 w-4" />
+            </button>
+            <button
+              className={`flex h-9 w-9 items-center justify-center rounded-r-md transition-colors ${
+                layout === 'list'
+                  ? 'hfn-bg-blue-P400 text-white'
+                  : 'bg-gray-100 text-gray-700'
+              }`}
+              onClick={() => handleTableState?.('layout', 'list')}
+            >
+              <List className="h-4 w-4" />
+            </button>
+          </div>
+        )}
+
+        {/* Search and Filter - Responsive Layout */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-2">
+          {/* Search Box */}
+          {showSearch && toolBarOptions?.enableSearch && (
+            <div className="w-full max-w-[130px] sm:max-w-[130px]">
+              <InputText
+                name="search"
+                inputType="text"
+                placeholder={
+                  toolBarOptions.searchPlaceholder || 'Search users...'
+                }
+                value={searchValue || ''}
+                onChange={(value) => onSearchChange?.(value)}
+                leading={<Search className="h-4 w-4 text-gray-400" />}
+                className="w-full text-sm"
+              />
+            </div>
+          )}
+
+          {/* Filter Button */}
+          {showFilter && toolBarOptions?.enableFilter && (
+            <HFNButton
+              variant="outline"
+              onClick={handleFilterClick}
+              className="w-full sm:w-auto"
+            >
+              <Filter className="mr-2 h-4 w-4" />
+              Filter
+            </HFNButton>
+          )}
+        </div>
+
+        {/* Right Buttons */}
+        {showActionButtons &&
+          toolBarOptions?.rightBtnsOptions?.map((item, index) => {
+            let rightBtnCheck = item.visibility;
+
+            if (
+              rightBtnCheck === true &&
+              typeof item.visibilityCheck === 'function'
+            ) {
+              rightBtnCheck = item.visibilityCheck();
+            }
+
+            if (rightBtnCheck) {
+              return (
+                <HFNButton key={index} onClick={() => item.onClick({} as any)}>
+                  {item.icon === 'pi pi-plus' && (
+                    <Plus className="mr-2 h-4 w-4" />
+                  )}
+                  {item.label}
+                </HFNButton>
+              );
+            }
+            return null;
+          })}
+      </div>
+    );
+  };
+
+  if (!toolBarOptions) return null;
+
+  const defaultOption: SelectOption[] = [{ label: '', value: '' }];
+  const updateCheck = toolBarOptions.selection?.enableUpdate;
+  const deleteCheck = toolBarOptions.selection?.enableDelete;
+
+  const showTitle = toolBarOptions.showTitle !== false;
+  const showTabs = toolBarOptions.showTabs !== false;
+  const hasTitle = showTitle && !!toolBarOptions.title;
+  const hasTabs =
+    showTabs && !!(toolBarOptions.tabs && toolBarOptions.tabs.length > 0);
+  const hasBulkActions =
+    enableSelection && toolBarOptions.selection?.enableBulkEdit;
+
+  const titleOnSeparateRow = hasTitle && hasTabs;
+
+  return (
+    <div className="rounded-lg border border-gray-200 bg-white">
+      {/* Row 1: Title (only when tabs are also shown) */}
+      {titleOnSeparateRow && (
+        <div className="border-b border-gray-200 px-4 py-3">
+          <h4 className="text-lg font-semibold text-gray-900">
+            {toolBarOptions.title}
+          </h4>
+        </div>
+      )}
+
+      {/* Row 2: Title (when tabs hidden) OR Tabs + Controls */}
+      <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        {/* Left: Title (when tabs hidden) OR Tabs OR Bulk Actions */}
+        <div className="flex flex-wrap items-center gap-3">
+          {/* Show title in tabs position when tabs are hidden */}
+          {!titleOnSeparateRow && hasTitle && (
+            <h4 className="text-lg font-semibold text-gray-900">
+              {toolBarOptions.title}
+            </h4>
+          )}
+
+          {/* Show tabs when visible */}
+          {hasTabs && renderTabs()}
+
+          {hasBulkActions && (
+            <div className="bulk-edit-wrapper flex flex-wrap items-center gap-3">
+              <h3 className={toolBarOptions.selection?.titleClassNames}>
+                {toolBarOptions.selection?.title}
+              </h3>
+
+              <div className="bulk-edit-btn-wrapper flex flex-wrap items-center gap-2">
+                {updateCheck && props.selections && (
+                  <div className="bulk-edit-update flex items-center gap-2">
+                    <InputSelect
+                      options={defaultOption}
+                      selected={defaultOption.find(
+                        (opt) => opt.value === status
+                      )}
+                      onChange={(selected) => {
+                        const val = Array.isArray(selected)
+                          ? selected[0]?.value
+                          : selected?.value;
+                        setStatus(val || '');
+                      }}
+                      placeholder={toolBarOptions.selection?.field?.placeholder}
+                      className={toolBarOptions.selection?.field?.classNames}
+                    />
+                    <HFNButton
+                      disabled={
+                        !props.selections || !props.selections.length || !status
+                      }
+                      onClick={() => {
+                        toolBarOptions.selection?.updateBtnsOptions?.onClick({
+                          selections: props.selections,
+                          status,
+                        });
+                      }}
+                    >
+                      {toolBarOptions.selection?.updateBtnsOptions?.label}
+                    </HFNButton>
+                  </div>
+                )}
+                {deleteCheck && props.selections && (
+                  <HFNButton
+                    variant="outline"
+                    color="error"
+                    disabled={
+                      !props.selections || !props.selections.length || !!status
+                    }
+                    onClick={() => {
+                      toolBarOptions.selection?.deleteBtnsOptions?.onClick({
+                        selections: props.selections,
+                        status,
+                      });
+                    }}
+                  >
+                    {toolBarOptions.selection?.deleteBtnsOptions?.label}
+                  </HFNButton>
+                )}
+              </div>
+            </div>
+          )}
+
+          {enableSelection && toolBarOptions.selection?.enableReport && (
+            <>
+              <HFNButton
+                variant="outline"
+                disabled={!props.selections || !props.selections.length}
+                onClick={() => exportSelectionToCSV()}
+              >
+                <Download className="mr-2 h-4 w-4" />
+                {toolBarOptions.selection?.reportBtnsOptions?.label}
+              </HFNButton>
+              <a ref={csvRef} className="hidden" onClick={downloadCSV} />
+            </>
+          )}
+        </div>
+
+        {/* Right: Search, Filter, Layout, Buttons */}
+        {renderSearchAndFilters()}
+      </div>
+
+      {/* Filter Modal */}
+      {filterModalConfig && (
+        <FilterModal
+          config={{
+            ...filterModalConfig,
+            onApply: handleFilterApply,
+            onClose: handleFilterClose,
+          }}
+          isOpen={isFilterModalOpen}
+        />
+      )}
+    </div>
+  );
+});
+
+Toolbar.displayName = 'Toolbar';
+
+export default Toolbar;

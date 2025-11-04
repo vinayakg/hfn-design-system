@@ -1,0 +1,225 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React from 'react';
+import { ChevronUp, ChevronDown } from 'lucide-react';
+import { ColumnConfig } from './options';
+import FilterElement from './FilterElement';
+
+interface ListViewProps {
+  data: any[] | null;
+  columns: ColumnConfig[];
+  enableActionColumn: boolean;
+  actionBtnOptions: any[];
+  loading: boolean;
+  emptyMessage?: string;
+  lazyParams: any;
+  lookup: (obj: any, key: string) => any;
+  transformBodyTemplate: (rowData: any, column: ColumnConfig) => any;
+  defaultBodyTemplate: (rowData: any, column: ColumnConfig) => any;
+  actionColumnTemplate: (rowData: any) => React.ReactNode;
+  onSort: (event: any) => void;
+  handleFilterElement: (
+    value: any,
+    colName: string,
+    type: string,
+    column: ColumnConfig
+  ) => void;
+  loadACOptions?: (
+    inputValue: string,
+    callback: (
+      options: Array<{ label: string; value: string; [key: string]: any }>
+    ) => void,
+    service: any,
+    method: string,
+    labelField: string,
+    valueField: string
+  ) => void;
+  getStateValues: (stateNames?: string | string[]) => any;
+}
+
+export const ListView: React.FC<ListViewProps> = ({
+  data,
+  columns,
+  enableActionColumn,
+  actionBtnOptions,
+  loading,
+  emptyMessage,
+  lazyParams,
+  transformBodyTemplate,
+  defaultBodyTemplate,
+  actionColumnTemplate,
+  onSort,
+  handleFilterElement,
+  loadACOptions,
+  getStateValues,
+}) => {
+  const actions = enableActionColumn
+    ? actionBtnOptions.map((option) => ({
+        label: option.label,
+        icon: option.icon,
+        onClick: (row: any) => option.onClick(null, row),
+        className: option.className,
+      }))
+    : [];
+
+  return (
+    <div className="overflow-hidden border-x border-gray-200">
+      <div className="overflow-x-auto">
+        <table className="min-w-full divide-y divide-gray-200">
+          <thead style={{ backgroundColor: '#E8E8E9' }}>
+            <tr>
+              {columns.map((column, index) => (
+                <th
+                  key={index}
+                  className="px-6 py-3 text-left"
+                  style={{
+                    color: '#454950',
+                    fontFamily: 'Public Sans',
+                    fontSize: '14px',
+                    fontStyle: 'normal',
+                    fontWeight: '600',
+                    lineHeight: '15px',
+                    ...column.headerStyle,
+                  }}
+                >
+                  {column.sortable ? (
+                    <button
+                      className="flex items-center gap-1 hover:opacity-80"
+                      style={{
+                        color: '#454950',
+                        fontFamily: 'Public Sans',
+                        fontSize: '14px',
+                        fontStyle: 'normal',
+                        fontWeight: '600',
+                        lineHeight: '15px',
+                      }}
+                      onClick={() => {
+                        const currentSort =
+                          lazyParams.sortField === column.field;
+                        const newOrder =
+                          currentSort && lazyParams.sortOrder === 1 ? -1 : 1;
+                        onSort({
+                          sortField: column.field,
+                          sortOrder: newOrder,
+                        });
+                      }}
+                    >
+                      {column.header}
+                      <div className="flex flex-col">
+                        <ChevronUp
+                          className={`-mb-1 h-3 w-3 ${
+                            lazyParams.sortField === column.field &&
+                            lazyParams.sortOrder === 1
+                              ? 'text-blue-600'
+                              : 'text-gray-400'
+                          }`}
+                        />
+                        <ChevronDown
+                          className={`h-3 w-3 ${
+                            lazyParams.sortField === column.field &&
+                            lazyParams.sortOrder === -1
+                              ? 'text-blue-600'
+                              : 'text-gray-400'
+                          }`}
+                        />
+                      </div>
+                    </button>
+                  ) : (
+                    column.header
+                  )}
+                </th>
+              ))}
+              {enableActionColumn && actions.length > 0 && (
+                <th className="px-6 py-3 text-left text-sm font-bold text-gray-900"></th>
+              )}
+            </tr>
+            {/* Filter Row - only render if at least one column has filters */}
+            {columns.some((col) => col.filterElementOptions) && (
+              <tr className="bg-white">
+                {columns.map((column, index) => (
+                  <th key={index} className="px-6 py-2">
+                    {column.filterElementOptions && (
+                      <FilterElement
+                        column={column}
+                        filterValue={getStateValues(column.field)[column.field]}
+                        onFilterChange={handleFilterElement}
+                        loadACOptions={loadACOptions}
+                      />
+                    )}
+                  </th>
+                ))}
+                {enableActionColumn && actions.length > 0 && (
+                  <th className="px-6 py-2"></th>
+                )}
+              </tr>
+            )}
+          </thead>
+          <tbody className="divide-y divide-gray-200 bg-white">
+            {loading ? (
+              <tr>
+                <td
+                  colSpan={
+                    columns.length +
+                    (enableActionColumn && actions.length > 0 ? 1 : 0)
+                  }
+                  className="px-6 py-12 text-center text-gray-500"
+                >
+                  <div className="flex flex-col items-center justify-center">
+                    <div
+                      className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-r-transparent"
+                      style={{ borderColor: '#003399' }}
+                    ></div>
+                    <p className="mt-2 text-sm text-gray-500">Loading...</p>
+                  </div>
+                </td>
+              </tr>
+            ) : !data || data.length === 0 ? (
+              <tr>
+                <td
+                  colSpan={
+                    columns.length +
+                    (enableActionColumn && actions.length > 0 ? 1 : 0)
+                  }
+                  className="px-6 py-12 text-center text-gray-500"
+                >
+                  {emptyMessage || 'No data are found.'}
+                </td>
+              </tr>
+            ) : (
+              data.map((row, rowIndex) => (
+                <tr key={rowIndex} className="hover:bg-gray-50">
+                  {columns.map((column, colIndex) => {
+                    const displayValue = column.body
+                      ? column.body(row, {
+                          field: column.field,
+                          column: { props: column },
+                        })
+                      : column.transformValue !== false
+                        ? transformBodyTemplate(row, column)
+                        : defaultBodyTemplate(row, column);
+
+                    return (
+                      <td
+                        key={colIndex}
+                        className="whitespace-nowrap px-6 py-4 text-sm text-gray-900"
+                        style={column.style}
+                      >
+                        {displayValue || '-'}
+                      </td>
+                    );
+                  })}
+                  {enableActionColumn && actions.length > 0 && (
+                    <td className="whitespace-nowrap px-6 py-4 text-sm">
+                      {actionColumnTemplate(row)}
+                    </td>
+                  )}
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
+export default ListView;

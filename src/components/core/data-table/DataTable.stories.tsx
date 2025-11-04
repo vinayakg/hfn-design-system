@@ -1,0 +1,719 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React from 'react';
+import type { Meta } from '@storybook/react';
+import { HFNDataTable } from './index';
+import { Edit, Trash2, Eye } from 'lucide-react';
+// import DataTableDocs from './DataTable.docs.mdx';
+
+// Static data for demo
+const generateUsers = (count: number = 50) => {
+  const statuses = ['active', 'inactive', 'pending'];
+  const roles = ['Admin', 'User', 'Manager', 'Guest'];
+  const departments = ['Engineering', 'Sales', 'Marketing', 'Support'];
+
+  return Array.from({ length: count }, (_, i) => ({
+    id: i + 1,
+    name: `User ${i + 1}`,
+    email: `user${i + 1}@example.com`,
+    role: roles[Math.floor(Math.random() * roles.length)],
+    department: departments[Math.floor(Math.random() * departments.length)],
+    status: statuses[Math.floor(Math.random() * statuses.length)],
+    phone: `+1 (555) ${String(Math.floor(Math.random() * 900) + 100).padStart(3, '0')}-${String(Math.floor(Math.random() * 9000) + 1000).padStart(4, '0')}`,
+    joinDate: new Date(
+      2020 + Math.floor(Math.random() * 4),
+      Math.floor(Math.random() * 12),
+      Math.floor(Math.random() * 28) + 1
+    )
+      .toISOString()
+      .split('T')[0],
+  }));
+};
+
+// Generate static data once at module level to ensure consistency
+const staticData = generateUsers(50);
+
+// Wrapper component for Playground with feature toggles
+const PlaygroundWrapper = ({
+  showTabs = true,
+  actionButtons = true,
+  showSearch = true,
+  columnFilters = true,
+  showFilter = true,
+  layoutToggle = true,
+  customColumns = false,
+  hideToolbar = false,
+}: {
+  showTabs?: boolean;
+  actionButtons?: boolean;
+  showSearch?: boolean;
+  columnFilters?: boolean;
+  showFilter?: boolean;
+  layoutToggle?: boolean;
+  customColumns?: boolean;
+  hideToolbar?: boolean;
+}) => {
+  const columns = React.useMemo(() => {
+    // Base columns
+    const baseColumns: any[] = [
+      { field: 'id', header: 'ID', sortable: true },
+      { field: 'name', header: 'Name', sortable: true },
+      { field: 'email', header: 'Email', sortable: true },
+    ];
+
+    // Add role column with optional custom rendering
+    if (customColumns) {
+      baseColumns.push({
+        field: 'role',
+        header: 'Role',
+        sortable: true,
+        body: (rowData: any) => {
+          const roleColors: Record<string, string> = {
+            Admin: 'text-purple-600 font-semibold',
+            Manager: 'text-blue-600 font-semibold',
+            User: 'text-gray-600',
+            Guest: 'text-gray-400',
+          };
+          return (
+            <span className={roleColors[rowData.role] || 'text-gray-600'}>
+              {rowData.role}
+            </span>
+          );
+        },
+      });
+    } else {
+      baseColumns.push({
+        field: 'role',
+        header: 'Role',
+        sortable: true,
+        ...(columnFilters && {
+          filterElementOptions: {
+            type: 'Dropdown' as const,
+            primeFieldProps: {
+              options: [
+                { label: 'Admin', value: 'Admin' },
+                { label: 'User', value: 'User' },
+                { label: 'Manager', value: 'Manager' },
+                { label: 'Guest', value: 'Guest' },
+              ],
+            },
+          },
+        }),
+      });
+    }
+
+    // Add department
+    if (!hideToolbar) {
+      baseColumns.push({
+        field: 'department',
+        header: 'Department',
+        sortable: true,
+      });
+    }
+
+    // Add status column with optional custom rendering
+    if (customColumns) {
+      baseColumns.push({
+        field: 'status',
+        header: 'Status',
+        sortable: true,
+        body: (rowData: any) => {
+          const statusColors: Record<string, string> = {
+            active: 'bg-green-100 text-green-800',
+            inactive: 'bg-red-100 text-red-800',
+            pending: 'bg-yellow-100 text-yellow-800',
+          };
+          return (
+            <span
+              className={`px-2 py-1 rounded-full text-xs font-medium ${statusColors[rowData.status] || 'bg-gray-100 text-gray-800'}`}
+            >
+              {rowData.status.charAt(0).toUpperCase() + rowData.status.slice(1)}
+            </span>
+          );
+        },
+      });
+    } else {
+      baseColumns.push({
+        field: 'status',
+        header: 'Status',
+        sortable: true,
+        ...(columnFilters && {
+          filterElementOptions: {
+            type: 'Dropdown' as const,
+            primeFieldProps: {
+              options: [
+                { label: 'Active', value: 'active' },
+                { label: 'Inactive', value: 'inactive' },
+                { label: 'Pending', value: 'pending' },
+              ],
+            },
+          },
+        }),
+      });
+    }
+
+    // Add additional columns for full view
+    if (!hideToolbar) {
+      baseColumns.push({ field: 'phone', header: 'Phone' });
+      baseColumns.push({
+        field: 'joinDate',
+        header: 'Join Date',
+        sortable: true,
+      });
+    }
+
+    // Add name filter if needed
+    if (columnFilters && !customColumns) {
+      const nameColIndex = baseColumns.findIndex((col) => col.field === 'name');
+      if (nameColIndex !== -1) {
+        baseColumns[nameColIndex] = {
+          ...baseColumns[nameColIndex],
+          filterElementOptions: {
+            type: 'Input' as const,
+            primeFieldProps: { placeholder: 'Filter by name...' },
+          },
+        };
+      }
+    }
+
+    return baseColumns;
+  }, [columnFilters, customColumns, hideToolbar]);
+
+  const actionBtnOptions = React.useMemo(() => {
+    if (!actionButtons) return [];
+    return [
+      {
+        label: 'View',
+        icon: <Eye className="h-4 w-4" />,
+        onClick: (event: any, rowData: any) =>
+          alert(`Viewing: ${rowData.name}`),
+        visibility: true,
+      },
+      {
+        label: 'Edit',
+        icon: <Edit className="h-4 w-4" />,
+        onClick: (event: any, rowData: any) =>
+          alert(`Editing: ${rowData.name}`),
+        visibility: true,
+      },
+      {
+        label: 'Delete',
+        icon: <Trash2 className="h-4 w-4" />,
+        onClick: (event: any, rowData: any) => {
+          if (confirm(`Delete ${rowData.name}?`))
+            alert(`Deleted: ${rowData.name}`);
+        },
+        visibility: (rowData: any) => rowData.role !== 'Admin',
+        className: 'text-red-600',
+      },
+    ];
+  }, [actionButtons]);
+
+  // Only change key when structure changes (columns, actions, toolbar visibility)
+  // Don't change key for features that DataTable handles internally (tabs, search, filters)
+  const key = React.useMemo(
+    () => `${actionButtons}-${columnFilters}-${customColumns}-${hideToolbar}`,
+    [actionButtons, columnFilters, customColumns, hideToolbar]
+  );
+
+  // Use slice to ensure a fresh array reference that won't cause stale filter issues
+  const tableData = React.useMemo(() => [...staticData], []);
+
+  return (
+    <HFNDataTable
+      key={key}
+      hideToolbar={hideToolbar}
+      options={{
+        staticData: tableData,
+        responsive: true,
+        enableCardsView: layoutToggle,
+        layout: 'list',
+        columns,
+        enableActionColumn: actionButtons,
+        actionBtnOptions,
+        toolBarBtnOptions: {
+          title: 'User Management',
+          showTabs,
+          tabs: showTabs
+            ? [
+                { label: 'All', value: '', count: tableData.length },
+                {
+                  label: 'Active',
+                  value: 'active',
+                  count: tableData.filter((u) => u.status === 'active').length,
+                },
+                {
+                  label: 'Inactive',
+                  value: 'inactive',
+                  count: tableData.filter((u) => u.status === 'inactive')
+                    .length,
+                },
+                {
+                  label: 'Pending',
+                  value: 'pending',
+                  count: tableData.filter((u) => u.status === 'pending').length,
+                },
+              ]
+            : undefined,
+          tabSelectionParam: showTabs ? 'status' : undefined,
+          enableSearch: showSearch,
+          searchPlaceholder: 'Search users...',
+          enableFilter: showFilter,
+          showLayoutToggle: layoutToggle,
+          rightBtnsOptions: [
+            {
+              type: 'create',
+              label: 'Add User',
+              icon: 'pi pi-plus',
+              classNames: 'primary',
+              visibility: true,
+              onClick: () => alert('Add new user'),
+            },
+          ],
+        },
+        filterModal: showFilter
+          ? {
+              title: 'Advanced Filters',
+              layout: { rows: 2, columns: 4 },
+              fields: [
+                {
+                  key: 'name',
+                  label: 'Name',
+                  type: 'text' as const,
+                  placeholder: 'Enter name...',
+                },
+                {
+                  key: 'email',
+                  label: 'Email',
+                  type: 'text' as const,
+                  placeholder: 'Enter email...',
+                },
+                {
+                  key: 'role',
+                  label: 'Role',
+                  type: 'select' as const,
+                  options: [
+                    { label: 'Admin', value: 'Admin' },
+                    { label: 'User', value: 'User' },
+                    { label: 'Manager', value: 'Manager' },
+                    { label: 'Guest', value: 'Guest' },
+                  ],
+                },
+                {
+                  key: 'department',
+                  label: 'Department',
+                  type: 'select' as const,
+                  options: [
+                    { label: 'Engineering', value: 'Engineering' },
+                    { label: 'Sales', value: 'Sales' },
+                    { label: 'Marketing', value: 'Marketing' },
+                    { label: 'Support', value: 'Support' },
+                  ],
+                },
+                {
+                  key: 'status',
+                  label: 'Status',
+                  type: 'select' as const,
+                  options: [
+                    { label: 'Active', value: 'active' },
+                    { label: 'Inactive', value: 'inactive' },
+                    { label: 'Pending', value: 'pending' },
+                  ],
+                },
+              ],
+            }
+          : undefined,
+      }}
+    />
+  );
+};
+
+const meta: Meta<typeof HFNDataTable> = {
+  title: 'Components/DataTable',
+  component: HFNDataTable,
+  tags: ['autodocs'],
+  parameters: {
+    // docs: {
+    //   page: DataTableDocs,
+    // },
+    layout: 'padded',
+  },
+  argTypes: {
+    // Main props
+    options: {
+      control: 'object',
+      description:
+        'Complete DataTable configuration object. See documentation for all available options.',
+    },
+    payload: {
+      control: 'object',
+      description: 'Additional payload for API calls',
+    },
+    onLoad: {
+      action: 'loaded',
+      description: 'Callback when data is loaded',
+    },
+    onSelection: {
+      action: 'selection-changed',
+      description: 'Callback when rows are selected',
+    },
+    onFilterApply: {
+      action: 'filter-applied',
+      description: 'Callback when filters are applied',
+    },
+    hideToolbar: {
+      control: 'boolean',
+      description: 'Hide the toolbar',
+    },
+    className: {
+      control: 'text',
+      description: 'Additional CSS classes',
+    },
+
+    // Nested options properties - Using dot notation to expose nested properties
+    // Data Source
+    'options.staticData': {
+      control: 'object',
+      description: 'Static data array for client-side rendering',
+      table: { category: 'Data Source' },
+    },
+    'options.url': {
+      control: 'object',
+      description: 'Service object for API calls',
+      table: { category: 'Data Source' },
+    },
+    'options.method': {
+      control: 'text',
+      description: 'Method name to call on the service object',
+      table: { category: 'Data Source' },
+    },
+    'options.urlPath': {
+      control: 'text',
+      description: 'Custom URL path',
+      table: { category: 'Data Source' },
+    },
+    'options.payload': {
+      control: 'object',
+      description: 'Additional payload for API requests',
+      table: { category: 'Data Source' },
+    },
+
+    // Layout & Responsive
+    'options.responsive': {
+      control: 'boolean',
+      description: 'Enable responsive table behavior',
+      table: { category: 'Layout' },
+    },
+    'options.enableCardsView': {
+      control: 'boolean',
+      description: 'Enable grid/card view toggle',
+      table: { category: 'Layout' },
+    },
+    'options.layout': {
+      control: { type: 'inline-radio' },
+      options: ['list', 'grid'],
+      description: 'Initial layout mode',
+      table: { category: 'Layout' },
+    },
+    'options.pageLevelClientSort': {
+      control: 'boolean',
+      description: 'Enable client-side sorting at page level',
+      table: { category: 'Layout' },
+    },
+
+    // Columns
+    'options.columns': {
+      control: 'object',
+      description: 'Array of column configurations',
+      table: { category: 'Columns' },
+    },
+    'options.enableActionColumn': {
+      control: 'boolean',
+      description: 'Show/hide the actions column',
+      table: { category: 'Action Column' },
+    },
+    'options.actionBtnOptions': {
+      control: 'object',
+      description: 'Array of action buttons for each row',
+      table: { category: 'Action Column' },
+    },
+
+    // Selection
+    'options.enableSelection': {
+      control: 'boolean',
+      description: 'Enable row selection feature',
+      table: { category: 'Selection' },
+    },
+    'options.selectionMode': {
+      control: { type: 'inline-radio' },
+      options: ['single', 'multiple'],
+      description: 'Selection mode',
+      table: { category: 'Selection' },
+    },
+
+    // Toolbar - Title
+    'options.toolBarBtnOptions.title': {
+      control: 'text',
+      description: 'Toolbar title text',
+      table: { category: 'Toolbar' },
+    },
+    'options.toolBarBtnOptions.showTitle': {
+      control: 'boolean',
+      description: 'Show/hide title section',
+      table: { category: 'Toolbar' },
+    },
+
+    // Toolbar - Tabs
+    'options.toolBarBtnOptions.tabs': {
+      control: 'object',
+      description: 'Tabs for filtering data',
+      table: { category: 'Toolbar' },
+    },
+    'options.toolBarBtnOptions.showTabs': {
+      control: 'boolean',
+      description: 'Show/hide tabs section',
+      table: { category: 'Toolbar' },
+    },
+    'options.toolBarBtnOptions.tabSelectionParam': {
+      control: 'text',
+      description: 'Parameter key for tab filtering (e.g., "status")',
+      table: { category: 'Toolbar' },
+    },
+
+    // Toolbar - Search
+    'options.toolBarBtnOptions.enableSearch': {
+      control: 'boolean',
+      description: 'Enable the search functionality',
+      table: { category: 'Toolbar' },
+    },
+    'options.toolBarBtnOptions.showSearch': {
+      control: 'boolean',
+      description: 'Show/hide the search box',
+      table: { category: 'Toolbar' },
+    },
+    'options.toolBarBtnOptions.searchPlaceholder': {
+      control: 'text',
+      description: 'Placeholder text for search input',
+      table: { category: 'Toolbar' },
+    },
+    'options.toolBarBtnOptions.searchParam': {
+      control: 'text',
+      description: 'Parameter key for search',
+      table: { category: 'Toolbar' },
+    },
+
+    // Toolbar - Filter
+    'options.toolBarBtnOptions.enableFilter': {
+      control: 'boolean',
+      description: 'Enable the filter button',
+      table: { category: 'Toolbar' },
+    },
+    'options.toolBarBtnOptions.showFilter': {
+      control: 'boolean',
+      description: 'Show/hide the filter button',
+      table: { category: 'Toolbar' },
+    },
+    'options.toolBarBtnOptions.showLayoutToggle': {
+      control: 'boolean',
+      description: 'Show/hide grid/list layout toggle buttons',
+      table: { category: 'Toolbar' },
+    },
+    'options.toolBarBtnOptions.showActionButtons': {
+      control: 'boolean',
+      description: 'Show/hide right-side action buttons',
+      table: { category: 'Toolbar' },
+    },
+    'options.toolBarBtnOptions.rightBtnsOptions': {
+      control: 'object',
+      description: 'Right-side action buttons configuration',
+      table: { category: 'Toolbar' },
+    },
+    'options.toolBarBtnOptions.selection': {
+      control: 'object',
+      description: 'Selection and bulk actions configuration',
+      table: { category: 'Toolbar' },
+    },
+
+    // Pagination
+    'options.pagination': {
+      control: 'object',
+      description: 'Pagination display options',
+      table: { category: 'Pagination' },
+    },
+    'options.pagination.rowsPerPageDropdown.isRowPerPage': {
+      control: 'boolean',
+      description: 'Show/hide rows per page dropdown',
+      table: { category: 'Pagination' },
+    },
+    'options.pagination.rowsPerPageDropdown.dropdownOptions': {
+      control: 'object',
+      description: 'Available rows per page options',
+      table: { category: 'Pagination' },
+    },
+    'options.pagination.currentPageReport.isPageResult': {
+      control: 'boolean',
+      description: 'Show/hide current page report text',
+      table: { category: 'Pagination' },
+    },
+
+    // Lazy Loading
+    'options.lazyParams': {
+      control: 'object',
+      description: 'Initial lazy loading parameters',
+      table: { category: 'Lazy Loading' },
+    },
+    'options.lazyParams.first': {
+      control: 'number',
+      description: 'Index of first record (0-based)',
+      table: { category: 'Lazy Loading' },
+    },
+    'options.lazyParams.rows': {
+      control: 'number',
+      description: 'Number of rows per page',
+      table: { category: 'Lazy Loading' },
+    },
+    'options.lazyParams.page': {
+      control: 'number',
+      description: 'Current page number (1-based)',
+      table: { category: 'Lazy Loading' },
+    },
+    'options.lazyParams.sortField': {
+      control: 'text',
+      description: 'Field to sort by',
+      table: { category: 'Lazy Loading' },
+    },
+    'options.lazyParams.sortOrder': {
+      control: { type: 'inline-radio' },
+      options: [-1, 1],
+      description: 'Sort order: 1 for ascending, -1 for descending',
+      table: { category: 'Lazy Loading' },
+    },
+
+    // Table Config
+    'options.tablePrimeConfig.emptyMessage': {
+      control: 'text',
+      description: 'Message displayed when table is empty',
+      table: { category: 'Table Config' },
+    },
+    'options.tablePrimeConfig.lazy': {
+      control: 'boolean',
+      description: 'Enable lazy loading for server-side operations',
+      table: { category: 'Table Config' },
+    },
+    'options.tablePrimeConfig.className': {
+      control: 'text',
+      description: 'Additional CSS classes for the table',
+      table: { category: 'Table Config' },
+    },
+    'options.tablePrimeConfig.enableSelection': {
+      control: 'boolean',
+      description: 'Enable row selection in PrimeReact table',
+      table: { category: 'Table Config' },
+    },
+
+    // Filter Modal
+    'options.filterModal': {
+      control: 'object',
+      description: 'Filter modal configuration',
+      table: { category: 'Filter Modal' },
+    },
+    'options.filterModal.title': {
+      control: 'text',
+      description: 'Modal title text',
+      table: { category: 'Filter Modal' },
+    },
+    'options.filterModal.layout': {
+      control: 'object',
+      description: 'Layout configuration for filter form',
+      table: { category: 'Filter Modal' },
+    },
+    'options.filterModal.fields': {
+      control: 'object',
+      description: 'Array of filter field configurations',
+      table: { category: 'Filter Modal' },
+    },
+
+    // Privilege
+    'options.privilege': {
+      control: 'object',
+      description: 'Access control configuration',
+      table: { category: 'Access Control' },
+    },
+    'options.privilege.isActive': {
+      control: 'boolean',
+      description: 'Enable/disable privilege checking',
+      table: { category: 'Access Control' },
+    },
+    'options.privilege.moduleName.module': {
+      control: 'text',
+      description: 'Module name to check privileges for',
+      table: { category: 'Access Control' },
+    },
+    'options.privilege.moduleName.access': {
+      control: 'object',
+      description: 'Array of required access permissions',
+      table: { category: 'Access Control' },
+    },
+  } as any, // Type assertion needed for dot notation in argTypes keys
+};
+
+export default meta;
+
+/**
+ * Interactive playground with all features available via controls.
+ * Toggle features on/off to see how they work together.
+ */
+export const Playground = {
+  render: (args: any) => <PlaygroundWrapper {...args} />,
+  argTypes: {
+    showTabs: {
+      control: 'boolean',
+      description: 'Show tabs for filtering',
+      table: { category: 'Feature Toggles' },
+    },
+    actionButtons: {
+      control: 'boolean',
+      description: 'Enable action buttons',
+      table: { category: 'Feature Toggles' },
+    },
+    showSearch: {
+      control: 'boolean',
+      description: 'Show search box',
+      table: { category: 'Feature Toggles' },
+    },
+    columnFilters: {
+      control: 'boolean',
+      description: 'Enable column filters',
+      table: { category: 'Feature Toggles' },
+    },
+    showFilter: {
+      control: 'boolean',
+      description: 'Show filter button',
+      table: { category: 'Feature Toggles' },
+    },
+    layoutToggle: {
+      control: 'boolean',
+      description: 'Show layout toggle button',
+      table: { category: 'Feature Toggles' },
+    },
+    customColumns: {
+      control: 'boolean',
+      description: 'Use custom column rendering with styled badges',
+      table: { category: 'Feature Toggles' },
+    },
+    hideToolbar: {
+      control: 'boolean',
+      description: 'Hide toolbar completely (minimal mode)',
+      table: { category: 'Feature Toggles' },
+    },
+  },
+  args: {
+    showTabs: true,
+    actionButtons: true,
+    showSearch: true,
+    columnFilters: true,
+    showFilter: true,
+    layoutToggle: true,
+    customColumns: false,
+    hideToolbar: false,
+  },
+};

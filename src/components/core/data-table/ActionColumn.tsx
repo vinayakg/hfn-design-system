@@ -1,0 +1,116 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React, { useState, useEffect } from 'react';
+import { MoreVertical } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+
+interface ActionColumnProps {
+  rowData: any;
+  actionBtnOptions: any[];
+}
+
+export const ActionColumn: React.FC<ActionColumnProps> = ({
+  rowData,
+  actionBtnOptions,
+}) => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Filter and prepare actions
+  const availableActions = actionBtnOptions
+    .map((option) => {
+      let actionBtnCheck = option.visibility !== false;
+
+      if (typeof option.visibility === 'function') {
+        actionBtnCheck = option.visibility(rowData);
+      }
+
+      if (
+        actionBtnCheck === true &&
+        typeof option.visibilityCheck === 'function'
+      ) {
+        actionBtnCheck = option.visibilityCheck(rowData);
+      }
+
+      if (actionBtnCheck) {
+        return {
+          label: option.label,
+          icon: option.icon,
+          onClick: () => option.onClick(null, rowData),
+          className:
+            option.className ||
+            (option.label?.toLowerCase().includes('delete')
+              ? 'text-red-600'
+              : ''),
+        };
+      }
+      return null;
+    })
+    .filter((action): action is NonNullable<typeof action> => action !== null);
+
+  // Don't render anything if no actions are available
+  if (availableActions.length === 0) {
+    return null;
+  }
+
+  // Mobile view: Show icon-only buttons with borders
+  if (isMobile) {
+    return (
+      <div className="flex items-center gap-2">
+        {availableActions.map((action, index) => (
+          <button
+            key={index}
+            onClick={action?.onClick}
+            className={`rounded-md border p-2 transition-colors hover:bg-gray-50 ${action?.className || 'border-gray-300 text-gray-600 hover:text-gray-800'}`}
+            title={action?.label}
+          >
+            {action?.icon && <span className="h-4 w-4">{action.icon}</span>}
+          </button>
+        ))}
+      </div>
+    );
+  }
+
+  // Desktop view: Show dropdown
+  return (
+    <div className="flex items-center justify-end">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button className="p-1 text-gray-400 transition-colors hover:text-gray-600">
+            <MoreVertical className="h-4 w-4" />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-40 min-w-[120px]">
+          {availableActions.map((action, index) => (
+            <DropdownMenuItem
+              key={index}
+              onClick={action.onClick}
+              className={action.className || ''}
+            >
+              {action.icon && (
+                <span className="mr-2 h-4 w-4">{action.icon}</span>
+              )}
+              {action.label}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+};
+
+export default ActionColumn;

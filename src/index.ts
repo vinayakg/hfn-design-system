@@ -107,3 +107,13 @@ export {
   Textarea as HFNTextarea,
   type TextareaProps as TextareaProps,
 } from './components/core/textarea';
+
+export {
+  HFNDataTable,
+  type DataTableOptions,
+  type ColumnConfig,
+  type LazyParams,
+  type ActionBtnOption,
+  type ToolBarBtnOptions,
+  type FilterElementOptions,
+} from './components/core/data-table';
