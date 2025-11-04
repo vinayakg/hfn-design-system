@@ -87,19 +87,24 @@ export const ActionColumn: React.FC<ActionColumnProps> = ({
 
   // Desktop view: Show dropdown
   return (
-    <div className="flex items-center justify-end">
+    <div className="flex items-center justify-end relative">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <button className="p-1 text-gray-400 transition-colors hover:text-gray-600">
             <MoreVertical className="h-4 w-4" />
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-40 min-w-[120px]">
+        <DropdownMenuContent
+          align="end"
+          className="w-40 min-w-[120px] z-[9999] bg-white border-gray-200 shadow-lg"
+          sideOffset={8}
+        >
           {availableActions.map((action, index) => (
             <DropdownMenuItem
               key={index}
               onClick={action.onClick}
-              className={action.className || ''}
+              className={`cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-gray-100 ${action.className || ''}`}
+              onSelect={(e) => e.preventDefault()}
             >
               {action.icon && (
                 <span className="mr-2 h-4 w-4">{action.icon}</span>

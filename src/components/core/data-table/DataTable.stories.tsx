@@ -42,6 +42,7 @@ const PlaygroundWrapper = ({
   layoutToggle = true,
   customColumns = false,
   hideToolbar = false,
+  enableSelection = false,
 }: {
   showTabs?: boolean;
   actionButtons?: boolean;
@@ -51,6 +52,7 @@ const PlaygroundWrapper = ({
   layoutToggle?: boolean;
   customColumns?: boolean;
   hideToolbar?: boolean;
+  enableSelection?: boolean;
 }) => {
   const columns = React.useMemo(() => {
     // Base columns
@@ -211,8 +213,9 @@ const PlaygroundWrapper = ({
   // Only change key when structure changes (columns, actions, toolbar visibility)
   // Don't change key for features that DataTable handles internally (tabs, search, filters)
   const key = React.useMemo(
-    () => `${actionButtons}-${columnFilters}-${customColumns}-${hideToolbar}`,
-    [actionButtons, columnFilters, customColumns, hideToolbar]
+    () =>
+      `${actionButtons}-${columnFilters}-${customColumns}-${hideToolbar}-${enableSelection}`,
+    [actionButtons, columnFilters, customColumns, hideToolbar, enableSelection]
   );
 
   // Use slice to ensure a fresh array reference that won't cause stale filter issues
@@ -230,6 +233,7 @@ const PlaygroundWrapper = ({
         columns,
         enableActionColumn: actionButtons,
         actionBtnOptions,
+        enableSelection,
         toolBarBtnOptions: {
           title: 'User Management',
           showTabs,
@@ -269,6 +273,50 @@ const PlaygroundWrapper = ({
               onClick: () => alert('Add new user'),
             },
           ],
+          ...(enableSelection && {
+            selection: {
+              title: 'Bulk Actions',
+              enableBulkEdit: false,
+              enableUpdate: false,
+              enableDelete: true,
+              enableReport: true,
+              // Select All Feature Configuration
+              enableSelectAll: true, // Enable/disable select all checkbox
+              // Bulk Actions Button Configuration
+              enableBulkActions: true, // Show/hide bulk actions dropdown button
+              bulkActionsButtonLabel: 'Actions', // Custom label for bulk actions button
+              // Export Format Configuration
+              exportFormats: {
+                enablePDF: true, // Show/hide PDF export option
+                enableExcel: true, // Show/hide Excel export option
+                enableCSV: true, // Show/hide CSV export option
+              },
+              deleteBtnsOptions: {
+                type: 'delete',
+                label: 'Delete',
+                onClick: (data: any) => {
+                  if (
+                    confirm(
+                      `Are you sure you want to delete ${data.selections?.length || 0} item(s)?`
+                    )
+                  ) {
+                    alert(`Deleted ${data.selections?.length || 0} item(s)`);
+                  }
+                },
+              },
+              reportBtnsOptions: {
+                label: 'Export',
+                fileName: 'users_export',
+                timestampSuffix: true,
+                fileExtension: '.csv',
+                headers: columns.map((col) => ({
+                  label: col.header,
+                  key: col.field,
+                })),
+                generateReportData: (data: any[]) => data,
+              },
+            },
+          }),
         },
         filterModal: showFilter
           ? {
@@ -705,6 +753,11 @@ export const Playground = {
       description: 'Hide toolbar completely (minimal mode)',
       table: { category: 'Feature Toggles' },
     },
+    enableSelection: {
+      control: 'boolean',
+      description: 'Enable row selection with checkboxes and bulk actions',
+      table: { category: 'Feature Toggles' },
+    },
   },
   args: {
     showTabs: true,
@@ -715,5 +768,6 @@ export const Playground = {
     layoutToggle: true,
     customColumns: false,
     hideToolbar: false,
+    enableSelection: false,
   },
 };

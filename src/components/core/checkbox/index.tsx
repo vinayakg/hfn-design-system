@@ -2,7 +2,7 @@
 import { cva } from 'class-variance-authority';
 import * as React from 'react';
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
-import { CheckIcon } from 'lucide-react';
+import { CheckIcon, Minus } from 'lucide-react';
 
 const checkboxStyles = cva(
   // base styles for shape, layout, focus‐outline, etc
@@ -42,7 +42,7 @@ const checkboxStyles = cva(
 
 export interface CheckboxProps
   extends React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root> {
-  label: string;
+  label?: string;
   defaultChecked?: boolean;
   disabled?: boolean;
   size?: 'sm' | 'md' | 'lg';
@@ -60,7 +60,11 @@ export const Checkbox = React.forwardRef<
       {...props}
     >
       <CheckboxPrimitive.Indicator className="flex items-center justify-center">
-        <CheckIcon className="h-4 w-4" />
+        {props.checked === 'indeterminate' ? (
+          <Minus className="h-4 w-4" />
+        ) : (
+          <CheckIcon className="h-4 w-4" />
+        )}
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
     {label && <span className="select-none text-sm">{label}</span>}

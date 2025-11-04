@@ -9,8 +9,25 @@ import { HFNButton } from '../button';
 import { InputSelect, SelectOption } from '../select';
 import { InputText } from '../input-text';
 import FilterModal from './FilterModal';
-import { List, Grid3x3, Plus, Download, Search, Filter } from 'lucide-react';
+import {
+  List,
+  Grid3x3,
+  Plus,
+  Download,
+  Search,
+  Filter,
+  Trash2,
+  FileText,
+  FileSpreadsheet,
+  ChevronDown,
+} from 'lucide-react';
 import { ToolBarBtnOptions } from './options';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 interface ToolbarProps {
   tableRef?: any;
@@ -29,6 +46,8 @@ interface ToolbarProps {
   onSearchChange?: (value: string) => void;
   onFilterApply?: (filters: Record<string, any>) => void;
   filterModalConfig?: any;
+  onSelectionToggle?: (enabled: boolean) => void;
+  showSelectionToggle?: boolean;
 }
 
 export interface ToolbarHandle {
@@ -49,6 +68,8 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
     onSearchChange,
     onFilterApply,
     filterModalConfig,
+    onSelectionToggle: _onSelectionToggle,
+    showSelectionToggle: _showSelectionToggle = true,
   } = props;
 
   const csvRef = useRef<HTMLAnchorElement>(null);
@@ -146,6 +167,81 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
     document.body.removeChild(link);
   };
 
+  const exportSelectionToPDF = () => {
+    const reportBtnsOptions = toolBarOptions?.selection?.reportBtnsOptions;
+    if (!reportBtnsOptions || !props.selections) return;
+
+    let fileName = reportBtnsOptions.fileName;
+    let reportData = props.selections || [];
+
+    try {
+      if (reportBtnsOptions.timestampSuffix) {
+        const timestampSuffix = new Date().toISOString();
+        if (timestampSuffix) {
+          fileName += '_' + timestampSuffix;
+        }
+      }
+      fileName += '.pdf';
+
+      if (typeof reportBtnsOptions.generateReportData === 'function') {
+        reportData = reportBtnsOptions.generateReportData(reportData);
+      }
+
+      // Convert to CSV format for PDF (can be enhanced with actual PDF library like jsPDF)
+      const csv = convertToCSV(reportData, reportBtnsOptions.headers || []);
+      const blob = new Blob([csv], { type: 'application/pdf' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', fileName);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (error) {
+      console.error('Error exporting to PDF:', error);
+    }
+  };
+
+  const exportSelectionToExcel = () => {
+    const reportBtnsOptions = toolBarOptions?.selection?.reportBtnsOptions;
+    if (!reportBtnsOptions || !props.selections) return;
+
+    let fileName = reportBtnsOptions.fileName;
+    let reportData = props.selections || [];
+
+    try {
+      if (reportBtnsOptions.timestampSuffix) {
+        const timestampSuffix = new Date().toISOString();
+        if (timestampSuffix) {
+          fileName += '_' + timestampSuffix;
+        }
+      }
+      fileName += '.xlsx';
+
+      if (typeof reportBtnsOptions.generateReportData === 'function') {
+        reportData = reportBtnsOptions.generateReportData(reportData);
+      }
+
+      // Convert to CSV format (Excel can open CSV files)
+      // For true .xlsx format, consider using a library like xlsx or exceljs
+      const csv = convertToCSV(reportData, reportBtnsOptions.headers || []);
+      const blob = new Blob([csv], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', fileName.replace('.xlsx', '.csv'));
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (error) {
+      console.error('Error exporting to Excel:', error);
+    }
+  };
+
   const renderTabs = () => {
     // Check visibility flag
     if (toolBarOptions?.showTabs === false) return null;
@@ -189,10 +285,10 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
     const showActionButtons = toolBarOptions?.showActionButtons !== false;
 
     return (
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3 sm:flex-wrap">
         {/* Layout Switch */}
         {showLayoutToggle && enableCardsView && (
-          <div className="inline-flex items-center overflow-hidden rounded-md bg-gray-100">
+          <div className="inline-flex items-center overflow-hidden rounded-md bg-gray-100 w-full sm:w-auto">
             <button
               className={`flex h-9 w-9 items-center justify-center rounded-l-md transition-colors ${
                 layout === 'grid'
@@ -216,39 +312,119 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
           </div>
         )}
 
-        {/* Search and Filter - Responsive Layout */}
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-2">
-          {/* Search Box */}
-          {showSearch && toolBarOptions?.enableSearch && (
-            <div className="w-full max-w-[130px] sm:max-w-[130px]">
-              <InputText
-                name="search"
-                inputType="text"
-                placeholder={
-                  toolBarOptions.searchPlaceholder || 'Search users...'
-                }
-                value={searchValue || ''}
-                onChange={(value) => onSearchChange?.(value)}
-                leading={<Search className="h-4 w-4 text-gray-400" />}
-                className="w-full text-sm"
-              />
+        {/* Search Box - Full width on mobile */}
+        {showSearch && toolBarOptions?.enableSearch && (
+          <div className="w-full sm:w-auto sm:max-w-[130px]">
+            <InputText
+              name="search"
+              inputType="text"
+              placeholder={
+                toolBarOptions.searchPlaceholder || 'Search users...'
+              }
+              value={searchValue || ''}
+              onChange={(value) => onSearchChange?.(value)}
+              leading={<Search className="h-4 w-4 text-gray-400" />}
+              className="w-full text-sm"
+            />
+          </div>
+        )}
+
+        {/* Filter Button - Full width on mobile */}
+        {showFilter && toolBarOptions?.enableFilter && (
+          <HFNButton
+            variant="outline"
+            onClick={handleFilterClick}
+            className="w-full sm:w-auto"
+          >
+            <Filter className="mr-2 h-4 w-4" />
+            Filter
+          </HFNButton>
+        )}
+
+        {/* Bulk Actions - Full width on mobile */}
+        {enableSelection &&
+          props.selections &&
+          props.selections.length > 0 &&
+          toolBarOptions?.selection?.enableBulkActions !== false && (
+            <div className="flex items-center gap-2 relative w-full sm:w-auto">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <HFNButton variant="outline" className="w-full sm:w-auto">
+                    {toolBarOptions?.selection?.bulkActionsButtonLabel ||
+                      'Actions'}
+                    <ChevronDown className="ml-2 h-4 w-4" />
+                  </HFNButton>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="end"
+                  className="w-48 z-[9999] bg-white border-gray-200 shadow-lg"
+                  sideOffset={8}
+                >
+                  {/* Bulk Delete */}
+                  {toolBarOptions?.selection?.enableDelete && (
+                    <DropdownMenuItem
+                      onClick={() => {
+                        toolBarOptions.selection?.deleteBtnsOptions?.onClick({
+                          selections: props.selections,
+                          status: null,
+                        });
+                      }}
+                      className="cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-gray-100"
+                      onSelect={(e) => e.preventDefault()}
+                    >
+                      <Trash2 className="mr-2 h-4 w-4" />
+                      Bulk Delete
+                    </DropdownMenuItem>
+                  )}
+
+                  {/* Export Options */}
+                  {toolBarOptions?.selection?.enableReport && (
+                    <>
+                      {/* PDF Export */}
+                      {toolBarOptions?.selection?.exportFormats?.enablePDF !==
+                        false && (
+                        <DropdownMenuItem
+                          onClick={() => exportSelectionToPDF()}
+                          className="cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-gray-100"
+                          onSelect={(e) => e.preventDefault()}
+                        >
+                          <FileText className="mr-2 h-4 w-4" />
+                          PDF
+                        </DropdownMenuItem>
+                      )}
+                      {/* Excel Export */}
+                      {toolBarOptions?.selection?.exportFormats?.enableExcel !==
+                        false && (
+                        <DropdownMenuItem
+                          onClick={() => exportSelectionToExcel()}
+                          className="cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-gray-100"
+                          onSelect={(e) => e.preventDefault()}
+                        >
+                          <FileSpreadsheet className="mr-2 h-4 w-4" />
+                          Excel
+                        </DropdownMenuItem>
+                      )}
+                      {/* CSV Export */}
+                      {toolBarOptions?.selection?.exportFormats?.enableCSV !==
+                        false && (
+                        <DropdownMenuItem
+                          onClick={() => exportSelectionToCSV()}
+                          className="cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-gray-100"
+                          onSelect={(e) => e.preventDefault()}
+                        >
+                          <Download className="mr-2 h-4 w-4" />
+                          CSV
+                        </DropdownMenuItem>
+                      )}
+                    </>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <a ref={csvRef} className="hidden" onClick={downloadCSV} />
             </div>
           )}
 
-          {/* Filter Button */}
-          {showFilter && toolBarOptions?.enableFilter && (
-            <HFNButton
-              variant="outline"
-              onClick={handleFilterClick}
-              className="w-full sm:w-auto"
-            >
-              <Filter className="mr-2 h-4 w-4" />
-              Filter
-            </HFNButton>
-          )}
-        </div>
-
-        {/* Right Buttons */}
+        {/* Right Buttons - Full width on mobile */}
         {showActionButtons &&
           toolBarOptions?.rightBtnsOptions?.map((item, index) => {
             let rightBtnCheck = item.visibility;
@@ -262,7 +438,11 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
 
             if (rightBtnCheck) {
               return (
-                <HFNButton key={index} onClick={() => item.onClick({} as any)}>
+                <HFNButton
+                  key={index}
+                  onClick={() => item.onClick({} as any)}
+                  className="w-full sm:w-auto"
+                >
                   {item.icon === 'pi pi-plus' && (
                     <Plus className="mr-2 h-4 w-4" />
                   )}
@@ -374,20 +554,6 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
                 )}
               </div>
             </div>
-          )}
-
-          {enableSelection && toolBarOptions.selection?.enableReport && (
-            <>
-              <HFNButton
-                variant="outline"
-                disabled={!props.selections || !props.selections.length}
-                onClick={() => exportSelectionToCSV()}
-              >
-                <Download className="mr-2 h-4 w-4" />
-                {toolBarOptions.selection?.reportBtnsOptions?.label}
-              </HFNButton>
-              <a ref={csvRef} className="hidden" onClick={downloadCSV} />
-            </>
           )}
         </div>
 

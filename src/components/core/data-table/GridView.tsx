@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
 import { ColumnConfig } from './options';
+import { Checkbox } from '../checkbox';
 
 interface GridViewProps {
   data: any[] | null;
@@ -12,6 +13,11 @@ interface GridViewProps {
   transformBodyTemplate: (rowData: any, column: ColumnConfig) => any;
   defaultBodyTemplate: (rowData: any, column: ColumnConfig) => any;
   actionColumnTemplate: (rowData: any) => React.ReactNode;
+  enableSelection?: boolean;
+  selections?: any[] | null;
+  onSelectionChange?: (event: { value: any[] }) => void;
+  onSelectAll?: (checked: boolean) => void;
+  enableSelectAll?: boolean;
 }
 
 export const GridView: React.FC<GridViewProps> = ({
@@ -24,7 +30,73 @@ export const GridView: React.FC<GridViewProps> = ({
   transformBodyTemplate,
   defaultBodyTemplate,
   actionColumnTemplate,
+  enableSelection = false,
+  selections = null,
+  onSelectionChange,
+  onSelectAll,
+  enableSelectAll = true,
 }) => {
+  // Handle individual row selection
+  const handleRowSelection = (row: any, checked: boolean) => {
+    if (!onSelectionChange) return;
+
+    const currentSelections = selections || [];
+    let newSelections: any[];
+
+    if (checked) {
+      // Add row to selection
+      newSelections = [...currentSelections, row];
+    } else {
+      // Remove row from selection
+      newSelections = currentSelections.filter((selected) => {
+        // Try to match by ID first, then by full object comparison
+        if (selected.id !== undefined && row.id !== undefined) {
+          return selected.id !== row.id;
+        }
+        return JSON.stringify(selected) !== JSON.stringify(row);
+      });
+    }
+
+    onSelectionChange({ value: newSelections });
+  };
+
+  // Check if a specific row is selected
+  const isRowSelected = (row: any): boolean => {
+    if (!selections || selections.length === 0) return false;
+    return selections.some((selected) => {
+      if (selected.id !== undefined && row.id !== undefined) {
+        return selected.id === row.id;
+      }
+      return JSON.stringify(selected) === JSON.stringify(row);
+    });
+  };
+
+  // Check if all rows are selected
+  const allSelected =
+    enableSelection &&
+    data &&
+    data.length > 0 &&
+    selections &&
+    selections.length === data.length &&
+    data.every((row) =>
+      selections.some(
+        (selected) =>
+          JSON.stringify(selected) === JSON.stringify(row) ||
+          (selected.id !== undefined &&
+            row.id !== undefined &&
+            selected.id === row.id)
+      )
+    );
+
+  // Check if some (but not all) rows are selected
+  const someSelected =
+    enableSelection && selections && selections.length > 0 && !allSelected;
+
+  // Handle select all
+  const handleSelectAll = (checked: boolean) => {
+    if (!onSelectAll) return;
+    onSelectAll(checked);
+  };
   if (loading) {
     return (
       <div className="py-12 text-center">
@@ -46,43 +118,70 @@ export const GridView: React.FC<GridViewProps> = ({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {data.map((item, index) => (
-        <div
-          key={index}
-          className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
-        >
-          <div className="space-y-3">
-            {columns.map((column, colIndex) => {
-              const displayValue = column.body
-                ? column.body(item, {
-                    field: column.field,
-                    column: { props: column },
-                  })
-                : column.transformValue !== false
-                  ? transformBodyTemplate(item, column)
-                  : defaultBodyTemplate(item, column);
-
-              return (
-                <div key={colIndex} className="flex flex-col">
-                  <span className="text-xs font-medium text-gray-500">
-                    {column.header}
-                  </span>
-                  <span className="text-sm text-gray-900">
-                    {displayValue || '-'}
-                  </span>
-                </div>
-              );
-            })}
-
-            {enableActionColumn && actionBtnOptions.length > 0 && (
-              <div className="mt-4 flex gap-2 border-t border-gray-100 pt-3">
-                {actionColumnTemplate(item)}
-              </div>
-            )}
-          </div>
+    <div>
+      {/* Select All Checkbox Header */}
+      {enableSelection && enableSelectAll && (
+        <div className="mb-4 flex items-center justify-end gap-2 px-1 sm:justify-start">
+          <Checkbox
+            checked={
+              someSelected ? ('indeterminate' as any) : allSelected || false
+            }
+            onCheckedChange={(checked) => {
+              handleSelectAll(checked === true);
+            }}
+          />
+          <span className="text-sm text-gray-700">Select All</span>
         </div>
-      ))}
+      )}
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {data.map((item, index) => (
+          <div
+            key={index}
+            className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+          >
+            <div className="space-y-3">
+              {enableSelection && (
+                <div className="flex justify-end border-b border-gray-100 pb-2">
+                  <Checkbox
+                    checked={isRowSelected(item)}
+                    onCheckedChange={(checked) =>
+                      handleRowSelection(item, checked === true)
+                    }
+                  />
+                </div>
+              )}
+              {columns.map((column, colIndex) => {
+                const displayValue = column.body
+                  ? column.body(item, {
+                      field: column.field,
+                      column: { props: column },
+                    })
+                  : column.transformValue !== false
+                    ? transformBodyTemplate(item, column)
+                    : defaultBodyTemplate(item, column);
+
+                return (
+                  <div key={colIndex} className="flex flex-col">
+                    <span className="text-xs font-medium text-gray-500">
+                      {column.header}
+                    </span>
+                    <span className="text-sm text-gray-900">
+                      {displayValue || '-'}
+                    </span>
+                  </div>
+                );
+              })}
+
+              {enableActionColumn && actionBtnOptions.length > 0 && (
+                <div className="mt-4 flex gap-2 border-t border-gray-100 pt-3">
+                  {actionColumnTemplate(item)}
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };

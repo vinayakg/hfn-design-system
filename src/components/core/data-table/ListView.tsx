@@ -3,6 +3,7 @@ import React from 'react';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 import { ColumnConfig } from './options';
 import FilterElement from './FilterElement';
+import { Checkbox } from '../checkbox';
 
 interface ListViewProps {
   data: any[] | null;
@@ -34,6 +35,11 @@ interface ListViewProps {
     valueField: string
   ) => void;
   getStateValues: (stateNames?: string | string[]) => any;
+  enableSelection?: boolean;
+  selections?: any[] | null;
+  onSelectionChange?: (event: { value: any[] }) => void;
+  onSelectAll?: (checked: boolean) => void;
+  enableSelectAll?: boolean;
 }
 
 export const ListView: React.FC<ListViewProps> = ({
@@ -51,6 +57,11 @@ export const ListView: React.FC<ListViewProps> = ({
   handleFilterElement,
   loadACOptions,
   getStateValues,
+  enableSelection = false,
+  selections = null,
+  onSelectionChange,
+  onSelectAll,
+  enableSelectAll = true,
 }) => {
   const actions = enableActionColumn
     ? actionBtnOptions.map((option) => ({
@@ -61,12 +72,92 @@ export const ListView: React.FC<ListViewProps> = ({
       }))
     : [];
 
+  // Check if all rows are selected
+  const allSelected =
+    enableSelection &&
+    data &&
+    data.length > 0 &&
+    selections &&
+    selections.length === data.length &&
+    data.every((row) =>
+      selections.some(
+        (selected) =>
+          JSON.stringify(selected) === JSON.stringify(row) ||
+          (selected.id !== undefined &&
+            row.id !== undefined &&
+            selected.id === row.id)
+      )
+    );
+
+  // Check if some (but not all) rows are selected
+  const someSelected =
+    enableSelection && selections && selections.length > 0 && !allSelected;
+
+  // Handle individual row selection
+  const handleRowSelection = (row: any, checked: boolean) => {
+    if (!onSelectionChange) return;
+
+    const currentSelections = selections || [];
+    let newSelections: any[];
+
+    if (checked) {
+      // Add row to selection
+      newSelections = [...currentSelections, row];
+    } else {
+      // Remove row from selection
+      newSelections = currentSelections.filter((selected) => {
+        // Try to match by ID first, then by full object comparison
+        if (selected.id !== undefined && row.id !== undefined) {
+          return selected.id !== row.id;
+        }
+        return JSON.stringify(selected) !== JSON.stringify(row);
+      });
+    }
+
+    onSelectionChange({ value: newSelections });
+  };
+
+  // Handle select all
+  const handleSelectAll = (checked: boolean) => {
+    if (!onSelectAll) return;
+    onSelectAll(checked);
+  };
+
+  // Check if a specific row is selected
+  const isRowSelected = (row: any): boolean => {
+    if (!selections || selections.length === 0) return false;
+    return selections.some((selected) => {
+      if (selected.id !== undefined && row.id !== undefined) {
+        return selected.id === row.id;
+      }
+      return JSON.stringify(selected) === JSON.stringify(row);
+    });
+  };
+
   return (
     <div className="overflow-hidden border-x border-gray-200">
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-200">
           <thead style={{ backgroundColor: '#E8E8E9' }}>
             <tr>
+              {enableSelection && (
+                <th className="px-6 py-3 text-left" style={{ width: '50px' }}>
+                  {enableSelectAll && (
+                    <div className="flex items-center">
+                      <Checkbox
+                        checked={
+                          someSelected
+                            ? ('indeterminate' as any)
+                            : allSelected || false
+                        }
+                        onCheckedChange={(checked) => {
+                          handleSelectAll(checked === true);
+                        }}
+                      />
+                    </div>
+                  )}
+                </th>
+              )}
               {columns.map((column, index) => (
                 <th
                   key={index}
@@ -135,6 +226,7 @@ export const ListView: React.FC<ListViewProps> = ({
             {/* Filter Row - only render if at least one column has filters */}
             {columns.some((col) => col.filterElementOptions) && (
               <tr className="bg-white">
+                {enableSelection && <th className="px-6 py-2"></th>}
                 {columns.map((column, index) => (
                   <th key={index} className="px-6 py-2">
                     {column.filterElementOptions && (
@@ -158,6 +250,7 @@ export const ListView: React.FC<ListViewProps> = ({
               <tr>
                 <td
                   colSpan={
+                    (enableSelection ? 1 : 0) +
                     columns.length +
                     (enableActionColumn && actions.length > 0 ? 1 : 0)
                   }
@@ -176,6 +269,7 @@ export const ListView: React.FC<ListViewProps> = ({
               <tr>
                 <td
                   colSpan={
+                    (enableSelection ? 1 : 0) +
                     columns.length +
                     (enableActionColumn && actions.length > 0 ? 1 : 0)
                   }
@@ -187,6 +281,16 @@ export const ListView: React.FC<ListViewProps> = ({
             ) : (
               data.map((row, rowIndex) => (
                 <tr key={rowIndex} className="hover:bg-gray-50">
+                  {enableSelection && (
+                    <td className="whitespace-nowrap px-6 py-4">
+                      <Checkbox
+                        checked={isRowSelected(row)}
+                        onCheckedChange={(checked) =>
+                          handleRowSelection(row, checked === true)
+                        }
+                      />
+                    </td>
+                  )}
                   {columns.map((column, colIndex) => {
                     const displayValue = column.body
                       ? column.body(row, {

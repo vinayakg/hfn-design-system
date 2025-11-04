@@ -382,6 +382,30 @@ export const DataTable: React.FC<DataTableProps> = ({
     [onSelection]
   );
 
+  const handleSelectAll = useCallback(
+    (checked: boolean) => {
+      if (!state.data || state.data.length === 0) return;
+
+      if (checked) {
+        // Select all rows on current page
+        const allRows = state.data;
+        setState((prev) => ({
+          ...prev,
+          selections: allRows,
+        }));
+        onSelection?.({ value: allRows });
+      } else {
+        // Deselect all
+        setState((prev) => ({
+          ...prev,
+          selections: null,
+        }));
+        onSelection?.({ value: [] });
+      }
+    },
+    [state.data, onSelection]
+  );
+
   const removeSelection = useCallback(() => {
     setState((prev) => ({ ...prev, selections: null }));
     toolBarRef.current?.resetStatus?.();
@@ -400,9 +424,18 @@ export const DataTable: React.FC<DataTableProps> = ({
     [state.lazyParams.filters, onFilter]
   );
 
-  const handleTableState = useCallback((stateName: string, layout: any) => {
-    setState((prev) => ({ ...prev, [stateName]: layout }));
-  }, []);
+  const handleTableState = useCallback(
+    (stateName: string, value: any) => {
+      setState((prev) => ({ ...prev, [stateName]: value }));
+
+      // If selection is being toggled off, clear selections
+      if (stateName === 'enableSelection' && !value) {
+        setState((prev) => ({ ...prev, selections: null }));
+        onSelection?.({ value: [] });
+      }
+    },
+    [onSelection]
+  );
 
   const onTabChange = useCallback(
     (tabValue: string) => {
@@ -525,8 +558,19 @@ export const DataTable: React.FC<DataTableProps> = ({
 
   // Render functions
   const renderGridView = () => {
-    const { data, columns, enableActionColumn, actionBtnOptions, loading } =
-      state;
+    const {
+      data,
+      columns,
+      enableActionColumn,
+      actionBtnOptions,
+      loading,
+      enableSelection,
+      selections,
+    } = state;
+
+    // Get select all configuration from options
+    const enableSelectAll =
+      options.toolBarBtnOptions?.selection?.enableSelectAll !== false;
 
     return (
       <GridView
@@ -539,6 +583,11 @@ export const DataTable: React.FC<DataTableProps> = ({
         transformBodyTemplate={transformBodyTemplate}
         defaultBodyTemplate={defaultBodyTemplate}
         actionColumnTemplate={actionColumnTemplate}
+        enableSelection={enableSelection}
+        selections={selections}
+        onSelectionChange={_onSelectionChange}
+        onSelectAll={handleSelectAll}
+        enableSelectAll={enableSelectAll}
       />
     );
   };
@@ -551,7 +600,13 @@ export const DataTable: React.FC<DataTableProps> = ({
       actionBtnOptions,
       loading,
       lazyParams,
+      enableSelection,
+      selections,
     } = state;
+
+    // Get select all configuration from options
+    const enableSelectAll =
+      options.toolBarBtnOptions?.selection?.enableSelectAll !== false;
 
     return (
       <ListView
@@ -569,6 +624,11 @@ export const DataTable: React.FC<DataTableProps> = ({
         onSort={onSort}
         handleFilterElement={handleFilterElement}
         getStateValues={getStateValues}
+        enableSelection={enableSelection}
+        selections={selections}
+        onSelectionChange={_onSelectionChange}
+        onSelectAll={handleSelectAll}
+        enableSelectAll={enableSelectAll}
       />
     );
   };
@@ -608,6 +668,17 @@ export const DataTable: React.FC<DataTableProps> = ({
           onSearchChange={onSearchChange}
           onFilterApply={handleFilterApply}
           filterModalConfig={options.filterModal}
+          onSelectionToggle={(enabled) => {
+            setState((prev) => ({
+              ...prev,
+              enableSelection: enabled,
+              selections: enabled ? prev.selections : null,
+            }));
+            if (!enabled) {
+              onSelection?.({ value: [] });
+            }
+          }}
+          showSelectionToggle={true}
         />
       )}
 

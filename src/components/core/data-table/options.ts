@@ -172,6 +172,17 @@ export interface ToolBarBtnOptions {
     enableUpdate: boolean;
     enableDelete: boolean;
     enableReport: boolean;
+    // Select All Feature Configuration
+    enableSelectAll?: boolean; // Enable/disable select all checkbox (default: true)
+    // Bulk Actions Button Configuration
+    enableBulkActions?: boolean; // Show/hide bulk actions dropdown button (default: true)
+    bulkActionsButtonLabel?: string; // Label for bulk actions button (default: "Actions")
+    // Export Format Configuration
+    exportFormats?: {
+      enablePDF?: boolean; // Show/hide PDF export option (default: true)
+      enableExcel?: boolean; // Show/hide Excel export option (default: true)
+      enableCSV?: boolean; // Show/hide CSV export option (default: true)
+    };
     titleClassNames?: string;
     field?: {
       classNames?: string;
