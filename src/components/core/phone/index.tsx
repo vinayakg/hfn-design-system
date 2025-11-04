@@ -139,7 +139,7 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
         <div className="flex items-start gap-2">
           <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
-              <button className="countryCode font-base-size h-[40px] rounded-[8px] border border-[#D1D1D1] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer">
+              <button className="countryCode font-base-size h-[40px] min-w-[80px] rounded-[8px] border border-[#D1D1D1] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer">
                 <span className="flex items-center gap-2 !text-[16px]">
                   <ReactCountryFlag
                     countryCode={selectedCountry}

@@ -1,0 +1,33 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs';
+
+<Meta title="Components/InputCalendar" />
+
+# InputCalendar
+
+---
+
+A date-picker component with an optional minimum/maximum date range.
+
+## Props
+
+- **name** (string) — The HTML name attribute (required).  
+- **onChange** `(value: string) => void` — Called when the date changes.  
+- **value** (Date &#124; string) — The selected date value.  
+- **placeholder** (string) — Placeholder when no date is selected.  
+- **disabled** (boolean) — If `true`, disables the input.  
+- **minDate** (Date) — The earliest selectable date.  
+- **maxDate** (Date) — The latest selectable date.  
+- **formatStr** (string) — A date-fns format string (default: `"MM/dd/yyyy"`).  
+- **mode** (string) — Picker mode — single or date range.
+
+## Import
+
+To use the `HFNInputCalendar` in your application, import it like this:
+
+ `import { HFNInputCalendar } from 'fs-coreui';`
+
+## Example
+
+<Canvas>
+  <Story name="Demo" />
+</Canvas>

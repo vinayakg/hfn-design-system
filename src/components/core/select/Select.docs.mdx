@@ -1,0 +1,111 @@
+import { Meta, Story, Canvas, Source } from '@storybook/addon-docs';
+import { InputSelect } from './index';
+import { SingleSelect } from './Select.stories'
+
+<Meta
+  title="Elements/Input Select"
+  component={InputSelect}
+  parameters={{ 
+    docs: { source: { type: 'code' } } 
+  }}
+/>
+
+# Input Select
+
+A customizable Select component with single and multi-select options, built with Shadcn Command.
+
+---
+
+## Props
+
+Here is a list of all props available for `Select`:
+
+- `options:` – Array of available options. Each option has a `label` and a `value`.  
+- `selected:` – Currently selected option.  
+- `multiple?: boolean` - If true, allows selecting and displaying multiple items (renders as pills).
+- `onChange: (value: SelectOption) => void` – Callback when selection changes.  
+- `placeholder?: string` – Placeholder text when nothing is selected.  
+- `loading?: boolean` – Show a loading state.  
+- `disabled?: boolean` – Disable the component.  
+- `className?: string` – Additional CSS classes.  
+- `fetchProps? (object)` - Configuration for fetching options asynchronously. See details below.
+
+---
+
+## fetchProps (detailed)
+
+When you need to load options from a server, pass a `fetchProps` object with the following shape:
+
+- `baseUrl: string`  
+  The root endpoint to hit (e.g. `"https://api.example.com/items"`). Do **not** include query parameters.
+
+- `dataPath: string`  
+  The key in the JSON response where the array of items resides.  
+  For example, `"items"` will extract `response.items`.
+
+
+- `optionLabelKey: string`  
+  The key on each fetched object to use as the visible label.  
+  e.g. `"name"` if your items look like `{ id: 1, name: "Banana" }`.
+
+- `optionValueKey: string`  
+  The key on each fetched object to use as the internal value.  
+  e.g. `"id"`.
+
+- `headers?: (object)`  
+  Any additional HTTP headers you need to pass (for auth, custom tokens, etc.).
+  e.g. `{ "x-client-id": "abc123" }`
+
+## Import
+
+To use the `HFNSelect` in your application, import it like this:
+
+ `import { HFNSelect } from 'fs-coreui';`
+
+## Single/Multi Select with static value
+
+<Source
+  language="tsx"
+  code={`<HFNSelect
+  onChange={() => {}}
+  multiple={true}
+  options={[
+    {
+      label: 'Apple',
+      value: 'apple'
+    },
+    {
+      label: 'Banana',
+      value: 'banana'
+    },
+    {
+      label: 'Cherry',
+      value: 'cherry'
+    },
+    {
+      label: 'Date',
+      value: 'date'
+    }
+  ]}
+  placeholder="Select a fruit"
+/>`}
+/>
+
+## Select with dynamic value
+
+<Source
+  language="tsx"
+  code={`<HFNSelect
+  onChange={() => {}}
+  multiple={true}
+  fetchProps: {
+      baseUrl: 'https://static-api.qa.heartfulness.org/countries/all.json',
+      queryParam: '',
+      dataPath: '',
+      optionLabelKey: 'name',
+      optionValueKey: 'id',
+      headers: {},
+    },
+  placeholder="Select country"
+/>`}
+/>
