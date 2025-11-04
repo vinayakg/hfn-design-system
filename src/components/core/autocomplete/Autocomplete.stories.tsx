@@ -1,0 +1,74 @@
+// src/components/core/autocomplete/autocomplete.stories.tsx
+import React, { useState } from 'react';
+import { Meta, StoryObj } from '@storybook/react';
+import { Autocomplete, AutocompleteProps, SelectOption } from './index';
+import DocsPage from './Autocomplete.stories.mdx';
+
+//  We assume your useFetchOptions accepts a fetchFn returning a Promise<SelectOption[]>.
+const mockFetchProps = {
+  baseUrl:
+    'https://profile.srcm.net/uep/events/?page=1&page_size=10&reporting_only=true',
+  queryParam: 'search',
+  dataPath: 'results',
+  optionLabelKey: 'name',
+  optionValueKey: 'id',
+  headers: {
+    Authorization: 'Bearer abc...',
+    'x-client-id': '',
+  },
+};
+
+export default {
+  title: 'Elements/Autocomplete',
+  component: Autocomplete,
+  tags: ['autodocs'],
+  parameters: {
+    docs: { page: DocsPage },
+  },
+} as Meta<typeof Autocomplete>;
+
+type Story = StoryObj<AutocompleteProps>;
+
+// SINGLE‐SELECT
+/* eslint-disable react-hooks/rules-of-hooks */
+export const Single: Story = {
+  render: (args) => {
+    // single‐select should be a single SelectOption or null
+    const [value, setValue] = useState<SelectOption | null>(null);
+
+    return (
+      <Autocomplete
+        {...args}
+        selected={value}
+        onChange={(newVal) => setValue(newVal as SelectOption)}
+      />
+    );
+  },
+  args: {
+    fetchProps: mockFetchProps,
+    placeholder: 'Select a fruit…',
+    allowClear: true,
+  },
+};
+
+// multi‐select MUST be controlled in your story:
+
+export const Multiple: Story = {
+  // here we hijack render and manage state inside Storybook
+  render: (args) => {
+    const [value, setValue] = useState<SelectOption[]>([]);
+    return (
+      <Autocomplete
+        {...args}
+        selected={value}
+        onChange={(v) => setValue(v as SelectOption[])}
+      />
+    );
+  },
+  args: {
+    fetchProps: mockFetchProps,
+    multiple: true,
+    placeholder: 'Select one or more fruits…',
+    allowClear: true,
+  },
+};

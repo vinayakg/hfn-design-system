@@ -19,6 +19,7 @@ const buttonVariants = cva(
           'bg-[var(--color-accent-300)] text-[var(--color-white)] hover:bg-[var(--color-accent-400)]',
         error:
           'bg-[var(--color-error-300)] text-[var(--color-white)] hover:bg-[var(--color-error-400)]',
+        ghost: 'hover:bg-accent hover:text-accent-foreground',
         outline:
           'border border-[var(--color-btn-primary)] text-[var(--color-btn-primary)] hover:bg-[var(--color-btn-outline-hover)]',
         text: 'text-[var(--color-btn-primary)]',

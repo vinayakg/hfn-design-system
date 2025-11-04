@@ -51,6 +51,16 @@ export {
   type InputSelectProps,
 } from './components/core/select';
 
+export {
+  Autocomplete as HFNAutocomplete,
+  type AutocompleteProps,
+} from './components/core/autocomplete';
+
+export {
+  CityAutocomplete as HFNCityAutocomplete,
+  type CityAutocompleteProps,
+} from './components/core/city-autocomplete';
+
 export { Badge as HFNBadge, type BadgeProps } from './components/core/badge';
 
 export {

@@ -113,6 +113,7 @@ export const Radio = React.forwardRef<
           'border-gray-300 bg-white',
           'data-[state=checked]:border-[var(--theme-color-primary)]',
           'data-[state=checked]:bg-[var(--theme-notification-bg)]',
+          'hover:bg-[var(--theme-notification-bg)]',
           // disabled
           disabled && 'opacity-50 cursor-not-allowed',
           // user override
