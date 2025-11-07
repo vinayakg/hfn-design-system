@@ -30,15 +30,13 @@ export const createSearchChangeHandler = (
   searchTimeoutRef: React.MutableRefObject<NodeJS.Timeout | null>
 ) => {
   return (searchValue: string) => {
-    setState({ searchValue });
-
     if (searchTimeoutRef.current) {
       clearTimeout(searchTimeoutRef.current);
     }
 
     searchTimeoutRef.current = setTimeout(() => {
       setState({
-        loading: true,
+        searchValue,
         lazyParams: {
           ...currentLazyParams,
           first: 0,

@@ -484,12 +484,29 @@ export const DataTable: React.FC<DataTableProps> = ({
       const filterField = column.filterField || colName;
       setState((prev) => ({ ...prev, [colName]: value }));
 
-      // Trigger filter
+      // Determine matchMode based on filter type
+      let matchMode: string;
+      switch (type) {
+        case 'dropdown':
+          matchMode = 'equals';
+          break;
+        case 'text':
+        case 'autoComplete':
+          matchMode = 'contains';
+          break;
+        case 'inputnumber':
+          matchMode = 'equals';
+          break;
+        default:
+          matchMode = 'contains';
+      }
+
+      // Trigger filter with complete lazyParams
       const filters = { ...state.lazyParams.filters };
-      filters[filterField] = { value: value, matchMode: 'startsWith' };
-      onFilter({ filters });
+      filters[filterField] = { value: value, matchMode };
+      onFilter({ ...state.lazyParams, filters });
     },
-    [state.lazyParams.filters, onFilter]
+    [state.lazyParams, onFilter]
   );
 
   const handleTableState = useCallback(
@@ -622,14 +639,13 @@ export const DataTable: React.FC<DataTableProps> = ({
       loadData();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    state.lazyParams,
-    state.first,
-    state.rows,
-    state.currentPage,
-    state.activeTab,
-    state.searchValue,
-  ]);
+  }, [state.lazyParams, state.first, state.rows, state.currentPage]);
+
+  // Effect to reload data when activeTab or searchValue changes
+  useEffect(() => {
+    loadData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.activeTab, state.searchValue]);
 
   // Render functions
   const renderGridView = () => {

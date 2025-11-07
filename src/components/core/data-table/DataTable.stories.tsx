@@ -5,6 +5,20 @@ import { HFNDataTable } from './index';
 import { Edit, Trash2, Eye } from 'lucide-react';
 // import DataTableDocs from './DataTable.docs.mdx';
 
+/**
+ * HFN DataTable Component
+ *
+ * A powerful, feature-rich data table component supporting both client-side
+ * and server-side data management with extensive customization options.
+ *
+ * Check the Controls panel below for comprehensive documentation organized by sections:
+ * - Feature Toggles: Interactive controls to enable/disable features
+ * - Default Options: Default configuration values for all features
+ * - Component Props: Top-level props documentation
+ * - Bulk Actions: Configuration guide for bulk action dropdown
+ * - Usage Examples: Client-side and server-side examples
+ */
+
 // Static data for demo
 const generateUsers = (count: number = 50) => {
   const statuses = ['active', 'inactive', 'pending'];
@@ -32,8 +46,8 @@ const generateUsers = (count: number = 50) => {
 // Generate static data once at module level to ensure consistency
 const staticData = generateUsers(50);
 
-// Wrapper component for Playground with feature toggles
-const PlaygroundWrapper = ({
+// Wrapper component for Demo with feature toggles
+const DemoWrapper = ({
   showTabs = true,
   actionButtons = true,
   showSearch = true,
@@ -292,6 +306,19 @@ const PlaygroundWrapper = ({
                   label: 'Delete',
                   icon: 'Trash2',
                   action: 'delete' as const,
+                  idField: 'id', // Extract only IDs
+                  onClick: (selectedIds: number[]) => {
+                    console.log('Selected IDs:', selectedIds);
+                    if (
+                      confirm(
+                        `Are you sure you want to delete ${selectedIds?.length || 0} item(s)?`
+                      )
+                    ) {
+                      alert(
+                        `Deleted items with IDs: ${selectedIds?.join(', ')}`
+                      );
+                    }
+                  },
                 },
                 {
                   key: 'pdf',
@@ -728,11 +755,11 @@ const meta: Meta<typeof HFNDataTable> = {
 export default meta;
 
 /**
- * Interactive playground with all features available via controls.
+ * Interactive demo with all features available via controls.
  * Toggle features on/off to see how they work together.
  */
-export const Playground = {
-  render: (args: any) => <PlaygroundWrapper {...args} />,
+export const Demo = {
+  render: (args: any) => <DemoWrapper {...args} />,
   argTypes: {
     showTabs: {
       control: 'boolean',
@@ -778,6 +805,251 @@ export const Playground = {
       control: 'boolean',
       description: 'Enable row selection with checkboxes and bulk actions',
       table: { category: 'Feature Toggles' },
+    },
+
+    // ===== DEFAULT OPTIONS DOCUMENTATION =====
+    _defaultOptions_accessControl: {
+      table: {
+        category: 'Default Options - Access Control',
+        disable: true,
+      },
+      description: `
+privilege.isActive: false
+privilege.moduleName.module: ''
+privilege.moduleName.access: []
+      `.trim(),
+    },
+    _defaultOptions_tableConfig: {
+      table: {
+        category: 'Default Options - Table Configuration',
+        disable: true,
+      },
+      description: `
+tablePrimeConfig.emptyMessage: 'No data are found.'
+tablePrimeConfig.lazy: true
+tablePrimeConfig.className: ''
+tablePrimeConfig.enableSelection: false
+      `.trim(),
+    },
+    _defaultOptions_dataSource: {
+      table: {
+        category: 'Default Options - Data Source',
+        disable: true,
+      },
+      description: `
+url: null
+method: null
+urlPath: ''
+payload: null
+staticData: undefined
+      `.trim(),
+    },
+    _defaultOptions_lazyLoading: {
+      table: {
+        category: 'Default Options - Lazy Loading',
+        disable: true,
+      },
+      description: `
+lazyParams.first: 0
+lazyParams.rows: 10
+lazyParams.page: 1
+lazyParams.filters: {}
+lazyParams.sortField: undefined
+lazyParams.sortOrder: undefined
+      `.trim(),
+    },
+    _defaultOptions_layout: {
+      table: {
+        category: 'Default Options - Layout & Responsive',
+        disable: true,
+      },
+      description: `
+responsive: false
+pageLevelClientSort: false
+enableCardsView: false
+layout: 'list' (desktop), 'grid' (mobile <768px)
+      `.trim(),
+    },
+    _defaultOptions_pagination: {
+      table: {
+        category: 'Default Options - Pagination',
+        disable: true,
+      },
+      description: `
+pagination.prevPageLink.isPrevPageLink: true
+pagination.nextPageLink.isNextPageLink: true
+pagination.pageLinks.isPageLinks: true
+pagination.rowsPerPageDropdown.isRowPerPage: true
+pagination.rowsPerPageDropdown.dropdownOptions: [10, 20, 50, 100, 200]
+pagination.currentPageReport.isPageResult: true
+pagination.currentPageReport.shortResult: false
+pagination.currentPageReport.isPageNavigator: false
+      `.trim(),
+    },
+    _defaultOptions_actionColumn: {
+      table: {
+        category: 'Default Options - Action Column',
+        disable: true,
+      },
+      description: `
+enableActionColumn: true
+actionHeaderStyle: { minWidth: '100px' }
+actionBtnOptions: []
+      `.trim(),
+    },
+    _defaultOptions_toolbar: {
+      table: {
+        category: 'Default Options - Toolbar',
+        disable: true,
+      },
+      description: `
+toolBarBtnOptions.showTitle: true
+toolBarBtnOptions.showTabs: true
+toolBarBtnOptions.showLayoutToggle: true
+toolBarBtnOptions.showSearch: true
+toolBarBtnOptions.showFilter: true
+toolBarBtnOptions.showActionButtons: true
+toolBarBtnOptions.enableSearch: true
+toolBarBtnOptions.enableFilter: true
+toolBarBtnOptions.searchPlaceholder: 'Search...'
+toolBarBtnOptions.tabSelectionParam: undefined
+toolBarBtnOptions.searchParam: undefined
+      `.trim(),
+    },
+    _defaultOptions_selection: {
+      table: {
+        category: 'Default Options - Selection',
+        disable: true,
+      },
+      description: `
+enableSelection: false
+selectionMode: 'multiple'
+filterModal: undefined
+      `.trim(),
+    },
+
+    // ===== COMPONENT PROPS DOCUMENTATION =====
+    _componentProps: {
+      table: {
+        category: 'Component Props (Top-level)',
+        disable: true,
+      },
+      description: `
+options: DataTableOptions (required) - Main configuration object
+payload?: any - Additional payload for API calls
+onLoad?: (data: any, success: boolean) => void - Callback when data loads
+onSelection?: (event: any) => void - Callback when selection changes
+onFilterApply?: (filters: Record<string, any>) => void - Callback when filters applied
+hideToolbar?: boolean - Hide the entire toolbar (default: false)
+className?: string - Additional CSS classes for the component wrapper
+      `.trim(),
+    },
+
+    // ===== BULK ACTIONS DOCUMENTATION =====
+    _bulkActions_structure: {
+      table: {
+        category: 'Bulk Actions Configuration',
+        disable: true,
+      },
+      description: `
+STRUCTURE:
+bulkActionItems: [
+  {
+    key: 'delete',              // Unique identifier
+    label: 'Delete',            // Display label
+    icon: 'Trash2',             // Icon name
+    action: 'delete',           // Action type
+    onClick?: (selections) => void,  // Optional custom handler
+    idField?: 'id'              // Optional: Extract only IDs (e.g., 'id', 'userId')
+  }
+]
+
+CALLBACK BEHAVIOR:
+- If idField is NOT specified: onClick receives array of full row objects
+  Example: onClick: (rows) => console.log(rows) // [{id: 1, name: 'User 1', ...}, ...]
+  
+- If idField IS specified: onClick receives array of IDs only
+  Example: onClick: (ids) => console.log(ids) // [1, 2, 3, ...]
+  
+EXAMPLE WITH IDs:
+{
+  key: 'delete',
+  label: 'Delete',
+  icon: 'Trash2',
+  action: 'delete',
+  idField: 'id',  // Extract IDs from selected rows
+  onClick: (selectedIds: number[]) => {
+    console.log('Selected IDs:', selectedIds); // [1, 2, 3]
+    deleteUsers(selectedIds);
+  }
+}
+
+EXAMPLE WITH FULL OBJECTS:
+{
+  key: 'export',
+  label: 'Export',
+  icon: 'Download',
+  action: 'custom',
+  // No idField specified
+  onClick: (selectedRows: any[]) => {
+    console.log('Full rows:', selectedRows); // [{id: 1, name: '...'}, ...]
+    exportData(selectedRows);
+  }
+}
+
+AVAILABLE ICONS:
+Trash2, FileText, FileSpreadsheet, Download, Plus, Filter, Search, List, Grid3x3, ChevronDown
+
+AVAILABLE ACTIONS:
+'delete' | 'export-pdf' | 'export-excel' | 'export-csv' | 'custom'
+      `.trim(),
+    },
+
+    // ===== USAGE EXAMPLES DOCUMENTATION =====
+    _usage_clientSide: {
+      table: {
+        category: 'Usage Examples - Client-Side',
+        disable: true,
+      },
+      description: `
+<HFNDataTable
+  options={{
+    staticData: myData,
+    columns: [
+      { field: "name", header: "Name", sortable: true },
+      { field: "email", header: "Email" }
+    ],
+    toolBarBtnOptions: {
+      title: "Users",
+      enableSearch: true
+    }
+  }}
+/>
+      `.trim(),
+    },
+    _usage_serverSide: {
+      table: {
+        category: 'Usage Examples - Server-Side',
+        disable: true,
+      },
+      description: `
+<HFNDataTable
+  options={{
+    url: userService,
+    method: 'getUsers',
+    tablePrimeConfig: { lazy: true },
+    columns: [...],
+    lazyParams: {
+      first: 0,
+      rows: 10,
+      page: 1,
+      filters: {}
+    }
+  }}
+  payload={{ organizationId: '123' }}
+  onLoad={(data, success) => console.log(data)}
+/>
+      `.trim(),
     },
   },
   args: {

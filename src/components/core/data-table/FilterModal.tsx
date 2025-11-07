@@ -186,7 +186,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({ config, isOpen }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-2 sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900 bg-opacity-10 p-2 sm:p-4">
       <div className="max-h-[95vh] w-full max-w-4xl overflow-y-auto rounded-lg bg-white shadow-xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-gray-200 p-4 sm:p-6">
@@ -209,7 +209,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({ config, isOpen }) => {
         </div>
 
         {/* Footer */}
-        <div className="flex flex-col items-center justify-end gap-3 border-t border-gray-200 bg-gray-50 p-4 sm:flex-row sm:p-6">
+        <div className="flex flex-col items-center justify-end gap-3 border-t border-gray-200 bg-white p-4 sm:flex-row sm:p-6">
           <HFNButton
             variant="outline"
             onClick={handleClose}

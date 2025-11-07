@@ -381,10 +381,17 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
                     const IconComponent = iconMap[item.icon];
 
                     const handleClick = () => {
+                      // Extract IDs if idField is specified, otherwise pass full objects
+                      const callbackData = item.idField
+                        ? props.selections?.map(
+                            (row: any) => row[item.idField!]
+                          )
+                        : props.selections;
+
                       switch (item.action) {
                         case 'delete':
                           if (item.onClick) {
-                            item.onClick(props.selections);
+                            item.onClick(callbackData);
                           } else {
                             toolBarOptions.selection?.deleteBtnsOptions?.onClick(
                               {
@@ -396,28 +403,28 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
                           break;
                         case 'export-pdf':
                           if (item.onClick) {
-                            item.onClick(props.selections);
+                            item.onClick(callbackData);
                           } else {
                             exportSelectionToPDF();
                           }
                           break;
                         case 'export-excel':
                           if (item.onClick) {
-                            item.onClick(props.selections);
+                            item.onClick(callbackData);
                           } else {
                             exportSelectionToExcel();
                           }
                           break;
                         case 'export-csv':
                           if (item.onClick) {
-                            item.onClick(props.selections);
+                            item.onClick(callbackData);
                           } else {
                             exportSelectionToCSV();
                           }
                           break;
                         case 'custom':
                           if (item.onClick) {
-                            item.onClick(props.selections);
+                            item.onClick(callbackData);
                           }
                           break;
                         default:

@@ -116,6 +116,199 @@
  * ```
  *
  * ============================================================================
+ * SERVER-SIDE DATA FETCHING
+ * ============================================================================
+ *
+ * For server-side data fetching with pagination, sorting, and filtering,
+ * configure the DataTable with a service object and method.
+ *
+ * CONFIGURATION:
+ * ```tsx
+ * <HFNDataTable
+ *   options={{
+ *     url: userService,           // Your API service object
+ *     method: 'getUsers',         // Method name to call
+ *     tablePrimeConfig: {
+ *       lazy: true                // Enable server-side mode (default: true)
+ *     },
+ *     lazyParams: {               // Initial request parameters
+ *       first: 0,                 // Starting index (0-based)
+ *       rows: 10,                 // Items per page
+ *       page: 1,                  // Current page (1-based)
+ *       filters: {},              // Initial filters
+ *       sortField: undefined,     // Initial sort field
+ *       sortOrder: undefined      // 1 = ascending, -1 = descending
+ *     },
+ *     columns: [
+ *       { field: "name", header: "Name", sortable: true },
+ *       { field: "email", header: "Email", sortable: true }
+ *     ]
+ *   }}
+ *   payload={{ organizationId: '123' }}  // Additional payload for all requests
+ *   onLoad={(data, success) => {
+ *     if (success) {
+ *       console.log('Data loaded:', data);
+ *     }
+ *   }}
+ * />
+ * ```
+ *
+ * ============================================================================
+ * API REQUEST FORMAT
+ * ============================================================================
+ *
+ * The DataTable will call: userService.getUsers(params)
+ *
+ * REQUEST PARAMETERS SENT TO YOUR API:
+ * ```typescript
+ * {
+ *   // Pagination
+ *   first: number;          // Starting index (0-based). Example: 0, 10, 20
+ *   rows: number;           // Number of items per page. Example: 10
+ *   page: number;           // Current page number (1-based). Example: 1, 2, 3
+ *
+ *   // Sorting (when user clicks sortable column header)
+ *   sortField?: string;     // Field to sort by. Example: "name", "email"
+ *   sortOrder?: number;     // 1 for ascending, -1 for descending
+ *
+ *   // Filtering (from column filters)
+ *   filters?: {
+ *     [fieldName: string]: {
+ *       value: any;         // Filter value entered by user
+ *       matchMode: string;  // "contains" | "equals" | "startsWith"
+ *     }
+ *   };
+ *
+ *   // Additional payload (from props.payload)
+ *   ...additionalPayload    // Any extra data you passed
+ * }
+ * ```
+ *
+ * EXAMPLE REQUEST:
+ * ```typescript
+ * {
+ *   first: 10,              // Start from item 10 (page 2)
+ *   rows: 10,               // Show 10 items
+ *   page: 2,                // Current page is 2
+ *   sortField: "name",      // Sort by name field
+ *   sortOrder: 1,           // Ascending order
+ *   filters: {
+ *     status: {
+ *       value: "active",
+ *       matchMode: "equals"
+ *     },
+ *     email: {
+ *       value: "john",
+ *       matchMode: "contains"
+ *     }
+ *   },
+ *   organizationId: "123"   // From payload prop
+ * }
+ * ```
+ *
+ * ============================================================================
+ * EXPECTED API RESPONSE FORMAT
+ * ============================================================================
+ *
+ * Your API must return data in this structure:
+ *
+ * SUCCESS RESPONSE:
+ * ```typescript
+ * {
+ *   success: true,          // REQUIRED: Indicates successful response
+ *   data: [                 // REQUIRED: Array of data items for current page
+ *     {
+ *       id: 1,
+ *       name: "John Doe",
+ *       email: "john@example.com",
+ *       status: "active",
+ *       // ... other fields
+ *     },
+ *     {
+ *       id: 2,
+ *       name: "Jane Smith",
+ *       email: "jane@example.com",
+ *       status: "inactive",
+ *       // ... other fields
+ *     }
+ *     // ... more items (up to 'rows' count)
+ *   ],
+ *   totalRecords: 150       // REQUIRED: Total number of records (all pages)
+ * }
+ * ```
+ *
+ * ERROR RESPONSE:
+ * ```typescript
+ * {
+ *   success: false,
+ *   data: [],
+ *   totalRecords: 0,
+ *   error?: string          // Optional error message
+ * }
+ * ```
+ *
+ * ============================================================================
+ * EXAMPLE SERVICE IMPLEMENTATION
+ * ============================================================================
+ *
+ * ```typescript
+ * // userService.ts
+ * export const userService = {
+ *   async getUsers(params: any) {
+ *     try {
+ *       // Make API call to your backend
+ *       const response = await fetch('/api/users', {
+ *         method: 'POST',
+ *         headers: { 'Content-Type': 'application/json' },
+ *         body: JSON.stringify(params)
+ *       });
+ *
+ *       const result = await response.json();
+ *
+ *       // Return in expected format
+ *       return {
+ *         success: true,
+ *         data: result.users,           // Array of user objects
+ *         totalRecords: result.total    // Total count for pagination
+ *       };
+ *     } catch (error) {
+ *       return {
+ *         success: false,
+ *         data: [],
+ *         totalRecords: 0,
+ *         error: error.message
+ *       };
+ *     }
+ *   }
+ * };
+ * ```
+ *
+ * ============================================================================
+ * IMPORTANT NOTES
+ * ============================================================================
+ *
+ * 1. **totalRecords is crucial**: This tells the DataTable how many total items
+ *    exist across all pages, enabling correct pagination UI.
+ *
+ * 2. **first is 0-based**: If rows=10, then:
+ *    - Page 1: first=0 (items 0-9)
+ *    - Page 2: first=10 (items 10-19)
+ *    - Page 3: first=20 (items 20-29)
+ *
+ * 3. **page is 1-based**: Page numbers start at 1 (not 0).
+ *
+ * 4. **data array length**: Should be at most 'rows' items. The last page
+ *    may have fewer items.
+ *
+ * 5. **Sorting**: sortOrder uses 1 for ascending, -1 for descending (not strings).
+ *
+ * 6. **Filters are optional**: Only fields with active filters will be present.
+ *
+ * 7. **Success flag**: Always include 'success: true/false' in your response.
+ *
+ * 8. **Error handling**: If your API fails, return success: false with empty data.
+ *
+ * ============================================================================
  */
 
 import * as React from 'react';
@@ -264,7 +457,43 @@ export interface ToolBarBtnOptions {
     // Bulk Actions Button Configuration
     enableBulkActions?: boolean; // Show/hide bulk actions dropdown button (default: true)
     bulkActionsButtonLabel?: string; // Label for bulk actions button (default: "Bulk Actions")
-    // Dynamic Bulk Action Items Configuration
+    /**
+     * Dynamic Bulk Action Items Configuration
+     *
+     * Configure custom actions for selected rows in the bulk actions dropdown.
+     *
+     * @example
+     * // Example 1: Receive only IDs in callback
+     * bulkActionItems: [
+     *   {
+     *     key: 'delete',
+     *     label: 'Delete',
+     *     icon: 'Trash2',
+     *     action: 'delete',
+     *     idField: 'id',  // Extract IDs from selected rows
+     *     onClick: (selectedIds: number[]) => {
+     *       console.log('Selected IDs:', selectedIds); // [1, 2, 3]
+     *       deleteUsers(selectedIds);
+     *     }
+     *   }
+     * ]
+     *
+     * @example
+     * // Example 2: Receive full row objects in callback
+     * bulkActionItems: [
+     *   {
+     *     key: 'export',
+     *     label: 'Export Selected',
+     *     icon: 'Download',
+     *     action: 'custom',
+     *     // No idField - receives full objects
+     *     onClick: (selectedRows: any[]) => {
+     *       console.log('Full rows:', selectedRows);
+     *       exportToCSV(selectedRows);
+     *     }
+     *   }
+     * ]
+     */
     bulkActionItems?: Array<{
       key: string; // Unique identifier (e.g., 'delete', 'pdf', 'excel', 'csv')
       label: string; // Display label for the action
@@ -275,7 +504,8 @@ export interface ToolBarBtnOptions {
         | 'export-excel'
         | 'export-csv'
         | 'custom'; // Action type
-      onClick?: (selections?: any) => void; // Optional custom click handler
+      onClick?: (selections?: any) => void; // Callback receives either IDs (if idField is set) or full row objects
+      idField?: string; // Optional: Field name to extract IDs (e.g., 'id', 'userId'). If provided, onClick receives array of IDs instead of full objects
     }>;
     // Legacy Export Format Configuration (deprecated - use bulkActionItems instead)
     exportFormats?: {
@@ -461,7 +691,7 @@ export const optionsDefaultValue: DataTableOptions = {
   method: null,
   urlPath: '',
   payload: null,
-  staticData: null,
+  staticData: undefined,
 
   // Lazy Loading Defaults
   lazyParams: {
