@@ -1,30 +1,35 @@
-// // _mixins.scss
 @use 'sass:map';
 @use 'sass:list';
+@use './breakpoints' as breakpoints;
 
+// ------------------------------------------------------------
+// Mixin: generate-typography
+// ------------------------------------------------------------
 @mixin generate-typography($class-name, $data) {
-  $weight: map-get($data, weight);
-  $sizes: map-get($data, sizes);
-  // try to fetch a transform key; if it's not there, $transform will be null
-  $transform: map-get($data, transform);
+  $weight: map.get($data, weight);
+  $sizes: map.get($data, sizes);
+  $transform: map.get($data, transform);
 
   .#{$class-name} {
-    // only emit text-transform if someone passed a value
     @if $transform != null {
       text-transform: $transform;
     }
 
     @each $breakpoint, $values in $sizes {
-      $font-size: nth($values, 1);
-      $line-height: nth($values, 2);
-      $font-weight: if(length($values) == 3, nth($values, 3), $weight);
+      $font-size: list.nth($values, 1);
+      $line-height: list.nth($values, 2);
+      $font-weight: if(
+        list.length($values) == 3,
+        list.nth($values, 3),
+        $weight
+      );
 
       @if $breakpoint == base {
         font-size: $font-size;
         line-height: $line-height;
         font-weight: $font-weight;
       } @else {
-        @media (min-width: #{map-get($breakpoints, $breakpoint)}) {
+        @media (min-width: #{map.get(breakpoints.$breakpoints, $breakpoint)}) {
           font-size: $font-size;
           line-height: $line-height;
           font-weight: $font-weight;
@@ -34,35 +39,32 @@
   }
 }
 
-@mixin generate-containers($breaks) {
-  .hfn-container {
-    width: 100%;
-    margin: 0 auto;
-    // padding: 0 1rem;
+// ------------------------------------------------------------
+// Mixin: generate-containers
+// ------------------------------------------------------------
+@mixin generate-containers($breakpoints) {
+  @each $name, $size in $breakpoints {
+    $class: if($name == 'base', '.hfn-container', '.hfn-container-#{$name}');
 
-    @each $name, $width in $breaks {
-      @media (min-width: $width) {
-        max-width: $width;
-      }
-    }
-  }
-
-  // Size-specific containers
-  @each $name, $width in $breaks {
-    .hfn-container-#{$name} {
+    #{$class} {
       width: 100%;
-      margin: 0 auto;
-      // padding: 0 1rem;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
 
-      @media (min-width: $width) {
-        max-width: $width;
+      @if $name != 'base' {
+        max-width: $size;
       }
     }
   }
 }
 
+// ------------------------------------------------------------
+// Mixin: respond
+// ------------------------------------------------------------
 @mixin respond($breakpoint) {
-  @media (min-width: map-get($breakpoints, $breakpoint)) {
+  @media (min-width: map.get(breakpoints.$breakpoints, $breakpoint)) {
     @content;
   }
 }

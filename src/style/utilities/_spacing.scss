@@ -1,4 +1,5 @@
 @use 'sass:map';
+@use 'sass:math';
 @use '../tokens/spacing' as *;
 
 @each $key, $value in $spacing {
@@ -70,7 +71,7 @@
   @media (min-width: $min-width) {
     @for $i from 1 through $columns {
       .hfn-col-#{$bp}-#{$i} {
-        width: (100% / $columns) * $i;
+        width: math.div(100%, $columns) * $i;
       }
     }
   }

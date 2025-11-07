@@ -49,6 +49,7 @@ export interface AutocompleteProps {
   /** disable the whole control */
   disabled?: boolean;
   /** enable multi-select mode */
+  readonly?: boolean;
   multiple?: boolean;
 }
 
@@ -60,6 +61,7 @@ export const Autocomplete: FC<AutocompleteProps> = ({
   placeholder = 'Select option...',
   allowClear = false,
   disabled = false,
+  readonly = false,
   multiple = false,
 }) => {
   const isMulti = multiple === true;
@@ -160,8 +162,11 @@ export const Autocomplete: FC<AutocompleteProps> = ({
     <div className={cn('w-full', className)}>
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
-          disabled={disabled}
-          className="w-full flex flex-wrap items-center gap-1 border rounded-md px-2 py-1 bg-white min-h-[2.5rem]"
+          disabled={disabled || readonly}
+          className={cn(
+            'w-full flex flex-wrap items-center gap-1 border rounded-md px-2 py-1 bg-white min-h-[2.5rem]',
+            disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
+          )}
         >
           {isMulti ? (
             <>

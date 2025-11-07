@@ -1,11 +1,9 @@
-// src/components/core/checkbox/index.tsx
 import { cva } from 'class-variance-authority';
 import * as React from 'react';
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 import { CheckIcon } from 'lucide-react';
 
 const checkboxStyles = cva(
-  // base styles for shape, layout, focus‐outline, etc
   ['rounded', 'focus:outline-none', 'cursor-pointer'],
   {
     variants: {
@@ -15,7 +13,6 @@ const checkboxStyles = cva(
         lg: 'h-6 w-6',
       },
       color: {
-        // "primary" is exactly your original colors
         default: [
           'border border-[#B7B9BB]',
           'hover:border-[#039] hover:bg-[#E6EBF5]',
@@ -24,7 +21,6 @@ const checkboxStyles = cva(
           'data-[state=checked]:border-[#039]',
           'data-[state=checked]:text-[#039]',
         ],
-        // add as many other named colors as you like:
         auto: [
           'border border-[#B7B9BB]',
           'hover:border-[#fff] hover:bg-[var(--theme-color-primary)]',
@@ -41,30 +37,72 @@ const checkboxStyles = cva(
 );
 
 export interface CheckboxProps
-  extends React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root> {
-  label: string;
+  extends Omit<
+    React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>,
+    'onChange'
+  > {
+  label?: string;
+  checked?: boolean;
   defaultChecked?: boolean;
   disabled?: boolean;
+  readonly?: boolean; // note: lowercase or camelCase—your call
   size?: 'sm' | 'md' | 'lg';
   color?: 'auto' | 'default';
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export const Checkbox = React.forwardRef<
   React.ElementRef<typeof CheckboxPrimitive.Root>,
   CheckboxProps
->(({ className, label, size, color, ...props }, ref) => (
-  <label className="inline-flex items-center space-x-2 cursor-pointer">
-    <CheckboxPrimitive.Root
-      ref={ref}
-      className={checkboxStyles({ size, color, className })}
-      {...props}
-    >
-      <CheckboxPrimitive.Indicator className="flex items-center justify-center">
-        <CheckIcon className="h-4 w-4" />
-      </CheckboxPrimitive.Indicator>
-    </CheckboxPrimitive.Root>
-    {label && <span className="select-none text-sm">{label}</span>}
-  </label>
-));
+>(
+  (
+    {
+      label,
+      size,
+      color,
+      checked,
+      onChange,
+      disabled = false,
+      readonly = false,
+      className,
+      ...props
+    },
+    ref
+  ) => {
+    const wrapperClasses = [
+      'inline-flex items-center space-x-2',
+      disabled && 'cursor-not-allowed opacity-60',
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    return (
+      <label className={wrapperClasses}>
+        <CheckboxPrimitive.Root
+          ref={ref}
+          className={checkboxStyles({ size, color, className })}
+          checked={checked}
+          disabled={disabled}
+          onCheckedChange={(state) => {
+            // if disabled or readonly, do nothing
+            if (disabled || readonly) return;
+            // push a fake input-style event to your onChange
+            onChange?.({
+              target: { checked: Boolean(state), value: Boolean(state) },
+            } as unknown as React.ChangeEvent<HTMLInputElement>);
+          }}
+          aria-readonly={readonly}
+          {...props}
+        >
+          <CheckboxPrimitive.Indicator className="flex items-center justify-center">
+            <CheckIcon className="h-4 w-4" />
+          </CheckboxPrimitive.Indicator>
+        </CheckboxPrimitive.Root>
+
+        {label && <span className="select-none text-sm">{label}</span>}
+      </label>
+    );
+  }
+);
 
 Checkbox.displayName = 'HFNCheckbox';
