@@ -99,7 +99,7 @@ export const GridView: React.FC<GridViewProps> = ({
   };
   if (loading) {
     return (
-      <div className="py-12 text-center">
+      <div className="border-x border-b border-[#D1D1D1] bg-white py-12 text-center">
         <div
           className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-r-transparent"
           style={{ borderColor: '#003399' }}
@@ -111,14 +111,14 @@ export const GridView: React.FC<GridViewProps> = ({
 
   if (!data || data.length === 0) {
     return (
-      <div className="py-12 text-center text-gray-500">
+      <div className="border-x border-b border-[#D1D1D1] bg-white py-12 text-center text-gray-500">
         {emptyMessage || 'No data are found.'}
       </div>
     );
   }
 
   return (
-    <div>
+    <div className="border-x border-b border-[#D1D1D1] bg-white p-4">
       {/* Select All Checkbox Header */}
       {enableSelection && enableSelectAll && (
         <div className="mb-4 flex items-center justify-end gap-2 px-1 sm:justify-start">
@@ -138,7 +138,7 @@ export const GridView: React.FC<GridViewProps> = ({
         {data.map((item, index) => (
           <div
             key={index}
-            className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+            className="rounded-lg border border-[#D1D1D1] bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
           >
             <div className="space-y-3">
               {enableSelection && (

@@ -29,7 +29,7 @@ export const Pagination: React.FC<PaginationProps> = ({
     }));
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 rounded-b-lg border border-t-0 border-gray-200 bg-white px-4 py-3">
+    <div className="flex flex-wrap items-center justify-between gap-4 rounded-b-lg border border-[#D1D1D1] bg-white px-4 py-3">
       <div className="flex min-w-0 flex-shrink-0 items-center gap-2">
         <span className="whitespace-nowrap text-sm text-gray-700">
           Rows per page:

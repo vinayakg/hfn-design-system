@@ -20,6 +20,7 @@ import {
   FileText,
   FileSpreadsheet,
   ChevronDown,
+  LucideIcon,
 } from 'lucide-react';
 import { ToolBarBtnOptions } from './options';
 import {
@@ -28,6 +29,20 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+
+// Icon mapping for dynamic rendering
+const iconMap: Record<string, LucideIcon> = {
+  Trash2,
+  FileText,
+  FileSpreadsheet,
+  Download,
+  Plus,
+  Filter,
+  Search,
+  List,
+  Grid3x3,
+  ChevronDown,
+};
 
 interface ToolbarProps {
   tableRef?: any;
@@ -290,20 +305,20 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
         {showLayoutToggle && enableCardsView && (
           <div className="inline-flex items-center overflow-hidden rounded-md bg-gray-100 w-full sm:w-auto">
             <button
-              className={`flex h-9 w-9 items-center justify-center rounded-l-md transition-colors ${
+              className={`flex h-9 flex-1 sm:w-9 items-center justify-center rounded-l-md transition-colors ${
                 layout === 'grid'
                   ? 'hfn-bg-blue-P400 text-white'
-                  : 'bg-gray-100 text-gray-700'
+                  : 'bg-white hfn-text-blue-P400 border border-[#D1D1D1]'
               }`}
               onClick={() => handleTableState?.('layout', 'grid')}
             >
               <Grid3x3 className="h-4 w-4" />
             </button>
             <button
-              className={`flex h-9 w-9 items-center justify-center rounded-r-md transition-colors ${
+              className={`flex h-9 flex-1 sm:w-9 items-center justify-center rounded-r-md transition-colors ${
                 layout === 'list'
                   ? 'hfn-bg-blue-P400 text-white'
-                  : 'bg-gray-100 text-gray-700'
+                  : 'bg-white hfn-text-blue-P400 border border-[#D1D1D1]'
               }`}
               onClick={() => handleTableState?.('layout', 'list')}
             >
@@ -351,7 +366,8 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
                 <DropdownMenuTrigger asChild>
                   <HFNButton variant="outline" className="w-full sm:w-auto">
                     {toolBarOptions?.selection?.bulkActionsButtonLabel ||
-                      'Actions'}
+                      'Bulk Actions'}{' '}
+                    ({props.selections?.length || 0})
                     <ChevronDown className="ml-2 h-4 w-4" />
                   </HFNButton>
                 </DropdownMenuTrigger>
@@ -360,61 +376,135 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
                   className="w-48 z-[9999] bg-white border-gray-200 shadow-lg"
                   sideOffset={8}
                 >
-                  {/* Bulk Delete */}
-                  {toolBarOptions?.selection?.enableDelete && (
-                    <DropdownMenuItem
-                      onClick={() => {
-                        toolBarOptions.selection?.deleteBtnsOptions?.onClick({
-                          selections: props.selections,
-                          status: null,
-                        });
-                      }}
-                      className="cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-gray-100"
-                      onSelect={(e) => e.preventDefault()}
-                    >
-                      <Trash2 className="mr-2 h-4 w-4" />
-                      Bulk Delete
-                    </DropdownMenuItem>
-                  )}
+                  {/* Dynamic Bulk Action Items */}
+                  {toolBarOptions?.selection?.bulkActionItems?.map((item) => {
+                    const IconComponent = iconMap[item.icon];
 
-                  {/* Export Options */}
-                  {toolBarOptions?.selection?.enableReport && (
+                    const handleClick = () => {
+                      switch (item.action) {
+                        case 'delete':
+                          if (item.onClick) {
+                            item.onClick(props.selections);
+                          } else {
+                            toolBarOptions.selection?.deleteBtnsOptions?.onClick(
+                              {
+                                selections: props.selections,
+                                status: null,
+                              }
+                            );
+                          }
+                          break;
+                        case 'export-pdf':
+                          if (item.onClick) {
+                            item.onClick(props.selections);
+                          } else {
+                            exportSelectionToPDF();
+                          }
+                          break;
+                        case 'export-excel':
+                          if (item.onClick) {
+                            item.onClick(props.selections);
+                          } else {
+                            exportSelectionToExcel();
+                          }
+                          break;
+                        case 'export-csv':
+                          if (item.onClick) {
+                            item.onClick(props.selections);
+                          } else {
+                            exportSelectionToCSV();
+                          }
+                          break;
+                        case 'custom':
+                          if (item.onClick) {
+                            item.onClick(props.selections);
+                          }
+                          break;
+                        default:
+                          break;
+                      }
+                    };
+
+                    return (
+                      <DropdownMenuItem
+                        key={item.key}
+                        onClick={handleClick}
+                        className="cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-gray-100"
+                        onSelect={(e) => e.preventDefault()}
+                      >
+                        {IconComponent && (
+                          <IconComponent className="mr-2 h-4 w-4" />
+                        )}
+                        {item.label}
+                      </DropdownMenuItem>
+                    );
+                  })}
+
+                  {/* Legacy Support: Fallback to old configuration if bulkActionItems not provided */}
+                  {!toolBarOptions?.selection?.bulkActionItems && (
                     <>
-                      {/* PDF Export */}
-                      {toolBarOptions?.selection?.exportFormats?.enablePDF !==
-                        false && (
+                      {/* Delete */}
+                      {toolBarOptions?.selection?.enableDelete && (
                         <DropdownMenuItem
-                          onClick={() => exportSelectionToPDF()}
+                          onClick={() => {
+                            toolBarOptions.selection?.deleteBtnsOptions?.onClick(
+                              {
+                                selections: props.selections,
+                                status: null,
+                              }
+                            );
+                          }}
                           className="cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-gray-100"
                           onSelect={(e) => e.preventDefault()}
                         >
-                          <FileText className="mr-2 h-4 w-4" />
-                          PDF
+                          <Trash2 className="mr-2 h-4 w-4" />
+                          {toolBarOptions?.selection?.deleteLabel || 'Delete'}
                         </DropdownMenuItem>
                       )}
-                      {/* Excel Export */}
-                      {toolBarOptions?.selection?.exportFormats?.enableExcel !==
-                        false && (
-                        <DropdownMenuItem
-                          onClick={() => exportSelectionToExcel()}
-                          className="cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-gray-100"
-                          onSelect={(e) => e.preventDefault()}
-                        >
-                          <FileSpreadsheet className="mr-2 h-4 w-4" />
-                          Excel
-                        </DropdownMenuItem>
-                      )}
-                      {/* CSV Export */}
-                      {toolBarOptions?.selection?.exportFormats?.enableCSV !==
-                        false && (
-                        <DropdownMenuItem
-                          onClick={() => exportSelectionToCSV()}
-                          className="cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-gray-100"
-                          onSelect={(e) => e.preventDefault()}
-                        >
-                          <Download className="mr-2 h-4 w-4" />
-                          CSV
-                        </DropdownMenuItem>
+
+                      {/* Export Options */}
+                      {toolBarOptions?.selection?.enableReport && (
+                        <>
+                          {/* PDF Export */}
+                          {toolBarOptions?.selection?.exportFormats
+                            ?.enablePDF !== false && (
+                            <DropdownMenuItem
+                              onClick={() => exportSelectionToPDF()}
+                              className="cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-gray-100"
+                              onSelect={(e) => e.preventDefault()}
+                            >
+                              <FileText className="mr-2 h-4 w-4" />
+                              {toolBarOptions?.selection?.exportFormats
+                                ?.pdfLabel || 'Download PDF'}
+                            </DropdownMenuItem>
+                          )}
+                          {/* Excel Export */}
+                          {toolBarOptions?.selection?.exportFormats
+                            ?.enableExcel !== false && (
+                            <DropdownMenuItem
+                              onClick={() => exportSelectionToExcel()}
+                              className="cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-gray-100"
+                              onSelect={(e) => e.preventDefault()}
+                            >
+                              <FileSpreadsheet className="mr-2 h-4 w-4" />
+                              {toolBarOptions?.selection?.exportFormats
+                                ?.excelLabel || 'Download Excel'}
+                            </DropdownMenuItem>
+                          )}
+                          {/* CSV Export */}
+                          {toolBarOptions?.selection?.exportFormats
+                            ?.enableCSV !== false && (
+                            <DropdownMenuItem
+                              onClick={() => exportSelectionToCSV()}
+                              className="cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-gray-100"
+                              onSelect={(e) => e.preventDefault()}
+                            >
+                              <Download className="mr-2 h-4 w-4" />
+                              {toolBarOptions?.selection?.exportFormats
+                                ?.csvLabel || 'Download CSV'}
+                            </DropdownMenuItem>
+                          )}
+                        </>
                       )}
                     </>
                   )}
@@ -473,10 +563,10 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
   const titleOnSeparateRow = hasTitle && hasTabs;
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white">
+    <div className="rounded-t-lg border border-[#D1D1D1] bg-white">
       {/* Row 1: Title (only when tabs are also shown) */}
       {titleOnSeparateRow && (
-        <div className="border-b border-gray-200 px-4 py-3">
+        <div className="border-b border-[#D1D1D1] px-4 py-3">
           <h4 className="text-lg font-semibold text-gray-900">
             {toolBarOptions.title}
           </h4>

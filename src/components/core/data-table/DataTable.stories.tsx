@@ -284,13 +284,34 @@ const PlaygroundWrapper = ({
               enableSelectAll: true, // Enable/disable select all checkbox
               // Bulk Actions Button Configuration
               enableBulkActions: true, // Show/hide bulk actions dropdown button
-              bulkActionsButtonLabel: 'Actions', // Custom label for bulk actions button
-              // Export Format Configuration
-              exportFormats: {
-                enablePDF: true, // Show/hide PDF export option
-                enableExcel: true, // Show/hide Excel export option
-                enableCSV: true, // Show/hide CSV export option
-              },
+              bulkActionsButtonLabel: 'Bulk Actions', // Custom label for bulk actions button
+              // Dynamic Bulk Action Items
+              bulkActionItems: [
+                {
+                  key: 'delete',
+                  label: 'Delete',
+                  icon: 'Trash2',
+                  action: 'delete' as const,
+                },
+                {
+                  key: 'pdf',
+                  label: 'Download PDF',
+                  icon: 'FileText',
+                  action: 'export-pdf' as const,
+                },
+                {
+                  key: 'excel',
+                  label: 'Download Excel',
+                  icon: 'FileSpreadsheet',
+                  action: 'export-excel' as const,
+                },
+                {
+                  key: 'csv',
+                  label: 'Download CSV',
+                  icon: 'Download',
+                  action: 'export-csv' as const,
+                },
+              ],
               deleteBtnsOptions: {
                 type: 'delete',
                 label: 'Delete',
@@ -307,7 +328,7 @@ const PlaygroundWrapper = ({
               reportBtnsOptions: {
                 label: 'Export',
                 fileName: 'users_export',
-                timestampSuffix: true,
+                timestampSuffix: 'auto',
                 fileExtension: '.csv',
                 headers: columns.map((col) => ({
                   label: col.header,

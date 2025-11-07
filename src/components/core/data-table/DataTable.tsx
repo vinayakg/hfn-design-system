@@ -97,6 +97,7 @@ export const DataTable: React.FC<DataTableProps> = ({
     enableSelection: options.enableSelection || false,
     activeTab: options.toolBarBtnOptions?.tabs?.[0]?.value || '',
     searchValue: '',
+    selectAllAcrossPages: false, // Track if all items across all pages are selected
   });
 
   const pageLevelClientSort = options.pageLevelClientSort || false;
@@ -384,26 +385,93 @@ export const DataTable: React.FC<DataTableProps> = ({
 
   const handleSelectAll = useCallback(
     (checked: boolean) => {
-      if (!state.data || state.data.length === 0) return;
-
       if (checked) {
-        // Select all rows on current page
-        const allRows = state.data;
-        setState((prev) => ({
-          ...prev,
-          selections: allRows,
-        }));
-        onSelection?.({ value: allRows });
+        // Select all rows across all pages
+        if (state.staticData && Array.isArray(state.staticData)) {
+          let allData = [...state.staticData];
+
+          // Apply same filters as in loadData
+          if (state.searchValue) {
+            const searchTerm = state.searchValue.toLowerCase();
+            allData = allData.filter((item) => {
+              return Object.values(item).some((value) =>
+                String(value).toLowerCase().includes(searchTerm)
+              );
+            });
+          }
+
+          if (state.activeTab && state.toolBarBtnOptions?.tabSelectionParam) {
+            const param = state.toolBarBtnOptions.tabSelectionParam;
+            if (state.activeTab !== '') {
+              allData = allData.filter(
+                (item) => lookup(item, param) === state.activeTab
+              );
+            }
+          }
+
+          if (state.lazyParams.filters) {
+            Object.keys(state.lazyParams.filters).forEach((key) => {
+              const filter = state.lazyParams.filters[key];
+              if (filter && filter.value !== null && filter.value !== '') {
+                allData = allData.filter((item) => {
+                  const itemValue = lookup(item, key);
+                  const filterValue = filter.value;
+
+                  switch (filter.matchMode) {
+                    case 'contains':
+                      return String(itemValue)
+                        .toLowerCase()
+                        .includes(String(filterValue).toLowerCase());
+                    case 'equals':
+                      return itemValue === filterValue;
+                    case 'startsWith':
+                      return String(itemValue)
+                        .toLowerCase()
+                        .startsWith(String(filterValue).toLowerCase());
+                    default:
+                      return true;
+                  }
+                });
+              }
+            });
+          }
+
+          setState((prev) => ({
+            ...prev,
+            selections: allData,
+            selectAllAcrossPages: true,
+          }));
+          onSelection?.({ value: allData });
+        } else if (state.data && state.data.length > 0) {
+          // Fallback to current page if no static data
+          const allRows = state.data;
+          setState((prev) => ({
+            ...prev,
+            selections: allRows,
+            selectAllAcrossPages: false,
+          }));
+          onSelection?.({ value: allRows });
+        }
       } else {
         // Deselect all
         setState((prev) => ({
           ...prev,
           selections: null,
+          selectAllAcrossPages: false,
         }));
         onSelection?.({ value: [] });
       }
     },
-    [state.data, onSelection]
+    [
+      state.data,
+      state.staticData,
+      state.searchValue,
+      state.activeTab,
+      state.toolBarBtnOptions,
+      state.lazyParams.filters,
+      lookup,
+      onSelection,
+    ]
   );
 
   const removeSelection = useCallback(() => {
@@ -554,7 +622,14 @@ export const DataTable: React.FC<DataTableProps> = ({
       loadData();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.lazyParams, state.first, state.rows, state.currentPage]);
+  }, [
+    state.lazyParams,
+    state.first,
+    state.rows,
+    state.currentPage,
+    state.activeTab,
+    state.searchValue,
+  ]);
 
   // Render functions
   const renderGridView = () => {

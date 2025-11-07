@@ -135,9 +135,9 @@ export const ListView: React.FC<ListViewProps> = ({
   };
 
   return (
-    <div className="overflow-hidden border-x border-gray-200">
+    <div className="overflow-hidden border-x border-b border-[#D1D1D1] bg-white">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-200">
+        <table className="min-w-full divide-y divide-[#D1D1D1]">
           <thead style={{ backgroundColor: '#E8E8E9' }}>
             <tr>
               {enableSelection && (
@@ -245,7 +245,7 @@ export const ListView: React.FC<ListViewProps> = ({
               </tr>
             )}
           </thead>
-          <tbody className="divide-y divide-gray-200 bg-white">
+          <tbody className="divide-y divide-[#D1D1D1] bg-white">
             {loading ? (
               <tr>
                 <td
