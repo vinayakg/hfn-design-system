@@ -1,0 +1,1969 @@
+import { Canvas, Meta } from '@storybook/blocks';
+import * as DataTableStories from './DataTable.stories';
+
+<Meta of={DataTableStories} />
+
+# DataTable
+
+The DataTable component is a powerful and flexible table component with advanced features including pagination, sorting, filtering, search, grid/list views, and more.
+
+## Features
+
+- ✅ **Pagination** - Client-side pagination with customizable rows per page
+- ✅ **Sorting** - Sort by any column (ascending/descending)
+- ✅ **Filtering** - Column-level filters (dropdown, text input, number)
+- ✅ **Search** - Global search across all data
+- ✅ **Grid/List Views** - Toggle between table and card views
+- ✅ **Action Buttons** - Contextual actions for each row
+- ✅ **Tabs** - Filter data by categories
+- ✅ **Filter Modal** - Advanced filtering with multiple fields
+- ✅ **Responsive** - Mobile-friendly design
+- ✅ **Static/API Data** - Works with both static data and API endpoints
+- ✅ **Custom Rendering** - Custom column templates
+- ✅ **Bulk Actions** - Select multiple rows for batch operations
+- ✅ **Lazy Loading** - Server-side pagination, sorting, and filtering
+- ✅ **Access Control** - Privilege-based feature access
+
+## Basic Usage
+
+```tsx
+import { HFNDataTable } from 'hfn-design-system';
+
+const users = [
+  { id: 1, name: 'John Doe', email: 'john@example.com', role: 'Admin', status: 'active' },
+  { id: 2, name: 'Jane Smith', email: 'jane@example.com', role: 'User', status: 'active' },
+];
+
+function MyComponent() {
+  return (
+    <HFNDataTable
+      options={{
+        staticData: users,
+        columns: [
+          { field: 'id', header: 'ID', sortable: true },
+          { field: 'name', header: 'Name', sortable: true },
+          { field: 'email', header: 'Email', sortable: true },
+          { field: 'role', header: 'Role', sortable: true },
+          { field: 'status', header: 'Status', sortable: true },
+        ],
+        toolBarBtnOptions: {
+          title: 'Users',
+        },
+      }}
+    />
+  );
+}
+```
+
+## Complete Options Configuration Reference
+
+> **Note about Storybook Controls**: The Controls panel shows top-level props and some commonly used nested options. For complex nested configurations (like `columns`, `pagination`, `toolBarBtnOptions`), you may need to edit the `options` object directly using the object editor, or refer to the detailed documentation below for the complete configuration structure.
+
+### DataTableOptions
+
+The main configuration interface for the DataTable component. All properties are optional and can be customized based on your needs.
+
+#### DataTableOptions Properties
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `privilege` | `object` | `{ isActive: false, moduleName: { module: '', access: [] } }` | Access control configuration for privilege-based features |
+| `tablePrimeConfig` | `object` | `{ emptyMessage: 'No data are found.', lazy: true }` | PrimeReact table configuration options |
+| `url` | `any` | `null` | Service object for API calls (used with method) |
+| `method` | `string \| null` | `null` | Method name to call on the service object |
+| `staticData` | `any[]` | - | Static data array for client-side rendering (alternative to url/method) |
+| `urlPath` | `string` | `''` | Custom URL path (alternative to query string generation) |
+| `payload` | `any` | `null` | Additional payload to send with API requests |
+| `lazyParams` | `LazyParams` | `{ first: 0, rows: 10, page: 1, filters: {} }` | Initial lazy loading parameters for server-side operations |
+| `responsive` | `boolean` | `false` | Enable responsive table behavior |
+| `pageLevelClientSort` | `boolean` | `false` | Enable client-side sorting at page level |
+| `enableCardsView` | `boolean` | `false` | Enable grid/card view toggle |
+| `layout` | `'list' \| 'grid'` | `'list'` (desktop) / `'grid'` (mobile) | Initial layout mode |
+| `columns` | `ColumnConfig[]` | `[]` | Array of column configurations |
+| `pagination` | `PaginationConfig` | See PaginationConfig section | Pagination display options |
+| `enableActionColumn` | `boolean` | `true` | Show/hide the actions column |
+| `actionHeaderStyle` | `React.CSSProperties` | `{ minWidth: '100px' }` | Custom styles for action column header |
+| `actionBtnOptions` | `ActionBtnOption[]` | `[]` | Array of action buttons for each row |
+| `toolBarBtnOptions` | `ToolBarBtnOptions` | See ToolBarBtnOptions section | Toolbar display and behavior options |
+| `enableSelection` | `boolean` | `false` | Enable row selection feature |
+| `selectionMode` | `'single' \| 'multiple'` | - | Selection mode (currently supports multiple) |
+| `filterModal` | `FilterModalConfig` | - | Filter modal configuration for advanced filtering |
+
+---
+
+### ColumnConfig
+
+Defines the structure and behavior of table columns.
+
+#### ColumnConfig Properties
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `field` | `string` | ✅ | Field name in the data object to display |
+| `header` | `string` | ✅ | Column header text |
+| `sortable` | `boolean` | ❌ | Enable sorting for this column |
+| `body` | `(rowData: any, column: any) => ReactNode` | ❌ | Custom column template function |
+| `transformValue` | `boolean` | ❌ | Transform value (uppercase first letter) |
+| `showOriginalValue` | `boolean` | ❌ | Show original value alongside transformed value |
+| `filterElementOptions` | `FilterElementOptions` | ❌ | Column filter configuration |
+| `headerStyle` | `CSSProperties` | ❌ | Custom CSS styles for column header |
+| `style` | `CSSProperties` | ❌ | Custom CSS styles for column cells |
+| `filterField` | `string` | ❌ | Alternative field name for filtering (if different from field) |
+
+#### ColumnConfig Example
+
+```tsx
+columns: [
+  {
+    field: 'name',
+    header: 'Full Name',
+    sortable: true,
+    transformValue: true,
+    headerStyle: { minWidth: '200px' },
+    style: { fontWeight: 'bold' },
+  },
+  {
+    field: 'email',
+    header: 'Email Address',
+    sortable: true,
+    filterElementOptions: {
+      type: 'Input',
+      primeFieldProps: {
+        placeholder: 'Search email...',
+      },
+    },
+  },
+]
+```
+
+---
+
+### FilterElementOptions
+
+Defines the configuration for column filters.
+
+#### FilterElementOptions Properties
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `type` | `'Dropdown' \| 'Input' \| 'IntegerFilter' \| 'AutoComplete'` | ✅ | Type of filter element to use |
+| `fieldProps` | `object` | ❌ | Additional props for the filter field component |
+| `fieldProps.optionLabel` | `string` | ❌ | Property name for option label (for Dropdown/AutoComplete) |
+| `fieldProps.optionValue` | `string` | ❌ | Property name for option value (for Dropdown/AutoComplete) |
+| `primeFieldProps` | `object` | ❌ | Props passed to PrimeReact filter component |
+| `primeFieldProps.options` | `Array<{ label: string; value: any }>` | ❌ | Options array for Dropdown filter |
+| `primeFieldProps.placeholder` | `string` | ❌ | Placeholder text for the filter input |
+| `service` | `any` | ❌ | Service object for AutoComplete (used with method) |
+| `method` | `string` | ❌ | Method name to call on service for AutoComplete |
+
+#### FilterElementOptions Examples
+
+**Dropdown Filter:**
+```tsx
+filterElementOptions: {
+  type: 'Dropdown',
+  fieldProps: {
+    optionLabel: 'label',
+    optionValue: 'value',
+  },
+  primeFieldProps: {
+    options: [
+      { label: 'Active', value: 'active' },
+      { label: 'Inactive', value: 'inactive' },
+    ],
+    placeholder: 'Select status...',
+  },
+}
+```
+
+**Text Input Filter:**
+```tsx
+filterElementOptions: {
+  type: 'Input',
+  primeFieldProps: {
+    placeholder: 'Search by name...',
+  },
+}
+```
+
+**AutoComplete Filter:**
+```tsx
+filterElementOptions: {
+  type: 'AutoComplete',
+  service: userService,
+  method: 'searchUsers',
+  fieldProps: {
+    optionLabel: 'name',
+    optionValue: 'id',
+  },
+  primeFieldProps: {
+    placeholder: 'Search users...',
+  },
+}
+```
+
+---
+
+### LazyParams
+
+Controls pagination, sorting, and filtering for server-side operations.
+
+#### LazyParams Properties
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `first` | `number` | `0` | Index of first record (0-based) |
+| `rows` | `number` | `10` | Number of rows per page |
+| `page` | `number` | `1` | Current page number (1-based) |
+| `filters` | `Record<string, any>` | `{}` | Filter values by field name |
+| `sortField` | `string` | - | Field to sort by |
+| `sortOrder` | `number` | - | Sort order: `1` for ascending, `-1` for descending |
+
+#### LazyParams Example
+
+```tsx
+lazyParams: {
+  first: 0,
+  rows: 20,
+  page: 1,
+  filters: {
+    status: 'active',
+    role: 'admin',
+  },
+  sortField: 'name',
+  sortOrder: 1, // ascending
+}
+```
+
+---
+
+### PaginationConfig
+
+Controls which pagination elements are shown and their behavior.
+
+#### PaginationConfig Properties
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `prevPageLink.isPrevPageLink` | `boolean` | `true` | Show/hide previous page button |
+| `prevPageLink.classNames` | `string` | `''` | Additional CSS classes for previous page button |
+| `nextPageLink.isNextPageLink` | `boolean` | `true` | Show/hide next page button |
+| `nextPageLink.classNames` | `string` | `''` | Additional CSS classes for next page button |
+| `pageLinks.isPageLinks` | `boolean` | `true` | Show/hide page number links |
+| `pageLinks.classNames` | `string` | `''` | Additional CSS classes for page links |
+| `rowsPerPageDropdown.isRowPerPage` | `boolean` | `true` | Show/hide rows per page dropdown |
+| `rowsPerPageDropdown.dropdownOptions` | `Array<{ label: number; value: number }>` | `[10, 20, 50, 100, 200]` | Available rows per page options |
+| `rowsPerPageDropdown.classNames` | `string` | `''` | Additional CSS classes for dropdown |
+| `currentPageReport.isPageResult` | `boolean` | `true` | Show/hide current page report text |
+| `currentPageReport.shortResult` | `boolean` | `false` | Use short format for page report |
+| `currentPageReport.isPageNavigator` | `boolean` | `false` | Show page navigator input |
+| `currentPageReport.classNames` | `string` | `''` | Additional CSS classes for page report |
+
+#### PaginationConfig Example
+
+```tsx
+pagination: {
+  rowsPerPageDropdown: {
+    isRowPerPage: true,
+    dropdownOptions: [
+      { label: 10, value: 10 },
+      { label: 25, value: 25 },
+      { label: 50, value: 50 },
+    ],
+  },
+  currentPageReport: {
+    isPageResult: true,
+    shortResult: false,
+    isPageNavigator: true,
+  },
+}
+```
+
+---
+
+### ActionBtnOption
+
+Defines action buttons that appear in the action column for each row.
+
+#### ActionBtnOption Properties
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `label` | `string` | ❌ | Button label text |
+| `icon` | `React.ReactNode` | ❌ | Icon component to display |
+| `className` | `string` | ❌ | Additional CSS classes for the button |
+| `onClick` | `(event: any, rowData: any) => void` | ✅ | Click handler function - receives event and row data |
+| `visibility` | `boolean \| ((rowData: any) => boolean)` | ❌ | Show/hide button based on condition or function |
+| `visibilityCheck` | `(rowData: any) => boolean` | ❌ | Additional visibility check function |
+| `disabilityCheck` | `(rowData: any) => boolean` | ❌ | Function to determine if button should be disabled |
+| `disabled` | `boolean` | ❌ | Directly set disabled state |
+| `variant` | `'default' \| 'outline' \| 'ghost' \| 'link'` | ❌ | Button style variant |
+| `size` | `'default' \| 'sm' \| 'lg' \| 'icon'` | ❌ | Button size |
+
+#### ActionBtnOption Examples
+
+**Basic Action Button:**
+```tsx
+actionBtnOptions: [
+  {
+    label: 'Edit',
+    icon: <Edit className="h-4 w-4" />,
+    onClick: (event, rowData) => {
+      console.log('Edit', rowData);
+    },
+  },
+]
+```
+
+**Conditional Visibility:**
+```tsx
+actionBtnOptions: [
+  {
+    label: 'Delete',
+    icon: <Trash2 className="h-4 w-4" />,
+    onClick: (event, rowData) => handleDelete(rowData),
+    visibility: (rowData) => rowData.role !== 'Admin',
+    className: 'text-red-600',
+  },
+]
+```
+
+---
+
+### ToolBarBtnOptions
+
+Controls the display and behavior of the data table toolbar.
+
+#### ToolBarBtnOptions Properties
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `title` | `string` | - | Toolbar title text |
+| `showTitle` | `boolean` | `true` | Show/hide title section |
+| `tabs` | `Array<{ label: string; value: string; count?: number }>` | - | Tabs for filtering data |
+| `showTabs` | `boolean` | `true` | Show/hide tabs section |
+| `tabSelectionParam` | `string` | - | Parameter key for tab filtering (e.g., "status") |
+| `showLayoutToggle` | `boolean` | `true` | Show/hide grid/list layout toggle buttons |
+| `enableSearch` | `boolean` | `false` | Enable the search functionality |
+| `showSearch` | `boolean` | `true` | Show/hide the search box |
+| `searchPlaceholder` | `string` | `'Search'` | Placeholder text for search input |
+| `searchParam` | `string` | - | Parameter key for search (e.g., "search" or "q") |
+| `enableFilter` | `boolean` | `false` | Enable the filter button |
+| `showFilter` | `boolean` | `true` | Show/hide the filter button |
+| `onFilterClick` | `() => void` | - | Callback when filter button is clicked |
+| `showActionButtons` | `boolean` | `true` | Show/hide right-side action buttons |
+| `selection` | `object` | - | Selection and bulk actions configuration |
+| `rightBtnsOptions` | `Array<object>` | - | Right-side action buttons configuration |
+
+#### Selection Configuration Properties
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `selection.title` | `string` | Title for selection section |
+| `selection.enableBulkEdit` | `boolean` | Enable bulk edit functionality |
+| `selection.enableUpdate` | `boolean` | Enable bulk update button |
+| `selection.enableDelete` | `boolean` | Enable bulk delete button |
+| `selection.enableReport` | `boolean` | Enable bulk report generation |
+| `selection.titleClassNames` | `string` | CSS classes for selection title |
+| `selection.field.classNames` | `string` | CSS classes for selection field |
+| `selection.field.options` | `string[]` | Options for selection field dropdown |
+| `selection.field.label` | `string` | Label for selection field |
+| `selection.field.placeholder` | `string` | Placeholder for selection field |
+| `selection.updateBtnsOptions.onClick` | `(selections: any) => void` | Bulk update handler |
+| `selection.deleteBtnsOptions.onClick` | `(selections: any) => void` | Bulk delete handler |
+| `selection.reportBtnsOptions.fileName` | `string` | Report file name |
+| `selection.reportBtnsOptions.fileExtension` | `string` | Report file extension |
+| `selection.reportBtnsOptions.generateReportData` | `any` | Function to generate report data |
+
+#### Right Side Button Configuration Properties
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `type` | `string` | Button type identifier |
+| `label` | `string` | Button label text |
+| `icon` | `string` | Icon identifier or component |
+| `title` | `string` | Button tooltip/title |
+| `classNames` | `string` | CSS classes for the button |
+| `visibility` | `boolean` | Initial visibility state |
+| `visibilityCheck` | `() => boolean` | Function to check visibility dynamically |
+| `onClick` | `(event: any) => void` | Click handler function |
+
+#### ToolBarBtnOptions Examples
+
+**With Tabs:**
+```tsx
+toolBarBtnOptions: {
+  title: 'All Users',
+  tabs: [
+    { label: 'All', value: '', count: 100 },
+    { label: 'Active', value: 'active', count: 75 },
+    { label: 'Inactive', value: 'inactive', count: 25 },
+  ],
+  tabSelectionParam: 'status',
+  enableSearch: true,
+}
+```
+
+**With Bulk Actions:**
+```tsx
+toolBarBtnOptions: {
+  selection: {
+    title: 'Bulk Actions',
+    enableBulkEdit: true,
+    enableUpdate: true,
+    enableDelete: true,
+    enableReport: true,
+    updateBtnsOptions: {
+      type: 'update',
+      label: 'Update Selected',
+      onClick: (selections) => handleBulkUpdate(selections),
+    },
+    deleteBtnsOptions: {
+      type: 'delete',
+      label: 'Delete Selected',
+      onClick: (selections) => handleBulkDelete(selections),
+    },
+    reportBtnsOptions: {
+      label: 'Export Report',
+      fileName: 'users-report',
+      fileExtension: 'xlsx',
+      generateReportData: (data) => data.map(row => ({
+        id: row.id,
+        name: row.name,
+      })),
+    },
+  },
+}
+```
+
+---
+
+### FilterModalConfig
+
+Configuration for the advanced filter modal dialog.
+
+#### FilterModalConfig Properties
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `title` | `string` | ❌ | Modal title text |
+| `layout.rows` | `number` | ✅ | Number of rows in the filter form grid |
+| `layout.columns` | `number` | ✅ | Number of columns in the filter form grid |
+| `fields[].key` | `string` | ✅ | Field key/identifier |
+| `fields[].label` | `string` | ✅ | Field label text |
+| `fields[].type` | `'text' \| 'select' \| 'date' \| 'number'` | ✅ | Field input type |
+| `fields[].placeholder` | `string` | ❌ | Placeholder text for the field |
+| `fields[].options` | `Array<{ label: string; value: string }>` | ❌ | Options for select type fields |
+| `fields[].required` | `boolean` | ❌ | Whether the field is required |
+| `fields[].defaultValue` | `any` | ❌ | Default value for the field |
+
+#### FilterModalConfig Example
+
+```tsx
+filterModal: {
+  title: 'Advanced Filters',
+  layout: {
+    rows: 3,
+    columns: 4,
+  },
+  fields: [
+    {
+      key: 'name',
+      label: 'Name',
+      type: 'text',
+      placeholder: 'Enter name...',
+    },
+    {
+      key: 'status',
+      label: 'Status',
+      type: 'select',
+      options: [
+        { label: 'Active', value: 'active' },
+        { label: 'Inactive', value: 'inactive' },
+      ],
+    },
+    {
+      key: 'createdDate',
+      label: 'Created Date',
+      type: 'date',
+    },
+  ],
+}
+```
+
+---
+
+### Privilege Configuration
+
+Access control configuration for privilege-based features.
+
+```tsx
+privilege: {
+  isActive: boolean;
+  moduleName: {
+    module: string;
+    access: string[];
+  };
+}
+```
+
+**Example:**
+```tsx
+privilege: {
+  isActive: true,
+  moduleName: {
+    module: 'users',
+    access: ['read', 'write'],
+  },
+}
+```
+
+---
+
+### TablePrimeConfig
+
+PrimeReact table configuration options.
+
+#### TablePrimeConfig Properties
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `emptyMessage` | `string` | `'No data are found.'` | Message displayed when table is empty |
+| `lazy` | `boolean` | `true` | Enable lazy loading for server-side operations |
+| `className` | `string` | - | Additional CSS classes for the table |
+| `enableSelection` | `boolean` | - | Enable row selection in PrimeReact table |
+
+**Example:**
+```tsx
+tablePrimeConfig: {
+  emptyMessage: 'No users found. Please try adjusting your filters.',
+  lazy: true,
+  className: 'custom-table-styles',
+  enableSelection: true,
+}
+```
+
+---
+
+## Examples
+
+### Basic Table
+
+A simple table with pagination and sorting.
+
+<Canvas of={DataTableStories.Basic} />
+
+### With Action Buttons
+
+Add contextual action buttons to each row.
+
+<Canvas of={DataTableStories.WithActions} />
+
+### With Tabs
+
+Use tabs to filter data by categories.
+
+<Canvas of={DataTableStories.WithTabs} />
+
+### With Search
+
+Enable global search functionality.
+
+<Canvas of={DataTableStories.WithSearch} />
+
+### With Column Filters
+
+Add filters to individual columns.
+
+<Canvas of={DataTableStories.WithColumnFilters} />
+
+### With Grid View
+
+Toggle between list and grid views for responsive design.
+
+<Canvas of={DataTableStories.WithGridView} />
+
+### With Filter Modal
+
+Advanced filtering with a modal dialog.
+
+<Canvas of={DataTableStories.WithFilterModal} />
+
+### Full Featured
+
+A complete example with all features enabled.
+
+<Canvas of={DataTableStories.FullFeatured} />
+
+### Custom Column Rendering
+
+Customize how columns are displayed.
+
+<Canvas of={DataTableStories.WithCustomColumns} />
+
+### Minimal Without Toolbar
+
+A simple table without the toolbar.
+
+<Canvas of={DataTableStories.MinimalWithoutToolbar} />
+
+## Props
+
+### Main Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `options` | `DataTableOptions` | - | Configuration object for the table |
+| `payload` | `any` | - | Additional payload for API calls |
+| `onLoad` | `(data: any, success: boolean) => void` | - | Callback when data is loaded |
+| `onSelection` | `(event: any) => void` | - | Callback when rows are selected |
+| `onFilterApply` | `(filters: Record<string, any>) => void` | - | Callback when filters are applied |
+| `hideToolbar` | `boolean` | `false` | Hide the toolbar |
+| `className` | `string` | - | Additional CSS classes |
+
+### DataTableOptions
+
+The main configuration interface for the DataTable component. All properties are optional and can be customized based on your needs.
+
+```tsx
+interface DataTableOptions {
+  // Access Control
+  privilege?: {
+    isActive: boolean;
+    moduleName: {
+      module: string;
+      access: string[];
+    };
+  };
+
+  // Table Configuration
+  tablePrimeConfig?: {
+    emptyMessage?: string;
+    lazy?: boolean;
+    className?: string;
+    enableSelection?: boolean;
+  };
+
+  // Data Source Configuration
+  url?: any;
+  method?: string | null;
+  staticData?: any[];
+  urlPath?: string;
+  payload?: any;
+
+  // Pagination & Filtering
+  lazyParams?: LazyParams;
+
+  // Layout & Responsive
+  responsive?: boolean;
+  pageLevelClientSort?: boolean;
+  enableCardsView?: boolean;
+  layout?: 'list' | 'grid';
+
+  // Columns Configuration
+  columns?: ColumnConfig[];
+
+  // Pagination Configuration
+  pagination?: PaginationConfig;
+
+  // Action Column Configuration
+  enableActionColumn?: boolean;
+  actionHeaderStyle?: React.CSSProperties;
+  actionBtnOptions?: ActionBtnOption[];
+
+  // Toolbar Configuration
+  toolBarBtnOptions?: ToolBarBtnOptions;
+
+  // Selection Configuration
+  enableSelection?: boolean;
+  selectionMode?: 'single' | 'multiple';
+
+  // Filter Modal Configuration
+  filterModal?: FilterModalConfig;
+}
+```
+
+#### DataTableOptions Properties
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `privilege` | `object` | `{ isActive: false, moduleName: { module: '', access: [] } }` | Access control configuration for privilege-based features |
+| `tablePrimeConfig` | `object` | `{ emptyMessage: 'No data are found.', lazy: true }` | PrimeReact table configuration options |
+| `url` | `any` | `null` | Service object for API calls (used with method) |
+| `method` | `string \| null` | `null` | Method name to call on the service object |
+| `staticData` | `any[]` | - | Static data array for client-side rendering (alternative to url/method) |
+| `urlPath` | `string` | `''` | Custom URL path (alternative to query string generation) |
+| `payload` | `any` | `null` | Additional payload to send with API requests |
+| `lazyParams` | `LazyParams` | `{ first: 0, rows: 10, page: 1, filters: {} }` | Initial lazy loading parameters for server-side operations |
+| `responsive` | `boolean` | `false` | Enable responsive table behavior |
+| `pageLevelClientSort` | `boolean` | `false` | Enable client-side sorting at page level |
+| `enableCardsView` | `boolean` | `false` | Enable grid/card view toggle |
+| `layout` | `'list' \| 'grid'` | `'list'` (desktop) / `'grid'` (mobile) | Initial layout mode |
+| `columns` | `ColumnConfig[]` | `[]` | Array of column configurations |
+| `pagination` | `PaginationConfig` | See PaginationConfig section | Pagination display options |
+| `enableActionColumn` | `boolean` | `true` | Show/hide the actions column |
+| `actionHeaderStyle` | `React.CSSProperties` | `{ minWidth: '100px' }` | Custom styles for action column header |
+| `actionBtnOptions` | `ActionBtnOption[]` | `[]` | Array of action buttons for each row |
+| `toolBarBtnOptions` | `ToolBarBtnOptions` | See ToolBarBtnOptions section | Toolbar display and behavior options |
+| `enableSelection` | `boolean` | `false` | Enable row selection feature |
+| `selectionMode` | `'single' \| 'multiple'` | - | Selection mode (currently supports multiple) |
+| `filterModal` | `FilterModalConfig` | - | Filter modal configuration for advanced filtering |
+
+---
+
+### ColumnConfig
+
+Defines the structure and behavior of table columns.
+
+```tsx
+interface ColumnConfig {
+  field: string;
+  header: string;
+  sortable?: boolean;
+  body?: (rowData: any, column: any) => React.ReactNode;
+  transformValue?: boolean;
+  showOriginalValue?: boolean;
+  filterElementOptions?: FilterElementOptions;
+  headerStyle?: React.CSSProperties;
+  style?: React.CSSProperties;
+  filterField?: string;
+}
+```
+
+#### ColumnConfig Properties
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `field` | `string` | ✅ | Field name in the data object to display |
+| `header` | `string` | ✅ | Column header text |
+| `sortable` | `boolean` | ❌ | Enable sorting for this column |
+| `body` | `(rowData: any, column: any) => React.ReactNode` | ❌ | Custom column template function |
+| `transformValue` | `boolean` | ❌ | Transform value (uppercase first letter) |
+| `showOriginalValue` | `boolean` | ❌ | Show original value alongside transformed value |
+| `filterElementOptions` | `FilterElementOptions` | ❌ | Column filter configuration |
+| `headerStyle` | `React.CSSProperties` | ❌ | Custom CSS styles for column header |
+| `style` | `React.CSSProperties` | ❌ | Custom CSS styles for column cells |
+| `filterField` | `string` | ❌ | Alternative field name for filtering (if different from field) |
+
+#### ColumnConfig Example
+
+```tsx
+columns: [
+  {
+    field: 'name',
+    header: 'Full Name',
+    sortable: true,
+    transformValue: true,
+    headerStyle: { minWidth: '200px' },
+    style: { fontWeight: 'bold' },
+  },
+  {
+    field: 'email',
+    header: 'Email Address',
+    sortable: true,
+    filterElementOptions: {
+      type: 'Input',
+      primeFieldProps: {
+        placeholder: 'Search email...',
+      },
+    },
+  },
+  {
+    field: 'status',
+    header: 'Status',
+    body: (rowData) => (
+      <span className={rowData.status === 'active' ? 'text-green-600' : 'text-red-600'}>
+        {rowData.status}
+      </span>
+    ),
+  },
+]
+```
+
+---
+
+### FilterElementOptions
+
+Defines the configuration for column filters.
+
+```tsx
+interface FilterElementOptions {
+  type: 'Dropdown' | 'Input' | 'IntegerFilter' | 'AutoComplete';
+  fieldProps?: {
+    optionLabel?: string;
+    optionValue?: string;
+    [key: string]: any;
+  };
+  primeFieldProps?: {
+    options?: Array<{ label: string; value: any }>;
+    placeholder?: string;
+    [key: string]: any;
+  };
+  service?: any;
+  method?: string;
+}
+```
+
+#### FilterElementOptions Properties
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `type` | `'Dropdown' \| 'Input' \| 'IntegerFilter' \| 'AutoComplete'` | ✅ | Type of filter element to use |
+| `fieldProps` | `object` | ❌ | Additional props for the filter field component |
+| `fieldProps.optionLabel` | `string` | ❌ | Property name for option label (for Dropdown/AutoComplete) |
+| `fieldProps.optionValue` | `string` | ❌ | Property name for option value (for Dropdown/AutoComplete) |
+| `primeFieldProps` | `object` | ❌ | Props passed to PrimeReact filter component |
+| `primeFieldProps.options` | `Array<{ label: string; value: any }>` | ❌ | Options array for Dropdown filter |
+| `primeFieldProps.placeholder` | `string` | ❌ | Placeholder text for the filter input |
+| `service` | `any` | ❌ | Service object for AutoComplete (used with method) |
+| `method` | `string` | ❌ | Method name to call on service for AutoComplete |
+
+#### FilterElementOptions Examples
+
+**Dropdown Filter:**
+```tsx
+filterElementOptions: {
+  type: 'Dropdown',
+  fieldProps: {
+    optionLabel: 'label',
+    optionValue: 'value',
+  },
+  primeFieldProps: {
+    options: [
+      { label: 'Active', value: 'active' },
+      { label: 'Inactive', value: 'inactive' },
+      { label: 'Pending', value: 'pending' },
+    ],
+    placeholder: 'Select status...',
+  },
+}
+```
+
+**Text Input Filter:**
+```tsx
+filterElementOptions: {
+  type: 'Input',
+  primeFieldProps: {
+    placeholder: 'Search by name...',
+  },
+}
+```
+
+**Number Filter:**
+```tsx
+filterElementOptions: {
+  type: 'IntegerFilter',
+  primeFieldProps: {
+    placeholder: 'Enter age...',
+  },
+}
+```
+
+**AutoComplete Filter:**
+```tsx
+filterElementOptions: {
+  type: 'AutoComplete',
+  service: userService,
+  method: 'searchUsers',
+  fieldProps: {
+    optionLabel: 'name',
+    optionValue: 'id',
+  },
+  primeFieldProps: {
+    placeholder: 'Search users...',
+  },
+}
+```
+
+---
+
+### LazyParams
+
+Controls pagination, sorting, and filtering for server-side operations.
+
+```tsx
+interface LazyParams {
+  first: number;
+  rows: number;
+  page: number;
+  filters: Record<string, any>;
+  sortField?: string;
+  sortOrder?: number;
+}
+```
+
+#### LazyParams Properties
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `first` | `number` | `0` | Index of first record (0-based) |
+| `rows` | `number` | `10` | Number of rows per page |
+| `page` | `number` | `1` | Current page number (1-based) |
+| `filters` | `Record<string, any>` | `{}` | Filter values by field name |
+| `sortField` | `string` | - | Field to sort by |
+| `sortOrder` | `number` | - | Sort order: `1` for ascending, `-1` for descending |
+
+#### LazyParams Example
+
+```tsx
+lazyParams: {
+  first: 0,
+  rows: 20,
+  page: 1,
+  filters: {
+    status: 'active',
+    role: 'admin',
+  },
+  sortField: 'name',
+  sortOrder: 1, // ascending
+}
+```
+
+---
+
+### PaginationConfig
+
+Controls which pagination elements are shown and their behavior.
+
+```tsx
+interface PaginationConfig {
+  prevPageLink: {
+    isPrevPageLink: boolean;
+    classNames: string;
+  };
+  nextPageLink: {
+    isNextPageLink: boolean;
+    classNames: string;
+  };
+  pageLinks: {
+    isPageLinks: boolean;
+    classNames: string;
+  };
+  rowsPerPageDropdown: {
+    isRowPerPage: boolean;
+    dropdownOptions: Array<{ label: number; value: number }>;
+    classNames: string;
+  };
+  currentPageReport: {
+    isPageResult: boolean;
+    shortResult: boolean;
+    isPageNavigator: boolean;
+    classNames: string;
+  };
+}
+```
+
+#### PaginationConfig Properties
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `prevPageLink.isPrevPageLink` | `boolean` | `true` | Show/hide previous page button |
+| `prevPageLink.classNames` | `string` | `''` | Additional CSS classes for previous page button |
+| `nextPageLink.isNextPageLink` | `boolean` | `true` | Show/hide next page button |
+| `nextPageLink.classNames` | `string` | `''` | Additional CSS classes for next page button |
+| `pageLinks.isPageLinks` | `boolean` | `true` | Show/hide page number links |
+| `pageLinks.classNames` | `string` | `''` | Additional CSS classes for page links |
+| `rowsPerPageDropdown.isRowPerPage` | `boolean` | `true` | Show/hide rows per page dropdown |
+| `rowsPerPageDropdown.dropdownOptions` | `Array<{ label: number; value: number }>` | `[10, 20, 50, 100, 200]` | Available rows per page options |
+| `rowsPerPageDropdown.classNames` | `string` | `''` | Additional CSS classes for dropdown |
+| `currentPageReport.isPageResult` | `boolean` | `true` | Show/hide current page report text |
+| `currentPageReport.shortResult` | `boolean` | `false` | Use short format for page report |
+| `currentPageReport.isPageNavigator` | `boolean` | `false` | Show page navigator input |
+| `currentPageReport.classNames` | `string` | `''` | Additional CSS classes for page report |
+
+#### PaginationConfig Example
+
+```tsx
+pagination: {
+  prevPageLink: {
+    isPrevPageLink: true,
+    classNames: 'custom-prev-btn',
+  },
+  nextPageLink: {
+    isNextPageLink: true,
+    classNames: 'custom-next-btn',
+  },
+  pageLinks: {
+    isPageLinks: true,
+    classNames: 'custom-page-links',
+  },
+  rowsPerPageDropdown: {
+    isRowPerPage: true,
+    dropdownOptions: [
+      { label: 10, value: 10 },
+      { label: 25, value: 25 },
+      { label: 50, value: 50 },
+      { label: 100, value: 100 },
+    ],
+    classNames: 'custom-rows-dropdown',
+  },
+  currentPageReport: {
+    isPageResult: true,
+    shortResult: false,
+    isPageNavigator: true,
+    classNames: 'custom-page-report',
+  },
+}
+```
+
+---
+
+### ActionBtnOption
+
+Defines action buttons that appear in the action column for each row.
+
+```tsx
+interface ActionBtnOption {
+  label?: string;
+  icon?: React.ReactNode;
+  className?: string;
+  onClick: (event: any, rowData: any) => void;
+  visibility?: boolean | ((rowData: any) => boolean);
+  visibilityCheck?: (rowData: any) => boolean;
+  disabilityCheck?: (rowData: any) => boolean;
+  disabled?: boolean;
+  variant?: 'default' | 'outline' | 'ghost' | 'link';
+  size?: 'default' | 'sm' | 'lg' | 'icon';
+}
+```
+
+#### ActionBtnOption Properties
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `label` | `string` | ❌ | Button label text |
+| `icon` | `React.ReactNode` | ❌ | Icon component to display |
+| `className` | `string` | ❌ | Additional CSS classes for the button |
+| `onClick` | `(event: any, rowData: any) => void` | ✅ | Click handler function - receives event and row data |
+| `visibility` | `boolean \| ((rowData: any) => boolean)` | ❌ | Show/hide button based on condition or function |
+| `visibilityCheck` | `(rowData: any) => boolean` | ❌ | Additional visibility check function |
+| `disabilityCheck` | `(rowData: any) => boolean` | ❌ | Function to determine if button should be disabled |
+| `disabled` | `boolean` | ❌ | Directly set disabled state |
+| `variant` | `'default' \| 'outline' \| 'ghost' \| 'link'` | ❌ | Button style variant |
+| `size` | `'default' \| 'sm' \| 'lg' \| 'icon'` | ❌ | Button size |
+
+#### ActionBtnOption Examples
+
+**Basic Action Button:**
+```tsx
+actionBtnOptions: [
+  {
+    label: 'Edit',
+    icon: <Edit className="h-4 w-4" />,
+    onClick: (event, rowData) => {
+      console.log('Edit', rowData);
+    },
+  },
+]
+```
+
+**Conditional Visibility:**
+```tsx
+actionBtnOptions: [
+  {
+    label: 'Delete',
+    icon: <Trash2 className="h-4 w-4" />,
+    onClick: (event, rowData) => {
+      handleDelete(rowData);
+    },
+    visibility: (rowData) => rowData.role !== 'Admin',
+    className: 'text-red-600',
+  },
+  {
+    label: 'View Details',
+    onClick: (event, rowData) => {
+      navigate(`/users/${rowData.id}`);
+    },
+    visibility: true,
+    visibilityCheck: (rowData) => rowData.status === 'active',
+  },
+]
+```
+
+**Disabled State:**
+```tsx
+actionBtnOptions: [
+  {
+    label: 'Approve',
+    onClick: (event, rowData) => {
+      handleApprove(rowData);
+    },
+    disabilityCheck: (rowData) => rowData.status !== 'pending',
+    variant: 'outline',
+    size: 'sm',
+  },
+]
+```
+
+---
+
+### ToolBarBtnOptions
+
+Controls the display and behavior of the data table toolbar.
+
+```tsx
+interface ToolBarBtnOptions {
+  // Title Configuration
+  title?: string;
+  showTitle?: boolean;
+
+  // Tabs Configuration
+  tabs?: Array<{
+    label: string;
+    value: string;
+    count?: number;
+  }>;
+  showTabs?: boolean;
+  tabSelectionParam?: string;
+
+  // Layout Toggle Configuration
+  showLayoutToggle?: boolean;
+
+  // Search Configuration
+  enableSearch?: boolean;
+  showSearch?: boolean;
+  searchPlaceholder?: string;
+  searchParam?: string;
+
+  // Filter Configuration
+  enableFilter?: boolean;
+  showFilter?: boolean;
+  onFilterClick?: () => void;
+
+  // Action Buttons Configuration
+  showActionButtons?: boolean;
+
+  // Selection & Bulk Actions Configuration
+  selection?: {
+    title: string;
+    enableBulkEdit: boolean;
+    enableUpdate: boolean;
+    enableDelete: boolean;
+    enableReport: boolean;
+    titleClassNames?: string;
+    field?: {
+      classNames?: string;
+      options?: string[];
+      label?: string;
+      placeholder?: string;
+    };
+    updateBtnsOptions?: {
+      type: string;
+      label: string;
+      icon?: string;
+      classNames?: string;
+      onClick: (selections: any) => void;
+    };
+    deleteBtnsOptions?: {
+      type: string;
+      label: string;
+      icon?: string;
+      classNames?: string;
+      onClick: (selections: any) => void;
+    };
+    reportBtnsOptions?: {
+      label: string;
+      icon?: string;
+      classNames?: string;
+      headers?: any;
+      fileName: string;
+      timestampSuffix?: string;
+      fileExtension: string;
+      generateReportData?: any;
+      onClick?: () => void;
+    };
+  };
+
+  // Right Side Action Buttons
+  rightBtnsOptions?: Array<{
+    type: string;
+    label: string;
+    icon?: string;
+    title?: string;
+    classNames: string;
+    visibility: boolean;
+    visibilityCheck?: () => boolean;
+    onClick: (event: any) => void;
+  }>;
+}
+```
+
+#### ToolBarBtnOptions Properties
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `title` | `string` | - | Toolbar title text |
+| `showTitle` | `boolean` | `true` | Show/hide title section |
+| `tabs` | `Array<{ label: string; value: string; count?: number }>` | - | Tabs for filtering data |
+| `showTabs` | `boolean` | `true` | Show/hide tabs section |
+| `tabSelectionParam` | `string` | - | Parameter key for tab filtering (e.g., "status") |
+| `showLayoutToggle` | `boolean` | `true` | Show/hide grid/list layout toggle buttons |
+| `enableSearch` | `boolean` | `false` | Enable the search functionality |
+| `showSearch` | `boolean` | `true` | Show/hide the search box |
+| `searchPlaceholder` | `string` | `'Search'` | Placeholder text for search input |
+| `searchParam` | `string` | - | Parameter key for search (e.g., "search" or "q") |
+| `enableFilter` | `boolean` | `false` | Enable the filter button |
+| `showFilter` | `boolean` | `true` | Show/hide the filter button |
+| `onFilterClick` | `() => void` | - | Callback when filter button is clicked |
+| `showActionButtons` | `boolean` | `true` | Show/hide right-side action buttons |
+| `selection` | `object` | - | Selection and bulk actions configuration |
+| `rightBtnsOptions` | `Array<object>` | - | Right-side action buttons configuration |
+
+#### Selection Configuration Properties
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `selection.title` | `string` | Title for selection section |
+| `selection.enableBulkEdit` | `boolean` | Enable bulk edit functionality |
+| `selection.enableUpdate` | `boolean` | Enable bulk update button |
+| `selection.enableDelete` | `boolean` | Enable bulk delete button |
+| `selection.enableReport` | `boolean` | Enable bulk report generation |
+| `selection.titleClassNames` | `string` | CSS classes for selection title |
+| `selection.field` | `object` | Configuration for selection field dropdown |
+| `selection.field.classNames` | `string` | CSS classes for selection field |
+| `selection.field.options` | `string[]` | Options for selection field dropdown |
+| `selection.field.label` | `string` | Label for selection field |
+| `selection.field.placeholder` | `string` | Placeholder for selection field |
+| `selection.updateBtnsOptions` | `object` | Bulk update button configuration |
+| `selection.deleteBtnsOptions` | `object` | Bulk delete button configuration |
+| `selection.reportBtnsOptions` | `object` | Bulk report button configuration |
+
+#### Right Side Button Configuration Properties
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `type` | `string` | Button type identifier |
+| `label` | `string` | Button label text |
+| `icon` | `string` | Icon identifier or component |
+| `title` | `string` | Button tooltip/title |
+| `classNames` | `string` | CSS classes for the button |
+| `visibility` | `boolean` | Initial visibility state |
+| `visibilityCheck` | `() => boolean` | Function to check visibility dynamically |
+| `onClick` | `(event: any) => void` | Click handler function |
+
+#### ToolBarBtnOptions Examples
+
+**Basic Toolbar:**
+```tsx
+toolBarBtnOptions: {
+  title: 'Users Management',
+  enableSearch: true,
+  searchPlaceholder: 'Search users...',
+  showLayoutToggle: true,
+}
+```
+
+**With Tabs:**
+```tsx
+toolBarBtnOptions: {
+  title: 'All Users',
+  tabs: [
+    { label: 'All', value: '', count: 100 },
+    { label: 'Active', value: 'active', count: 75 },
+    { label: 'Inactive', value: 'inactive', count: 25 },
+    { label: 'Pending', value: 'pending', count: 10 },
+  ],
+  tabSelectionParam: 'status',
+  enableSearch: true,
+}
+```
+
+**With Filter Modal:**
+```tsx
+toolBarBtnOptions: {
+  title: 'Products',
+  enableFilter: true,
+  showFilter: true,
+  onFilterClick: () => {
+    setFilterModalOpen(true);
+  },
+  enableSearch: true,
+}
+```
+
+**With Bulk Actions:**
+```tsx
+toolBarBtnOptions: {
+  title: 'Orders',
+  selection: {
+    title: 'Bulk Actions',
+    enableBulkEdit: true,
+    enableUpdate: true,
+    enableDelete: true,
+    enableReport: true,
+    field: {
+      label: 'Select Action',
+      placeholder: 'Choose action...',
+      options: ['Approve', 'Reject', 'Archive'],
+      classNames: 'w-48',
+    },
+    updateBtnsOptions: {
+      type: 'update',
+      label: 'Update Selected',
+      icon: 'update',
+      classNames: 'btn-primary',
+      onClick: (selections) => {
+        handleBulkUpdate(selections);
+      },
+    },
+    deleteBtnsOptions: {
+      type: 'delete',
+      label: 'Delete Selected',
+      icon: 'delete',
+      classNames: 'btn-danger',
+      onClick: (selections) => {
+        handleBulkDelete(selections);
+      },
+    },
+    reportBtnsOptions: {
+      label: 'Export Report',
+      icon: 'download',
+      fileName: 'users-report',
+      fileExtension: 'xlsx',
+      timestampSuffix: 'true',
+      headers: ['ID', 'Name', 'Email', 'Role'],
+      generateReportData: (data) => data.map(row => ({
+        id: row.id,
+        name: row.name,
+        email: row.email,
+        role: row.role,
+      })),
+    },
+  },
+}
+```
+
+**With Right Side Action Buttons:**
+```tsx
+toolBarBtnOptions: {
+  title: 'Products',
+  rightBtnsOptions: [
+    {
+      type: 'add',
+      label: 'Add Product',
+      icon: 'plus',
+      title: 'Create new product',
+      classNames: 'btn-primary',
+      visibility: true,
+      onClick: (event) => {
+        navigate('/products/new');
+      },
+    },
+    {
+      type: 'import',
+      label: 'Import',
+      icon: 'upload',
+      classNames: 'btn-secondary',
+      visibility: hasImportPermission,
+      visibilityCheck: () => checkPermission('import'),
+      onClick: (event) => {
+        handleImport();
+      },
+    },
+  ],
+}
+```
+
+---
+
+### FilterModalConfig
+
+Configuration for the advanced filter modal dialog.
+
+```tsx
+interface FilterModalConfig {
+  title?: string;
+  layout: {
+    rows: number;
+    columns: number;
+  };
+  fields: Array<{
+    key: string;
+    label: string;
+    type: 'text' | 'select' | 'date' | 'number';
+    placeholder?: string;
+    options?: Array<{ label: string; value: string }>;
+    required?: boolean;
+    defaultValue?: any;
+  }>;
+}
+```
+
+#### FilterModalConfig Properties
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `title` | `string` | ❌ | Modal title text |
+| `layout.rows` | `number` | ✅ | Number of rows in the filter form grid |
+| `layout.columns` | `number` | ✅ | Number of columns in the filter form grid |
+| `fields` | `Array<object>` | ✅ | Array of filter field configurations |
+| `fields[].key` | `string` | ✅ | Field key/identifier |
+| `fields[].label` | `string` | ✅ | Field label text |
+| `fields[].type` | `'text' \| 'select' \| 'date' \| 'number'` | ✅ | Field input type |
+| `fields[].placeholder` | `string` | ❌ | Placeholder text for the field |
+| `fields[].options` | `Array<{ label: string; value: string }>` | ❌ | Options for select type fields |
+| `fields[].required` | `boolean` | ❌ | Whether the field is required |
+| `fields[].defaultValue` | `any` | ❌ | Default value for the field |
+
+#### FilterModalConfig Example
+
+```tsx
+filterModal: {
+  title: 'Advanced Filters',
+  layout: {
+    rows: 3,
+    columns: 4,
+  },
+  fields: [
+    {
+      key: 'name',
+      label: 'Name',
+      type: 'text',
+      placeholder: 'Enter name...',
+      required: false,
+    },
+    {
+      key: 'status',
+      label: 'Status',
+      type: 'select',
+      options: [
+        { label: 'Active', value: 'active' },
+        { label: 'Inactive', value: 'inactive' },
+        { label: 'Pending', value: 'pending' },
+      ],
+      placeholder: 'Select status...',
+    },
+    {
+      key: 'createdDate',
+      label: 'Created Date',
+      type: 'date',
+      placeholder: 'Select date...',
+    },
+    {
+      key: 'age',
+      label: 'Age',
+      type: 'number',
+      placeholder: 'Enter age...',
+      defaultValue: 0,
+    },
+  ],
+}
+```
+
+---
+
+### Privilege Configuration
+
+Access control configuration for privilege-based features.
+
+```tsx
+privilege: {
+  isActive: boolean;
+  moduleName: {
+    module: string;
+    access: string[];
+  };
+}
+```
+
+#### Privilege Properties
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `isActive` | `boolean` | Enable/disable privilege checking |
+| `moduleName.module` | `string` | Module name to check privileges for |
+| `moduleName.access` | `string[]` | Array of required access permissions |
+
+#### Privilege Example
+
+```tsx
+privilege: {
+  isActive: true,
+  moduleName: {
+    module: 'users',
+    access: ['read', 'write'],
+  },
+}
+```
+
+---
+
+### TablePrimeConfig
+
+PrimeReact table configuration options.
+
+```tsx
+tablePrimeConfig: {
+  emptyMessage?: string;
+  lazy?: boolean;
+  className?: string;
+  enableSelection?: boolean;
+}
+```
+
+#### TablePrimeConfig Properties
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `emptyMessage` | `string` | `'No data are found.'` | Message displayed when table is empty |
+| `lazy` | `boolean` | `true` | Enable lazy loading for server-side operations |
+| `className` | `string` | - | Additional CSS classes for the table |
+| `enableSelection` | `boolean` | - | Enable row selection in PrimeReact table |
+
+#### TablePrimeConfig Example
+
+```tsx
+tablePrimeConfig: {
+  emptyMessage: 'No users found. Please try adjusting your filters.',
+  lazy: true,
+  className: 'custom-table-styles',
+  enableSelection: true,
+}
+```
+
+---
+
+## Complete Configuration Example
+
+Here's a comprehensive example showing all configuration options:
+
+```tsx
+<HFNDataTable
+  options={{
+    // Access Control
+    privilege: {
+      isActive: true,
+      moduleName: {
+        module: 'users',
+        access: ['read'],
+      },
+    },
+
+    // Table Configuration
+    tablePrimeConfig: {
+      emptyMessage: 'No users found.',
+      lazy: true,
+      className: 'users-table',
+    },
+
+    // Data Source (choose one: staticData OR url/method)
+    staticData: usersData,
+    // OR
+    // url: userService,
+    // method: 'getUsers',
+    // urlPath: '/api/users',
+    // payload: { includeDeleted: false },
+
+    // Lazy Loading
+    lazyParams: {
+      first: 0,
+      rows: 20,
+      page: 1,
+      filters: {},
+      sortField: 'name',
+      sortOrder: 1,
+    },
+
+    // Layout
+    responsive: true,
+    enableCardsView: true,
+    layout: 'list',
+    pageLevelClientSort: false,
+
+    // Columns
+    columns: [
+      {
+        field: 'id',
+        header: 'ID',
+        sortable: true,
+        headerStyle: { width: '80px' },
+      },
+      {
+        field: 'name',
+        header: 'Full Name',
+        sortable: true,
+        transformValue: true,
+        filterElementOptions: {
+          type: 'Input',
+          primeFieldProps: {
+            placeholder: 'Search by name...',
+          },
+        },
+      },
+      {
+        field: 'email',
+        header: 'Email',
+        sortable: true,
+        filterElementOptions: {
+          type: 'Input',
+          primeFieldProps: {
+            placeholder: 'Search email...',
+          },
+        },
+      },
+      {
+        field: 'status',
+        header: 'Status',
+        sortable: true,
+        body: (rowData) => (
+          <Badge variant={rowData.status === 'active' ? 'success' : 'danger'}>
+            {rowData.status}
+          </Badge>
+        ),
+        filterElementOptions: {
+          type: 'Dropdown',
+          primeFieldProps: {
+            options: [
+              { label: 'Active', value: 'active' },
+              { label: 'Inactive', value: 'inactive' },
+            ],
+            placeholder: 'All Statuses',
+          },
+        },
+      },
+    ],
+
+    // Pagination
+    pagination: {
+      prevPageLink: {
+        isPrevPageLink: true,
+        classNames: '',
+      },
+      nextPageLink: {
+        isNextPageLink: true,
+        classNames: '',
+      },
+      pageLinks: {
+        isPageLinks: true,
+        classNames: '',
+      },
+      rowsPerPageDropdown: {
+        isRowPerPage: true,
+        dropdownOptions: [
+          { label: 10, value: 10 },
+          { label: 20, value: 20 },
+          { label: 50, value: 50 },
+        ],
+        classNames: '',
+      },
+      currentPageReport: {
+        isPageResult: true,
+        shortResult: false,
+        isPageNavigator: false,
+        classNames: '',
+      },
+    },
+
+    // Action Column
+    enableActionColumn: true,
+    actionHeaderStyle: { minWidth: '120px' },
+    actionBtnOptions: [
+      {
+        label: 'Edit',
+        icon: <Edit className="h-4 w-4" />,
+        onClick: (event, rowData) => handleEdit(rowData),
+        variant: 'outline',
+        size: 'sm',
+      },
+      {
+        label: 'Delete',
+        icon: <Trash2 className="h-4 w-4" />,
+        onClick: (event, rowData) => handleDelete(rowData),
+        visibility: (rowData) => rowData.role !== 'Admin',
+        className: 'text-red-600',
+        variant: 'ghost',
+        size: 'sm',
+      },
+    ],
+
+    // Toolbar
+    toolBarBtnOptions: {
+      title: 'User Management',
+      showTitle: true,
+      tabs: [
+        { label: 'All', value: '', count: 100 },
+        { label: 'Active', value: 'active', count: 75 },
+        { label: 'Inactive', value: 'inactive', count: 25 },
+      ],
+      showTabs: true,
+      tabSelectionParam: 'status',
+      enableSearch: true,
+      showSearch: true,
+      searchPlaceholder: 'Search users...',
+      searchParam: 'q',
+      enableFilter: true,
+      showFilter: true,
+      onFilterClick: () => setFilterModalOpen(true),
+      showLayoutToggle: true,
+      showActionButtons: true,
+      rightBtnsOptions: [
+        {
+          type: 'add',
+          label: 'Add User',
+          icon: 'plus',
+          title: 'Create new user',
+          classNames: 'btn-primary',
+          visibility: true,
+          onClick: () => navigate('/users/new'),
+        },
+      ],
+      selection: {
+        title: 'Bulk Actions',
+        enableBulkEdit: true,
+        enableUpdate: true,
+        enableDelete: true,
+        enableReport: true,
+        updateBtnsOptions: {
+          type: 'update',
+          label: 'Update Selected',
+          onClick: (selections) => handleBulkUpdate(selections),
+        },
+        deleteBtnsOptions: {
+          type: 'delete',
+          label: 'Delete Selected',
+          onClick: (selections) => handleBulkDelete(selections),
+        },
+      },
+    },
+
+    // Selection
+    enableSelection: true,
+    selectionMode: 'multiple',
+
+    // Filter Modal
+    filterModal: {
+      title: 'Advanced Filters',
+      layout: {
+        rows: 2,
+        columns: 4,
+      },
+      fields: [
+        {
+          key: 'name',
+          label: 'Name',
+          type: 'text',
+          placeholder: 'Enter name...',
+        },
+        {
+          key: 'status',
+          label: 'Status',
+          type: 'select',
+          options: [
+            { label: 'Active', value: 'active' },
+            { label: 'Inactive', value: 'inactive' },
+          ],
+        },
+        {
+          key: 'createdDate',
+          label: 'Created Date',
+          type: 'date',
+        },
+      ],
+    },
+  }}
+/>
+```
+
+## Column Filters
+
+The DataTable supports various filter types:
+
+### Dropdown Filter
+
+```tsx
+{
+  field: 'status',
+  header: 'Status',
+  filterElementOptions: {
+    type: 'Dropdown',
+    primeFieldProps: {
+      options: [
+        { label: 'Active', value: 'active' },
+        { label: 'Inactive', value: 'inactive' },
+      ]
+    }
+  }
+}
+```
+
+### Text Input Filter
+
+```tsx
+{
+  field: 'name',
+  header: 'Name',
+  filterElementOptions: {
+    type: 'Input',
+    primeFieldProps: {
+      placeholder: 'Filter by name...'
+    }
+  }
+}
+```
+
+### Number Filter
+
+```tsx
+{
+  field: 'age',
+  header: 'Age',
+  filterElementOptions: {
+    type: 'IntegerFilter',
+    primeFieldProps: {
+      placeholder: 'Filter by age...'
+    }
+  }
+}
+```
+
+## Custom Column Rendering
+
+You can customize how columns are displayed using the `body` property:
+
+```tsx
+{
+  field: 'status',
+  header: 'Status',
+  body: (rowData) => {
+    const colors = {
+      active: 'bg-green-100 text-green-800',
+      inactive: 'bg-red-100 text-red-800',
+    };
+    return (
+      <span className={`px-2 py-1 rounded-full text-xs ${colors[rowData.status]}`}>
+        {rowData.status}
+      </span>
+    );
+  }
+}
+```
+
+## Tabs for Filtering
+
+Use tabs to provide quick filtering options:
+
+```tsx
+toolBarBtnOptions: {
+  tabs: [
+    { label: 'All', value: '', count: 100 },
+    { label: 'Active', value: 'active', count: 75 },
+    { label: 'Inactive', value: 'inactive', count: 25 },
+  ],
+  tabSelectionParam: 'status', // Field to filter on
+}
+```
+
+## Filter Modal
+
+For advanced filtering, use the filter modal:
+
+```tsx
+filterModal: {
+  title: 'Advanced Filters',
+  layout: { rows: 2, columns: 4 },
+  fields: [
+    {
+      key: 'name',
+      label: 'Name',
+      type: 'text',
+      placeholder: 'Enter name...',
+    },
+    {
+      key: 'status',
+      label: 'Status',
+      type: 'select',
+      options: [
+        { label: 'Active', value: 'active' },
+        { label: 'Inactive', value: 'inactive' },
+      ],
+    },
+  ],
+}
+```
+
+## Action Buttons
+
+Add contextual actions to each row:
+
+```tsx
+actionBtnOptions: [
+  {
+    label: 'Edit',
+    icon: <Edit className="h-4 w-4" />,
+    onClick: (event, rowData) => {
+      console.log('Edit', rowData);
+    },
+    visibility: true,
+  },
+  {
+    label: 'Delete',
+    icon: <Trash2 className="h-4 w-4" />,
+    onClick: (event, rowData) => {
+      console.log('Delete', rowData);
+    },
+    visibility: (rowData) => rowData.role !== 'Admin',
+    className: 'text-red-600',
+  },
+]
+```
+
+## Responsive Design
+
+Enable responsive behavior with grid/list view toggle:
+
+```tsx
+options={{
+  responsive: true,
+  enableCardsView: true,
+  layout: 'list', // or 'grid'
+}}
+```
+
+## Pagination
+
+Customize pagination options:
+
+```tsx
+pagination: {
+  rowsPerPageDropdown: {
+    isRowPerPage: true,
+    dropdownOptions: [
+      { label: 10, value: 10 },
+      { label: 20, value: 20 },
+      { label: 50, value: 50 },
+    ],
+  },
+}
+```
+
+## Best Practices
+
+1. **Use static data for demos** - The component works great with static data for prototyping
+2. **Enable sorting on important columns** - Help users find data quickly
+3. **Use tabs for common filters** - Provide quick access to frequently used filters
+4. **Add column filters for large datasets** - Help users narrow down results
+5. **Customize column rendering** - Make important data stand out with custom styling
+6. **Use action buttons wisely** - Only show relevant actions for each row
+7. **Enable grid view for mobile** - Provide a better mobile experience with card layout
+8. **Use filter modal for complex filtering** - When you have many filter options
+
+## Accessibility
+
+The DataTable component follows accessibility best practices:
+
+- Semantic HTML table structure
+- Keyboard navigation support
+- ARIA labels for screen readers
+- Focus management
+- Responsive design for all devices
+
+## Performance
+
+For optimal performance:
+
+- Use pagination for large datasets (>100 rows)
+- Enable lazy loading for server-side data
+- Memoize custom column templates
+- Use client-side sorting for small datasets (<1000 rows)
+- Debounce search input (500ms by default)
+
