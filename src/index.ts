@@ -117,3 +117,17 @@ export {
   type ToolBarBtnOptions,
   type FilterElementOptions,
 } from './components/core/data-table';
+
+export {
+  HFNCarousel,
+  type HFNCarouselProps,
+  type HeroSlide,
+  type CardSlide,
+  type EventSlide,
+  type ContentSlide,
+  type TestimonialSlide,
+  type ImageGallerySlide,
+  type CarouselSlide,
+  type CarouselButton,
+  type CarouselStatistic,
+} from './components/core/carousel';

@@ -54,6 +54,15 @@ export const coreData = [
     route: 'play/?path=/docs/components-card--docs',
   },
   {
+    id: 'carousel',
+    title: 'Carousel',
+    description:
+      'Versatile slideshow component supporting multiple variants like hero banners, card galleries, events, testimonials, and more.',
+    imageSrc: '/dashboard/Card.png',
+    imageAlt: 'Carousel',
+    route: 'play/?path=/docs/components-carousel--docs',
+  },
+  {
     id: 'confirmDialog',
     title: 'Confirm Dialog',
     description: 'Prompt asking users to confirm or cancel an action.',

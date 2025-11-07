@@ -1,0 +1,431 @@
+import { Canvas, Meta, Story, Controls } from '@storybook/blocks';
+import * as CarouselStories from './Carousel.stories';
+
+<Meta of={CarouselStories} />
+
+# Carousel
+
+A versatile carousel component that supports multiple variants for different use cases. From hero banners to card galleries, event displays to testimonials - all in one reusable component.
+
+## Features
+
+- **6 Variants**: Hero, Card, Event, Content, Testimonial, and Image Gallery
+- **Auto-play**: Optional automatic slide transitions with customizable intervals
+- **Navigation**: Arrow buttons and dot indicators
+- **Touch Support**: Swipe gestures for mobile devices
+- **Responsive**: Adapts to different screen sizes
+- **Multiple Slides**: Show multiple slides at once (especially useful for card variant)
+- **Loop Mode**: Continuous carousel navigation
+- **Customizable**: Extensive props for styling and behavior
+
+## Variants
+
+### Hero Carousel
+Perfect for landing pages and hero sections with large images, text overlay, call-to-action buttons, and statistics.
+
+<Canvas of={CarouselStories.Hero} />
+
+**Best for:**
+- Landing pages
+- Feature highlights
+- Campaign banners
+- Main promotional content
+
+### Card Carousel
+Ideal for displaying products, books, courses, or any card-based content with multiple items per view.
+
+<Canvas of={CarouselStories.Card} />
+
+**Best for:**
+- Product showcases
+- Book collections
+- Course listings
+- Portfolio items
+
+### Event Carousel
+Designed for event information with dates, locations, and registration buttons.
+
+<Canvas of={CarouselStories.Event} />
+
+**Best for:**
+- Event listings
+- Conference schedules
+- Workshop announcements
+- Webinar promotions
+
+### Content Carousel
+Great for blog posts, research papers, articles with rich content cards and category tags.
+
+<Canvas of={CarouselStories.Content} />
+
+**Best for:**
+- Blog highlights
+- Research publications
+- Article features
+- News updates
+
+### Testimonial Carousel
+Perfect for showcasing reviews, testimonials, and quotes with author information.
+
+<Canvas of={CarouselStories.Testimonial} />
+
+**Best for:**
+- Customer reviews
+- User testimonials
+- Quote displays
+- Success stories
+
+### Image Gallery Carousel
+Simple image gallery with captions for photo collections.
+
+<Canvas of={CarouselStories.ImageGallery} />
+
+**Best for:**
+- Photo galleries
+- Image portfolios
+- Event photos
+- Visual showcases
+
+## Props
+
+<Controls />
+
+## Usage Examples
+
+### Basic Hero Carousel
+
+```tsx
+import { HFNCarousel } from '@/components/core/carousel';
+import type { HeroSlide } from '@/components/core/carousel';
+
+const slides: HeroSlide[] = [
+  {
+    id: 1,
+    title: 'Welcome to Our Platform',
+    subtitle: 'Transform Your Business',
+    description: 'Discover amazing features that will help you grow.',
+    image: '/images/hero-1.jpg',
+    buttons: [
+      {
+        label: 'Get Started',
+        variant: 'solid',
+        color: 'primary',
+        onClick: () => console.log('Get Started clicked'),
+      },
+    ],
+    statistics: [
+      { label: 'Users', value: '10K+' },
+      { label: 'Countries', value: '50+' },
+    ],
+  },
+];
+
+function HeroSection() {
+  return (
+    <HFNCarousel
+      variant="hero"
+      slides={slides}
+      autoPlay
+      autoPlayInterval={5000}
+      showDots
+      showArrows
+    />
+  );
+}
+```
+
+### Card Carousel with Multiple Slides
+
+```tsx
+import { HFNCarousel } from '@/components/core/carousel';
+import type { CardSlide } from '@/components/core/carousel';
+
+const products: CardSlide[] = [
+  {
+    id: 1,
+    title: 'Product Name',
+    subtitle: 'By Author',
+    description: 'Product description here...',
+    image: '/images/product-1.jpg',
+    rating: 4.5,
+    buttonLabel: 'View Details',
+    onButtonClick: () => console.log('View clicked'),
+  },
+  // ... more products
+];
+
+function ProductShowcase() {
+  return (
+    <HFNCarousel
+      variant="card"
+      slides={products}
+      slidesPerView={4}
+      spaceBetween={16}
+      showArrows
+      showDots
+      arrowsPosition="outside"
+    />
+  );
+}
+```
+
+### Event Carousel
+
+```tsx
+import { HFNCarousel } from '@/components/core/carousel';
+import type { EventSlide } from '@/components/core/carousel';
+
+const events: EventSlide[] = [
+  {
+    id: 1,
+    title: 'Annual Conference 2024',
+    eventDates: [
+      { label: 'Day 1:', date: '15 December 2024' },
+      { label: 'Day 2:', date: '16 December 2024' },
+    ],
+    location: {
+      name: 'Convention Center, New York',
+    },
+    image: '/images/event-1.jpg',
+    buttons: [
+      {
+        label: 'Register Now',
+        variant: 'solid',
+        color: 'primary',
+      },
+    ],
+  },
+];
+
+function EventsSection() {
+  return (
+    <HFNCarousel
+      variant="event"
+      slides={events}
+      showDots
+      showArrows
+    />
+  );
+}
+```
+
+### Testimonial Carousel with Auto-play
+
+```tsx
+import { HFNCarousel } from '@/components/core/carousel';
+import type { TestimonialSlide } from '@/components/core/carousel';
+
+const testimonials: TestimonialSlide[] = [
+  {
+    id: 1,
+    title: 'Amazing Product!',
+    author: 'John Doe, CEO at Company',
+    description: 'This has transformed our business completely...',
+    image: '/images/author-1.jpg',
+  },
+];
+
+function TestimonialsSection() {
+  return (
+    <HFNCarousel
+      variant="testimonial"
+      slides={testimonials}
+      autoPlay
+      autoPlayInterval={7000}
+      showDots
+    />
+  );
+}
+```
+
+## Slide Types
+
+Each variant has its own slide type with specific properties:
+
+### HeroSlide
+```typescript
+interface HeroSlide {
+  id: string | number;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  image: string;
+  imageAlt?: string;
+  buttons?: CarouselButton[];
+  statistics?: CarouselStatistic[];
+}
+```
+
+### CardSlide
+```typescript
+interface CardSlide {
+  id: string | number;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  rating?: number;
+  buttonLabel?: string;
+  onButtonClick?: () => void;
+}
+```
+
+### EventSlide
+```typescript
+interface EventSlide {
+  id: string | number;
+  title: string;
+  eventDates?: Array<{
+    label: string;
+    date: string;
+  }>;
+  location?: {
+    name: string;
+    icon?: string;
+  };
+  image?: string;
+  imageAlt?: string;
+  buttons?: CarouselButton[];
+}
+```
+
+### ContentSlide
+```typescript
+interface ContentSlide {
+  id: string | number;
+  category?: string;
+  title: string;
+  description?: string;
+  date?: string;
+  image?: string;
+  imageAlt?: string;
+  buttonLabel?: string;
+  onButtonClick?: () => void;
+}
+```
+
+### TestimonialSlide
+```typescript
+interface TestimonialSlide {
+  id: string | number;
+  title: string;
+  author?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+}
+```
+
+### ImageGallerySlide
+```typescript
+interface ImageGallerySlide {
+  id: string | number;
+  image: string;
+  imageAlt?: string;
+  caption?: string;
+}
+```
+
+## Accessibility
+
+- Navigation arrows have proper `aria-label` attributes
+- Keyboard navigation is supported
+- Dot indicators are keyboard accessible
+- Images have alt text support
+- Proper semantic HTML structure
+
+## Best Practices
+
+1. **Image Optimization**: Always use optimized images for better performance
+2. **Alt Text**: Provide meaningful alt text for all images
+3. **Auto-play Interval**: Use appropriate intervals (5-7 seconds recommended)
+4. **Slides Per View**: For card variant, adjust based on screen size
+5. **Content Length**: Keep text concise for better readability
+6. **Touch Gestures**: Test on mobile devices for swipe functionality
+7. **Loading States**: Consider adding skeleton loaders for image loading
+
+## Responsive Behavior
+
+The carousel automatically adjusts for different screen sizes:
+
+- **Desktop**: Full features with all content visible
+- **Tablet**: Adjusted spacing and font sizes
+- **Mobile**: Touch gestures enabled, simplified layout
+
+Consider adjusting `slidesPerView` based on viewport:
+- Desktop (>1024px): 4 slides
+- Tablet (768px-1024px): 2-3 slides
+- Mobile (<768px): 1 slide
+
+## Performance Tips
+
+1. Lazy load images for slides not currently visible
+2. Use appropriate image sizes for different devices
+3. Limit the number of slides to improve initial render
+4. Disable auto-play on mobile to save battery
+5. Use CSS transforms for smooth animations
+
+## Customization
+
+You can customize the carousel appearance by:
+
+1. **Using className prop**: Add custom CSS classes
+2. **Styling slide components**: Override default styles
+3. **Custom arrows/dots**: Modify navigation components
+4. **Theme integration**: Use your design system colors
+
+```tsx
+<HFNCarousel
+  className="my-custom-carousel"
+  variant="hero"
+  slides={slides}
+  // ... other props
+/>
+```
+
+## Common Patterns
+
+### Responsive Slides Per View
+
+```tsx
+const [slidesPerView, setSlidesPerView] = React.useState(4);
+
+React.useEffect(() => {
+  const handleResize = () => {
+    if (window.innerWidth < 768) setSlidesPerView(1);
+    else if (window.innerWidth < 1024) setSlidesPerView(2);
+    else setSlidesPerView(4);
+  };
+  
+  handleResize();
+  window.addEventListener('resize', handleResize);
+  return () => window.removeEventListener('resize', handleResize);
+}, []);
+
+return (
+  <HFNCarousel
+    variant="card"
+    slides={slides}
+    slidesPerView={slidesPerView}
+  />
+);
+```
+
+### Controlled Carousel
+
+```tsx
+const [currentSlide, setCurrentSlide] = React.useState(0);
+
+return (
+  <HFNCarousel
+    variant="hero"
+    slides={slides}
+    onSlideChange={(index) => {
+      setCurrentSlide(index);
+      console.log('Current slide:', index);
+    }}
+  />
+);
+```
+
