@@ -8,6 +8,8 @@ import type {
   ContentSlide,
   TestimonialSlide,
   ImageGallerySlide,
+  BookSlide,
+  EventSplitHeroSlide,
 } from './index';
 
 const meta: Meta<typeof HFNCarousel> = {
@@ -27,6 +29,8 @@ const meta: Meta<typeof HFNCarousel> = {
         'content',
         'testimonial',
         'imageGallery',
+        'books',
+        'eventSplitHero',
       ],
       description: 'The visual variant of the carousel',
     },
@@ -471,6 +475,353 @@ export const ImageGallery: Story = {
     showDots: true,
     showArrows: true,
     arrowsPosition: 'inside',
+    loop: true,
+  },
+};
+
+// ============= Books Carousel =============
+
+const bookSlides: BookSlide[] = [
+  {
+    id: 'holy-tirthankar',
+    title: 'Holy Tirthankar',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop',
+      alt: 'Holy Tirthankar book cover',
+    },
+    rating: {
+      score: 5,
+      count: 120,
+    },
+    description:
+      'A beautifully illustrated coffee-table book by Daaji that blends ancient Jain teachings with Heartfulness meditation.',
+    learnMoreUrl: '/books/holy-tirthankar',
+    metadata: { author: 'Daaji' },
+  },
+  {
+    id: 'power-of-paradox',
+    title: 'The Power of Paradox',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop',
+      alt: 'The Power of Paradox book cover',
+    },
+    rating: {
+      score: 5,
+      count: 95,
+    },
+    description:
+      'Embracing Contradictions for spiritual growth and personal development.',
+    learnMoreUrl: '/books/power-of-paradox',
+    metadata: { author: 'Daaji' },
+  },
+  {
+    id: 'spiritual-anatomy',
+    title: 'Spiritual Anatomy',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop',
+      alt: 'Spiritual Anatomy book cover',
+    },
+    rating: {
+      score: 4,
+      count: 87,
+    },
+    description:
+      "The book explores our embodied existence, in both its physical and spiritual dimensions, to life's boundless potential.",
+    learnMoreUrl: '/books/spiritual-anatomy',
+    metadata: { author: 'Daaji' },
+  },
+  {
+    id: 'wisdom-bridge',
+    title: 'Wisdom Bridge',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&h=600&fit=crop',
+      alt: 'Wisdom Bridge book cover',
+    },
+    rating: {
+      score: 3,
+      count: 65,
+    },
+    description:
+      'In this book, you will find a life that inspires your children, grandchildren and loved ones.',
+    learnMoreUrl: '/books/wisdom-bridge',
+    metadata: { author: 'Daaji' },
+  },
+  {
+    id: 'designing-destiny',
+    title: 'Designing Destiny',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=400&h=600&fit=crop',
+      alt: 'Designing Destiny book cover',
+    },
+    rating: {
+      score: 4.5,
+      count: 150,
+    },
+    description:
+      'Learn how to design your own destiny through the practice of heartfulness meditation.',
+    learnMoreUrl: '/books/designing-destiny',
+    metadata: { author: 'Daaji' },
+  },
+  {
+    id: 'authentic-yoga',
+    title: 'The Authentic Yoga',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400&h=600&fit=crop',
+      alt: 'The Authentic Yoga book cover',
+    },
+    rating: {
+      score: 4,
+      count: 78,
+    },
+    description:
+      'Discover the authentic practice of yoga and meditation for modern times.',
+    learnMoreUrl: '/books/authentic-yoga',
+    metadata: { author: 'Daaji' },
+  },
+  {
+    id: 'heartfulness-way',
+    title: 'The Heartfulness Way',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&h=600&fit=crop',
+      alt: 'The Heartfulness Way book cover',
+    },
+    rating: {
+      score: 5,
+      count: 200,
+    },
+    description:
+      'A comprehensive guide to Heartfulness meditation practices and principles.',
+    learnMoreUrl: '/books/heartfulness-way',
+    metadata: { author: 'Daaji' },
+  },
+  {
+    id: 'meditation-for-life',
+    title: 'Meditation for Life',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop',
+      alt: 'Meditation for Life book cover',
+    },
+    rating: {
+      score: 4.5,
+      count: 110,
+    },
+    description:
+      'Transform your daily life through the practice of meditation and mindfulness.',
+    learnMoreUrl: '/books/meditation-for-life',
+    metadata: { author: 'Daaji' },
+  },
+];
+
+export const Books: Story = {
+  args: {
+    variant: 'books',
+    slides: bookSlides,
+    autoPlay: false,
+    showDots: false,
+    showArrows: true,
+    spaceBetween: 20,
+    loop: false,
+    cardsPerView: {
+      desktop: 4,
+      tablet: 2,
+      mobile: 1,
+    },
+  },
+};
+
+// ============= Event Split Hero Carousel =============
+
+const eventSplitHeroSlides: EventSplitHeroSlide[] = [
+  {
+    id: 'basant-2026',
+    title: 'Basant Bhandara Celebration 2026',
+    batches: [
+      {
+        id: 'batch1',
+        label: 'Batch 1',
+        dateRange: '22-24 January 2026',
+      },
+      {
+        id: 'batch2',
+        label: 'Batch 2',
+        dateRange: '01-03 February 2026',
+      },
+    ],
+    venue: {
+      name: 'Kanha Shanti Vanam',
+      region: 'Telangana',
+      mapUrl: 'https://maps.google.com',
+    },
+    images: [
+      {
+        src: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop',
+        alt: 'Crowd gathering at Basant Bhandara celebration',
+        priority: true,
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800&h=600&fit=crop',
+        alt: 'Stage setup at the event venue',
+        priority: false,
+      },
+    ],
+    cta: {
+      primary: {
+        label: 'Register Now',
+        url: '/register?event=basant-2026',
+      },
+      secondary: {
+        label: 'Know More',
+        url: '/events/basant-2026',
+      },
+    },
+  },
+  {
+    id: 'shahjahanpur-2026',
+    title: 'Extended Basant celebrations at Shahjahanpur Ashram',
+    batches: [
+      {
+        id: 'batch1',
+        label: 'Batch 1',
+        dateRange: '12-14 February 2026',
+      },
+      {
+        id: 'batch2',
+        label: 'Batch 2',
+        dateRange: '16-18 February 2026',
+      },
+      {
+        id: 'batch3',
+        label: 'Batch 3',
+        dateRange: '20-22 February 2026',
+      },
+      {
+        id: 'batch4',
+        label: 'Batch 4',
+        dateRange: '24-26 February 2026',
+      },
+      {
+        id: 'batch5',
+        label: 'Batch 5',
+        dateRange: '28 February - 02 March 2026',
+      },
+    ],
+    venue: {
+      name: 'Shahjahanpur',
+      region: 'Uttar Pradesh',
+      mapUrl: 'https://maps.google.com',
+    },
+    images: [
+      {
+        src: 'https://images.unsplash.com/photo-1544306094-e2dcf9479da3?w=800&h=600&fit=crop',
+        alt: 'Beautiful ashram architecture with dome',
+        priority: true,
+      },
+    ],
+    cta: {
+      primary: {
+        label: 'Register Now',
+        url: '/register?event=shahjahanpur-2026',
+      },
+      secondary: {
+        label: 'Know More',
+        url: '/events/shahjahanpur-2026',
+      },
+    },
+  },
+  {
+    id: 'global-wellness-2026',
+    title: 'Global Wellness Retreat 2026',
+    batches: [
+      {
+        id: 'batch1',
+        label: 'Batch 1',
+        dateRange: '05-08 March 2026',
+      },
+      {
+        id: 'batch2',
+        label: 'Batch 2',
+        dateRange: '12-15 March 2026',
+      },
+    ],
+    venue: {
+      name: 'Kanha Shanti Vanam',
+      region: 'Hyderabad',
+      mapUrl: 'https://maps.google.com',
+    },
+    images: [
+      {
+        src: 'https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=800&h=600&fit=crop',
+        alt: 'Retreat participants practicing meditation outdoors',
+        priority: true,
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=800&h=600&fit=crop',
+        alt: 'Lavish wellness retreat facilities',
+      },
+    ],
+    cta: {
+      primary: {
+        label: 'Reserve Your Spot',
+        url: '/register?event=global-wellness-2026',
+      },
+      secondary: {
+        label: 'View Itinerary',
+        url: '/events/global-wellness-2026',
+      },
+    },
+  },
+  {
+    id: 'youth-summit-2026',
+    title: 'Heartfulness Youth Leadership Summit',
+    batches: [
+      {
+        id: 'batch1',
+        label: 'Leadership Cohort',
+        dateRange: '18-20 April 2026',
+      },
+      {
+        id: 'batch2',
+        label: 'Innovation Cohort',
+        dateRange: '25-27 April 2026',
+      },
+      {
+        id: 'batch3',
+        label: 'Impact Cohort',
+        dateRange: '02-04 May 2026',
+      },
+    ],
+    venue: {
+      name: 'Heartfulness Headquarters',
+      region: 'Hyderabad',
+      mapUrl: 'https://maps.google.com',
+    },
+    images: [
+      {
+        src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&h=600&fit=crop',
+        alt: 'Youth leaders celebrating at a summit',
+        priority: true,
+      },
+    ],
+    cta: {
+      primary: {
+        label: 'Apply Now',
+        url: '/register?event=youth-summit-2026',
+      },
+      secondary: {
+        label: 'Program Details',
+        url: '/events/youth-summit-2026',
+      },
+    },
+  },
+];
+
+export const EventSplitHero: Story = {
+  args: {
+    variant: 'eventSplitHero',
+    slides: eventSplitHeroSlides,
+    autoPlay: false,
+    showDots: true,
+    showArrows: true,
     loop: true,
   },
 };
