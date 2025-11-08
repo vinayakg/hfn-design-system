@@ -352,32 +352,32 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
         {/* Navigation Arrows - For Hero Variant - Bottom Right of Image Section */}
         {showArrows && variant === 'hero' && (
-          <div className="absolute bottom-[144px] md:bottom-[160px] right-8 md:right-12 z-30 flex gap-2">
+          <div className="absolute bottom-[209px] md:bottom-[225px] right-8 md:right-12 z-30 flex gap-2">
             <button
               onClick={goToPrev}
               className={cn(
-                'bg-white/90 hover:bg-white backdrop-blur-sm',
+                'bg-transparent hover:bg-white/10',
                 'rounded-full w-9 h-9 md:w-10 md:h-10 flex items-center justify-center transition-all duration-300',
-                'shadow-lg border border-gray-200',
+                'border-2 border-white',
                 'disabled:opacity-40 disabled:cursor-not-allowed'
               )}
               disabled={!loop && !canScrollPrev}
               aria-label="Previous slide"
             >
-              <ChevronLeft className="w-4 h-4 md:w-5 md:h-5 text-gray-700" />
+              <ChevronLeft className="w-4 h-4 md:w-5 md:h-5 text-white" />
             </button>
             <button
               onClick={goToNext}
               className={cn(
-                'bg-white/90 hover:bg-white backdrop-blur-sm',
+                'bg-transparent hover:bg-white/10',
                 'rounded-full w-9 h-9 md:w-10 md:h-10 flex items-center justify-center transition-all duration-300',
-                'shadow-lg border border-gray-200',
+                'border-2 border-white',
                 'disabled:opacity-40 disabled:cursor-not-allowed'
               )}
               disabled={!loop && !canScrollNext}
               aria-label="Next slide"
             >
-              <ChevronRight className="w-4 h-4 md:w-5 md:h-5 text-gray-700" />
+              <ChevronRight className="w-4 h-4 md:w-5 md:h-5 text-white" />
             </button>
           </div>
         )}
