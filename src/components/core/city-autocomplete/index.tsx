@@ -107,14 +107,12 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
   /* -------------------------------------------------------------------------- */
   useEffect(() => {
     const citySource = value ?? defaultValue;
-    if (!citySource) {
-      setSearchTerm('');
-      return;
-    }
+    if (!citySource) return;
+
+    setSearchTerm('');
 
     // ✅ Already has full details → no need to fetch
     if (citySource.complete_name && citySource.state) {
-      setSearchTerm(displayCity(citySource));
       return;
     }
 
@@ -198,11 +196,24 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
             disabled && 'opacity-50 cursor-not-allowed'
           )}
         >
-          <div className="w-full flex justify-between gap-1">
-            <div className="truncate">
-              {value?.id ? displayCity(value) : 'Select city...'}
+          <div className="flex items-center w-full justify-between">
+            {/* GROUP the text + X button so they stay together */}
+            <div className="flex items-center gap-1 truncate flex-1">
+              <span className="truncate">
+                {value?.id ? displayCity(value) : 'Select city...'}
+              </span>
+              {value?.id && allowClear && !readonly && (
+                <X
+                  className="h-4 w-4 cursor-pointer"
+                  onClick={clearSelection}
+                  style={{
+                    pointerEvents: disabled || readonly ? 'none' : undefined,
+                  }}
+                />
+              )}
             </div>
 
+            {/* arrow / loader is the only other element, so it sticks to the right */}
             {loading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : open ? (
@@ -210,23 +221,24 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
             ) : (
               <ChevronDown className="h-4 w-4 opacity-50" />
             )}
-
-            {value?.id && allowClear && !readonly && (
-              <X
-                className="h-4 w-4 cursor-pointer"
-                onClick={clearSelection}
-                style={{
-                  pointerEvents: disabled || readonly ? 'none' : undefined,
-                }}
-              />
-            )}
           </div>
         </PopoverTrigger>
 
         <PopoverContent
           align="start"
           side="bottom"
-          className="w-full bg-white p-0 rounded-md shadow-md"
+          className="
+            relative
+            z-10
+            overflow-y-auto
+            rounded-t-none
+            bg-white
+            p-0
+            !text-base
+            w-full
+            max-w-none
+          "
+          style={{ minWidth: 'var(--radix-popover-trigger-width)' }}
         >
           <Command className="w-full">
             <CommandInput

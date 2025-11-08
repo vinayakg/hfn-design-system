@@ -1,0 +1,58 @@
+import { Meta, Story, ArgTypes, Canvas } from '@storybook/addon-docs';
+import { DynamicForm } from "./index"
+
+<Meta
+  title="Blocks/DynamicForm"
+  component={DynamicForm}
+/>
+
+
+# DynamicForm
+
+A fully dynamic form driven by a JSON schema.
+
+## Props
+
+- `formSchema` (FormSchema) — **required**. An array of section definitions.  
+- `initialValues?` (FormValues) — Section-scoped default values.  
+- `onSubmit?` (values: Object) → void — Called when submit passes validation.  
+- `onReset?` () → void — Called when the form is reset.  
+- `submitButton?` (React.ReactNode) — Custom submit button. Defaults to a solid “Submit” HFNButton.  
+- `resetButton?` (React.ReactNode) — Custom reset button. Defaults to a solid “Reset” HFNButton.  
+- `columns?` (1 | 2 | 3) — Number of grid columns (default 2).
+
+### FormSchema shapes
+
+- **FormSchema** = `FormSection[]`  
+- **FormSection**  
+  - `sectionKey`: string  
+  - `sectionTitle`: string  
+  - `sectionDesc?`: string  
+  - `sectionFields`: `SectionField[]`  
+- **SectionField**  
+  - `fieldName`: string  
+  - `properties`: `FieldProperties`  
+- **FieldProperties**  
+  - `type`: string — Supported: `text` | `email` | `phone` | `date` | `city` | `textarea` | `country` | `toggle` | `checkbox` | `autocomplete` | `radio`  
+  - `label?`: string  
+  - `placeholder?`: string  
+  - `hint?`: string  
+  - `validations?`: string[] — e.g. `['required']`, `['email']`, `['numeric']`  
+  - `additionProps?`: Object — any extra props to the underlying HFN component  
+
+---
+
+
+## Import
+
+To use the `HFNDynamicForm` in your application, import it like this:
+
+ `import { HFNDynamicForm } from 'fs-coreui';`
+
+## Examples
+
+<Canvas>
+  <Story name="Default">
+    <DynamicForm />
+  </Story>
+</Canvas>
