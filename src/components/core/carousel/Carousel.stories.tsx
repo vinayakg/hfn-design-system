@@ -11,6 +11,7 @@ import type {
   BookSlide,
   EventSplitHeroSlide,
   ResearchHeroSlide,
+  CaptionedCardSlide,
 } from './index';
 
 const meta: Meta<typeof HFNCarousel> = {
@@ -32,6 +33,8 @@ const meta: Meta<typeof HFNCarousel> = {
         'imageGallery',
         'books',
         'eventSplitHero',
+        'researchHero',
+        'captionedCards',
       ],
       description: 'The visual variant of the carousel',
     },
@@ -591,6 +594,63 @@ export const ImageGallery: Story = {
     showArrows: true,
     arrowsPosition: 'inside',
     loop: true,
+  },
+};
+
+// ============= Captioned Cards Carousel =============
+
+const captionedCardSlides: CaptionedCardSlide[] = [
+  {
+    id: 'diwali-awakening',
+    title: "The Light of Consciousness: Diwali's Spiritual Awakening",
+    image:
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&h=600&fit=crop',
+    href: '',
+  },
+  {
+    id: 'purpose-of-existence',
+    title: 'Exploring the Purpose of Our Existence',
+    image:
+      'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&h=600&fit=crop',
+    href: '',
+  },
+  {
+    id: 'inner-journey',
+    title: 'Journey Within: Navigating the Inner Universe',
+    image:
+      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900&h=600&fit=crop',
+    href: '',
+  },
+  {
+    id: 'purpose-of-existence',
+    title: 'Exploring the Purpose of Our Existence',
+    image:
+      'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&h=600&fit=crop',
+    href: '',
+  },
+  {
+    id: 'inner-journey',
+    title: 'Journey Within: Navigating the Inner Universe',
+    image:
+      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900&h=600&fit=crop',
+    href: '',
+  },
+];
+
+export const CaptionedCards: Story = {
+  args: {
+    variant: 'captionedCards',
+    slides: captionedCardSlides,
+    autoPlay: true,
+    autoPlayInterval: 5000,
+    showDots: true,
+    showArrows: false,
+    loop: true,
+    cardsPerView: {
+      desktop: 3,
+      tablet: 2,
+      mobile: 1,
+    },
   },
 };
 

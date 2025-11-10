@@ -96,6 +96,17 @@ export interface ImageGallerySlide {
   caption?: string;
 }
 
+export interface CaptionedCardSlide {
+  id: string | number;
+  title: string;
+  image: string;
+  imageAlt?: string;
+  href?: string;
+  target?: string;
+  rel?: string;
+  onClick?: () => void;
+}
+
 export interface BookSlide {
   id: string | number;
   title: string;
@@ -175,7 +186,8 @@ export type CarouselSlide =
   | ImageGallerySlide
   | BookSlide
   | EventSplitHeroSlide
-  | ResearchHeroSlide;
+  | ResearchHeroSlide
+  | CaptionedCardSlide;
 
 // ============= Carousel Variants =============
 
@@ -191,6 +203,8 @@ const carouselVariants = cva('relative w-full overflow-visible', {
       books: 'bg-white',
       eventSplitHero: 'bg-transparent',
       researchHero: 'bg-transparent',
+      captionedCards:
+        'bg-transparent relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-4',
     },
     autoPlay: {
       true: '',
@@ -216,7 +230,8 @@ export interface HFNCarouselProps
     | 'imageGallery'
     | 'books'
     | 'eventSplitHero'
-    | 'researchHero';
+    | 'researchHero'
+    | 'captionedCards';
   slides: CarouselSlide[];
   className?: string;
   autoPlay?: boolean;
@@ -335,35 +350,50 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     >;
     const totalSlides = slides.length;
 
-    // Responsive cards per view for books variant
-    const getCardsPerView = React.useCallback(() => {
-      if (resolvedVariant !== 'books') return 1;
-
-      const defaultCards = {
-        desktop: 4,
-        tablet: 2,
-        mobile: 1,
-      };
-
-      const config = cardsPerView || defaultCards;
-
-      if (windowWidth >= 1024) return config.desktop || defaultCards.desktop;
-      if (windowWidth >= 768) return config.tablet || defaultCards.tablet;
-      return config.mobile || defaultCards.mobile;
-    }, [resolvedVariant, cardsPerView, windowWidth]);
-
-    const cardsPerViewCount = getCardsPerView();
     const isBooksVariant = resolvedVariant === 'books';
     const isHeroVariant = resolvedVariant === 'hero';
     const isEventSplitHeroVariant = resolvedVariant === 'eventSplitHero';
     const isResearchHeroVariant = resolvedVariant === 'researchHero';
+    const isCaptionedCardsVariant = resolvedVariant === 'captionedCards';
+    const isPagedVariant = isBooksVariant || isCaptionedCardsVariant;
 
-    // For books variant, use paged navigation
-    const totalPages = isBooksVariant
+    // Responsive cards per view for paged variants (books, captioned cards)
+    const getCardsPerView = React.useCallback(() => {
+      if (!isPagedVariant) return 1;
+
+      const defaultCards =
+        resolvedVariant === 'books'
+          ? {
+              desktop: 4,
+              tablet: 2,
+              mobile: 1,
+            }
+          : {
+              desktop: 3,
+              tablet: 2,
+              mobile: 1,
+            };
+
+      const config = cardsPerView
+        ? {
+            ...defaultCards,
+            ...cardsPerView,
+          }
+        : defaultCards;
+
+      if (windowWidth >= 1024) return config.desktop || defaultCards.desktop;
+      if (windowWidth >= 768) return config.tablet || defaultCards.tablet;
+      return config.mobile || defaultCards.mobile;
+    }, [isPagedVariant, resolvedVariant, cardsPerView, windowWidth]);
+
+    const cardsPerViewCount = getCardsPerView();
+
+    // For paged variants, calculate total pages
+    const totalPages = isPagedVariant
       ? Math.ceil(totalSlides / cardsPerViewCount)
       : totalSlides;
 
-    const currentPage = isBooksVariant
+    const currentPage = isPagedVariant
       ? Math.floor(currentIndex / cardsPerViewCount)
       : currentIndex;
 
@@ -383,10 +413,10 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
     // Reset to first page when cardsPerView changes (responsive breakpoint change)
     React.useEffect(() => {
-      if (isBooksVariant && currentPage >= totalPages && totalPages > 0) {
+      if (isPagedVariant && currentPage >= totalPages && totalPages > 0) {
         setCurrentIndex(0);
       }
-    }, [cardsPerViewCount, isBooksVariant, currentPage, totalPages]);
+    }, [cardsPerViewCount, isPagedVariant, currentPage, totalPages]);
 
     // Check prefers-reduced-motion
     React.useEffect(() => {
@@ -403,24 +433,34 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       return () => mediaQuery.removeEventListener('change', handleChange);
     }, []);
 
-    // Preload images for next page (books variant)
+    // Preload images for next page (paged variants)
     React.useEffect(() => {
-      if (!isBooksVariant) return;
+      if (!isPagedVariant) return;
 
       const nextPage = currentPage < totalPages - 1 ? currentPage + 1 : 0;
       const startIndex = nextPage * cardsPerViewCount;
       const endIndex = Math.min(startIndex + cardsPerViewCount, totalSlides);
 
       slides.slice(startIndex, endIndex).forEach((slide) => {
-        const bookSlide = slide as BookSlide;
-        if (bookSlide.coverImage?.src) {
-          const img = new Image();
-          img.src = bookSlide.coverImage.src;
+        if (isBooksVariant) {
+          const bookSlide = slide as BookSlide;
+          if (bookSlide.coverImage?.src) {
+            const img = new Image();
+            img.src = bookSlide.coverImage.src;
+          }
+        } else if (isCaptionedCardsVariant) {
+          const cardSlide = slide as CaptionedCardSlide;
+          if (cardSlide.image) {
+            const img = new Image();
+            img.src = cardSlide.image;
+          }
         }
       });
     }, [
       currentPage,
+      isPagedVariant,
       isBooksVariant,
+      isCaptionedCardsVariant,
       totalPages,
       cardsPerViewCount,
       totalSlides,
@@ -429,7 +469,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
     const goToNext = React.useCallback(() => {
       if (isBooksVariant) {
-        // Paged navigation for books
+        // Paged navigation (books)
         const nextPage =
           currentPage >= totalPages - 1
             ? loop
@@ -437,7 +477,17 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               : currentPage
             : currentPage + 1;
         const nextIndex = nextPage * cardsPerViewCount;
-        setCurrentIndex(Math.min(nextIndex, totalSlides - cardsPerViewCount));
+        const maxIndex = Math.max(totalSlides - cardsPerViewCount, 0);
+        setCurrentIndex(Math.min(nextIndex, maxIndex));
+        onSlideChange?.(nextIndex);
+      } else if (isCaptionedCardsVariant) {
+        const nextIndex =
+          currentIndex >= totalSlides - 1
+            ? loop
+              ? 0
+              : currentIndex
+            : currentIndex + 1;
+        setCurrentIndex(nextIndex);
         onSlideChange?.(nextIndex);
       } else {
         const nextIndex =
@@ -457,16 +507,22 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       loop,
       onSlideChange,
       isBooksVariant,
+      isCaptionedCardsVariant,
       cardsPerViewCount,
     ]);
 
     const goToPrev = React.useCallback(() => {
       if (isBooksVariant) {
-        // Paged navigation for books
+        // Paged navigation (books)
         const prevPage =
           currentPage <= 0 ? (loop ? totalPages - 1 : 0) : currentPage - 1;
         const prevIndex = prevPage * cardsPerViewCount;
         setCurrentIndex(Math.max(prevIndex, 0));
+        onSlideChange?.(prevIndex);
+      } else if (isCaptionedCardsVariant) {
+        const prevIndex =
+          currentIndex <= 0 ? (loop ? totalSlides - 1 : 0) : currentIndex - 1;
+        setCurrentIndex(prevIndex);
         onSlideChange?.(prevIndex);
       } else {
         const prevIndex =
@@ -482,6 +538,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       loop,
       onSlideChange,
       isBooksVariant,
+      isCaptionedCardsVariant,
       cardsPerViewCount,
     ]);
 
@@ -516,15 +573,16 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     const goToSlide = React.useCallback(
       (index: number) => {
         if (isBooksVariant) {
-          // For books, index is page number
+          // For books, index represents page number
           const slideIndex = index * cardsPerViewCount;
           setCurrentIndex(
             Math.min(slideIndex, totalSlides - cardsPerViewCount)
           );
           onSlideChange?.(slideIndex);
         } else {
-          setCurrentIndex(index);
-          onSlideChange?.(index);
+          const slideIndex = Math.max(0, Math.min(index, totalSlides - 1));
+          setCurrentIndex(slideIndex);
+          onSlideChange?.(slideIndex);
         }
         if (autoPlay) {
           restartAutoPlay();
@@ -578,19 +636,19 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     };
 
     const canScrollPrev = React.useMemo(() => {
-      if (isBooksVariant) {
+      if (isPagedVariant) {
         return loop || currentPage > 0;
       }
       return loop || currentIndex > 0;
-    }, [isBooksVariant, loop, currentPage, currentIndex]);
+    }, [isPagedVariant, loop, currentPage, currentIndex]);
 
     const canScrollNext = React.useMemo(() => {
-      if (isBooksVariant) {
+      if (isPagedVariant) {
         return loop || currentPage < totalPages - 1;
       }
       return loop || currentIndex < totalSlides - 1;
     }, [
-      isBooksVariant,
+      isPagedVariant,
       loop,
       currentPage,
       currentIndex,
@@ -636,6 +694,14 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               goToNext={goToNext}
               goToPrev={goToPrev}
               showArrows={showArrows}
+            />
+          );
+        case 'captionedCards':
+          return (
+            <CaptionedCardSlideComponent
+              slide={slide as CaptionedCardSlide}
+              key={index}
+              isActive={index === currentIndex}
             />
           );
         default:
@@ -712,47 +778,71 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               ? 'Event spotlight carousel'
               : isResearchHeroVariant
                 ? 'Research insights carousel'
-                : 'Carousel'
+                : isCaptionedCardsVariant
+                  ? 'Featured stories carousel'
+                  : 'Carousel'
         }
         tabIndex={0}
       >
         {/* Slides Container */}
         <div
-          className="relative overflow-hidden"
-          style={isBooksVariant ? { padding: '32px 24px' } : undefined}
+          className={cn(
+            'relative overflow-hidden',
+            isCaptionedCardsVariant && 'pb-3'
+          )}
+          style={
+            isBooksVariant
+              ? { padding: '32px 24px' }
+              : isCaptionedCardsVariant
+                ? { padding: '0 0 8px' }
+                : undefined
+          }
         >
           <div
             className="flex transition-transform ease-in-out"
             style={{
-              transform: isBooksVariant
+              transform: isPagedVariant
                 ? `translateX(-${currentPage * 100}%)`
                 : `translateX(-${currentIndex * 100}%)`,
               transitionDuration: prefersReducedMotion ? '0ms' : '500ms',
             }}
           >
-            {isBooksVariant
-              ? // Books variant: show multiple cards per page
-                Array.from({ length: totalPages }).map((_, pageIndex) => (
-                  <div
-                    key={pageIndex}
-                    className="flex-shrink-0 w-full flex"
-                    style={{ gap: '24px' }}
-                    role="group"
-                    aria-roledescription="slide"
-                    aria-current={
-                      pageIndex === currentPage ? 'true' : undefined
-                    }
-                  >
-                    {slides
-                      .slice(
-                        pageIndex * cardsPerViewCount,
-                        (pageIndex + 1) * cardsPerViewCount
-                      )
-                      .map((slide, slideIndex) => (
+            {isPagedVariant
+              ? Array.from({ length: totalPages }).map((_, pageIndex) => {
+                  const pageSlides = slides.slice(
+                    pageIndex * cardsPerViewCount,
+                    (pageIndex + 1) * cardsPerViewCount
+                  );
+                  const itemsInPage = pageSlides.length || 1;
+                  const effectiveColumns = Math.min(
+                    cardsPerViewCount,
+                    itemsInPage
+                  );
+                  const gap = isCaptionedCardsVariant ? 20 : 24;
+                  const flexBasis = `calc((100% - (${effectiveColumns - 1} * ${gap}px)) / ${effectiveColumns})`;
+
+                  return (
+                    <div
+                      key={pageIndex}
+                      className={cn(
+                        'flex-shrink-0 w-full flex items-stretch',
+                        isCaptionedCardsVariant && 'justify-center'
+                      )}
+                      style={{ gap: `${gap}px` }}
+                      role="group"
+                      aria-roledescription="slide"
+                      aria-current={
+                        pageIndex === currentPage ? 'true' : undefined
+                      }
+                    >
+                      {pageSlides.map((slide, slideIndex) => (
                         <div
                           key={slideIndex}
                           style={{
-                            flex: `0 0 calc((100% - (${cardsPerViewCount - 1} * 24px)) / ${cardsPerViewCount})`,
+                            flex: `0 0 ${flexBasis}`,
+                            maxWidth: flexBasis,
+                            display: 'flex',
+                            alignItems: 'stretch',
                           }}
                         >
                           {renderSlide(
@@ -761,8 +851,9 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                           )}
                         </div>
                       ))}
-                  </div>
-                ))
+                    </div>
+                  );
+                })
               : // Other variants: single slide per view
                 slides.map((slide, index) => (
                   <div key={index} className="flex-shrink-0 w-full">
@@ -893,7 +984,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         {showArrows &&
           !isHeroVariant &&
           !isEventSplitHeroVariant &&
-          !isBooksVariant && (
+          !isBooksVariant &&
+          !isCaptionedCardsVariant && (
             <div
               className={cn(
                 'absolute z-10 flex gap-2',
@@ -931,11 +1023,41 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
             </div>
           )}
 
+        {showArrows && isCaptionedCardsVariant && totalPages > 1 && (
+          <div className="pointer-events-none absolute inset-y-0 left-0 right-0 flex items-center justify-between px-2 sm:px-4">
+            <button
+              onClick={goToPrev}
+              className={cn(
+                'pointer-events-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/90 text-gray-900 shadow transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-black/40 focus:ring-offset-2',
+                !loop && !canScrollPrev && 'opacity-40 cursor-not-allowed'
+              )}
+              disabled={!loop && !canScrollPrev}
+              aria-label="Previous slide"
+              type="button"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              onClick={goToNext}
+              className={cn(
+                'pointer-events-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/90 text-gray-900 shadow transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-black/40 focus:ring-offset-2',
+                !loop && !canScrollNext && 'opacity-40 cursor-not-allowed'
+              )}
+              disabled={!loop && !canScrollNext}
+              aria-label="Next slide"
+              type="button"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
+        )}
+
         {/* Dots Navigation - Hidden for Hero and Books Variants */}
         {showDots &&
           !isHeroVariant &&
           !isEventSplitHeroVariant &&
-          !isBooksVariant && (
+          !isBooksVariant &&
+          !isCaptionedCardsVariant && (
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
               {Array.from({ length: totalSlides }).map((_, index) => (
                 <button
@@ -952,6 +1074,26 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               ))}
             </div>
           )}
+
+        {showDots && isCaptionedCardsVariant && totalSlides > 1 && (
+          <div className="flex justify-center gap-3 pt-2">
+            {slides.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => goToSlide(index)}
+                className={cn(
+                  'h-2.5 w-2.5 rounded-full border border-gray-400 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-black/40 focus:ring-offset-2',
+                  currentIndex === index
+                    ? 'bg-gray-900 border-gray-900 scale-110'
+                    : 'bg-white/80 hover:bg-gray-300'
+                )}
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={currentIndex === index ? 'true' : undefined}
+                type="button"
+              />
+            ))}
+          </div>
+        )}
       </div>
     );
   }
@@ -1334,6 +1476,92 @@ const ImageGallerySlideComponent: React.FC<{ slide: ImageGallerySlide }> = ({
       )}
     </div>
   );
+};
+
+const CaptionedCardSlideComponent: React.FC<{
+  slide: CaptionedCardSlide;
+  isActive?: boolean;
+}> = ({ slide, isActive = false }) => {
+  const hasHref =
+    typeof slide.href === 'string' && slide.href.trim().length > 0;
+  const handleClick =
+    typeof slide.onClick === 'function' ? slide.onClick : undefined;
+
+  const cardContent = (
+    <div
+      className={cn(
+        'group block h-full transition-transform duration-500 ease-in-out',
+        isActive ? 'scale-[1.04]' : 'hover:scale-[1.02]'
+      )}
+      style={{
+        width: '600px',
+        maxWidth: '100%',
+        height: '400px',
+      }}
+    >
+      <div
+        className={cn(
+          'flex h-full flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm transition-shadow duration-300',
+          isActive ? 'shadow-2xl' : 'group-hover:shadow-md'
+        )}
+      >
+        <div
+          className="flex-1 overflow-hidden bg-gray-100"
+          style={{ minHeight: 0 }}
+        >
+          <img
+            src={slide.image}
+            alt={slide.imageAlt || slide.title}
+            className={cn(
+              'h-full w-full object-cover transition-transform duration-700',
+              isActive ? 'scale-110' : 'group-hover:scale-105'
+            )}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div className="bg-black px-4 py-3">
+          <p
+            className="truncate text-xs font-semibold uppercase tracking-[0.15em] text-white"
+            title={slide.title}
+          >
+            {slide.title}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+
+  if (hasHref) {
+    const rel =
+      slide.rel || (slide.target === '_blank' ? 'noopener noreferrer' : '');
+    return (
+      <a
+        href={slide.href!.trim()}
+        target={slide.target}
+        rel={rel || undefined}
+        className="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-black/60 focus-visible:ring-offset-2"
+        aria-label={slide.title}
+      >
+        {cardContent}
+      </a>
+    );
+  }
+
+  if (handleClick) {
+    return (
+      <button
+        type="button"
+        onClick={handleClick}
+        className="block h-full w-full cursor-pointer bg-transparent p-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-black/60 focus-visible:ring-offset-2"
+        aria-label={slide.title}
+      >
+        {cardContent}
+      </button>
+    );
+  }
+
+  return cardContent;
 };
 
 const BookSlideComponent: React.FC<{ slide: BookSlide }> = ({ slide }) => {
