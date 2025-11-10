@@ -10,6 +10,7 @@ import type {
   ImageGallerySlide,
   BookSlide,
   EventSplitHeroSlide,
+  ResearchHeroSlide,
 } from './index';
 
 const meta: Meta<typeof HFNCarousel> = {
@@ -388,6 +389,120 @@ export const Content: Story = {
     showDots: true,
     showArrows: true,
     arrowsPosition: 'inside',
+    loop: true,
+  },
+};
+
+// ============= Research Hero Carousel =============
+
+const researchHeroBackground =
+  'https://primary-assets.heartfulness.org/strapi-assets/banner_4b3668ba24_6f039c1877.png';
+
+const researchHeroSlides: ResearchHeroSlide[] = [
+  {
+    id: 'pre-experimental-study',
+    hero: {
+      backgroundImage: researchHeroBackground,
+      title: 'Insights from Heartfulness Research Centre PhD program',
+      description:
+        'Discover research on meditation’s impact on mental health, cognitive function, and overall well-being across the globe.',
+      stats: [
+        { value: '18', label: 'Registered scholars' },
+        { value: '9', label: 'PhD scholars' },
+        { value: '50+', label: 'Published studies' },
+      ],
+    },
+    card: {
+      category: 'Healthcare',
+      title:
+        'Impact of the Heartfulness program on stress and sleep among Healthcare Professionals',
+      description:
+        'Findings suggest that Heartfulness meditation may serve as an effective, non-invasive tool for promoting mental well-being in high-stress healthcare environments.',
+      date: 'May 2024',
+      ctaLabel: 'Read More',
+      ctaUrl: 'https://pubmed.ncbi.nlm.nih.gov/38948578/',
+    },
+  },
+  {
+    id: 'sleep-in-chronic-insomnia',
+    hero: {
+      backgroundImage: researchHeroBackground,
+      title: 'Insights from Heartfulness Research Centre PhD program',
+      description:
+        'Discover research on meditation’s impact on mental health, cognitive function, and overall well-being across the globe.',
+      stats: [
+        { value: '18', label: 'Registered scholars' },
+        { value: '9', label: 'PhD scholars' },
+        { value: '50+', label: 'Published studies' },
+      ],
+    },
+    card: {
+      category: 'Healthcare',
+      title: 'Heartfulness Meditation Improves Sleep in Chronic Insomnia',
+      description:
+        'Participants with chronic insomnia who practiced Heartfulness meditation experienced significant improvements in overall sleep quality.',
+      date: 'August 2019',
+      ctaLabel: 'Read More',
+      ctaUrl: 'https://pubmed.ncbi.nlm.nih.gov/32128052/',
+    },
+  },
+  {
+    id: 'quality-of-life-outcomes',
+    hero: {
+      backgroundImage: researchHeroBackground,
+      title: 'Insights from Heartfulness Research Centre PhD program',
+      description:
+        'Discover research on meditation’s impact on mental health, cognitive function, and overall well-being across the globe.',
+      stats: [
+        { value: '18', label: 'Registered scholars' },
+        { value: '9', label: 'PhD scholars' },
+        { value: '50+', label: 'Published studies' },
+      ],
+    },
+    card: {
+      category: 'Healthcare',
+      title:
+        'Health-Related Quality of Life Outcomes With Regular Yoga and Heartfulness Meditation',
+      description:
+        'Individuals with over two years of Heartfulness meditation experience reported the most substantial benefits across multiple quality of life measures.',
+      date: 'May 2022',
+      ctaLabel: 'Read More',
+      ctaUrl: 'https://pubmed.ncbi.nlm.nih.gov/35470800/',
+    },
+  },
+  {
+    id: 'loneliness-in-high-schoolers',
+    hero: {
+      backgroundImage: researchHeroBackground,
+      title: 'Insights from Heartfulness Research Centre PhD program',
+      description:
+        'Discover research on meditation’s impact on mental health, cognitive function, and overall well-being across the globe.',
+      stats: [
+        { value: '18', label: 'Registered scholars' },
+        { value: '9', label: 'PhD scholars' },
+        { value: '50+', label: 'Published studies' },
+      ],
+    },
+    card: {
+      category: 'Education',
+      title:
+        'Impact of the Heartfulness Program on Loneliness in High Schoolers',
+      description:
+        'A randomized survey study showed that students practicing Heartfulness reported a significant decrease in loneliness and better emotional wellbeing.',
+      date: 'April 2022',
+      ctaLabel: 'Read More',
+      ctaUrl: 'https://pubmed.ncbi.nlm.nih.gov/35384302/',
+    },
+  },
+];
+
+export const ResearchHero: Story = {
+  args: {
+    variant: 'researchHero',
+    slides: researchHeroSlides,
+    autoPlay: true,
+    showDots: true,
+    showArrows: true,
     loop: true,
   },
 };
