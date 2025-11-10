@@ -3,15 +3,13 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { HFNCarousel } from './index';
 import type {
   HeroSlide,
-  CardSlide,
-  EventSlide,
-  ContentSlide,
   TestimonialSlide,
   ImageGallerySlide,
   BookSlide,
   EventSplitHeroSlide,
   ResearchHeroSlide,
   CaptionedCardSlide,
+  SportsHeroSlide,
 } from './index';
 
 const meta: Meta<typeof HFNCarousel> = {
@@ -25,16 +23,14 @@ const meta: Meta<typeof HFNCarousel> = {
     variant: {
       control: { type: 'select' },
       options: [
-        'hero',
-        'card',
-        'event',
-        'content',
+        'bannerHero',
         'testimonial',
         'imageGallery',
-        'books',
-        'eventSplitHero',
-        'researchHero',
-        'captionedCards',
+        'productGrid',
+        'split',
+        'overlayInfo',
+        'splitHero',
+        'captionedCard',
       ],
       description: 'The visual variant of the carousel',
     },
@@ -97,8 +93,8 @@ const heroSlides: HeroSlide[] = [
     buttons: [
       {
         label: 'Know More',
-        variant: 'outline',
-        color: 'default',
+        variant: 'solid',
+        color: 'primary',
       },
       {
         label: 'Donate Now',
@@ -159,9 +155,9 @@ const heroSlides: HeroSlide[] = [
   },
 ];
 
-export const Hero: Story = {
+export const BannerHero: Story = {
   args: {
-    variant: 'hero',
+    variant: 'bannerHero',
     slides: heroSlides,
     autoPlay: true,
     autoPlayInterval: 5000,
@@ -172,226 +168,75 @@ export const Hero: Story = {
   },
 };
 
-// ============= Card Carousel =============
-
-const cardSlides: CardSlide[] = [
+const sportsHeroSlides: SportsHeroSlide[] = [
   {
     id: 1,
-    title: 'Holy Tirthankar',
-    subtitle: 'By Daaji',
+    title: 'Where Passion Meets Precision',
     description:
-      'A beautifully illustrated coffee table book by Daaji that blends ancient Jain teachings with heartfulness meditation.',
-    image:
-      'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop',
-    rating: 4.5,
-    buttonLabel: 'Learn More',
+      'Crafting Champions Through Discipline, Heartfulness, and World-Class Badminton Training.',
+    primaryAction: {
+      label: 'Know More',
+      href: '/about-us/hisa-at-kanha',
+    },
+    secondaryAction: {
+      label: 'Join us Now',
+      href: '/join-us',
+      showIcon: true,
+    },
+    image: {
+      src: 'https://cdn-prod.heartfulness.org/ancillary-assets/banner_6_d744f12316_1b73a40f5a.png',
+      alt: 'Athletes training at the Heartfulness International Sports Academy badminton courts',
+      position: 'center top',
+    },
   },
   {
     id: 2,
-    title: 'The Power of Paradox',
-    subtitle: 'By Daaji',
-    description:
-      'Embracing Contradictions for spiritual growth and personal development.',
-    image:
-      'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop',
-    rating: 5,
-    buttonLabel: 'Learn More',
+    title: 'Creating Champions of the Champions',
+    description: 'Guiding Athletes and Performers to Win the World.',
+    primaryAction: {
+      label: 'Know More',
+      href: '/about-us/hisa-at-kanha',
+    },
+    secondaryAction: {
+      label: 'Join us Now',
+      href: '/join-us',
+      showIcon: true,
+    },
+    image: {
+      src: 'https://cdn-prod.heartfulness.org/ancillary-assets/Website_Banner_927x556_f071dc2fc1.png',
+      alt: 'Panoramic view of the HISA badminton training facility',
+      position: 'center top',
+    },
   },
   {
     id: 3,
-    title: 'Spiritual Anatomy',
-    subtitle: 'By Daaji',
-    description:
-      "The book explores our embodied existence, in both its physical and spiritual dimensions, to life's boundless potential.",
-    image:
-      'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop',
-    rating: 4,
-    buttonLabel: 'Learn More',
-  },
-  {
-    id: 4,
-    title: 'Wisdom Bridge',
-    subtitle: 'By Daaji',
-    description:
-      'In this book, you will find a life that inspires your children, grandchildren and loved ones.',
-    image:
-      'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&h=600&fit=crop',
-    rating: 4.5,
-    buttonLabel: 'Learn More',
-  },
-  {
-    id: 5,
-    title: 'Designing Destiny',
-    subtitle: 'By Daaji',
-    description:
-      'Learn how to design your own destiny through the practice of heartfulness meditation.',
-    image:
-      'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=400&h=600&fit=crop',
-    rating: 5,
-    buttonLabel: 'Learn More',
-  },
-  {
-    id: 6,
-    title: 'The Authentic Yoga',
-    subtitle: 'By Daaji',
-    description:
-      'Discover the authentic practice of yoga and meditation for modern times.',
-    image:
-      'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400&h=600&fit=crop',
-    rating: 4,
-    buttonLabel: 'Learn More',
-  },
-];
-
-export const Card: Story = {
-  args: {
-    variant: 'card',
-    slides: cardSlides,
-    autoPlay: false,
-    showDots: true,
-    showArrows: true,
-    arrowsPosition: 'outside',
-    slidesPerView: 4,
-    spaceBetween: 16,
-    loop: true,
-  },
-};
-
-export const CardSingle: Story = {
-  args: {
-    variant: 'card',
-    slides: cardSlides,
-    autoPlay: true,
-    autoPlayInterval: 3000,
-    showDots: true,
-    showArrows: true,
-    arrowsPosition: 'inside',
-    slidesPerView: 1,
-    loop: true,
-  },
-};
-
-// ============= Event Carousel =============
-
-const eventSlides: EventSlide[] = [
-  {
-    id: 1,
-    title: 'Basant Bhandara Celebration 2026',
-    eventDates: [
-      { label: 'Batch 1:', date: '22 January 2026 (Thursday)' },
-      { label: '', date: '23 January 2026 (Friday)' },
-      { label: '', date: '24 January 2026 (Saturday)' },
-      { label: 'Batch 2:', date: '01 February 2026 (Sunday)' },
-      { label: '', date: '02 February 2026 (Monday)' },
-      { label: '', date: '03 February 2026 (Tuesday)' },
-    ],
-    location: {
-      name: 'Kanha Shanti Vanam, Telangana',
+    title: 'Shaping the Future of Cricket',
+    description: 'Empowering Young Talent to Rise — One Boundary at a Time.',
+    primaryAction: {
+      label: 'Know More',
+      href: '/about-us/hisa-at-kanha',
     },
-    image:
-      'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&h=600&fit=crop',
-    buttons: [
-      {
-        label: 'Know More',
-        variant: 'outline',
-        color: 'primary',
-      },
-      {
-        label: 'Register Now',
-        variant: 'solid',
-        color: 'primary',
-        iconName: 'arrow-right',
-      },
-    ],
-  },
-  {
-    id: 2,
-    title: 'Global Meditation Day 2026',
-    eventDates: [
-      { label: 'Date:', date: '21 March 2026 (Saturday)' },
-      { label: 'Time:', date: '9:00 AM - 6:00 PM' },
-    ],
-    location: {
-      name: 'Virtual & Physical Venues Worldwide',
+    secondaryAction: {
+      label: 'Join us Now',
+      href: '/join-us',
+      showIcon: true,
     },
-    image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&h=600&fit=crop',
-    buttons: [
-      {
-        label: 'Learn More',
-        variant: 'outline',
-        color: 'primary',
-      },
-      {
-        label: 'Join Event',
-        variant: 'solid',
-        color: 'primary',
-      },
-    ],
+    image: {
+      src: 'https://cdn-prod.heartfulness.org/ancillary-assets/httpsdocs_google_comformsde1_FA_Ip_QL_Sf1_R_Yg_RCN_YB_9w4_Py_F3_B_T7_Usfia_Cc_D5_Usiu_QAO_569g_MZ_5vgviewform_7a2bb24509.png',
+      alt: 'Young cricketers practising in the nets at HISA',
+      position: 'center top',
+    },
   },
 ];
 
-export const Event: Story = {
+export const SplitHero: Story = {
   args: {
-    variant: 'event',
-    slides: eventSlides,
-    autoPlay: false,
-    showDots: true,
-    showArrows: true,
-    arrowsPosition: 'inside',
-    loop: true,
-  },
-};
-
-// ============= Content Carousel =============
-
-const contentSlides: ContentSlide[] = [
-  {
-    id: 1,
-    category: 'Healthcare',
-    title:
-      'Impact of the heartfulness program on stress and sleep among Healthcar...',
-    description:
-      'These findings suggest that Heartfulness meditation may serve as an effective, non-invasive tool for promoting mental well-being in high-stress health...',
-    date: 'May 2024',
-    image:
-      'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&h=600&fit=crop',
-    buttonLabel: 'Read More',
-  },
-  {
-    id: 2,
-    category: 'Mental Health',
-    title: 'Meditation and cognitive enhancement in corporate professionals',
-    description:
-      'A comprehensive study on the impact of regular meditation practices on cognitive function, stress levels, and overall well-being among corporate professionals.',
-    date: 'April 2024',
-    image:
-      'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=1200&h=600&fit=crop',
-    buttonLabel: 'Read More',
-  },
-  {
-    id: 3,
-    category: 'Education',
-    title:
-      'Mindfulness in schools: Improving student focus and emotional resilience',
-    description:
-      'Research findings on implementing meditation programs in educational institutions and their positive effects on student performance and mental health.',
-    date: 'March 2024',
-    image:
-      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=600&fit=crop',
-    buttonLabel: 'Read More',
-  },
-];
-
-export const Content: Story = {
-  args: {
-    variant: 'content',
-    slides: contentSlides,
+    variant: 'splitHero',
+    slides: sportsHeroSlides,
     autoPlay: true,
     autoPlayInterval: 6000,
     showDots: true,
     showArrows: true,
-    arrowsPosition: 'inside',
     loop: true,
   },
 };
@@ -499,9 +344,9 @@ const researchHeroSlides: ResearchHeroSlide[] = [
   },
 ];
 
-export const ResearchHero: Story = {
+export const OverlayInfo: Story = {
   args: {
-    variant: 'researchHero',
+    variant: 'overlayInfo',
     slides: researchHeroSlides,
     autoPlay: true,
     showDots: true,
@@ -637,9 +482,9 @@ const captionedCardSlides: CaptionedCardSlide[] = [
   },
 ];
 
-export const CaptionedCards: Story = {
+export const CaptionedCard: Story = {
   args: {
-    variant: 'captionedCards',
+    variant: 'captionedCard',
     slides: captionedCardSlides,
     autoPlay: true,
     autoPlayInterval: 5000,
@@ -787,9 +632,9 @@ const bookSlides: BookSlide[] = [
   },
 ];
 
-export const Books: Story = {
+export const ProductGrid: Story = {
   args: {
-    variant: 'books',
+    variant: 'productGrid',
     slides: bookSlides,
     autoPlay: false,
     showDots: false,
@@ -990,9 +835,9 @@ const eventSplitHeroSlides: EventSplitHeroSlide[] = [
   },
 ];
 
-export const EventSplitHero: Story = {
+export const Split: Story = {
   args: {
-    variant: 'eventSplitHero',
+    variant: 'split',
     slides: eventSplitHeroSlides,
     autoPlay: false,
     showDots: true,
@@ -1005,7 +850,7 @@ export const EventSplitHero: Story = {
 
 export const Demo: Story = {
   args: {
-    variant: 'hero',
+    variant: 'bannerHero',
     slides: heroSlides,
     autoPlay: false,
     autoPlayInterval: 5000,

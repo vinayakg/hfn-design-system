@@ -4,7 +4,7 @@ import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 import { HFNButton } from '@/components/core/button';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, CircleArrowRight } from 'lucide-react';
 
 // ============= Types =============
 
@@ -177,6 +177,32 @@ export interface ResearchHeroSlide {
   };
 }
 
+export interface SportsHeroSlideAction {
+  label: string;
+  href?: string;
+  onClick?: () => void;
+  target?: string;
+  rel?: string;
+  fullWidth?: boolean;
+}
+
+export interface SportsHeroSlide {
+  id: string | number;
+  eyebrow?: string;
+  title: string;
+  description?: React.ReactNode;
+  supportingText?: React.ReactNode;
+  image: {
+    src: string;
+    alt?: string;
+    position?: string;
+  };
+  primaryAction?: SportsHeroSlideAction;
+  secondaryAction?: SportsHeroSlideAction & {
+    showIcon?: boolean;
+  };
+}
+
 export type CarouselSlide =
   | HeroSlide
   | CardSlide
@@ -187,23 +213,25 @@ export type CarouselSlide =
   | BookSlide
   | EventSplitHeroSlide
   | ResearchHeroSlide
-  | CaptionedCardSlide;
+  | CaptionedCardSlide
+  | SportsHeroSlide;
 
 // ============= Carousel Variants =============
 
 const carouselVariants = cva('relative w-full overflow-visible', {
   variants: {
     variant: {
-      hero: 'pb-8',
+      bannerHero: 'pb-8',
       card: '',
       event: 'bg-gradient-to-r from-purple-50 to-pink-50',
       content: 'bg-black/50',
       testimonial: 'bg-gradient-to-br from-orange-100 to-orange-200',
       imageGallery: '',
-      books: 'bg-white',
-      eventSplitHero: 'bg-transparent',
-      researchHero: 'bg-transparent',
-      captionedCards:
+      productGrid: 'bg-white',
+      split: 'bg-transparent',
+      overlayInfo: 'bg-transparent',
+      splitHero: 'bg-transparent',
+      captionedCard:
         'bg-transparent relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-4',
     },
     autoPlay: {
@@ -222,16 +250,17 @@ const carouselVariants = cva('relative w-full overflow-visible', {
 export interface HFNCarouselProps
   extends VariantProps<typeof carouselVariants> {
   variant?:
-    | 'hero'
+    | 'bannerHero'
     | 'card'
     | 'event'
     | 'content'
     | 'testimonial'
     | 'imageGallery'
-    | 'books'
-    | 'eventSplitHero'
-    | 'researchHero'
-    | 'captionedCards';
+    | 'productGrid'
+    | 'split'
+    | 'overlayInfo'
+    | 'splitHero'
+    | 'captionedCard';
   slides: CarouselSlide[];
   className?: string;
   autoPlay?: boolean;
@@ -264,9 +293,7 @@ const extractDominantColor = (imageUrl: string): Promise<string> => {
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
         if (!ctx) {
-          resolve(
-            'linear-gradient(to bottom right, #ecfeff, #a5f3fc, #99f6e4)'
-          );
+          resolve('rgba(255, 255, 255, 0.65)');
           return;
         }
 
@@ -299,16 +326,16 @@ const extractDominantColor = (imageUrl: string): Promise<string> => {
         const lighterG = Math.min(255, g + 80);
         const lighterB = Math.min(255, b + 80);
 
-        const gradient = `linear-gradient(to bottom right, rgb(${lighterR}, ${lighterG}, ${lighterB}), rgb(${r}, ${g}, ${b}), rgb(${Math.max(0, r - 20)}, ${Math.max(0, g - 20)}, ${Math.max(0, b - 20)}))`;
-        resolve(gradient);
+        const overlayColor = `rgba(${lighterR}, ${lighterG}, ${lighterB}, 0.78)`;
+        resolve(overlayColor);
       } catch {
         // Fallback gradient
-        resolve('linear-gradient(to bottom right, #ecfeff, #a5f3fc, #99f6e4)');
+        resolve('rgba(255, 255, 255, 0.65)');
       }
     };
 
     img.onerror = () => {
-      resolve('linear-gradient(to bottom right, #ecfeff, #a5f3fc, #99f6e4)');
+      resolve('rgba(255, 255, 255, 0.65)');
     };
   });
 };
@@ -350,19 +377,20 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     >;
     const totalSlides = slides.length;
 
-    const isBooksVariant = resolvedVariant === 'books';
-    const isHeroVariant = resolvedVariant === 'hero';
-    const isEventSplitHeroVariant = resolvedVariant === 'eventSplitHero';
-    const isResearchHeroVariant = resolvedVariant === 'researchHero';
-    const isCaptionedCardsVariant = resolvedVariant === 'captionedCards';
-    const isPagedVariant = isBooksVariant || isCaptionedCardsVariant;
+    const isProductGridVariant = resolvedVariant === 'productGrid';
+    const isBannerHeroVariant = resolvedVariant === 'bannerHero';
+    const isSplitVariant = resolvedVariant === 'split';
+    const isOverlayInfoVariant = resolvedVariant === 'overlayInfo';
+    const isCaptionedCardVariant = resolvedVariant === 'captionedCard';
+    const isSplitHeroVariant = resolvedVariant === 'splitHero';
+    const isPagedVariant = isProductGridVariant || isCaptionedCardVariant;
 
     // Responsive cards per view for paged variants (books, captioned cards)
     const getCardsPerView = React.useCallback(() => {
       if (!isPagedVariant) return 1;
 
       const defaultCards =
-        resolvedVariant === 'books'
+        resolvedVariant === 'productGrid'
           ? {
               desktop: 4,
               tablet: 2,
@@ -442,13 +470,13 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       const endIndex = Math.min(startIndex + cardsPerViewCount, totalSlides);
 
       slides.slice(startIndex, endIndex).forEach((slide) => {
-        if (isBooksVariant) {
+        if (isProductGridVariant) {
           const bookSlide = slide as BookSlide;
           if (bookSlide.coverImage?.src) {
             const img = new Image();
             img.src = bookSlide.coverImage.src;
           }
-        } else if (isCaptionedCardsVariant) {
+        } else if (isCaptionedCardVariant) {
           const cardSlide = slide as CaptionedCardSlide;
           if (cardSlide.image) {
             const img = new Image();
@@ -459,8 +487,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     }, [
       currentPage,
       isPagedVariant,
-      isBooksVariant,
-      isCaptionedCardsVariant,
+      isProductGridVariant,
+      isCaptionedCardVariant,
       totalPages,
       cardsPerViewCount,
       totalSlides,
@@ -468,7 +496,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     ]);
 
     const goToNext = React.useCallback(() => {
-      if (isBooksVariant) {
+      if (isProductGridVariant) {
         // Paged navigation (books)
         const nextPage =
           currentPage >= totalPages - 1
@@ -480,7 +508,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         const maxIndex = Math.max(totalSlides - cardsPerViewCount, 0);
         setCurrentIndex(Math.min(nextIndex, maxIndex));
         onSlideChange?.(nextIndex);
-      } else if (isCaptionedCardsVariant) {
+      } else if (isCaptionedCardVariant) {
         const nextIndex =
           currentIndex >= totalSlides - 1
             ? loop
@@ -506,20 +534,20 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       totalPages,
       loop,
       onSlideChange,
-      isBooksVariant,
-      isCaptionedCardsVariant,
+      isProductGridVariant,
+      isCaptionedCardVariant,
       cardsPerViewCount,
     ]);
 
     const goToPrev = React.useCallback(() => {
-      if (isBooksVariant) {
+      if (isProductGridVariant) {
         // Paged navigation (books)
         const prevPage =
           currentPage <= 0 ? (loop ? totalPages - 1 : 0) : currentPage - 1;
         const prevIndex = prevPage * cardsPerViewCount;
         setCurrentIndex(Math.max(prevIndex, 0));
         onSlideChange?.(prevIndex);
-      } else if (isCaptionedCardsVariant) {
+      } else if (isCaptionedCardVariant) {
         const prevIndex =
           currentIndex <= 0 ? (loop ? totalSlides - 1 : 0) : currentIndex - 1;
         setCurrentIndex(prevIndex);
@@ -537,8 +565,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       totalPages,
       loop,
       onSlideChange,
-      isBooksVariant,
-      isCaptionedCardsVariant,
+      isProductGridVariant,
+      isCaptionedCardVariant,
       cardsPerViewCount,
     ]);
 
@@ -572,7 +600,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
     const goToSlide = React.useCallback(
       (index: number) => {
-        if (isBooksVariant) {
+        if (isProductGridVariant) {
           // For books, index represents page number
           const slideIndex = index * cardsPerViewCount;
           setCurrentIndex(
@@ -590,7 +618,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       },
       [
         onSlideChange,
-        isBooksVariant,
+        isProductGridVariant,
         cardsPerViewCount,
         totalSlides,
         autoPlay,
@@ -658,7 +686,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
     const renderSlide = (slide: CarouselSlide, index: number) => {
       switch (resolvedVariant) {
-        case 'hero':
+        case 'bannerHero':
           return <HeroSlideComponent slide={slide as HeroSlide} key={index} />;
         case 'card':
           return <CardSlideComponent slide={slide as CardSlide} key={index} />;
@@ -684,9 +712,9 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               key={index}
             />
           );
-        case 'books':
+        case 'productGrid':
           return <BookSlideComponent slide={slide as BookSlide} key={index} />;
-        case 'eventSplitHero':
+        case 'split':
           return (
             <EventSplitHeroSlideComponent
               slide={slide as EventSplitHeroSlide}
@@ -696,12 +724,25 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               showArrows={showArrows}
             />
           );
-        case 'captionedCards':
+        case 'captionedCard':
           return (
             <CaptionedCardSlideComponent
               slide={slide as CaptionedCardSlide}
               key={index}
               isActive={index === currentIndex}
+            />
+          );
+        case 'splitHero':
+          return (
+            <SportsHeroSlideComponent
+              key={index}
+              slide={slide as SportsHeroSlide}
+              isActive={index === currentIndex}
+              showArrows={showArrows}
+              goToNext={goToNext}
+              goToPrev={goToPrev}
+              disablePrev={!loop && !canScrollPrev}
+              disableNext={!loop && !canScrollNext}
             />
           );
         default:
@@ -723,7 +764,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       [goToPrev, goToNext]
     );
 
-    if (isResearchHeroVariant) {
+    if (isOverlayInfoVariant) {
       const researchSlides = slides as ResearchHeroSlide[];
       const heroData = researchSlides[0]?.hero;
 
@@ -772,15 +813,17 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         onKeyDown={handleKeyDown}
         role="region"
         aria-label={
-          isBooksVariant
+          isProductGridVariant
             ? 'Featured books carousel'
-            : isEventSplitHeroVariant
+            : isSplitVariant
               ? 'Event spotlight carousel'
-              : isResearchHeroVariant
+              : isOverlayInfoVariant
                 ? 'Research insights carousel'
-                : isCaptionedCardsVariant
+                : isCaptionedCardVariant
                   ? 'Featured stories carousel'
-                  : 'Carousel'
+                  : isSplitHeroVariant
+                    ? 'Sports hero carousel'
+                    : 'Carousel'
         }
         tabIndex={0}
       >
@@ -788,12 +831,12 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         <div
           className={cn(
             'relative overflow-hidden',
-            isCaptionedCardsVariant && 'pb-3'
+            isCaptionedCardVariant && 'pb-3'
           )}
           style={
-            isBooksVariant
+            isProductGridVariant
               ? { padding: '32px 24px' }
-              : isCaptionedCardsVariant
+              : isCaptionedCardVariant
                 ? { padding: '0 0 8px' }
                 : undefined
           }
@@ -818,7 +861,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                     cardsPerViewCount,
                     itemsInPage
                   );
-                  const gap = isCaptionedCardsVariant ? 20 : 24;
+                  const gap = isCaptionedCardVariant ? 20 : 24;
                   const flexBasis = `calc((100% - (${effectiveColumns - 1} * ${gap}px)) / ${effectiveColumns})`;
 
                   return (
@@ -826,7 +869,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                       key={pageIndex}
                       className={cn(
                         'flex-shrink-0 w-full flex items-stretch',
-                        isCaptionedCardsVariant && 'justify-center'
+                        isCaptionedCardVariant && 'justify-center'
                       )}
                       style={{ gap: `${gap}px` }}
                       role="group"
@@ -864,39 +907,43 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         </div>
 
         {/* Navigation Arrows - For Hero Variant - Bottom Right of Image Section */}
-        {showArrows && isHeroVariant && (
+        {showArrows && isBannerHeroVariant && (
           <div className="absolute bottom-[209px] md:bottom-[225px] right-8 md:right-12 z-30 flex gap-2">
-            <button
+            <HFNButton
+              type="button"
               onClick={goToPrev}
+              variant="outline"
+              color="auto"
               className={cn(
-                'bg-transparent hover:bg-white/10',
-                'rounded-full w-9 h-9 md:w-10 md:h-10 flex items-center justify-center transition-all duration-300',
-                'border-2 border-white',
-                'disabled:opacity-40 disabled:cursor-not-allowed'
+                'h-9 w-9 md:h-10 md:w-10 rounded-full border-2 border-white bg-transparent p-0',
+                'flex items-center justify-center transition-all duration-300 hover:bg-white/10',
+                'disabled:cursor-not-allowed disabled:opacity-40'
               )}
               disabled={!loop && !canScrollPrev}
               aria-label="Previous slide"
             >
-              <ChevronLeft className="w-4 h-4 md:w-5 md:h-5 text-white" />
-            </button>
-            <button
+              <ChevronLeft className="h-4 w-4 text-white md:h-5 md:w-5" />
+            </HFNButton>
+            <HFNButton
+              type="button"
               onClick={goToNext}
+              variant="outline"
+              color="auto"
               className={cn(
-                'bg-transparent hover:bg-white/10',
-                'rounded-full w-9 h-9 md:w-10 md:h-10 flex items-center justify-center transition-all duration-300',
-                'border-2 border-white',
-                'disabled:opacity-40 disabled:cursor-not-allowed'
+                'h-9 w-9 md:h-10 md:w-10 rounded-full border-2 border-white bg-transparent p-0',
+                'flex items-center justify-center transition-all duration-300 hover:bg-white/10',
+                'disabled:cursor-not-allowed disabled:opacity-40'
               )}
               disabled={!loop && !canScrollNext}
               aria-label="Next slide"
             >
-              <ChevronRight className="w-4 h-4 md:w-5 md:h-5 text-white" />
-            </button>
+              <ChevronRight className="h-4 w-4 text-white md:h-5 md:w-5" />
+            </HFNButton>
           </div>
         )}
 
         {/* Books Variant - Progress Bar & Navigation */}
-        {isBooksVariant && totalPages > 1 && (
+        {isProductGridVariant && totalPages > 1 && (
           <div
             className="flex items-center"
             style={{
@@ -982,10 +1029,11 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
         {/* Navigation Arrows - For Other Variants */}
         {showArrows &&
-          !isHeroVariant &&
-          !isEventSplitHeroVariant &&
-          !isBooksVariant &&
-          !isCaptionedCardsVariant && (
+          !isBannerHeroVariant &&
+          !isSplitVariant &&
+          !isProductGridVariant &&
+          !isCaptionedCardVariant &&
+          !isSplitHeroVariant && (
             <div
               className={cn(
                 'absolute z-10 flex gap-2',
@@ -1023,7 +1071,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
             </div>
           )}
 
-        {showArrows && isCaptionedCardsVariant && totalPages > 1 && (
+        {showArrows && isCaptionedCardVariant && totalPages > 1 && (
           <div className="pointer-events-none absolute inset-y-0 left-0 right-0 flex items-center justify-between px-2 sm:px-4">
             <button
               onClick={goToPrev}
@@ -1054,10 +1102,11 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
         {/* Dots Navigation - Hidden for Hero and Books Variants */}
         {showDots &&
-          !isHeroVariant &&
-          !isEventSplitHeroVariant &&
-          !isBooksVariant &&
-          !isCaptionedCardsVariant && (
+          !isBannerHeroVariant &&
+          !isSplitVariant &&
+          !isProductGridVariant &&
+          !isCaptionedCardVariant &&
+          !isSplitHeroVariant && (
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
               {Array.from({ length: totalSlides }).map((_, index) => (
                 <button
@@ -1075,7 +1124,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
             </div>
           )}
 
-        {showDots && isCaptionedCardsVariant && totalSlides > 1 && (
+        {showDots && isCaptionedCardVariant && totalSlides > 1 && (
           <div className="flex justify-center gap-3 pt-2">
             {slides.map((_, index) => (
               <button
@@ -1104,107 +1153,296 @@ HFNCarousel.displayName = 'HFNCarousel';
 // ============= Slide Components =============
 
 const HeroSlideComponent: React.FC<{ slide: HeroSlide }> = ({ slide }) => {
-  const [dynamicBg, setDynamicBg] = React.useState<string>(
-    slide.backgroundColor ||
-      'linear-gradient(to bottom right, #ecfeff, #a5f3fc, #99f6e4)'
+  const [overlayBackground, setOverlayBackground] = React.useState<string>(
+    slide.backgroundColor || 'rgba(255, 255, 255, 0.65)'
   );
 
-  // Extract dominant color from image if no backgroundColor provided
   React.useEffect(() => {
     if (!slide.backgroundColor && slide.image) {
       extractDominantColor(slide.image).then((color) => {
-        setDynamicBg(color);
+        setOverlayBackground(color);
       });
     }
   }, [slide.image, slide.backgroundColor]);
 
+  const statistics = slide.statistics ?? [];
+  const statsCount = statistics.length;
+
+  const statisticsGridClass = React.useMemo(() => {
+    if (statsCount <= 1) {
+      return 'md:grid-cols-1';
+    }
+    if (statsCount === 2) {
+      return 'md:grid-cols-2';
+    }
+    if (statsCount === 4) {
+      return 'md:grid-cols-2 lg:grid-cols-4';
+    }
+    if (statsCount >= 5) {
+      return 'md:grid-cols-3 lg:grid-cols-5';
+    }
+    return 'md:grid-cols-3';
+  }, [statsCount]);
+
   return (
-    <div className="relative w-full">
-      {/* Main Carousel Container with rounded corners */}
-      <div className="relative overflow-hidden rounded-2xl shadow-xl mx-4 md:mx-8">
-        <div className="flex flex-col md:flex-row min-h-[350px] md:min-h-[400px]">
-          {/* Left Section - Text Content with Dynamic Background */}
+    <div className="relative flex w-full flex-col items-center justify-center bg-palebrightSky md:bg-transparent">
+      <div className="relative w-full max-w-[1214px] px-4 md:px-0">
+        <div
+          className="relative mx-auto aspect-[1214/619] h-[183px] w-full overflow-hidden md:h-[534px] md:rounded-[14px] lg:h-[590px]"
+          role="group"
+          aria-roledescription="slide"
+        >
+          <img
+            src={slide.image}
+            alt={slide.imageAlt || slide.title}
+            className="absolute inset-0 h-full w-full object-cover md:rounded-[14px]"
+            crossOrigin="anonymous"
+          />
+
           <div
-            className="w-full md:w-[40%] p-8 md:p-12 flex flex-col justify-center"
-            style={{
-              background: dynamicBg,
-            }}
+            className="absolute bottom-0 flex h-[20%] min-h-[80px] w-full flex-col items-start justify-center p-6 backdrop-blur-[5px] md:inset-0 md:h-full md:w-[50%] md:items-start md:justify-start md:rounded-l-[14px] md:backdrop-blur-[12px] lg:w-[40%] lg:items-start lg:justify-center"
+            style={{ background: overlayBackground }}
           >
-            <div className="space-y-4">
-              {/* Title */}
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight">
+            <div className="max-w-lg text-left">
+              {slide.subtitle ? (
+                <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-charcoalBlack md:mb-4 md:text-base">
+                  {slide.subtitle}
+                </p>
+              ) : null}
+
+              <h2 className="mb-3 font-playfair text-2xl font-bold leading-7 text-charcoalBlack md:hidden">
                 {slide.title}
               </h2>
 
-              {/* Subtitle (if provided) */}
-              {slide.subtitle && (
-                <p className="text-base md:text-lg text-gray-800 italic">
-                  {slide.subtitle}
-                </p>
-              )}
-
-              {/* Description */}
-              {slide.description && (
-                <p className="text-sm md:text-base text-gray-700 leading-relaxed">
+              {slide.description ? (
+                <p className="mb-6 font-poppins text-base leading-6 text-charcoalBlack md:hidden">
                   {slide.description}
                 </p>
-              )}
+              ) : null}
 
-              {/* CTA Buttons */}
+              <h2 className="mb-[32px] hidden min-h-[46px] font-playfair text-[38px] font-bold leading-[46px] text-charcoalBlack md:block">
+                {slide.title}
+              </h2>
+
+              {slide.description ? (
+                <p className="mb-[68px] hidden min-h-[28px] font-poppins text-xl font-normal leading-[28px] text-charcoalBlack md:block lg:mb-[98px]">
+                  {slide.description}
+                </p>
+              ) : null}
+
               {slide.buttons && slide.buttons.length > 0 && (
-                <div className="flex flex-row items-center gap-3 pt-4">
-                  {slide.buttons.map((button, idx) => (
-                    <HFNButton
-                      key={idx}
-                      label={button.label}
-                      variant={button.variant || 'solid'}
-                      color={button.color || 'primary'}
-                      iconName={button.iconName}
-                      iconPosition="right"
-                      onClick={button.onClick}
-                      className={
-                        idx === 0
-                          ? 'border-2 border-gray-600 text-gray-700 bg-transparent hover:bg-gray-50'
-                          : ''
-                      }
-                    />
-                  ))}
+                <div className="flex h-[60px] min-h-[60px] flex-wrap items-center justify-start gap-[14px] md:flex-nowrap md:items-center md:justify-start md:gap-5">
+                  {slide.buttons.map((button, idx) => {
+                    const buttonVariant = button.variant || 'solid';
+                    const isOutline = buttonVariant === 'outline';
+                    return (
+                      <HFNButton
+                        key={`${button.label}-${idx}`}
+                        label={button.label}
+                        variant={buttonVariant}
+                        color={button.color || 'auto'}
+                        iconName={button.iconName}
+                        iconPosition="right"
+                        onClick={button.onClick}
+                        className={cn(
+                          'min-h-[36px] rounded-[14px] text-sm font-medium leading-[24px] md:h-[60px] md:text-base',
+                          isOutline
+                            ? 'h-[36px] min-w-[100px] border-2 border-white bg-transparent px-[18px] py-[14px] font-poppins text-white hover:bg-white/10 md:w-[70%] md:py-[20px]'
+                            : 'h-[36px] min-w-[135px] bg-primary px-[20px] font-inter text-white shadow hover:bg-primary/90 md:w-[90%]'
+                        )}
+                      />
+                    );
+                  })}
                 </div>
               )}
             </div>
           </div>
-
-          {/* Right Section - Image */}
-          <div className="w-full md:w-[60%] relative overflow-hidden">
-            <img
-              src={slide.image}
-              alt={slide.imageAlt || slide.title}
-              className="w-full h-full object-cover"
-              crossOrigin="anonymous"
-            />
-          </div>
         </div>
-      </div>
 
-      {/* Statistics Bar with Navigation Arrows - Below Carousel, Overlapping */}
-      {slide.statistics && slide.statistics.length > 0 && (
-        <div className="relative -mt-10 mx-8 md:mx-16 z-10">
-          <div className="bg-white rounded-2xl shadow-2xl p-6 md:p-8 relative">
-            <div className="grid grid-cols-3 gap-4 md:gap-8">
-              {slide.statistics.map((stat, idx) => (
-                <div key={idx} className="text-center">
-                  <p className="text-xs md:text-sm text-gray-600 mb-1 font-medium">
+        {statsCount > 0 && (
+          <div className="relative z-10 mt-[1.5rem] flex w-full justify-center md:mt-[-75px]">
+            <div
+              className={cn(
+                'grid w-[90%] grid-cols-1 divide-y divide-gray-200 rounded-[14px] border border-gray-300 bg-white px-4 py-3 text-center shadow-md md:grid-cols-3 md:px-6 md:py-5',
+                statisticsGridClass,
+                statsCount > 1 ? 'md:divide-x md:divide-y-0' : 'md:divide-y-0'
+              )}
+            >
+              {statistics.map((stat, idx) => (
+                <div
+                  key={`${stat.label}-${idx}`}
+                  className="flex flex-row items-center justify-between p-2 md:flex-col md:gap-2 md:p-4"
+                >
+                  <div className="text-left font-poppins text-base font-semibold leading-6 text-gray-900 md:text-center">
                     {stat.label}
-                  </p>
-                  <p className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900">
+                  </div>
+                  <div className="text-right font-poppins text-xl font-light leading-[22px] text-secondary md:text-center md:text-[28px] md:leading-[42px]">
                     {stat.value}
-                  </p>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const SportsHeroSlideComponent: React.FC<{
+  slide: SportsHeroSlide;
+  isActive: boolean;
+  showArrows: boolean;
+  goToNext: () => void;
+  goToPrev: () => void;
+  disablePrev: boolean;
+  disableNext: boolean;
+}> = ({
+  slide,
+  isActive,
+  showArrows,
+  goToNext,
+  goToPrev,
+  disablePrev,
+  disableNext,
+}) => {
+  const renderAction = (
+    action: SportsHeroSlideAction | undefined,
+    variant: 'primary' | 'secondary'
+  ) => {
+    if (!action) return null;
+
+    const baseClasses =
+      'inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold rounded-[8px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50';
+
+    const variantClasses =
+      variant === 'primary'
+        ? 'bg-white text-black hover:bg-gray-100 border border-[#95AAD5]'
+        : 'bg-[#003399] text-white hover:bg-[#00297a] border border-[#003399]';
+
+    const widthClass =
+      action.fullWidth === false ? 'px-8 py-2' : 'w-full h-10 px-8 py-2';
+
+    const shouldShowIcon =
+      variant === 'secondary' &&
+      ((action as SportsHeroSlide['secondaryAction'])?.showIcon ?? true);
+
+    const content = (
+      <>
+        <span>{action.label}</span>
+        {shouldShowIcon && <CircleArrowRight className="h-4 w-4 shrink-0" />}
+      </>
+    );
+
+    if (action.href) {
+      return (
+        <a
+          href={action.href}
+          target={action.target}
+          rel={action.rel}
+          onClick={action.onClick}
+          className={cn(baseClasses, variantClasses, widthClass, 'text-center')}
+        >
+          {content}
+        </a>
+      );
+    }
+
+    return (
+      <button
+        type="button"
+        onClick={action.onClick}
+        className={cn(baseClasses, variantClasses, widthClass)}
+      >
+        {content}
+      </button>
+    );
+  };
+
+  const renderRichText = (content?: React.ReactNode) => {
+    if (!content) return null;
+    if (typeof content === 'string') {
+      return (
+        <p className="font-semibold font-publicSans text-base md:text-lg lg:text-[20px] leading-normal text-left text-black whitespace-pre-line">
+          {content}
+        </p>
+      );
+    }
+    return content;
+  };
+
+  return (
+    <div className="relative w-full">
+      <section className="relative h-full lg:h-[556px] md:h-[450px] min-h-[700px] md:min-h-[450px]">
+        <div className="grid grid-cols-12 h-full">
+          <div className="col-span-12 md:col-span-4 bg-white flex items-center justify-center">
+            <div className="flex w-[88%] md:w-[70%] flex-col justify-between gap-6 py-10 md:py-0">
+              <div className="space-y-4">
+                {slide.eyebrow && (
+                  <span className="text-sm font-semibold uppercase tracking-wide text-[#003399]">
+                    {slide.eyebrow}
+                  </span>
+                )}
+                <h1 className="font-playfair text-[24px] md:text-[36px] lg:text-[48px] leading-[1] font-bold text-black text-left">
+                  {slide.title}
+                </h1>
+                {renderRichText(slide.description)}
+                {renderRichText(slide.supportingText)}
+              </div>
+              {(slide.primaryAction || slide.secondaryAction) && (
+                <div className="flex flex-col gap-4">
+                  {renderAction(slide.primaryAction, 'primary')}
+                  {renderAction(slide.secondaryAction, 'secondary')}
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="col-span-12 md:col-span-8 relative bg-gray-300">
+            <div className="relative w-full h-[280px] md:h-[450px] lg:h-[556px] overflow-hidden">
+              <img
+                src={slide.image.src}
+                alt={slide.image.alt || slide.title}
+                className="absolute inset-0 h-full w-full object-cover"
+                style={{
+                  objectPosition: slide.image.position || 'center top',
+                }}
+              />
+            </div>
+            {isActive && showArrows && (
+              <div className="absolute inset-x-0 bottom-3 px-4 md:px-0 z-20 flex justify-end">
+                <div className="flex items-center gap-4">
+                  <button
+                    onClick={goToPrev}
+                    className={cn(
+                      'p-3 rounded-full border border-white/70 text-white transition-colors',
+                      'hover:bg-white/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70',
+                      disablePrev && 'opacity-50 cursor-not-allowed'
+                    )}
+                    aria-label="Previous slide"
+                    type="button"
+                    disabled={disablePrev}
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    onClick={goToNext}
+                    className={cn(
+                      'p-3 rounded-full border border-white/70 text-white transition-colors',
+                      'hover:bg-white/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70',
+                      disableNext && 'opacity-50 cursor-not-allowed'
+                    )}
+                    aria-label="Next slide"
+                    type="button"
+                    disabled={disableNext}
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
-      )}
+      </section>
     </div>
   );
 };
