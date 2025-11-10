@@ -92,13 +92,13 @@ Simple image gallery with captions for photo collections.
 
 ## Usage Examples
 
-### Basic Hero Carousel
+### Basic Banner Hero Carousel
 
 ```tsx
 import { HFNCarousel } from '@/components/core/carousel';
-import type { HeroSlide } from '@/components/core/carousel';
+import type { BannerHeroSlide } from '@/components/core/carousel';
 
-const slides: HeroSlide[] = [
+const slides: BannerHeroSlide[] = [
   {
     id: 1,
     title: 'Welcome to Our Platform',
@@ -123,7 +123,7 @@ const slides: HeroSlide[] = [
 function HeroSection() {
   return (
     <HFNCarousel
-      variant="hero"
+      variant="bannerHero"
       slides={slides}
       autoPlay
       autoPlayInterval={5000}
@@ -242,9 +242,9 @@ function TestimonialsSection() {
 
 Each variant has its own slide type with specific properties:
 
-### HeroSlide
+### BannerHeroSlide
 ```typescript
-interface HeroSlide {
+interface BannerHeroSlide {
   id: string | number;
   title: string;
   subtitle?: string;
@@ -327,6 +327,127 @@ interface ImageGallerySlide {
 }
 ```
 
+### CaptionedCardSlide
+```typescript
+interface CaptionedCardSlide {
+  id: string | number;
+  title: string;
+  image: string;
+  imageAlt?: string;
+  href?: string;
+  target?: string;
+  rel?: string;
+  onClick?: () => void;
+}
+```
+
+### ProductGridSlide
+```typescript
+interface ProductGridSlide {
+  id: string | number;
+  title: string;
+  coverImage: {
+    src: string;
+    alt: string;
+    width?: number;
+    height?: number;
+  };
+  rating?: {
+    score: number;
+    count?: number;
+  };
+  description?: string;
+  learnMoreUrl?: string;
+  metadata?: Record<string, unknown>;
+}
+```
+
+### SplitShowcaseSlide
+```typescript
+interface SplitShowcaseSlide {
+  id: string | number;
+  title: string;
+  batches: Array<{
+    id: string;
+    label: string;
+    dateRange: string;
+  }>;
+  venue?: {
+    name: string;
+    region?: string;
+    mapUrl?: string;
+  };
+  images: Array<{
+    src: string;
+    alt: string;
+    priority?: boolean;
+  }>;
+  cta?: {
+    primary?: {
+      label: string;
+      url: string;
+    };
+    secondary?: {
+      label: string;
+      url: string;
+    };
+  };
+}
+```
+
+### OverlayInfoSlide
+```typescript
+interface OverlayInfoSlide {
+  id: string | number;
+  hero: {
+    backgroundImage?: string;
+    backdropColor?: string;
+    title: string;
+    description: string;
+    stats?: Array<{
+      value: string;
+      label: string;
+    }>;
+  };
+  card: {
+    category?: string;
+    title: string;
+    description?: string;
+    date?: string;
+    ctaLabel?: string;
+    ctaUrl?: string;
+  };
+}
+```
+
+### SplitHeroSlide
+```typescript
+interface SplitHeroSlideAction {
+  label: string;
+  href?: string;
+  onClick?: () => void;
+  target?: string;
+  rel?: string;
+  fullWidth?: boolean;
+  showIcon?: boolean;
+}
+
+interface SplitHeroSlide {
+  id: string | number;
+  eyebrow?: string;
+  title: string;
+  description?: React.ReactNode;
+  supportingText?: React.ReactNode;
+  image: {
+    src: string;
+    alt?: string;
+    position?: string;
+  };
+  primaryAction?: SplitHeroSlideAction;
+  secondaryAction?: SplitHeroSlideAction;
+}
+```
+
 ## Accessibility
 
 - Navigation arrows have proper `aria-label` attributes
@@ -378,7 +499,7 @@ You can customize the carousel appearance by:
 ```tsx
 <HFNCarousel
   className="my-custom-carousel"
-  variant="hero"
+  variant="bannerHero"
   slides={slides}
   // ... other props
 />
@@ -419,7 +540,7 @@ const [currentSlide, setCurrentSlide] = React.useState(0);
 
 return (
   <HFNCarousel
-    variant="hero"
+    variant="bannerHero"
     slides={slides}
     onSlideChange={(index) => {
       setCurrentSlide(index);

@@ -2,14 +2,14 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { HFNCarousel } from './index';
 import type {
-  HeroSlide,
-  TestimonialSlide,
-  ImageGallerySlide,
-  BookSlide,
-  EventSplitHeroSlide,
-  ResearchHeroSlide,
+  BannerHeroSlide,
   CaptionedCardSlide,
-  SportsHeroSlide,
+  ImageGallerySlide,
+  OverlayInfoSlide,
+  ProductGridSlide,
+  SplitHeroSlide,
+  SplitShowcaseSlide,
+  TestimonialSlide,
 } from './index';
 
 const meta: Meta<typeof HFNCarousel> = {
@@ -80,7 +80,7 @@ type Story = StoryObj<typeof HFNCarousel>;
 
 // ============= Hero Carousel =============
 
-const heroSlides: HeroSlide[] = [
+const bannerHeroSlides: BannerHeroSlide[] = [
   {
     id: 1,
     title: 'Tiny Drops Make a Mighty Ocean',
@@ -155,20 +155,18 @@ const heroSlides: HeroSlide[] = [
   },
 ];
 
-export const BannerHero: Story = {
-  args: {
-    variant: 'bannerHero',
-    slides: heroSlides,
-    autoPlay: true,
-    autoPlayInterval: 5000,
-    showDots: true,
-    showArrows: true,
-    arrowsPosition: 'inside',
-    loop: true,
-  },
+const bannerHeroPreset: Story['args'] = {
+  variant: 'bannerHero',
+  slides: bannerHeroSlides,
+  autoPlay: true,
+  autoPlayInterval: 5000,
+  showDots: true,
+  showArrows: true,
+  arrowsPosition: 'inside',
+  loop: true,
 };
 
-const sportsHeroSlides: SportsHeroSlide[] = [
+const splitHeroSlides: SplitHeroSlide[] = [
   {
     id: 1,
     title: 'Where Passion Meets Precision',
@@ -229,16 +227,14 @@ const sportsHeroSlides: SportsHeroSlide[] = [
   },
 ];
 
-export const SplitHero: Story = {
-  args: {
-    variant: 'splitHero',
-    slides: sportsHeroSlides,
-    autoPlay: true,
-    autoPlayInterval: 6000,
-    showDots: true,
-    showArrows: true,
-    loop: true,
-  },
+const splitHeroPreset: Story['args'] = {
+  variant: 'splitHero',
+  slides: splitHeroSlides,
+  autoPlay: true,
+  autoPlayInterval: 6000,
+  showDots: true,
+  showArrows: true,
+  loop: true,
 };
 
 // ============= Research Hero Carousel =============
@@ -246,7 +242,7 @@ export const SplitHero: Story = {
 const researchHeroBackground =
   'https://primary-assets.heartfulness.org/strapi-assets/banner_4b3668ba24_6f039c1877.png';
 
-const researchHeroSlides: ResearchHeroSlide[] = [
+const overlayInfoSlides: OverlayInfoSlide[] = [
   {
     id: 'pre-experimental-study',
     hero: {
@@ -344,15 +340,13 @@ const researchHeroSlides: ResearchHeroSlide[] = [
   },
 ];
 
-export const OverlayInfo: Story = {
-  args: {
-    variant: 'overlayInfo',
-    slides: researchHeroSlides,
-    autoPlay: true,
-    showDots: true,
-    showArrows: true,
-    loop: true,
-  },
+const overlayInfoPreset: Story['args'] = {
+  variant: 'overlayInfo',
+  slides: overlayInfoSlides,
+  autoPlay: true,
+  showDots: true,
+  showArrows: true,
+  loop: true,
 };
 
 // ============= Testimonial Carousel =============
@@ -387,17 +381,15 @@ const testimonialSlides: TestimonialSlide[] = [
   },
 ];
 
-export const Testimonial: Story = {
-  args: {
-    variant: 'testimonial',
-    slides: testimonialSlides,
-    autoPlay: true,
-    autoPlayInterval: 7000,
-    showDots: true,
-    showArrows: true,
-    arrowsPosition: 'inside',
-    loop: true,
-  },
+const testimonialPreset: Story['args'] = {
+  variant: 'testimonial',
+  slides: testimonialSlides,
+  autoPlay: true,
+  autoPlayInterval: 7000,
+  showDots: true,
+  showArrows: true,
+  arrowsPosition: 'inside',
+  loop: true,
 };
 
 // ============= Image Gallery Carousel =============
@@ -429,17 +421,15 @@ const imageGallerySlides: ImageGallerySlide[] = [
   },
 ];
 
-export const ImageGallery: Story = {
-  args: {
-    variant: 'imageGallery',
-    slides: imageGallerySlides,
-    autoPlay: true,
-    autoPlayInterval: 4000,
-    showDots: true,
-    showArrows: true,
-    arrowsPosition: 'inside',
-    loop: true,
-  },
+const imageGalleryPreset: Story['args'] = {
+  variant: 'imageGallery',
+  slides: imageGallerySlides,
+  autoPlay: true,
+  autoPlayInterval: 4000,
+  showDots: true,
+  showArrows: true,
+  arrowsPosition: 'inside',
+  loop: true,
 };
 
 // ============= Captioned Cards Carousel =============
@@ -482,26 +472,24 @@ const captionedCardSlides: CaptionedCardSlide[] = [
   },
 ];
 
-export const CaptionedCard: Story = {
-  args: {
-    variant: 'captionedCard',
-    slides: captionedCardSlides,
-    autoPlay: true,
-    autoPlayInterval: 5000,
-    showDots: true,
-    showArrows: false,
-    loop: true,
-    cardsPerView: {
-      desktop: 3,
-      tablet: 2,
-      mobile: 1,
-    },
+const captionedCardPreset: Story['args'] = {
+  variant: 'captionedCard',
+  slides: captionedCardSlides,
+  autoPlay: true,
+  autoPlayInterval: 5000,
+  showDots: true,
+  showArrows: false,
+  loop: true,
+  cardsPerView: {
+    desktop: 3,
+    tablet: 2,
+    mobile: 1,
   },
 };
 
 // ============= Books Carousel =============
 
-const bookSlides: BookSlide[] = [
+const productGridSlides: ProductGridSlide[] = [
   {
     id: 'holy-tirthankar',
     title: 'Holy Tirthankar',
@@ -632,26 +620,24 @@ const bookSlides: BookSlide[] = [
   },
 ];
 
-export const ProductGrid: Story = {
-  args: {
-    variant: 'productGrid',
-    slides: bookSlides,
-    autoPlay: false,
-    showDots: false,
-    showArrows: true,
-    spaceBetween: 20,
-    loop: false,
-    cardsPerView: {
-      desktop: 4,
-      tablet: 2,
-      mobile: 1,
-    },
+const productGridPreset: Story['args'] = {
+  variant: 'productGrid',
+  slides: productGridSlides,
+  autoPlay: false,
+  showDots: false,
+  showArrows: true,
+  spaceBetween: 20,
+  loop: false,
+  cardsPerView: {
+    desktop: 4,
+    tablet: 2,
+    mobile: 1,
   },
 };
 
 // ============= Event Split Hero Carousel =============
 
-const eventSplitHeroSlides: EventSplitHeroSlide[] = [
+const splitShowcaseSlides: SplitShowcaseSlide[] = [
   {
     id: 'basant-2026',
     title: 'Basant Bhandara Celebration 2026',
@@ -835,30 +821,49 @@ const eventSplitHeroSlides: EventSplitHeroSlide[] = [
   },
 ];
 
-export const Split: Story = {
-  args: {
-    variant: 'split',
-    slides: eventSplitHeroSlides,
-    autoPlay: false,
-    showDots: true,
-    showArrows: true,
-    loop: true,
-  },
+const splitPreset: Story['args'] = {
+  variant: 'split',
+  slides: splitShowcaseSlides,
+  autoPlay: false,
+  showDots: true,
+  showArrows: true,
+  loop: true,
 };
 
 // ============= Demo with All Features =============
 
+const variantPresets: Record<string, Story['args']> = {
+  bannerHero: bannerHeroPreset,
+  splitHero: splitHeroPreset,
+  overlayInfo: overlayInfoPreset,
+  testimonial: testimonialPreset,
+  imageGallery: imageGalleryPreset,
+  captionedCard: captionedCardPreset,
+  productGrid: productGridPreset,
+  split: splitPreset,
+};
+
 export const Demo: Story = {
   args: {
-    variant: 'bannerHero',
-    slides: heroSlides,
-    autoPlay: false,
-    autoPlayInterval: 5000,
-    showDots: true,
-    showArrows: true,
-    arrowsPosition: 'inside',
-    slidesPerView: 1,
-    spaceBetween: 0,
-    loop: true,
+    variant: bannerHeroPreset.variant,
+    slides: bannerHeroPreset.slides,
+    autoPlay: bannerHeroPreset.autoPlay,
+    autoPlayInterval: bannerHeroPreset.autoPlayInterval,
+    showDots: bannerHeroPreset.showDots,
+    showArrows: bannerHeroPreset.showArrows,
+    arrowsPosition: bannerHeroPreset.arrowsPosition,
+    slidesPerView: bannerHeroPreset.slidesPerView ?? 1,
+    spaceBetween: bannerHeroPreset.spaceBetween ?? 0,
+    loop: bannerHeroPreset.loop,
+  },
+  render: (args) => {
+    const variant = (args.variant as string) ?? 'bannerHero';
+    const preset = variantPresets[variant] ?? variantPresets.bannerHero ?? {};
+    const merged = {
+      ...preset,
+      ...args,
+      slides: preset?.slides ?? args.slides ?? bannerHeroSlides,
+    };
+    return <HFNCarousel {...merged} />;
   },
 };
