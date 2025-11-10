@@ -109,6 +109,16 @@ export {
 } from './components/core/textarea';
 
 export {
+  HFNDataTable,
+  type DataTableOptions,
+  type ColumnConfig,
+  type LazyParams,
+  type ActionBtnOption,
+  type ToolBarBtnOptions,
+  type FilterElementOptions,
+} from './components/core/data-table';
+
+export {
   InputCalendar as HFNInputCalendar,
   type InputCalendarProps as HFNCalendarProps,
 } from './components/core/calendar';
@@ -122,3 +132,8 @@ export {
   Toggle as HFNToggle,
   type ToggleProps as HFNToggleProps,
 } from './components/core/toggle';
+
+export {
+  DynamicForm as HFNDynamicForm,
+  type DynamicFormProps as HFNDynamicFormProps,
+} from './components/blocks/dynamic-form';
