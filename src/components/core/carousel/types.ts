@@ -81,6 +81,7 @@ export interface TestimonialSlide {
   image?: string;
   imageAlt?: string;
   rightContentHtml?: string;
+  backgroundColor?: string;
 }
 
 export interface ImageGallerySlide {

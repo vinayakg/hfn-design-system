@@ -345,7 +345,7 @@ const overlayInfoPreset: Story['args'] = {
   slides: overlayInfoSlides,
   autoPlay: true,
   showDots: true,
-  showArrows: true,
+  showArrows: false,
   loop: true,
 };
 
@@ -357,7 +357,7 @@ const testimonialSlides: TestimonialSlide[] = [
     title: 'The Heartfulness Way Book 2',
     author: 'Philip Goldberg, Author of American Veda and Roaming Free',
     description:
-      'Kamlesh Patel, known as Daaji, has a unique way of illuminating the transforming insights in ways that both novices and experienced meditators will find valuable. This book offers knowledge transmitted in a friendly, easy-going manner that does not compromise its profundity.',
+      'Kamlesh Patel, known as Daaji, has a unique way of illuminating the transforming insights in ways that both novices and experienced meditators will find valuable. ',
     image:
       'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop',
   },
@@ -387,7 +387,7 @@ const testimonialPreset: Story['args'] = {
   autoPlay: true,
   autoPlayInterval: 7000,
   showDots: true,
-  showArrows: true,
+  showArrows: false,
   arrowsPosition: 'inside',
   loop: true,
 };

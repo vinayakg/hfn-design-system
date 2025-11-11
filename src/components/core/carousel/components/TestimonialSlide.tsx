@@ -10,9 +10,22 @@ const TestimonialSlideComponent: React.FC<{ slide: TestimonialSlide }> = ({
       ? slide.rightContentHtml.trim()
       : '';
   const hasCustomRightContent = customRightContent.length > 0;
+  const MAX_DESCRIPTION_LENGTH = 240;
+  const truncatedDescription = React.useMemo(() => {
+    if (!slide.description) {
+      return '';
+    }
+    const normalized = slide.description.trim();
+    if (normalized.length <= MAX_DESCRIPTION_LENGTH) {
+      return normalized;
+    }
+    const sliced = normalized.slice(0, MAX_DESCRIPTION_LENGTH);
+    const trimmed = sliced.replace(/\s+$/u, '');
+    return `${trimmed}...`;
+  }, [slide.description]);
 
   return (
-    <div className="relative h-full min-h-[300px] flex items-center">
+    <div className="relative h-full min-h-[320px] flex items-center pb-12 md:pb-0">
       <div className="container mx-auto px-4 md:px-8">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row gap-8 items-center">
           {slide.image && (
@@ -27,7 +40,14 @@ const TestimonialSlideComponent: React.FC<{ slide: TestimonialSlide }> = ({
             </div>
           )}
 
-          <div className="flex-1 bg-white/95 rounded-xl p-8 shadow-lg">
+          <div
+            className="flex-1 bg-white/95 rounded-xl p-8 shadow-lg w-full md:w-[540px] h-[260px] md:h-[300px] overflow-hidden flex flex-col"
+            style={
+              slide.backgroundColor
+                ? { backgroundColor: slide.backgroundColor }
+                : undefined
+            }
+          >
             {hasCustomRightContent ? (
               <div
                 className="testimonial-custom-content"
@@ -43,9 +63,9 @@ const TestimonialSlideComponent: React.FC<{ slide: TestimonialSlide }> = ({
                     {slide.author}
                   </p>
                 )}
-                {slide.description && (
+                {truncatedDescription && (
                   <p className="text-gray-600 text-base leading-relaxed">
-                    {slide.description}
+                    {truncatedDescription}
                   </p>
                 )}
               </>

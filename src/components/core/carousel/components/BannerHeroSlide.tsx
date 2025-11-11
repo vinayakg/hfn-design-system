@@ -102,7 +102,6 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
                     <div className="flex h-[60px] min-h-[60px] flex-wrap items-center justify-start gap-[14px] md:flex-nowrap md:items-center md:justify-start md:gap-5">
                       {slide.buttons.map((button, idx) => {
                         const buttonVariant = button.variant || 'solid';
-                        const isOutline = buttonVariant === 'outline';
                         return (
                           <HFNButton
                             key={`${button.label}-${idx}`}
@@ -113,10 +112,7 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
                             iconPosition="right"
                             onClick={button.onClick}
                             className={cn(
-                              'min-h-[36px] rounded-[14px] text-sm font-medium leading-[24px] md:h-[60px] md:text-base',
-                              isOutline
-                                ? 'h-[36px] min-w-[100px] border-2 border-white bg-transparent px-[18px] py-[14px] font-poppins text-white hover:bg-white/10 md:w-[70%] md:py-[20px]'
-                                : 'h-[36px] min-w-[135px] bg-primary px-[20px] font-inter text-white shadow hover:bg-primary/90 md:w-[90%]'
+                              'min-h-[30px] rounded-[14px] text-sm font-medium leading-[24px] md:h-[40px] md:text-base'
                             )}
                           />
                         );
@@ -130,7 +126,7 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
         </div>
 
         {statsCount > 0 && (
-          <div className="relative z-10 mt-[1.5rem] flex w-full justify-center md:mt-[-75px]">
+          <div className="relative z-10 mt-[1 rem] flex w-full justify-center md:mt-[-75px]">
             <div
               className={cn(
                 'grid w-[90%] grid-cols-1 divide-y divide-gray-200 rounded-[14px] border border-gray-300 bg-white px-4 py-3 text-center shadow-md md:grid-cols-3 md:px-6 md:py-5',
