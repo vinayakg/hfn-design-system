@@ -30,6 +30,7 @@ export interface BannerHeroSlide {
   backgroundColor?: string;
   buttons?: CarouselButton[];
   statistics?: CarouselStatistic[];
+  leftContentHtml?: string;
 }
 
 export interface CardSlide {
@@ -79,6 +80,7 @@ export interface TestimonialSlide {
   description?: string;
   image?: string;
   imageAlt?: string;
+  rightContentHtml?: string;
 }
 
 export interface ImageGallerySlide {
@@ -193,6 +195,7 @@ export interface SplitHeroSlide {
   secondaryAction?: SplitHeroSlideAction & {
     showIcon?: boolean;
   };
+  leftContentHtml?: string;
 }
 
 export type CarouselSlide =

@@ -23,6 +23,11 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
 
   const statistics = slide.statistics ?? [];
   const statsCount = statistics.length;
+  const customLeftContent =
+    typeof slide.leftContentHtml === 'string'
+      ? slide.leftContentHtml.trim()
+      : '';
+  const hasCustomLeftContent = customLeftContent.length > 0;
 
   const statisticsGridClass = React.useMemo(() => {
     if (statsCount <= 1) {
@@ -60,56 +65,65 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
             style={{ background: overlayBackground }}
           >
             <div className="max-w-lg text-left">
-              {slide.subtitle ? (
-                <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-charcoalBlack md:mb-4 md:text-base">
-                  {slide.subtitle}
-                </p>
-              ) : null}
+              {hasCustomLeftContent ? (
+                <div
+                  className="banner-hero-custom-content"
+                  dangerouslySetInnerHTML={{ __html: customLeftContent }}
+                />
+              ) : (
+                <>
+                  {slide.subtitle ? (
+                    <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-charcoalBlack md:mb-4 md:text-base">
+                      {slide.subtitle}
+                    </p>
+                  ) : null}
 
-              <h2 className="mb-3 font-playfair text-2xl font-bold leading-7 text-charcoalBlack md:hidden">
-                {slide.title}
-              </h2>
+                  <h2 className="mb-3 font-playfair text-2xl font-bold leading-7 text-charcoalBlack md:hidden">
+                    {slide.title}
+                  </h2>
 
-              {slide.description ? (
-                <p className="mb-6 font-poppins text-base leading-6 text-charcoalBlack md:hidden">
-                  {slide.description}
-                </p>
-              ) : null}
+                  {slide.description ? (
+                    <p className="mb-6 font-poppins text-base leading-6 text-charcoalBlack md:hidden">
+                      {slide.description}
+                    </p>
+                  ) : null}
 
-              <h2 className="mb-[32px] hidden min-h-[46px] font-playfair text-[38px] font-bold leading-[46px] text-charcoalBlack md:block">
-                {slide.title}
-              </h2>
+                  <h2 className="mb-[32px] hidden min-h-[46px] font-playfair text-[38px] font-bold leading-[46px] text-charcoalBlack md:block">
+                    {slide.title}
+                  </h2>
 
-              {slide.description ? (
-                <p className="mb-[68px] hidden min-h-[28px] font-poppins text-xl font-normal leading-[28px] text-charcoalBlack md:block lg:mb-[98px]">
-                  {slide.description}
-                </p>
-              ) : null}
+                  {slide.description ? (
+                    <p className="mb-[68px] hidden min-h-[28px] font-poppins text-xl font-normal leading-[28px] text-charcoalBlack md:block lg:mb-[98px]">
+                      {slide.description}
+                    </p>
+                  ) : null}
 
-              {slide.buttons && slide.buttons.length > 0 && (
-                <div className="flex h-[60px] min-h-[60px] flex-wrap items-center justify-start gap-[14px] md:flex-nowrap md:items-center md:justify-start md:gap-5">
-                  {slide.buttons.map((button, idx) => {
-                    const buttonVariant = button.variant || 'solid';
-                    const isOutline = buttonVariant === 'outline';
-                    return (
-                      <HFNButton
-                        key={`${button.label}-${idx}`}
-                        label={button.label}
-                        variant={buttonVariant}
-                        color={button.color || 'auto'}
-                        iconName={button.iconName}
-                        iconPosition="right"
-                        onClick={button.onClick}
-                        className={cn(
-                          'min-h-[36px] rounded-[14px] text-sm font-medium leading-[24px] md:h-[60px] md:text-base',
-                          isOutline
-                            ? 'h-[36px] min-w-[100px] border-2 border-white bg-transparent px-[18px] py-[14px] font-poppins text-white hover:bg-white/10 md:w-[70%] md:py-[20px]'
-                            : 'h-[36px] min-w-[135px] bg-primary px-[20px] font-inter text-white shadow hover:bg-primary/90 md:w-[90%]'
-                        )}
-                      />
-                    );
-                  })}
-                </div>
+                  {slide.buttons && slide.buttons.length > 0 && (
+                    <div className="flex h-[60px] min-h-[60px] flex-wrap items-center justify-start gap-[14px] md:flex-nowrap md:items-center md:justify-start md:gap-5">
+                      {slide.buttons.map((button, idx) => {
+                        const buttonVariant = button.variant || 'solid';
+                        const isOutline = buttonVariant === 'outline';
+                        return (
+                          <HFNButton
+                            key={`${button.label}-${idx}`}
+                            label={button.label}
+                            variant={buttonVariant}
+                            color={button.color || 'auto'}
+                            iconName={button.iconName}
+                            iconPosition="right"
+                            onClick={button.onClick}
+                            className={cn(
+                              'min-h-[36px] rounded-[14px] text-sm font-medium leading-[24px] md:h-[60px] md:text-base',
+                              isOutline
+                                ? 'h-[36px] min-w-[100px] border-2 border-white bg-transparent px-[18px] py-[14px] font-poppins text-white hover:bg-white/10 md:w-[70%] md:py-[20px]'
+                                : 'h-[36px] min-w-[135px] bg-primary px-[20px] font-inter text-white shadow hover:bg-primary/90 md:w-[90%]'
+                            )}
+                          />
+                        );
+                      })}
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </div>

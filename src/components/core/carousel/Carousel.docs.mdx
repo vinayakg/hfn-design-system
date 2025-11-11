@@ -134,6 +134,37 @@ function HeroSection() {
 }
 ```
 
+### HTML Overrides for Rich Content
+
+Certain variants allow you to supply raw HTML strings to fully customise their text regions:
+
+- `BannerHeroSlide.leftContentHtml`
+- `SplitHeroSlide.leftContentHtml`
+- `TestimonialSlide.rightContentHtml`
+
+```tsx
+const slides: BannerHeroSlide[] = [
+  {
+    id: 1,
+    image: '/images/hero.jpg',
+    leftContentHtml: `
+      <section class="space-y-6">
+        <p class="text-sm uppercase tracking-wide text-primary">Featured</p>
+        <h2 class="text-4xl font-bold">Craft your own layout</h2>
+        <p class="text-lg text-muted-foreground">
+          This block is rendered directly from HTML, so you can include
+          custom markup, buttons, or analytics hooks as needed.
+        </p>
+        <div class="flex gap-3">
+          <a class="btn btn-primary" href="/register">Register</a>
+          <a class="btn btn-outline" href="/learn-more">Learn more</a>
+        </div>
+      </section>
+    `,
+  },
+];
+```
+
 ### Card Carousel with Multiple Slides
 
 ```tsx
@@ -253,6 +284,7 @@ interface BannerHeroSlide {
   imageAlt?: string;
   buttons?: CarouselButton[];
   statistics?: CarouselStatistic[];
+  leftContentHtml?: string;
 }
 ```
 
@@ -314,6 +346,7 @@ interface TestimonialSlide {
   description?: string;
   image?: string;
   imageAlt?: string;
+  rightContentHtml?: string;
 }
 ```
 
@@ -445,6 +478,7 @@ interface SplitHeroSlide {
   };
   primaryAction?: SplitHeroSlideAction;
   secondaryAction?: SplitHeroSlideAction;
+  leftContentHtml?: string;
 }
 ```
 

@@ -25,6 +25,12 @@ const SplitHeroSlideComponent: React.FC<SplitHeroSlideComponentProps> = ({
   disablePrev,
   disableNext,
 }) => {
+  const customLeftContent =
+    typeof slide.leftContentHtml === 'string'
+      ? slide.leftContentHtml.trim()
+      : '';
+  const hasCustomLeftContent = customLeftContent.length > 0;
+
   const renderAction = (
     action: SplitHeroSlideAction | undefined,
     variant: 'primary' | 'secondary'
@@ -96,23 +102,32 @@ const SplitHeroSlideComponent: React.FC<SplitHeroSlideComponentProps> = ({
         <div className="grid grid-cols-12 h-full">
           <div className="col-span-12 md:col-span-4 bg-white flex items-center justify-center">
             <div className="flex w-[88%] md:w-[70%] flex-col justify-between gap-6 py-10 md:py-0">
-              <div className="space-y-4">
-                {slide.eyebrow && (
-                  <span className="text-sm font-semibold uppercase tracking-wide text-[#003399]">
-                    {slide.eyebrow}
-                  </span>
-                )}
-                <h1 className="font-playfair text-[24px] md:text-[36px] lg:text-[48px] leading-[1] font-bold text-black text-left">
-                  {slide.title}
-                </h1>
-                {renderRichText(slide.description)}
-                {renderRichText(slide.supportingText)}
-              </div>
-              {(slide.primaryAction || slide.secondaryAction) && (
-                <div className="flex flex-col gap-4">
-                  {renderAction(slide.primaryAction, 'primary')}
-                  {renderAction(slide.secondaryAction, 'secondary')}
-                </div>
+              {hasCustomLeftContent ? (
+                <div
+                  className="split-hero-custom-content space-y-4"
+                  dangerouslySetInnerHTML={{ __html: customLeftContent }}
+                />
+              ) : (
+                <>
+                  <div className="space-y-4">
+                    {slide.eyebrow && (
+                      <span className="text-sm font-semibold uppercase tracking-wide text-[#003399]">
+                        {slide.eyebrow}
+                      </span>
+                    )}
+                    <h1 className="font-playfair text-[24px] md:text-[36px] lg:text-[48px] leading-[1] font-bold text-black text-left">
+                      {slide.title}
+                    </h1>
+                    {renderRichText(slide.description)}
+                    {renderRichText(slide.supportingText)}
+                  </div>
+                  {(slide.primaryAction || slide.secondaryAction) && (
+                    <div className="flex flex-col gap-4">
+                      {renderAction(slide.primaryAction, 'primary')}
+                      {renderAction(slide.secondaryAction, 'secondary')}
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </div>
