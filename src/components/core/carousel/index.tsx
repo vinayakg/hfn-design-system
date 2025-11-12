@@ -12,8 +12,10 @@ import {
   CaptionedCardSlide,
   CardSlide,
   CarouselSlide,
+  CommunityTestimonialSlide,
   ContentSlide,
   EventSlide,
+  ImpactCardSlide,
   OverlayInfoSlide,
   ProductGridSlide,
   SplitHeroSlide,
@@ -24,8 +26,10 @@ import {
 import BannerHeroSlideComponent from './components/BannerHeroSlide';
 import CaptionedCardSlideComponent from './components/CaptionedCardSlide';
 import CardSlideComponent from './components/CardSlide';
+import CommunityTestimonialSlideComponent from './components/CommunityTestimonialSlide';
 import ContentSlideComponent from './components/ContentSlide';
 import EventSlideComponent from './components/EventSlide';
+import ImpactCardSlideComponent from './components/ImpactCardSlide';
 import SplitShowcaseSlideComponent from './components/SplitShowcaseSlide';
 import ImageGallerySlideComponent from './components/ImageGallerySlide';
 import ProductGridSlideComponent from './components/ProductGridSlide';
@@ -50,6 +54,8 @@ const carouselVariants = cva('relative w-full overflow-visible', {
       splitHero: 'bg-transparent',
       captionedCard:
         'bg-transparent relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-4',
+      impactCard: 'bg-background',
+      communityTestimonial: 'bg-background',
     },
     autoPlay: {
       true: '',
@@ -77,7 +83,9 @@ export interface HFNCarouselProps
     | 'split'
     | 'overlayInfo'
     | 'splitHero'
-    | 'captionedCard';
+    | 'captionedCard'
+    | 'impactCard'
+    | 'communityTestimonial';
   slides: CarouselSlide[];
   className?: string;
   autoPlay?: boolean;
@@ -95,6 +103,8 @@ export interface HFNCarouselProps
     tablet?: number;
     mobile?: number;
   };
+  // Impact card variant specific
+  sectionTitle?: string;
 }
 
 // ============= Main Carousel Component =============
@@ -115,6 +125,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       loop = true,
       onSlideChange,
       cardsPerView,
+      sectionTitle,
     },
     ref
   ) => {
@@ -140,7 +151,14 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     const isOverlayInfoVariant = resolvedVariant === 'overlayInfo';
     const isCaptionedCardVariant = resolvedVariant === 'captionedCard';
     const isSplitHeroVariant = resolvedVariant === 'splitHero';
-    const isPagedVariant = isProductGridVariant || isCaptionedCardVariant;
+    const isImpactCardVariant = resolvedVariant === 'impactCard';
+    const isCommunityTestimonialVariant =
+      resolvedVariant === 'communityTestimonial';
+    const isPagedVariant =
+      isProductGridVariant ||
+      isCaptionedCardVariant ||
+      isImpactCardVariant ||
+      isCommunityTestimonialVariant;
 
     // Responsive cards per view for paged variants (books, captioned cards)
     const getCardsPerView = React.useCallback(() => {
@@ -153,11 +171,17 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               tablet: 2,
               mobile: 1,
             }
-          : {
-              desktop: 3,
-              tablet: 2,
-              mobile: 1,
-            };
+          : resolvedVariant === 'impactCard'
+            ? {
+                desktop: 3,
+                tablet: 2,
+                mobile: 1,
+              }
+            : {
+                desktop: 3,
+                tablet: 2,
+                mobile: 1,
+              };
 
       const config = cardsPerView
         ? {
@@ -239,6 +263,12 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
             const img = new Image();
             img.src = cardSlide.image;
           }
+        } else if (isImpactCardVariant) {
+          const impactSlide = slide as ImpactCardSlide;
+          if (impactSlide.image) {
+            const img = new Image();
+            img.src = impactSlide.image;
+          }
         }
       });
     }, [
@@ -246,6 +276,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       isPagedVariant,
       isProductGridVariant,
       isCaptionedCardVariant,
+      isImpactCardVariant,
+      isCommunityTestimonialVariant,
       totalPages,
       cardsPerViewCount,
       totalSlides,
@@ -265,15 +297,34 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         const maxIndex = Math.max(totalSlides - cardsPerViewCount, 0);
         setCurrentIndex(Math.min(nextIndex, maxIndex));
         onSlideChange?.(nextIndex);
-      } else if (isCaptionedCardVariant) {
-        const nextIndex =
-          currentIndex >= totalSlides - 1
-            ? loop
-              ? 0
-              : currentIndex
-            : currentIndex + 1;
-        setCurrentIndex(nextIndex);
-        onSlideChange?.(nextIndex);
+      } else if (
+        isCaptionedCardVariant ||
+        isImpactCardVariant ||
+        isCommunityTestimonialVariant
+      ) {
+        if (isCommunityTestimonialVariant) {
+          // Single slide navigation for community testimonials
+          const nextIndex =
+            currentIndex >= totalSlides - 1
+              ? loop
+                ? 0
+                : currentIndex
+              : currentIndex + 1;
+          setCurrentIndex(nextIndex);
+          onSlideChange?.(nextIndex);
+        } else {
+          // Paged navigation for captioned cards and impact cards
+          const nextPage =
+            currentPage >= totalPages - 1
+              ? loop
+                ? 0
+                : currentPage
+              : currentPage + 1;
+          const nextIndex = nextPage * cardsPerViewCount;
+          const maxIndex = Math.max(totalSlides - cardsPerViewCount, 0);
+          setCurrentIndex(Math.min(nextIndex, maxIndex));
+          onSlideChange?.(Math.min(nextIndex, maxIndex));
+        }
       } else {
         const nextIndex =
           currentIndex >= totalSlides - 1
@@ -293,6 +344,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       onSlideChange,
       isProductGridVariant,
       isCaptionedCardVariant,
+      isImpactCardVariant,
+      isCommunityTestimonialVariant,
       cardsPerViewCount,
     ]);
 
@@ -304,11 +357,25 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         const prevIndex = prevPage * cardsPerViewCount;
         setCurrentIndex(Math.max(prevIndex, 0));
         onSlideChange?.(prevIndex);
-      } else if (isCaptionedCardVariant) {
-        const prevIndex =
-          currentIndex <= 0 ? (loop ? totalSlides - 1 : 0) : currentIndex - 1;
-        setCurrentIndex(prevIndex);
-        onSlideChange?.(prevIndex);
+      } else if (
+        isCaptionedCardVariant ||
+        isImpactCardVariant ||
+        isCommunityTestimonialVariant
+      ) {
+        if (isCommunityTestimonialVariant) {
+          // Single slide navigation for community testimonials
+          const prevIndex =
+            currentIndex <= 0 ? (loop ? totalSlides - 1 : 0) : currentIndex - 1;
+          setCurrentIndex(prevIndex);
+          onSlideChange?.(prevIndex);
+        } else {
+          // Paged navigation for captioned cards and impact cards
+          const prevPage =
+            currentPage <= 0 ? (loop ? totalPages - 1 : 0) : currentPage - 1;
+          const prevIndex = prevPage * cardsPerViewCount;
+          setCurrentIndex(Math.max(prevIndex, 0));
+          onSlideChange?.(Math.max(prevIndex, 0));
+        }
       } else {
         const prevIndex =
           currentIndex <= 0 ? (loop ? totalSlides - 1 : 0) : currentIndex - 1;
@@ -324,6 +391,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       onSlideChange,
       isProductGridVariant,
       isCaptionedCardVariant,
+      isImpactCardVariant,
+      isCommunityTestimonialVariant,
       cardsPerViewCount,
     ]);
 
@@ -357,14 +426,15 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
     const goToSlide = React.useCallback(
       (index: number) => {
-        if (isProductGridVariant) {
-          // For books, index represents page number
+        if (isProductGridVariant || isImpactCardVariant) {
+          // For paged variants, index represents page number
           const slideIndex = index * cardsPerViewCount;
           setCurrentIndex(
             Math.min(slideIndex, totalSlides - cardsPerViewCount)
           );
           onSlideChange?.(slideIndex);
         } else {
+          // For single slide variants (including community testimonials)
           const slideIndex = Math.max(0, Math.min(index, totalSlides - 1));
           setCurrentIndex(slideIndex);
           onSlideChange?.(slideIndex);
@@ -376,6 +446,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       [
         onSlideChange,
         isProductGridVariant,
+        isImpactCardVariant,
         cardsPerViewCount,
         totalSlides,
         autoPlay,
@@ -512,6 +583,20 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               disableNext={!loop && !canScrollNext}
             />
           );
+        case 'impactCard':
+          return (
+            <ImpactCardSlideComponent
+              slide={slide as ImpactCardSlide}
+              key={index}
+            />
+          );
+        case 'communityTestimonial':
+          return (
+            <CommunityTestimonialSlideComponent
+              slide={slide as CommunityTestimonialSlide}
+              key={index}
+            />
+          );
         default:
           return <CardSlideComponent slide={slide as CardSlide} key={index} />;
       }
@@ -590,88 +675,232 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                   ? 'Featured stories carousel'
                   : isSplitHeroVariant
                     ? 'Sports hero carousel'
-                    : 'Carousel'
+                    : isImpactCardVariant
+                      ? 'Impact cards carousel'
+                      : isCommunityTestimonialVariant
+                        ? 'Community testimonials carousel'
+                        : 'Carousel'
         }
         tabIndex={0}
       >
-        {/* Slides Container */}
-        <div
-          className={cn(
-            'relative overflow-hidden',
-            isCaptionedCardVariant && 'pb-3'
+        {/* Section Title for Impact Card and Community Testimonial Variants */}
+        {(isImpactCardVariant || isCommunityTestimonialVariant) &&
+          sectionTitle && (
+            <div className="container-default-less-padding -mt-[14px] flex flex-col items-center justify-center">
+              <div>
+                <div>
+                  <h4 className="mb-4 pb-4 mt-6 text-center impact-title">
+                    {sectionTitle}
+                  </h4>
+                </div>
+              </div>
+            </div>
           )}
-          style={
-            isProductGridVariant
-              ? { padding: '32px 24px' }
-              : isCaptionedCardVariant
-                ? { padding: '0 0 8px' }
-                : undefined
-          }
-        >
-          <div
-            className="flex transition-transform ease-in-out"
-            style={{
-              transform: isPagedVariant
-                ? `translateX(-${currentPage * 100}%)`
-                : `translateX(-${currentIndex * 100}%)`,
-              transitionDuration: prefersReducedMotion ? '0ms' : '500ms',
-            }}
-          >
-            {isPagedVariant
-              ? Array.from({ length: totalPages }).map((_, pageIndex) => {
-                  const pageSlides = slides.slice(
-                    pageIndex * cardsPerViewCount,
-                    (pageIndex + 1) * cardsPerViewCount
-                  );
-                  const itemsInPage = pageSlides.length || 1;
-                  const effectiveColumns = Math.min(
-                    cardsPerViewCount,
-                    itemsInPage
-                  );
-                  const gap = isCaptionedCardVariant ? 20 : 24;
-                  const flexBasis = `calc((100% - (${effectiveColumns - 1} * ${gap}px)) / ${effectiveColumns})`;
 
-                  return (
-                    <div
-                      key={pageIndex}
-                      className={cn(
-                        'flex-shrink-0 w-full flex items-stretch',
-                        isCaptionedCardVariant && 'justify-center'
-                      )}
-                      style={{ gap: `${gap}px` }}
-                      role="group"
-                      aria-roledescription="slide"
-                      aria-current={
-                        pageIndex === currentPage ? 'true' : undefined
-                      }
-                    >
-                      {pageSlides.map((slide, slideIndex) => (
-                        <div
-                          key={slideIndex}
-                          style={{
-                            flex: `0 0 ${flexBasis}`,
-                            maxWidth: flexBasis,
-                            display: 'flex',
-                            alignItems: 'stretch',
-                          }}
-                        >
-                          {renderSlide(
-                            slide,
-                            pageIndex * cardsPerViewCount + slideIndex
+        {/* Slides Container */}
+        {isCommunityTestimonialVariant ? (
+          <div className="container-default-less-padding -mt-[14px] flex flex-col items-center justify-center gap-[24px]">
+            <div className="relative flex flex-col items-center justify-center w-[100%] bg-[#F9FAFB] md:w-[750px]">
+              <div
+                className="relative w-full"
+                role="region"
+                aria-roledescription="carousel"
+              >
+                <div className="overflow-hidden">
+                  <div
+                    className="flex -ml-4 transition-transform ease-in-out"
+                    style={{
+                      transform: `translateX(-${currentIndex * 100}%)`,
+                      transitionDuration: prefersReducedMotion
+                        ? '0ms'
+                        : '500ms',
+                    }}
+                  >
+                    {slides.map((slide, index) => (
+                      <div
+                        key={index}
+                        role="group"
+                        aria-roledescription="slide"
+                        className="min-w-0 shrink-0 grow-0 pl-4 basis-full"
+                        aria-current={
+                          index === currentIndex ? 'true' : undefined
+                        }
+                      >
+                        {renderSlide(slide, index)}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              {/* Pagination Dots */}
+              {showDots && totalSlides > 1 && (
+                <div className="flex w-11/12 items-center justify-between gap-2 md:gap-12">
+                  <div className="flex-1">
+                    <div className="flex justify-center space-x-2 pb-[32px]">
+                      {slides.map((_, index) => (
+                        <button
+                          key={index}
+                          onClick={() => goToSlide(index)}
+                          className={cn(
+                            'h-2 w-2 rounded-full transition-all cursor-pointer',
+                            index === currentIndex
+                              ? 'bg-black'
+                              : 'bg-gray-300 hover:bg-gray-400'
                           )}
-                        </div>
+                          style={{
+                            transitionDuration: prefersReducedMotion
+                              ? '0ms'
+                              : '300ms',
+                            backgroundColor:
+                              index === currentIndex ? '#000000' : '#94979a',
+                          }}
+                          aria-label={`Go to slide ${index + 1}`}
+                          aria-current={
+                            index === currentIndex ? 'true' : undefined
+                          }
+                          type="button"
+                        />
                       ))}
                     </div>
-                  );
-                })
-              : // Other variants: single slide per view
-                slides.map((slide, index) => (
-                  <div key={index} className="flex-shrink-0 w-full">
-                    {renderSlide(slide, index)}
                   </div>
-                ))}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
+        ) : isImpactCardVariant ? (
+          <div className="container-default-less-padding relative flex flex-col items-center justify-center w-full max-w-7xl mx-auto">
+            <div
+              className="relative w-full"
+              role="region"
+              aria-roledescription="carousel"
+            >
+              <div className="overflow-hidden">
+                <div
+                  className="flex transition-transform ease-in-out"
+                  style={{
+                    transform: `translateX(-${currentPage * 100}%)`,
+                    transitionDuration: prefersReducedMotion ? '0ms' : '500ms',
+                  }}
+                >
+                  {Array.from({ length: totalPages }).map((_, pageIndex) => {
+                    const pageSlides = slides.slice(
+                      pageIndex * cardsPerViewCount,
+                      (pageIndex + 1) * cardsPerViewCount
+                    );
+
+                    return (
+                      <div
+                        key={pageIndex}
+                        role="group"
+                        aria-roledescription="slide"
+                        className="min-w-0 shrink-0 grow-0 w-full"
+                        aria-current={
+                          pageIndex === currentPage ? 'true' : undefined
+                        }
+                      >
+                        <div className="flex -ml-4">
+                          {pageSlides.map((slide, slideIndex) => (
+                            <div
+                              key={slideIndex}
+                              className="min-w-0 shrink-0 grow-0 pl-4 basis-full sm:basis-1/2 md:basis-1/3"
+                              style={{
+                                display: 'flex',
+                                alignItems: 'stretch',
+                              }}
+                            >
+                              {renderSlide(
+                                slide,
+                                pageIndex * cardsPerViewCount + slideIndex
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div
+            className={cn(
+              'relative overflow-hidden',
+              isCaptionedCardVariant && 'pb-3'
+            )}
+            style={
+              isProductGridVariant
+                ? { padding: '32px 24px' }
+                : isCaptionedCardVariant
+                  ? { padding: '0 0 8px' }
+                  : undefined
+            }
+          >
+            <div
+              className="flex transition-transform ease-in-out"
+              style={{
+                transform: isPagedVariant
+                  ? `translateX(-${currentPage * 100}%)`
+                  : `translateX(-${currentIndex * 100}%)`,
+                transitionDuration: prefersReducedMotion ? '0ms' : '500ms',
+              }}
+            >
+              {isPagedVariant
+                ? Array.from({ length: totalPages }).map((_, pageIndex) => {
+                    const pageSlides = slides.slice(
+                      pageIndex * cardsPerViewCount,
+                      (pageIndex + 1) * cardsPerViewCount
+                    );
+                    const itemsInPage = pageSlides.length || 1;
+                    const effectiveColumns = Math.min(
+                      cardsPerViewCount,
+                      itemsInPage
+                    );
+                    const gap = isCaptionedCardVariant ? 20 : 24;
+                    const flexBasis = `calc((100% - (${effectiveColumns - 1} * ${gap}px)) / ${effectiveColumns})`;
+
+                    return (
+                      <div
+                        key={pageIndex}
+                        className={cn(
+                          'flex-shrink-0 w-full flex items-stretch',
+                          isCaptionedCardVariant && 'justify-center'
+                        )}
+                        style={{ gap: `${gap}px` }}
+                        role="group"
+                        aria-roledescription="slide"
+                        aria-current={
+                          pageIndex === currentPage ? 'true' : undefined
+                        }
+                      >
+                        {pageSlides.map((slide, slideIndex) => (
+                          <div
+                            key={slideIndex}
+                            style={{
+                              flex: `0 0 ${flexBasis}`,
+                              maxWidth: flexBasis,
+                              display: 'flex',
+                              alignItems: 'stretch',
+                            }}
+                          >
+                            {renderSlide(
+                              slide,
+                              pageIndex * cardsPerViewCount + slideIndex
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })
+                : // Other variants: single slide per view
+                  slides.map((slide, index) => (
+                    <div key={index} className="flex-shrink-0 w-full">
+                      {renderSlide(slide, index)}
+                    </div>
+                  ))}
+            </div>
+          </div>
+        )}
 
         {/* Navigation Arrows - For Hero Variant - Bottom Right of Image Section */}
         {showArrows && isBannerHeroVariant && (
@@ -800,7 +1029,9 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           !isSplitVariant &&
           !isProductGridVariant &&
           !isCaptionedCardVariant &&
-          !isSplitHeroVariant && (
+          !isSplitHeroVariant &&
+          !isImpactCardVariant &&
+          !isCommunityTestimonialVariant && (
             <div
               className={cn(
                 'absolute z-10 flex gap-2',
@@ -867,13 +1098,76 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           </div>
         )}
 
+        {/* Impact Card Variant - Progress Bar & Navigation */}
+        {isImpactCardVariant && totalPages > 1 && (
+          <div className="container-default-less-padding flex w-11/12 items-center justify-between gap-2 md:gap-12 pt-10 mx-auto">
+            <div className="flex-1">
+              <div className="flex justify-center gap-1">
+                {Array.from({ length: totalPages }).map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => goToSlide(index)}
+                    className="h-1 flex-1 transition-all cursor-pointer"
+                    style={{
+                      backgroundColor:
+                        index === currentPage ? '#003399' : '#E0E0E0',
+                      transitionDuration: prefersReducedMotion
+                        ? '0ms'
+                        : '300ms',
+                      borderRadius: '2px',
+                      border: 'none',
+                    }}
+                    aria-label={`Go to page ${index + 1}`}
+                    aria-current={index === currentPage ? 'page' : undefined}
+                    type="button"
+                  />
+                ))}
+              </div>
+            </div>
+            {showArrows && (
+              <div className="flex space-x-2 flex-shrink-0">
+                <button
+                  onClick={goToPrev}
+                  className={cn(
+                    'flex items-center justify-center rounded-full p-2 transition-colors border border-gray-400',
+                    !loop && !canScrollPrev
+                      ? 'cursor-not-allowed text-gray-400'
+                      : 'bg-background hover:bg-gray-100 text-gray-700'
+                  )}
+                  disabled={!loop && !canScrollPrev}
+                  aria-label="Previous Slide"
+                  type="button"
+                >
+                  <ChevronLeft className="h-6 w-6" />
+                </button>
+                <button
+                  onClick={goToNext}
+                  className={cn(
+                    'flex items-center justify-center rounded-full bg-background p-2 transition-colors border border-gray-400',
+                    !loop && !canScrollNext
+                      ? 'cursor-not-allowed text-gray-400'
+                      : 'hover:bg-gray-100 text-gray-700'
+                  )}
+                  disabled={!loop && !canScrollNext}
+                  aria-label="Next Slide"
+                  type="button"
+                >
+                  <ChevronRight className="h-6 w-6" />
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Dots Navigation - Hidden for Hero and Books Variants */}
         {showDots &&
           !isBannerHeroVariant &&
           !isSplitVariant &&
           !isProductGridVariant &&
           !isCaptionedCardVariant &&
-          !isSplitHeroVariant && (
+          !isSplitHeroVariant &&
+          !isImpactCardVariant &&
+          !isCommunityTestimonialVariant && (
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
               {Array.from({ length: totalSlides }).map((_, index) => (
                 <button
@@ -923,8 +1217,10 @@ export type {
   CaptionedCardSlide,
   CardSlide,
   CarouselSlide,
+  CommunityTestimonialSlide,
   ContentSlide,
   EventSlide,
+  ImpactCardSlide,
   OverlayInfoSlide,
   ProductGridSlide,
   SplitHeroSlide,

@@ -199,6 +199,23 @@ export interface SplitHeroSlide {
   leftContentHtml?: string;
 }
 
+export interface ImpactCardSlide {
+  id: string | number;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt?: string;
+}
+
+export interface CommunityTestimonialSlide {
+  id: string | number;
+  quote: string;
+  authorName: string;
+  authorImage: string;
+  authorImageAlt?: string;
+  quoteIcon?: string;
+}
+
 export type CarouselSlide =
   | BannerHeroSlide
   | CardSlide
@@ -210,4 +227,6 @@ export type CarouselSlide =
   | SplitShowcaseSlide
   | OverlayInfoSlide
   | CaptionedCardSlide
-  | SplitHeroSlide;
+  | SplitHeroSlide
+  | ImpactCardSlide
+  | CommunityTestimonialSlide;

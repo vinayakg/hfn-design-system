@@ -4,6 +4,8 @@ import { HFNCarousel } from './index';
 import type {
   BannerHeroSlide,
   CaptionedCardSlide,
+  CommunityTestimonialSlide,
+  ImpactCardSlide,
   ImageGallerySlide,
   OverlayInfoSlide,
   ProductGridSlide,
@@ -31,6 +33,8 @@ const meta: Meta<typeof HFNCarousel> = {
         'overlayInfo',
         'splitHero',
         'captionedCard',
+        'impactCard',
+        'communityTestimonial',
       ],
       description: 'The visual variant of the carousel',
     },
@@ -71,6 +75,10 @@ const meta: Meta<typeof HFNCarousel> = {
     onSlideChange: {
       action: 'slide-changed',
       description: 'Callback when slide changes',
+    },
+    sectionTitle: {
+      control: 'text',
+      description: 'Section title for impactCard variant',
     },
   },
 };
@@ -830,6 +838,131 @@ const splitPreset: Story['args'] = {
   loop: true,
 };
 
+// ============= Impact Cards Carousel =============
+
+const impactCardSlides: ImpactCardSlide[] = [
+  {
+    id: 'education',
+    title: 'Bring Education to All',
+    description:
+      'Heartfulness is dedicated to making education accessible to everyone, regardless of background or privilege. Even the smallest daily contribution can help expand these initiatives and change lives.',
+    image:
+      'https://primary-assets.staging.heartfulness.org/donation-assets/image_62_1_90998375ee.png',
+    imageAlt: 'Bring Education to All',
+  },
+  {
+    id: 'greener-planet',
+    title: 'Create a Greener Planet',
+    description:
+      'Kanha Shanti Vanam, once barren land, now thrives with over 80,000 trees, forming a vibrant ecosystem. Imagine the impact of your contribution—turning more dry lands into lush green forests.',
+    image:
+      'https://primary-assets.staging.heartfulness.org/donation-assets/image_63_8568d31204.png',
+    imageAlt: 'Create a Greener Planet',
+  },
+  {
+    id: 'meditation-centers',
+    title: 'Expand Meditation Centers',
+    description:
+      'More meditation centers worldwide mean more people gaining access to Heartfulness meditation with certified trainers. Your small contribution can help make this vision a reality, bringing peace and calmness to more people.',
+    image:
+      'https://primary-assets.staging.heartfulness.org/donation-assets/image_64_74f2bea6a6.png',
+    imageAlt: 'Expand Meditation Centers',
+  },
+  {
+    id: 'healthcare',
+    title: 'Support Healthcare Initiatives',
+    description:
+      'Heartfulness healthcare programs provide medical support to underserved communities. Your contribution helps bring quality healthcare to those who need it most.',
+    image:
+      'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop',
+    imageAlt: 'Support Healthcare Initiatives',
+  },
+  {
+    id: 'youth-programs',
+    title: 'Empower Youth Programs',
+    description:
+      'Youth development programs create opportunities for young people to grow, learn, and contribute to society. Help us expand these transformative programs.',
+    image:
+      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop',
+    imageAlt: 'Empower Youth Programs',
+  },
+  {
+    id: 'community-support',
+    title: 'Strengthen Community Support',
+    description:
+      'Community support initiatives bring people together and create lasting positive change. Your contribution helps build stronger, more connected communities.',
+    image:
+      'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop',
+    imageAlt: 'Strengthen Community Support',
+  },
+];
+
+const impactCardPreset: Story['args'] = {
+  variant: 'impactCard',
+  slides: impactCardSlides,
+  sectionTitle: 'The Changes You Can Make Every Day',
+  autoPlay: false,
+  showDots: false,
+  showArrows: true,
+  loop: true,
+  cardsPerView: {
+    desktop: 3,
+    tablet: 2,
+    mobile: 1,
+  },
+};
+
+// ============= Community Testimonials Carousel =============
+
+const communityTestimonialSlides: CommunityTestimonialSlide[] = [
+  {
+    id: 'dhilipan',
+    quote:
+      "I've seen the positive effects of meditation on my students and my own family. This campaign is a fantastic opportunity to extend these benefits to more people. Your donation will help provide access to meditation resources and workshops, making a real difference in many lives.",
+    authorName: 'Dhilipan Gruz',
+    authorImage:
+      'https://primary-assets.staging.heartfulness.org/donation-assets/user1_5fb21020de.png',
+    authorImageAlt: 'Dhilipan Gruz',
+  },
+  {
+    id: 'manikandan',
+    quote:
+      "Meditation has been a source of creativity and inspiration in my life. By donating to this campaign, you're helping others discover this powerful tool for unlocking their own potential. It's a beautiful way to support the growth and expression of individuals everywhere",
+    authorName: 'Manikandan',
+    authorImage:
+      'https://primary-assets.staging.heartfulness.org/donation-assets/user1_5fb21020de.png',
+    authorImageAlt: 'Manikandan',
+  },
+  {
+    id: 'jayabalan',
+    quote:
+      "Donating to this campaign was one of the best decisions I've made. This helps individuals find inner peace but also fosters a sense of community. I've seen firsthand how meditation can transform lives, and it's incredible to support a cause that makes such a positive impact.",
+    authorName: 'Jayabalan',
+    authorImage:
+      'https://primary-assets.staging.heartfulness.org/donation-assets/user1_5fb21020de.png',
+    authorImageAlt: 'Jayabalan',
+  },
+  {
+    id: 'priyanka',
+    quote:
+      'As a student juggling multiple responsibilities, meditation has been a lifesaver. It helps me stay centered and manage my anxiety. Contributing to this campaign means more students can discover these benefits and thrive both academically and personally.',
+    authorName: 'Priyanka',
+    authorImage:
+      'https://primary-assets.staging.heartfulness.org/donation-assets/user1_5fb21020de.png',
+    authorImageAlt: 'Priyanka',
+  },
+];
+
+const communityTestimonialPreset: Story['args'] = {
+  variant: 'communityTestimonial',
+  slides: communityTestimonialSlides,
+  sectionTitle: 'Join a Community of Changemakers',
+  autoPlay: false,
+  showDots: true,
+  showArrows: false,
+  loop: true,
+};
+
 // ============= Demo with All Features =============
 
 const variantPresets: Record<string, Story['args']> = {
@@ -841,6 +974,8 @@ const variantPresets: Record<string, Story['args']> = {
   captionedCard: captionedCardPreset,
   productGrid: productGridPreset,
   split: splitPreset,
+  impactCard: impactCardPreset,
+  communityTestimonial: communityTestimonialPreset,
 };
 
 export const Demo: Story = {
