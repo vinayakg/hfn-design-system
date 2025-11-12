@@ -1,6 +1,54 @@
 import * as React from 'react';
 
-import type { SplitShowcaseSlide } from '../types';
+import { cn } from '@/lib/utils';
+
+import type { SplitShowcaseSlide, ButtonLayoutConfig } from '../types';
+
+const getButtonLayoutClasses = (
+  layout?: ButtonLayoutConfig,
+  defaultDirection: 'horizontal' | 'vertical' = 'vertical'
+) => {
+  if (!layout) {
+    return {
+      container: 'flex flex-col sm:flex-row gap-3',
+    };
+  }
+
+  const direction = layout.direction || defaultDirection;
+  const responsive = layout.responsive || {};
+  const gap = layout.gap ?? 12;
+  const wrap = layout.wrap ?? false;
+
+  // Build responsive classes
+  const mobileDir = responsive.mobile || direction;
+  const tabletDir = responsive.tablet || direction;
+  const desktopDir = responsive.desktop || direction;
+
+  const baseClasses = 'flex items-center justify-start';
+  const wrapClass = wrap ? 'flex-wrap' : 'flex-nowrap';
+
+  // Mobile (default)
+  const mobileClasses = mobileDir === 'vertical' ? 'flex-col' : 'flex-row';
+
+  // Tablet (sm:)
+  const tabletClasses =
+    tabletDir === 'vertical' ? 'sm:flex-col' : 'sm:flex-row';
+
+  // Desktop (md:)
+  const desktopClasses =
+    desktopDir === 'vertical' ? 'md:flex-col' : 'md:flex-row';
+
+  return {
+    container: cn(
+      baseClasses,
+      wrapClass,
+      mobileClasses,
+      tabletClasses,
+      desktopClasses
+    ),
+    gap: gap,
+  };
+};
 
 interface SplitShowcaseSlideComponentProps {
   slide: SplitShowcaseSlide;
@@ -160,7 +208,13 @@ const SplitShowcaseSlideComponent: React.FC<
           </div>
         ) : null}
 
-        <div className="flex flex-col sm:flex-row gap-3 mt-auto">
+        <div
+          className={getButtonLayoutClasses(slide.buttonLayout).container}
+          style={{
+            gap: `${getButtonLayoutClasses(slide.buttonLayout).gap}px`,
+            marginTop: 'auto',
+          }}
+        >
           {secondaryCta && secondaryCta.label && secondaryCta.url ? (
             <a
               href={secondaryCta.url}

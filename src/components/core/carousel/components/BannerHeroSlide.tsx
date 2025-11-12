@@ -3,8 +3,56 @@ import * as React from 'react';
 import { HFNButton } from '@/components/core/button';
 import { cn } from '@/lib/utils';
 
-import type { BannerHeroSlide } from '../types';
+import type { BannerHeroSlide, ButtonLayoutConfig } from '../types';
 import { extractDominantColor } from '../utils';
+
+const getButtonLayoutClasses = (
+  layout?: ButtonLayoutConfig,
+  defaultDirection: 'horizontal' | 'vertical' = 'horizontal'
+) => {
+  if (!layout) {
+    return {
+      container:
+        'flex flex-wrap items-center justify-start gap-[14px] md:flex-nowrap md:gap-5',
+    };
+  }
+
+  const direction = layout.direction || defaultDirection;
+  const responsive = layout.responsive || {};
+  const gap = layout.gap ?? 14;
+  const wrap = layout.wrap ?? false;
+
+  // Build responsive classes
+  const mobileDir = responsive.mobile || direction;
+  const tabletDir = responsive.tablet || direction;
+  const desktopDir = responsive.desktop || direction;
+
+  const baseClasses = 'flex items-center justify-start';
+  const wrapClass = wrap ? 'flex-wrap' : 'flex-nowrap';
+
+  // Mobile (default)
+  const mobileClasses = mobileDir === 'vertical' ? 'flex-col' : 'flex-row';
+
+  // Tablet (md:)
+  const tabletClasses =
+    tabletDir === 'vertical' ? 'md:flex-col' : 'md:flex-row';
+
+  // Desktop (lg:)
+  const desktopClasses =
+    desktopDir === 'vertical' ? 'lg:flex-col' : 'lg:flex-row';
+
+  return {
+    container: cn(
+      baseClasses,
+      wrapClass,
+      mobileClasses,
+      tabletClasses,
+      desktopClasses,
+      'h-[60px] min-h-[60px]'
+    ),
+    gap: gap,
+  };
+};
 
 const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
   slide,
@@ -99,7 +147,14 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
                   ) : null}
 
                   {slide.buttons && slide.buttons.length > 0 && (
-                    <div className="flex h-[60px] min-h-[60px] flex-wrap items-center justify-start gap-[14px] md:flex-nowrap md:items-center md:justify-start md:gap-5">
+                    <div
+                      className={
+                        getButtonLayoutClasses(slide.buttonLayout).container
+                      }
+                      style={{
+                        gap: `${getButtonLayoutClasses(slide.buttonLayout).gap}px`,
+                      }}
+                    >
                       {slide.buttons.map((button, idx) => {
                         const buttonVariant = button.variant || 'solid';
                         return (
@@ -112,7 +167,7 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
                             iconPosition="right"
                             onClick={button.onClick}
                             className={cn(
-                              'min-h-[30px] rounded-[14px] text-sm font-medium leading-[24px] md:h-[40px] md:text-base'
+                              'rounded-[14px] text-sm font-medium leading-[24px] md:h-[40px] md:text-base'
                             )}
                           />
                         );

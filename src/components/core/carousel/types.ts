@@ -20,6 +20,17 @@ export interface CarouselButton {
   onClick?: () => void;
 }
 
+export interface ButtonLayoutConfig {
+  direction?: 'horizontal' | 'vertical';
+  responsive?: {
+    mobile?: 'horizontal' | 'vertical';
+    tablet?: 'horizontal' | 'vertical';
+    desktop?: 'horizontal' | 'vertical';
+  };
+  gap?: number;
+  wrap?: boolean;
+}
+
 export interface BannerHeroSlide {
   id: string | number;
   title: string;
@@ -29,6 +40,7 @@ export interface BannerHeroSlide {
   imageAlt?: string;
   backgroundColor?: string;
   buttons?: CarouselButton[];
+  buttonLayout?: ButtonLayoutConfig;
   statistics?: CarouselStatistic[];
   leftContentHtml?: string;
 }
@@ -148,6 +160,7 @@ export interface SplitShowcaseSlide {
       url: string;
     };
   };
+  buttonLayout?: ButtonLayoutConfig;
 }
 
 export interface OverlayInfoSlide {
@@ -196,6 +209,7 @@ export interface SplitHeroSlide {
   secondaryAction?: SplitHeroSlideAction & {
     showIcon?: boolean;
   };
+  buttonLayout?: ButtonLayoutConfig;
   leftContentHtml?: string;
 }
 

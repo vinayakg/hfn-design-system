@@ -154,6 +154,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     const isImpactCardVariant = resolvedVariant === 'impactCard';
     const isCommunityTestimonialVariant =
       resolvedVariant === 'communityTestimonial';
+    const isImageGalleryVariant = resolvedVariant === 'imageGallery';
     const isPagedVariant =
       isProductGridVariant ||
       isCaptionedCardVariant ||
@@ -822,19 +823,76 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               </div>
             </div>
           </div>
+        ) : isProductGridVariant ? (
+          <div
+            className="relative overflow-hidden"
+            style={{ padding: '32px 24px' }}
+          >
+            <div
+              className="flex transition-transform ease-in-out"
+              style={{
+                transform: `translateX(-${currentPage * 100}%)`,
+                transitionDuration: prefersReducedMotion ? '0ms' : '500ms',
+                width: '100%',
+              }}
+            >
+              {Array.from({ length: totalPages }).map((_, pageIndex) => {
+                const pageSlides = slides.slice(
+                  pageIndex * cardsPerViewCount,
+                  (pageIndex + 1) * cardsPerViewCount
+                );
+                const itemsInPage = pageSlides.length || 1;
+                const effectiveColumns = Math.min(
+                  cardsPerViewCount,
+                  itemsInPage
+                );
+                const gap = 24;
+                const flexBasis = `calc((100% - (${effectiveColumns - 1} * ${gap}px)) / ${effectiveColumns})`;
+
+                return (
+                  <div
+                    key={pageIndex}
+                    className="flex-shrink-0 w-full flex items-stretch"
+                    style={{
+                      gap: `${gap}px`,
+                      minWidth: 0,
+                    }}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-current={
+                      pageIndex === currentPage ? 'true' : undefined
+                    }
+                  >
+                    {pageSlides.map((slide, slideIndex) => (
+                      <div
+                        key={slideIndex}
+                        style={{
+                          flex: `0 0 ${flexBasis}`,
+                          maxWidth: flexBasis,
+                          minWidth: 0,
+                          width: 0, // Force flex to respect maxWidth
+                          display: 'flex',
+                          alignItems: 'stretch',
+                        }}
+                      >
+                        {renderSlide(
+                          slide,
+                          pageIndex * cardsPerViewCount + slideIndex
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         ) : (
           <div
             className={cn(
               'relative overflow-hidden',
               isCaptionedCardVariant && 'pb-3'
             )}
-            style={
-              isProductGridVariant
-                ? { padding: '32px 24px' }
-                : isCaptionedCardVariant
-                  ? { padding: '0 0 8px' }
-                  : undefined
-            }
+            style={isCaptionedCardVariant ? { padding: '0 0 8px' } : undefined}
           >
             <div
               className="flex transition-transform ease-in-out"
@@ -1023,6 +1081,78 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           </div>
         )}
 
+        {/* Image Gallery Variant - Dots and Arrows in Same Row */}
+        {isImageGalleryVariant && showDots && totalSlides > 1 && (
+          <div className="absolute bottom-0 left-0 right-0 z-20">
+            {(() => {
+              const currentSlide = slides[currentIndex] as ImageGallerySlide;
+              const hasCaption = currentSlide?.caption;
+              return (
+                <>
+                  {/* Controls Bar - Positioned above caption if caption exists */}
+                  <div
+                    className={cn(
+                      'bg-black/70 px-4 py-3 flex items-center justify-between gap-4',
+                      hasCaption && 'mb-16'
+                    )}
+                  >
+                    {/* Dots Navigation */}
+                    <div className="flex gap-2 flex-1 justify-center">
+                      {Array.from({ length: totalSlides }).map((_, index) => (
+                        <button
+                          key={index}
+                          onClick={() => goToSlide(index)}
+                          className={cn(
+                            'w-2 h-2 rounded-full transition-all duration-300',
+                            currentIndex === index
+                              ? 'bg-white w-8'
+                              : 'bg-white/50 hover:bg-white/75'
+                          )}
+                          aria-label={`Go to slide ${index + 1}`}
+                          type="button"
+                        />
+                      ))}
+                    </div>
+                    {/* Navigation Arrows */}
+                    {showArrows && (
+                      <div className="flex gap-2 flex-shrink-0">
+                        <button
+                          onClick={goToPrev}
+                          className={cn(
+                            'bg-white/90 hover:bg-white shadow-lg',
+                            'rounded-full p-1.5 transition-all duration-300',
+                            'disabled:opacity-50 disabled:cursor-not-allowed',
+                            'border border-gray-200'
+                          )}
+                          disabled={!loop && !canScrollPrev}
+                          aria-label="Previous slide"
+                          type="button"
+                        >
+                          <ChevronLeft className="w-4 h-4 text-gray-800" />
+                        </button>
+                        <button
+                          onClick={goToNext}
+                          className={cn(
+                            'bg-white/90 hover:bg-white shadow-lg',
+                            'rounded-full p-1.5 transition-all duration-300',
+                            'disabled:opacity-50 disabled:cursor-not-allowed',
+                            'border border-gray-200'
+                          )}
+                          disabled={!loop && !canScrollNext}
+                          aria-label="Next slide"
+                          type="button"
+                        >
+                          <ChevronRight className="w-4 h-4 text-gray-800" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </>
+              );
+            })()}
+          </div>
+        )}
+
         {/* Navigation Arrows - For Other Variants */}
         {showArrows &&
           !isBannerHeroVariant &&
@@ -1031,7 +1161,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           !isCaptionedCardVariant &&
           !isSplitHeroVariant &&
           !isImpactCardVariant &&
-          !isCommunityTestimonialVariant && (
+          !isCommunityTestimonialVariant &&
+          !isImageGalleryVariant && (
             <div
               className={cn(
                 'absolute z-10 flex gap-2',
@@ -1167,7 +1298,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           !isCaptionedCardVariant &&
           !isSplitHeroVariant &&
           !isImpactCardVariant &&
-          !isCommunityTestimonialVariant && (
+          !isCommunityTestimonialVariant &&
+          !isImageGalleryVariant && (
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
               {Array.from({ length: totalSlides }).map((_, index) => (
                 <button
@@ -1214,6 +1346,7 @@ HFNCarousel.displayName = 'HFNCarousel';
 export { HFNCarousel };
 export type {
   BannerHeroSlide,
+  ButtonLayoutConfig,
   CaptionedCardSlide,
   CardSlide,
   CarouselSlide,

@@ -4,7 +4,57 @@ import { CircleArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 
-import type { SplitHeroSlide, SplitHeroSlideAction } from '../types';
+import type {
+  SplitHeroSlide,
+  SplitHeroSlideAction,
+  ButtonLayoutConfig,
+} from '../types';
+
+const getButtonLayoutClasses = (
+  layout?: ButtonLayoutConfig,
+  defaultDirection: 'horizontal' | 'vertical' = 'vertical'
+) => {
+  if (!layout) {
+    return {
+      container: 'flex flex-col gap-4',
+    };
+  }
+
+  const direction = layout.direction || defaultDirection;
+  const responsive = layout.responsive || {};
+  const gap = layout.gap ?? 16;
+  const wrap = layout.wrap ?? false;
+
+  // Build responsive classes
+  const mobileDir = responsive.mobile || direction;
+  const tabletDir = responsive.tablet || direction;
+  const desktopDir = responsive.desktop || direction;
+
+  const baseClasses = 'flex items-center justify-start';
+  const wrapClass = wrap ? 'flex-wrap' : 'flex-nowrap';
+
+  // Mobile (default)
+  const mobileClasses = mobileDir === 'vertical' ? 'flex-col' : 'flex-row';
+
+  // Tablet (md:)
+  const tabletClasses =
+    tabletDir === 'vertical' ? 'md:flex-col' : 'md:flex-row';
+
+  // Desktop (lg:)
+  const desktopClasses =
+    desktopDir === 'vertical' ? 'lg:flex-col' : 'lg:flex-row';
+
+  return {
+    container: cn(
+      baseClasses,
+      wrapClass,
+      mobileClasses,
+      tabletClasses,
+      desktopClasses
+    ),
+    gap: gap,
+  };
+};
 
 interface SplitHeroSlideComponentProps {
   slide: SplitHeroSlide;
@@ -122,7 +172,14 @@ const SplitHeroSlideComponent: React.FC<SplitHeroSlideComponentProps> = ({
                     {renderRichText(slide.supportingText)}
                   </div>
                   {(slide.primaryAction || slide.secondaryAction) && (
-                    <div className="flex flex-col gap-4">
+                    <div
+                      className={
+                        getButtonLayoutClasses(slide.buttonLayout).container
+                      }
+                      style={{
+                        gap: `${getButtonLayoutClasses(slide.buttonLayout).gap}px`,
+                      }}
+                    >
                       {renderAction(slide.primaryAction, 'primary')}
                       {renderAction(slide.secondaryAction, 'secondary')}
                     </div>
