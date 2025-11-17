@@ -40,6 +40,7 @@ export interface DonationCardProps
 // CardDescription
 // -----------------------------------------------------------------------------
 interface CardDescriptionProps {
+  title?: ReactNode;
   subtitle?: ReactNode;
   description?: ReactNode;
   readMoreUrl?: string;
@@ -48,17 +49,25 @@ interface CardDescriptionProps {
 }
 
 const CardDescription: FC<CardDescriptionProps> = memo(
-  ({ subtitle, description, readMoreUrl, readMoreNewTab, readMoreLabel }) => {
-    if (!(subtitle || description || readMoreUrl)) return null;
+  ({
+    title,
+    subtitle,
+    description,
+    readMoreUrl,
+    readMoreNewTab,
+    readMoreLabel,
+  }) => {
+    if (!(title || subtitle || description || readMoreUrl)) return null;
 
     return (
-      <div className="text-gray-700 space-y-2">
-        {subtitle && <div>{subtitle}</div>}
+      <div className="max-h-[300px] flex-1 overflow-y-auto p-6">
+        {title && <div className="mb-2">{title}</div>}
+        {subtitle && <div className="mb-4">{subtitle}</div>}
 
         {description && (
           <>
-            <hr className="border-gray-200 my-2" />
-            <div>{description}</div>
+            <hr className="border-gray-200 my-4" />
+            <div className="mb-4">{description}</div>
           </>
         )}
 
@@ -66,7 +75,8 @@ const CardDescription: FC<CardDescriptionProps> = memo(
           <SmartLink
             href={readMoreUrl}
             newTab={readMoreNewTab}
-            className="font-bold text-[var(--theme-color-primary)] justify-start"
+            className="text-sm font-bold text-primary hover:underline"
+            data-testid="know-more"
           >
             {readMoreLabel}
           </SmartLink>
@@ -87,41 +97,53 @@ interface CardMoreProps {
 
 const CardMoreContent: FC<CardMoreProps> = memo(({ statData, buttonProps }) => {
   return (
-    <div className="px-6 pb-6 space-y-4">
+    <>
       {statData && (
-        <div className="flex items-center justify-center space-x-4 pt-4">
-          {statData.icon?.name ? (
-            <HFNIcon
-              name={statData.icon.name}
-              size={statData.icon.size}
-              className={statData.icon.className ?? 'p-2'}
-            />
-          ) : statData.icon?.url ? (
-            <img
-              src={statData.icon.url}
-              alt=""
-              width={statData.icon.width ?? 40}
-              height={statData.icon.height ?? 40}
-              className={statData.icon.className ?? 'p-2'}
-            />
-          ) : null}
+        <div className="p-6">
+          <div className="flex items-center justify-start gap-2.5">
+            {statData.icon?.name ? (
+              <HFNIcon
+                name={statData.icon.name}
+                size={statData.icon.size}
+                className={statData.icon.className ?? 'p-2'}
+              />
+            ) : statData.icon?.url ? (
+              <img
+                src={statData.icon.url}
+                alt="sapling"
+                width={statData.icon.width ?? 42}
+                height={statData.icon.height ?? 43}
+                className={statData.icon.className ?? ''}
+                loading="lazy"
+              />
+            ) : null}
 
-          <div className="flex flex-col">
-            <span className="font-semibold text-black">{statData.title}</span>
-            <span className="text-3xl font-semibold text-primary">
-              {statData.value}
-            </span>
+            <div className="flex flex-col">
+              <span className="font-poppins text-sm font-semibold leading-8 text-black">
+                {statData.title}
+              </span>
+              <span className="font-poppins text-3xl font-semibold leading-8 text-primary">
+                {statData.value}
+              </span>
+            </div>
           </div>
         </div>
       )}
 
-      <HFNButton
-        {...buttonProps}
-        label={buttonProps.label ?? 'Donate'}
-        color={buttonProps.color ?? 'primary'}
-        className={clsx('w-full uppercase', buttonProps.className)}
-      />
-    </div>
+      <div className="flex items-center justify-center p-6">
+        <HFNButton
+          {...buttonProps}
+          label={buttonProps.label ?? 'DONATE NOW'}
+          color={buttonProps.color ?? 'primary'}
+          iconName={buttonProps.iconName ?? 'arrow-right'}
+          iconPosition="right"
+          className={clsx(
+            'h-[44px] w-[259px] rounded-[8px] bg-[#039] font-inter text-sm font-bold uppercase leading-normal tracking-[1.47px] text-white shadow hover:bg-primary/90',
+            buttonProps.className
+          )}
+        />
+      </div>
+    </>
   );
 });
 CardMoreContent.displayName = 'CardMoreContent';
@@ -145,6 +167,7 @@ export const DonationCard: FC<DonationCardProps> = memo(
     const descriptionNode = useMemo(
       () => (
         <CardDescription
+          title={title}
           subtitle={subtitle}
           description={description}
           readMoreUrl={readMoreUrl}
@@ -152,19 +175,18 @@ export const DonationCard: FC<DonationCardProps> = memo(
           readMoreLabel={readMoreLabel}
         />
       ),
-      [subtitle, description, readMoreUrl, readMoreNewTab, readMoreLabel]
+      [title, subtitle, description, readMoreUrl, readMoreNewTab, readMoreLabel]
     );
 
     // memoize moreContent so it only re-renders when statData or buttonProps change
     const moreContentNode = useMemo(
       () => <CardMoreContent statData={statData} buttonProps={buttonProps} />,
-      [statData, buttonProps.label, buttonProps.color, buttonProps.className]
+      [statData, buttonProps]
     );
 
     return (
       <HFNCard
         {...cardProps}
-        title={title}
         description={descriptionNode}
         moreContent={moreContentNode}
       />

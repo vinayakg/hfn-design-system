@@ -110,7 +110,8 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
             <img
               src={imageSrc}
               alt={imageAlt}
-              className="w-full h-auto object-cover rounded-t-lg"
+              className="h-48 w-full cursor-pointer object-cover rounded-t-[8px]"
+              loading="lazy"
             />
 
             {/* dynamic overlays */}
