@@ -131,3 +131,9 @@ export {
   type CarouselButton,
   type CarouselStatistic,
 } from './components/core/carousel';
+
+export {
+  PressRelease,
+  type PressReleaseProps,
+  type PressReleaseItem,
+} from './components/blocks/press-release';
