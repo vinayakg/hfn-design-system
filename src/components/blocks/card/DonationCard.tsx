@@ -60,14 +60,20 @@ const CardDescription: FC<CardDescriptionProps> = memo(
     if (!(title || subtitle || description || readMoreUrl)) return null;
 
     return (
-      <div className="max-h-[300px] flex-1 overflow-y-auto p-6">
-        {title && <div className="mb-2">{title}</div>}
-        {subtitle && <div className="mb-4">{subtitle}</div>}
+      <div className="flex-1 overflow-hidden p-6 flex flex-col min-h-0">
+        {title && (
+          <div className="mb-2 overflow-hidden flex-shrink-0">{title}</div>
+        )}
+        {subtitle && (
+          <div className="mb-2 overflow-hidden flex-shrink-0">{subtitle}</div>
+        )}
 
         {description && (
           <>
-            <hr className="border-gray-200 my-4" />
-            <div className="mb-4">{description}</div>
+            <hr className="border-gray-200 my-4 flex-shrink-0" />
+            <div className="mb-2 overflow-hidden flex-1 min-h-0">
+              {description}
+            </div>
           </>
         )}
 
@@ -75,7 +81,7 @@ const CardDescription: FC<CardDescriptionProps> = memo(
           <SmartLink
             href={readMoreUrl}
             newTab={readMoreNewTab}
-            className="text-sm font-bold text-primary hover:underline"
+            className="text-sm font-bold text-primary hover:underline flex-shrink-0 mt-auto"
             data-testid="know-more"
           >
             {readMoreLabel}
@@ -97,9 +103,9 @@ interface CardMoreProps {
 
 const CardMoreContent: FC<CardMoreProps> = memo(({ statData, buttonProps }) => {
   return (
-    <>
+    <div className="flex flex-col flex-shrink-0">
       {statData && (
-        <div className="p-6">
+        <div className="p-6 flex-shrink-0">
           <div className="flex items-center justify-start gap-2.5">
             {statData.icon?.name ? (
               <HFNIcon
@@ -130,7 +136,7 @@ const CardMoreContent: FC<CardMoreProps> = memo(({ statData, buttonProps }) => {
         </div>
       )}
 
-      <div className="flex items-center justify-center p-6">
+      <div className="flex items-center justify-center p-6 flex-shrink-0">
         <HFNButton
           {...buttonProps}
           label={buttonProps.label ?? 'DONATE NOW'}
@@ -143,7 +149,7 @@ const CardMoreContent: FC<CardMoreProps> = memo(({ statData, buttonProps }) => {
           )}
         />
       </div>
-    </>
+    </div>
   );
 });
 CardMoreContent.displayName = 'CardMoreContent';

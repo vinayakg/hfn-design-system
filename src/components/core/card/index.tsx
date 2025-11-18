@@ -106,7 +106,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       >
         {/* 1) IMAGE  OVERLAYS */}
         {imageSrc && (
-          <div className="card-image relative">
+          <div className="card-image relative flex-shrink-0">
             <img
               src={imageSrc}
               alt={imageAlt}
@@ -188,31 +188,39 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
           </div>
         )}
 
-        <div className={clsx('card-content', cardContentClassName)}>
+        <div
+          className={clsx(
+            'card-content',
+            'flex flex-col',
+            cardContentClassName
+          )}
+        >
           {/* 2) TITLE  RATING */}
-          <div className="flex items-center justify-between hfn-pt-4">
-            {typeof title === 'string' ? (
-              <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">
-                {title}
-              </h3>
-            ) : (
-              title
-            )}
-            {rating != null && (
-              <div className="flex items-center space-x-1 ml-2">
-                <HFNIcon
-                  name="star"
-                  size={16}
-                  className="inline-block text-yellow-500"
-                />
-                <span>{rating.toFixed(1)}</span>
-              </div>
-            )}
-          </div>
+          {title && (
+            <div className="flex items-center justify-between hfn-pt-4 flex-shrink-0">
+              {typeof title === 'string' ? (
+                <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                  {title}
+                </h3>
+              ) : (
+                title
+              )}
+              {rating != null && (
+                <div className="flex items-center space-x-1 ml-2">
+                  <HFNIcon
+                    name="star"
+                    size={16}
+                    className="inline-block text-yellow-500"
+                  />
+                  <span>{rating.toFixed(1)}</span>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* 3) ACTION ICONS */}
           {actions.length > 0 && (
-            <div className="flex items-center justify-center hfn-pt-4">
+            <div className="flex items-center justify-center hfn-pt-4 flex-shrink-0">
               {actions.map(
                 ({ name, title, onClick, size, colorClassName }, i) => (
                   <div key={i} className="flex flex-col items-center mx-2">
@@ -232,13 +240,13 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
 
           {/* 4) DESCRIPTION */}
           {description && (
-            <div className="text-gray-600 dark:text-gray-400 text-sm font-normal flex-grow hfn-pt-3">
+            <div className="text-gray-600 dark:text-gray-400 text-sm font-normal flex-1 min-h-0">
               {description}
             </div>
           )}
 
           {/* 4) More */}
-          {moreContent && <>{moreContent}</>}
+          {moreContent && <div className="flex-shrink-0">{moreContent}</div>}
         </div>
       </div>
     );
