@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Command,
   CommandEmpty,
@@ -27,16 +27,16 @@ export interface City {
 }
 
 export interface CityAutocompleteProps {
-  name?: string;
   className?: string;
-  label?: string;
-  required?: boolean;
   defaultCountry?: string;
   defaultValue?: City | null;
-  onChange?: (val: City) => void;
   value?: City | null;
-  dataFetchUrl: string; // e.g. "/api"
-  allowClear: boolean;
+  onChange?: (val: City) => void;
+  dataFetchUrl?: string;
+  allowClear?: boolean;
+  error?: boolean;
+  disabled?: boolean;
+  readonly?: boolean;
 }
 
 export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
@@ -45,20 +45,27 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
   defaultValue,
   value = null,
   onChange,
-  dataFetchUrl,
+  dataFetchUrl = '',
   allowClear = false,
+  error = false,
+  disabled = false,
+  readonly = false,
 }) => {
-  const [open, setOpen] = useState<boolean>(false);
-  const [searchTerm, setSearchTerm] = useState<string>('');
+  const [open, setOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
   const [cities, setCities] = useState<City[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState(false);
+
+  // ✅ Caches (per component instance)
+  const cityByIdCache = useRef<Record<string | number, City>>({});
+  const searchCache = useRef<Record<string, City[]>>({});
 
   const displayCity = useCallback((city: City) => {
     const parts = city.complete_name
       ? city.complete_name.split('/').reverse().slice(1)
       : [];
-    const suffix = parts.length > 0 ? parts.join(', ') : '';
-    return `${city.name}${suffix ? `, ${suffix}` : ''}`;
+    const suffix = parts.length ? `, ${parts.join(', ')}` : '';
+    return `${city.name}${suffix}`;
   }, []);
 
   const clearSelection = (e: React.MouseEvent) => {
@@ -69,82 +76,90 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
     onChange?.({ id: '', name: '' });
   };
 
-  // sync when `value` changes
+  /* -------------------------------------------------------------------------- */
+  /*                     ✅ Load by ID (avoid duplicate calls)                  */
+  /* -------------------------------------------------------------------------- */
+  const fetchCityById = useCallback(
+    async (cityId: string | number) => {
+      if (!cityId) return null;
+
+      // ✅ Use cache if available
+      if (cityByIdCache.current[cityId]) {
+        return cityByIdCache.current[cityId];
+      }
+
+      try {
+        const res = await fetch(`${dataFetchUrl}/cities/id/${cityId}.json`);
+        const fullCity = (await res.json()) as City;
+
+        // ✅ cache it
+        cityByIdCache.current[cityId] = fullCity;
+        return fullCity;
+      } catch {
+        return null;
+      }
+    },
+    [dataFetchUrl]
+  );
+
+  /* -------------------------------------------------------------------------- */
+  /*                   ✅ Sync when value or defaultValue changes               */
+  /* -------------------------------------------------------------------------- */
   useEffect(() => {
-    if (!value) {
-      setSearchTerm('');
+    const citySource = value ?? defaultValue;
+    if (!citySource) return;
+
+    setSearchTerm('');
+
+    // ✅ Already has full details → no need to fetch
+    if (citySource.complete_name && citySource.state) {
       return;
     }
 
-    if (value.name && !value.id) {
-      setSearchTerm(value.name);
-      return;
-    }
-
-    if (value.id && (!value.complete_name || !value.state)) {
+    // ✅ Otherwise fetch details by ID
+    if (citySource.id) {
       setLoading(true);
-      fetch(`${dataFetchUrl}/cities/id/${value.id}.json`)
-        .then((r) => r.json())
-        .then((fullCity: City) => {
-          if (fullCity && onChange) {
-            onChange(fullCity);
-          } else {
-            setSearchTerm(displayCity(value));
-          }
+
+      fetchCityById(citySource.id)
+        .then((full) => {
+          const finalCity = full ?? citySource;
+          onChange?.(finalCity);
+          setSearchTerm(displayCity(finalCity));
         })
-        .catch(() => {
-          setSearchTerm(displayCity(value));
-        })
-        .finally(() => {
-          setLoading(false);
-        });
-      return;
+        .finally(() => setLoading(false));
     }
+  }, [value, defaultValue, displayCity, onChange, fetchCityById]);
 
-    setSearchTerm(displayCity(value));
-  }, [value, dataFetchUrl, onChange, displayCity]);
-
-  // fetch defaultValue on mount
-  useEffect(() => {
-    if (defaultValue?.id) {
-      fetch(`${dataFetchUrl}/cities/id/${defaultValue.id}.json`)
-        .then((r) => r.json())
-        .then((fullCity: City) => {
-          if (fullCity && onChange) {
-            onChange(fullCity);
-            setSearchTerm(displayCity(fullCity));
-          }
-        });
-    }
-  }, [defaultValue, dataFetchUrl, onChange, displayCity]);
-
-  // debounced city search
+  /* -------------------------------------------------------------------------- */
+  /*                        ✅ Debounced Search (cached)                        */
+  /* -------------------------------------------------------------------------- */
   useDebounce(
     async () => {
       if (searchTerm.length < 3) {
         setCities([]);
         return;
       }
-      setLoading(true);
+
       const prefix = searchTerm.slice(0, 3).toLowerCase();
-      const countrySegment = defaultCountry ? `${defaultCountry}/` : '';
+      const key = `${defaultCountry ?? ''}_${prefix}`;
+
+      // ✅ Use cached results
+      if (searchCache.current[key]) {
+        setCities(searchCache.current[key]);
+        return;
+      }
+
+      setLoading(true);
       try {
-        const resp = await fetch(
+        const countrySegment = defaultCountry ? `${defaultCountry}/` : '';
+        const res = await fetch(
           `${dataFetchUrl}/cities/${countrySegment}${prefix}.json`
         );
-        const data: City[] = await resp.json();
-        setCities(data || []);
+        const list = (await res.json()) as City[];
 
-        if (value?.name && !value.id && data.length) {
-          const exact = data.find(
-            (c) => c.name.toLowerCase() === value.name.toLowerCase()
-          );
-          if (exact) {
-            onChange?.(exact);
-            setSearchTerm(displayCity(exact));
-            setCities([]);
-          }
-        }
+        // ✅ Cache results
+        searchCache.current[key] = list;
+        setCities(list);
       } catch {
         setCities([]);
       } finally {
@@ -152,72 +167,60 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
       }
     },
     500,
-    [searchTerm, value, defaultCountry, dataFetchUrl, onChange, displayCity]
+    [searchTerm, defaultCountry, dataFetchUrl]
   );
 
+  /* -------------------------------------------------------------------------- */
+  /*                           ✅ Select City                                   */
+  /* -------------------------------------------------------------------------- */
   const handleSelect = useCallback(
     (city: City) => {
       onChange?.(city);
       setSearchTerm(displayCity(city));
-      setOpen(false);
       setCities([]);
+      setOpen(false);
     },
     [onChange, displayCity]
   );
 
-  const renderOption = (city: City) => {
-    const parts = city.complete_name
-      ? city.complete_name.split('/').reverse().slice(1)
-      : [];
-    const suffix = parts.length > 0 ? parts.join(', ') : '';
-    return (
-      <div className="block" data-testid="option-name">
-        <div className="font-medium text-primary text-[var(--theme-color-primary)]">
-          {city.name}
-        </div>
-        <div className="text-gray-600">{suffix}</div>
-      </div>
-    );
-  };
-
-  // reset searchTerm when popover opens/closes
-  useEffect(() => {
-    setSearchTerm('');
-  }, [open]);
+  /* -------------------------------------------------------------------------- */
 
   return (
     <div className={className}>
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger className="w-full trigger-wrapper">
-          <div
-            className={cn(
-              'w-full justify-between items-center flex gap-1',
-              className
-            )}
-          >
-            <div className="flex flex-wrap gap-1 flex-1">
-              <span
-                className={cn(
-                  'flex-grow truncate text-left',
-                  value?.id ? 'value' : 'placeholder'
-                )}
-              >
+        <PopoverTrigger
+          disabled={disabled || readonly}
+          className={cn(
+            'w-full trigger-wrapper',
+            error && 'border border-red-500',
+            disabled && 'opacity-50 cursor-not-allowed'
+          )}
+        >
+          <div className="flex items-center w-full justify-between">
+            {/* GROUP the text + X button so they stay together */}
+            <div className="flex items-center gap-1 truncate flex-1">
+              <span className="truncate">
                 {value?.id ? displayCity(value) : 'Select city...'}
               </span>
-
-              {loading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : open ? (
-                <ChevronUp className="h-4 w-4 opacity-50" />
-              ) : (
-                <ChevronDown className="h-4 w-4 opacity-50" />
-              )}
-              {value?.id && allowClear && (
-                <span className="cursor-pointer">
-                  <X onClick={clearSelection} className="h-4 w-4" />
-                </span>
+              {value?.id && allowClear && !readonly && (
+                <X
+                  className="h-4 w-4 cursor-pointer"
+                  onClick={clearSelection}
+                  style={{
+                    pointerEvents: disabled || readonly ? 'none' : undefined,
+                  }}
+                />
               )}
             </div>
+
+            {/* arrow / loader is the only other element, so it sticks to the right */}
+            {loading ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : open ? (
+              <ChevronUp className="h-4 w-4 opacity-50" />
+            ) : (
+              <ChevronDown className="h-4 w-4 opacity-50" />
+            )}
           </div>
         </PopoverTrigger>
 
@@ -243,18 +246,32 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
               value={searchTerm}
               onValueChange={setSearchTerm}
               className="border-0"
+              disabled={disabled || readonly}
+              readOnly={readonly}
             />
             <CommandList>
               <CommandEmpty>No cities found.</CommandEmpty>
-              <CommandGroup className="w-full">
-                {cities.map((c) => (
+              <CommandGroup>
+                {cities.map((city) => (
                   <CommandItem
-                    key={c.id}
-                    value={c.name}
-                    onSelect={() => handleSelect(c)}
-                    className="w-full flex items-center justify-start cursor-pointer hoverStyles"
+                    key={city.id}
+                    value={city.name}
+                    disabled={disabled || readonly}
+                    onSelect={() => !readonly && handleSelect(city)}
+                    className="cursor-pointer"
                   >
-                    {renderOption(c)}
+                    <div>
+                      <div className="font-medium text-primary">
+                        {city.name}
+                      </div>
+                      <div className="text-gray-600">
+                        {city.complete_name
+                          ?.split('/')
+                          .reverse()
+                          .slice(1)
+                          .join(', ')}
+                      </div>
+                    </div>
                   </CommandItem>
                 ))}
               </CommandGroup>
