@@ -35,13 +35,14 @@ function Blocks() {
             <div key={block?.id} className="grid-col-12 grid-col-md-3">
               <a target="_blank" href={block?.route}>
                 <HFNCard
-                  className="hfn-p-4"
+                  className="shadow hover:!shadow-lg mb-6"
                   contentPosition="bottom"
                   description={block?.description}
                   imageAlt={block?.imageAlt}
                   imageSrc={block?.imageSrc}
                   title={block?.title}
                   width="300px"
+                  cardContentClassName="hfn-px-4 hfn-pb-10"
                 />
               </a>
             </div>

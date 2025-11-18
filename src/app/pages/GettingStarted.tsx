@@ -17,7 +17,7 @@ function GettingStarted() {
       active: true,
       icon: '',
       iconSize: 18,
-      title: 'Getting Started',
+      title: 'Get Started',
     },
   ];
 
@@ -35,32 +35,19 @@ function GettingStarted() {
       <Breadcrumb className="mb-6" items={breadCrumbItems} />
 
       <div className="mb-8">
-        <h3 className="hfn-h3">Getting Started</h3>
-        <p className="hfn-display-3-sm border-b py-4 mb-8">
-          Start designing and developing beautiful interfaces with Heartfulness
-          Design System foundations, components, and standards.
-        </p>
+        <h3 className="hfn-h3">Get Started</h3>
       </div>
 
-      <div className="space-y-6 max-w-4xl">
+      <div className="space-y-6">
         {gettingStartedData.map((section) => (
           <div
             key={section.id}
             id={section.id}
-            className="scroll-mt-24 rounded-xl overflow-hidden transition-all duration-300 bg-purple-50 dark:bg-purple-900/10 shadow-lg"
+            className="scroll-mt-24 transition-all duration-300 "
           >
-            <div className="flex flex-col sm:flex-row items-stretch">
-              {/* Image Section */}
-              <div className="w-full sm:w-44 md:w-48 flex-shrink-0">
-                <img
-                  src={section.imageSrc}
-                  alt={section.imageAlt}
-                  className="w-full h-56 sm:h-full object-cover"
-                />
-              </div>
-
+            <div className="mb-14">
               {/* Content Section */}
-              <div className="p-5 sm:p-6 md:p-8 flex-1 flex flex-col justify-center">
+              <div className="">
                 <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
                   {section.title}
                 </h2>
