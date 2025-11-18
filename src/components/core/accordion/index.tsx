@@ -6,7 +6,7 @@ import type {
   AccordionSingleProps as RadixAccordionSingleProps,
   AccordionMultipleProps as RadixAccordionMultipleProps,
 } from '@radix-ui/react-accordion';
-import { ChevronUp } from 'lucide-react';
+import { HFNIcon } from '../icon';
 
 export interface AccordionItem {
   id: string;
@@ -102,7 +102,9 @@ const _Accordion = forwardRef<
               {item.icon && <span className="text-gray-500">{item.icon}</span>}
               <span>{item.header}</span>
             </span>
-            <ChevronUp className="h-5 w-5 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+            <span className="h-5 w-5 transition-transform duration-200 group-data-[state=open]:rotate-180">
+              <HFNIcon name="chevron-down" />
+            </span>
           </RadixAccordion.Trigger>
         </RadixAccordion.Header>
         <RadixAccordion.Content

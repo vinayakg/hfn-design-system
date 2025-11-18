@@ -25,7 +25,6 @@ const meta: Meta<InputTextProps> = {
     },
     leading: { table: { disable: true } },
     trailing: { table: { disable: true } },
-    validationPattern: { control: 'object' },
     min: { control: 'number' },
     max: { control: 'number' },
     onChange: { action: 'changed' },

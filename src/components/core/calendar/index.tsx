@@ -1,6 +1,5 @@
 // src/components/core/calendar/index.tsx
 import * as React from 'react';
-import { format } from 'date-fns';
 import {
   Popover,
   PopoverTrigger,
@@ -10,11 +9,12 @@ import { Calendar } from '@/components/ui/calendar';
 import { CalendarDays } from 'lucide-react';
 import type { DateRange } from 'react-day-picker';
 import './style.scss';
+import { formatDate } from '@/lib/date';
 
 type SingleValue = string;
 type RangeValue = [string, string];
 
-interface Props {
+export interface InputCalendarProps {
   /** Single‐date ISO string or range of two ISO strings */
   value?: SingleValue | RangeValue;
   /** Uncontrolled default value – Date or [Date, Date] */
@@ -25,11 +25,13 @@ interface Props {
   minDate?: Date;
   maxDate?: Date;
   formatStr?: string;
+  error?: boolean;
   /** Choose between single date or date‐range */
   mode?: 'single' | 'range';
+  readonly?: boolean;
 }
 
-const InputCalendar = React.forwardRef<HTMLButtonElement, Props>(
+const InputCalendar = React.forwardRef<HTMLButtonElement, InputCalendarProps>(
   (
     {
       value,
@@ -37,6 +39,8 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, Props>(
       onChange,
       placeholder = 'Select date',
       disabled,
+      error = false,
+      readonly = false,
       minDate,
       maxDate,
       formatStr = 'MM/dd/yyyy',
@@ -109,18 +113,18 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, Props>(
         if (!isControlled) setInternal(range);
         onChange?.([range.from.toISOString(), range.to.toISOString()]);
       }
-      setIsOpen(false);
+      // setIsOpen(false);
     };
 
     // formatted display value
     const displayValue =
       selected && mode === 'single'
-        ? format(selected as Date, formatStr)
+        ? formatDate(selected as Date, formatStr)
         : selected && mode === 'range'
           ? (() => {
               const range = selected as DateRange;
               if (!range.from || !range.to) return placeholder;
-              return `${format(range.from, formatStr)} – ${format(
+              return `${formatDate(range.from, formatStr)} – ${formatDate(
                 range.to,
                 formatStr
               )}`;
@@ -131,11 +135,16 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, Props>(
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger
           ref={ref}
-          asChild
-          disabled={disabled}
-          className="w-full cursor-pointer"
+          disabled={disabled || readonly}
+          className="w-full"
         >
-          <div className="relative flex items-center justify-between p-2 border rounded bg-white">
+          <div
+            className={[
+              'relative flex items-center justify-between p-2 rounded bg-white w-full',
+              error ? 'border border-red-500' : 'border border-gray-300',
+              disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
+            ].join(' ')}
+          >
             <span>{displayValue}</span>
             <CalendarDays className="w-4 h-4 opacity-70" />
           </div>

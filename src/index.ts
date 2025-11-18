@@ -105,7 +105,7 @@ export {
 
 export {
   Textarea as HFNTextarea,
-  type TextareaProps as TextareaProps,
+  type TextareaProps as HFNTextareaProps,
 } from './components/core/textarea';
 
 export {
