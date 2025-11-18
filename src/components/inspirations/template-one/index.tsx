@@ -354,14 +354,14 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                         buttonProps={card.buttonProps}
                         overlayIcons={[
                           {
-                            name: 'share2',
+                            name: 'share-2',
                             position: 'bottom-right',
-                            size: 24,
-                            bgClassName: 'bg-primary',
-                            colorClassName: 'text-white',
+                            size: 20,
+                            bgClassName: 'hfn-bg-blue-P400',
+                            colorClassName: '#ffffff',
                             shapeClassName: 'rounded-[5px]',
                             className:
-                              'h-9 w-9 absolute bottom-2 right-2 hfn-p-1 hover:bg-blue-700',
+                              'h-9 w-9 flex items-center justify-center hover:hfn-bg-blue-P500',
                           },
                         ]}
                         className="shadow-xs rounded-[8px] border-[0.5px] border-[#E6E6E6] bg-white flex flex-col overflow-hidden h-full"
