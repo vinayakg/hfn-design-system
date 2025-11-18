@@ -9,14 +9,9 @@ type NativeInputProps = Omit<
 >;
 
 export interface InputTextProps extends NativeInputProps {
-  name: string;
+  name?: string;
   required?: boolean;
-  error?: string;
-  setError?: (msg: string) => void;
-  validationPattern?: {
-    value: RegExp | boolean;
-    message: string;
-  };
+  error?: boolean;
 
   onChange?: (value: string) => void;
   onBlur?: (value: string) => void;
@@ -27,6 +22,7 @@ export interface InputTextProps extends NativeInputProps {
   uppercase?: boolean;
   leading?: React.ReactNode;
   trailing?: React.ReactNode;
+  readonly?: boolean;
 }
 
 const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
@@ -35,8 +31,6 @@ const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
       name,
       required = false,
       error,
-      setError,
-      validationPattern,
       onChange,
       onBlur,
       inputType = 'text',
@@ -46,35 +40,17 @@ const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
       leading,
       trailing,
       className,
+      readonly = false,
       ...rest
     } = props;
 
-    // helper to validate & set error
-    const validate = React.useCallback(
-      (val: string) => {
-        if (!validationPattern?.value || val === '') {
-          setError?.('');
-          return true;
-        }
-        const ok =
-          validationPattern.value instanceof RegExp
-            ? validationPattern.value.test(val)
-            : true;
-        setError?.(ok ? '' : validationPattern.message);
-        return ok;
-      },
-      [validationPattern, setError]
-    );
-
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       const val = uppercase ? e.target.value.toUpperCase() : e.target.value;
-      validate(val);
       onChange?.(val);
     };
 
     const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
       const val = e.target.value.trim();
-      validate(val);
       onBlur?.(val);
     };
 
@@ -103,9 +79,10 @@ const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
               'h-[40px] w-full rounded-[8px] bg-white text-[#333] placeholder:text-gray-400',
               leading && 'pl-10',
               (trailing || showHelpAtTrailing) && 'pr-10',
-              error ? 'error-field' : 'border border-[#D1D1D1]',
+              error && 'border border-red-500',
               rest.disabled && 'cursor-not-allowed opacity-50'
             )}
+            readOnly={readonly}
             {...rest}
           />
 

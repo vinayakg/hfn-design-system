@@ -1,13 +1,11 @@
-// src/components/core/radio/radio.stories.tsx
 import React from 'react';
 import { Meta, StoryObj } from '@storybook/react';
 import RadioDocs from './Radio.stories.mdx';
-import { RadioGroup, Radio, RadioGroupProps } from './index';
+import { RadioGroup, RadioGroupProps, RadioOption } from './index';
 
 type StoryArgs = RadioGroupProps & {
   size: 'sm' | 'md';
-  /** an array of `{ label, value }` so we can dynamically render radios */
-  options: { label: string; value: string }[];
+  options: RadioOption[];
 };
 
 const meta: Meta<StoryArgs> = {
@@ -28,15 +26,17 @@ const meta: Meta<StoryArgs> = {
     disabled: { control: 'boolean' },
     defaultValue: { control: 'text' },
     onValueChange: { action: 'onValueChange' },
+
     size: {
       control: { type: 'inline-radio' },
       options: ['sm', 'md'],
-      description: 'Size of each Radio item',
+      description: 'Size applied to each radio option',
       defaultValue: 'md',
     },
+
     options: {
       control: 'object',
-      description: 'An array of radios to render',
+      description: 'Array of radio options rendered by RadioGroup',
       defaultValue: [
         { label: 'Option A', value: 'a' },
         { label: 'Option B', value: 'b' },
@@ -59,17 +59,16 @@ export const Demo: StoryObj<StoryArgs> = {
       { label: 'Option C', value: 'c' },
     ],
   },
-  render: ({ options, size, disabled, ...groupProps }) => (
-    <RadioGroup {...groupProps} disabled={disabled}>
-      {options.map((o) => (
-        <Radio
-          key={o.value}
-          value={o.value}
-          label={o.label}
-          size={size}
-          disabled={disabled}
-        />
-      ))}
-    </RadioGroup>
-  ),
+  render: ({ size, disabled, options, ...groupProps }) => {
+    // add size + disabled to each option before passing into component
+    const finalOptions = options.map((opt) => ({
+      ...opt,
+      size,
+      disabled,
+    }));
+
+    return (
+      <RadioGroup {...groupProps} disabled={disabled} options={finalOptions} />
+    );
+  },
 };

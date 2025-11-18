@@ -41,7 +41,7 @@ const meta: Meta<typeof InputCalendar> = {
     },
     formatStr: {
       control: 'text',
-      description: 'Date format string (date-fns)',
+      description: 'Date format string',
     },
     onChange: { action: 'changed' },
   },

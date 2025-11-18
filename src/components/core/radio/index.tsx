@@ -1,7 +1,19 @@
 // src/components/core/radio/index.tsx
+'use client';
+
 import * as React from 'react';
 import * as RadixRadio from '@radix-ui/react-radio-group';
 import clsx from 'clsx';
+
+//
+// TYPES
+//
+export type RadioOption = {
+  value: string;
+  label: React.ReactNode;
+  disabled?: boolean;
+  size?: 'sm' | 'md';
+};
 
 export type RadioGroupProps = Omit<
   React.ComponentPropsWithoutRef<typeof RadixRadio.Root>,
@@ -12,7 +24,9 @@ export type RadioGroupProps = Omit<
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   disabled?: boolean;
+  readonly?: boolean;
   className?: string;
+  options?: RadioOption[];
 };
 
 const ORIENTATIONS = {
@@ -20,6 +34,9 @@ const ORIENTATIONS = {
   vertical: 'flex flex-col space-y-2',
 };
 
+//
+// RADIO GROUP
+//
 export const RadioGroup = React.forwardRef<
   React.ElementRef<typeof RadixRadio.Root>,
   RadioGroupProps
@@ -31,29 +48,56 @@ export const RadioGroup = React.forwardRef<
       value,
       onValueChange,
       disabled = false,
+      readonly = false,
       className,
+      options,
       ...rest
     },
     ref
-  ) => (
-    <RadixRadio.Root
-      {...rest}
-      ref={ref}
-      orientation={orientation}
-      defaultValue={defaultValue}
-      value={value}
-      onValueChange={onValueChange}
-      disabled={disabled}
-      className={clsx(
-        ORIENTATIONS[orientation],
-        disabled && 'opacity-50',
-        className
-      )}
-    />
-  )
+  ) => {
+    const isControlled = value !== undefined;
+
+    // ✅ Prevent changes when readonly is true
+    const handleChange = (val: string) => {
+      if (readonly) return;
+      onValueChange?.(val);
+    };
+
+    return (
+      <RadixRadio.Root
+        {...rest}
+        ref={ref}
+        orientation={orientation}
+        disabled={disabled}
+        className={clsx(
+          ORIENTATIONS[orientation],
+          disabled && 'opacity-70',
+          className
+        )}
+        {...(isControlled
+          ? { value, onValueChange: handleChange }
+          : { defaultValue })}
+      >
+        {options?.map((opt) => (
+          <Radio
+            key={opt.value}
+            value={opt.value}
+            label={opt.label}
+            disabled={opt.disabled ?? disabled}
+            readonly={readonly}
+            size={opt.size ?? 'md'}
+          />
+        ))}
+      </RadixRadio.Root>
+    );
+  }
 );
+
 RadioGroup.displayName = 'HFNRadioGroup';
 
+//
+// RADIO ITEM
+//
 export type RadioProps = Omit<
   React.ComponentPropsWithoutRef<typeof RadixRadio.Item>,
   'onCheckedChange'
@@ -61,6 +105,7 @@ export type RadioProps = Omit<
   value: string;
   label?: React.ReactNode;
   disabled?: boolean;
+  readonly?: boolean;
   className?: string;
   size?: 'sm' | 'md';
 };
@@ -86,6 +131,7 @@ export const Radio = React.forwardRef<
       value,
       label,
       disabled = false,
+      readonly = false,
       className,
       size = 'md',
       ...rest
@@ -96,6 +142,19 @@ export const Radio = React.forwardRef<
     const id = providedId ?? `radio-${reactId}`;
     const { item: itemSize, indicator: indicatorSize } = SIZE_MAP[size];
 
+    const READONLY_CLASSES =
+      readonly && !disabled
+        ? 'pointer-events-none cursor-default opacity-70'
+        : '';
+
+    // Prevent change via click/keyboard when readonly
+    const blockInteraction = (e: React.SyntheticEvent) => {
+      if (readonly) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+
     const item = (
       <RadixRadio.Item
         {...rest}
@@ -103,20 +162,22 @@ export const Radio = React.forwardRef<
         id={id}
         value={value}
         disabled={disabled}
+        data-readonly={readonly ? 'true' : undefined}
+        onKeyDown={blockInteraction}
+        onClick={blockInteraction}
         className={clsx(
           // size
           itemSize,
           // base styles
-          'rounded-full border flex items-center justify-center cursor-pointer',
+          'rounded-full border flex items-center justify-center',
           'transition-colors duration-150 ease-in-out',
-          // state styles
           'border-gray-300 bg-white',
           'data-[state=checked]:border-[var(--theme-color-primary)]',
           'data-[state=checked]:bg-[var(--theme-notification-bg)]',
           'hover:bg-[var(--theme-notification-bg)]',
-          // disabled
+          // disabled or readonly
           disabled && 'opacity-50 cursor-not-allowed',
-          // user override
+          READONLY_CLASSES,
           className
         )}
       >
@@ -129,16 +190,15 @@ export const Radio = React.forwardRef<
       </RadixRadio.Item>
     );
 
-    if (!label) {
-      return item;
-    }
+    if (!label) return item;
 
     return (
       <label
         htmlFor={id}
         className={clsx(
-          'flex items-center space-x-2 cursor-pointer',
-          disabled && 'cursor-not-allowed'
+          'flex items-center space-x-2 select-none',
+          disabled ? 'cursor-not-allowed' : 'cursor-pointer',
+          readonly && 'pointer-events-none opacity-70'
         )}
       >
         {item}
@@ -147,4 +207,5 @@ export const Radio = React.forwardRef<
     );
   }
 );
+
 Radio.displayName = 'HFNRadio';
