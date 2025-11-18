@@ -1,0 +1,56 @@
+import React from 'react';
+import { HFNCard } from '@/index';
+import { Breadcrumb } from '@/components/core/breadcrumb';
+import { inspirationsData } from '../data/inspirations.data';
+import { Link } from 'react-router-dom';
+
+function Inspirations() {
+  const breadCrumbItems = [
+    {
+      href: '/',
+      icon: 'home',
+      iconSize: 18,
+      title: 'Home',
+    },
+    {
+      active: true,
+      icon: '',
+      iconSize: 18,
+      title: 'Inspiration',
+    },
+  ];
+  return (
+    <>
+      <Breadcrumb className="mb-6" items={breadCrumbItems} />
+      <div className="mb-8">
+        <h3 className="hfn-h3">Inspiration</h3>
+        <p className="hfn-display-3-sm border-b py-4 mb-12">
+          Explore pre-built templates and design inspirations to kickstart your
+          projects with ready-to-use layouts and components.
+        </p>
+      </div>
+
+      <div className="hfn-container-grid">
+        <div className="hfn-row">
+          {inspirationsData.map((inspiration) => (
+            <div key={inspiration?.id} className="grid-col-12 grid-col-md-3">
+              <Link to={inspiration?.route}>
+                <HFNCard
+                  className="hfn-p-4"
+                  contentPosition="bottom"
+                  description={inspiration?.description}
+                  imageAlt={inspiration?.imageAlt}
+                  imageSrc={inspiration?.imageSrc}
+                  title={inspiration?.title}
+                  width="300px"
+                />
+              </Link>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default Inspirations;

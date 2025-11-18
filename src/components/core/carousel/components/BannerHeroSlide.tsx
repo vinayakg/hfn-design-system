@@ -177,7 +177,7 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
                             iconPosition="right"
                             onClick={button.onClick}
                             className={cn(
-                              'rounded-[14px] text-sm font-medium leading-[24px] md:h-[40px] md:text-base',
+                              'text-sm font-medium leading-[24px] md:h-[40px] md:text-base',
                               isOutlineOnColoredBg &&
                                 'border-white text-white hover:bg-white/10'
                             )}
