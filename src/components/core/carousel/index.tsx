@@ -701,15 +701,50 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         {/* Slides Container */}
         {isCommunityTestimonialVariant ? (
           <div className="container-default-less-padding -mt-[14px] flex flex-col items-center justify-center gap-[24px]">
-            <div className="relative flex flex-col items-center justify-center w-[100%] bg-[#F9FAFB] md:w-[750px]">
+            <div className="relative flex flex-col items-center justify-center w-[100%] md:w-[750px]">
               <div
                 className="relative w-full"
                 role="region"
                 aria-roledescription="carousel"
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
               >
+                {/* Navigation Arrows */}
+                {showArrows && totalSlides > 1 && (
+                  <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-4 z-20 pointer-events-none">
+                    <button
+                      onClick={goToPrev}
+                      className={cn(
+                        'bg-white/90 hover:bg-white shadow-lg rounded-full p-2 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed border border-gray-200 pointer-events-auto',
+                        !loop &&
+                          !canScrollPrev &&
+                          'opacity-50 cursor-not-allowed'
+                      )}
+                      disabled={!loop && !canScrollPrev}
+                      aria-label="Previous slide"
+                      type="button"
+                    >
+                      <ChevronLeft className="w-5 h-5 text-gray-800" />
+                    </button>
+                    <button
+                      onClick={goToNext}
+                      className={cn(
+                        'bg-white/90 hover:bg-white shadow-lg rounded-full p-2 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed border border-gray-200 pointer-events-auto',
+                        !loop &&
+                          !canScrollNext &&
+                          'opacity-50 cursor-not-allowed'
+                      )}
+                      disabled={!loop && !canScrollNext}
+                      aria-label="Next slide"
+                      type="button"
+                    >
+                      <ChevronRight className="w-5 h-5 text-gray-800" />
+                    </button>
+                  </div>
+                )}
                 <div className="overflow-hidden">
                   <div
-                    className="flex -ml-4 transition-transform ease-in-out"
+                    className="flex transition-transform ease-in-out"
                     style={{
                       transform: `translateX(-${currentIndex * 100}%)`,
                       transitionDuration: prefersReducedMotion
@@ -722,50 +757,50 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                         key={index}
                         role="group"
                         aria-roledescription="slide"
-                        className="min-w-0 shrink-0 grow-0 pl-4 basis-full"
+                        className="min-w-0 shrink-0 grow-0 basis-full"
                         aria-current={
                           index === currentIndex ? 'true' : undefined
                         }
                       >
-                        {renderSlide(slide, index)}
+                        <div className="relative">
+                          {renderSlide(slide, index)}
+                          {/* Pagination Dots at bottom of testimonial box */}
+                          {showDots && totalSlides > 1 && (
+                            <div className="absolute bottom-6 left-0 right-0 flex justify-center">
+                              <div className="flex justify-center space-x-2">
+                                {slides.map((_, dotIndex) => (
+                                  <button
+                                    key={dotIndex}
+                                    onClick={() => goToSlide(dotIndex)}
+                                    className={cn(
+                                      'h-2 w-2 rounded-full transition-all cursor-pointer',
+                                      dotIndex === currentIndex
+                                        ? 'bg-[#2E4049]'
+                                        : 'bg-gray-300'
+                                    )}
+                                    style={{
+                                      transitionDuration: prefersReducedMotion
+                                        ? '0ms'
+                                        : '300ms',
+                                    }}
+                                    aria-label={`Go to slide ${dotIndex + 1}`}
+                                    aria-current={
+                                      dotIndex === currentIndex
+                                        ? 'true'
+                                        : undefined
+                                    }
+                                    type="button"
+                                  />
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
-              {/* Pagination Dots */}
-              {showDots && totalSlides > 1 && (
-                <div className="flex w-11/12 items-center justify-between gap-2 md:gap-12">
-                  <div className="flex-1">
-                    <div className="flex justify-center space-x-2 pb-[32px]">
-                      {slides.map((_, index) => (
-                        <button
-                          key={index}
-                          onClick={() => goToSlide(index)}
-                          className={cn(
-                            'h-2 w-2 rounded-full transition-all cursor-pointer',
-                            index === currentIndex
-                              ? 'bg-black'
-                              : 'bg-gray-300 hover:bg-gray-400'
-                          )}
-                          style={{
-                            transitionDuration: prefersReducedMotion
-                              ? '0ms'
-                              : '300ms',
-                            backgroundColor:
-                              index === currentIndex ? '#000000' : '#94979a',
-                          }}
-                          aria-label={`Go to slide ${index + 1}`}
-                          aria-current={
-                            index === currentIndex ? 'true' : undefined
-                          }
-                          type="button"
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         ) : isImpactCardVariant ? (

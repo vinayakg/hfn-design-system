@@ -97,19 +97,25 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
     <div className="relative flex w-full flex-col items-center justify-center bg-palebrightSky md:bg-transparent">
       <div className="relative w-full max-w-[1214px] px-4 md:px-0">
         <div
-          className="relative mx-auto aspect-[1214/619] h-[183px] w-full overflow-hidden md:h-[534px] md:rounded-[14px] lg:h-[590px]"
+          className="relative mx-auto aspect-[1214/619] h-[183px] w-full overflow-hidden bg-gray-100 md:h-[534px] md:rounded-[14px] lg:h-[590px]"
           role="group"
           aria-roledescription="slide"
         >
-          <img
-            src={slide.image}
-            alt={slide.imageAlt || slide.title}
-            className="absolute inset-0 h-full w-full object-cover md:rounded-[14px]"
-            crossOrigin="anonymous"
-          />
+          {slide.image && (
+            <img
+              src={slide.image}
+              alt={slide.imageAlt || slide.title}
+              className="absolute inset-0 h-full w-full object-cover md:rounded-[14px] z-0"
+              loading="eager"
+              onError={(e) => {
+                console.error('Failed to load carousel image:', slide.image);
+                (e.target as HTMLImageElement).style.display = 'none';
+              }}
+            />
+          )}
 
           <div
-            className="absolute bottom-0 flex h-[20%] min-h-[80px] w-full flex-col items-start justify-center p-6 backdrop-blur-[5px] md:inset-0 md:h-full md:w-[50%] md:items-start md:justify-start md:rounded-l-[14px] md:backdrop-blur-[12px] lg:w-[40%] lg:items-start lg:justify-center"
+            className="absolute bottom-0 flex h-[20%] min-h-[80px] w-full flex-col items-start justify-center p-6 backdrop-blur-[5px] md:inset-0 md:h-full md:w-[50%] md:items-start md:justify-start md:rounded-l-[14px] md:backdrop-blur-[12px] lg:w-[40%] lg:items-start lg:justify-center z-10"
             style={{ background: overlayBackground }}
           >
             <div className="max-w-lg text-left">
@@ -157,6 +163,10 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
                     >
                       {slide.buttons.map((button, idx) => {
                         const buttonVariant = button.variant || 'solid';
+                        // For outline buttons on colored backgrounds, use white border and text
+                        const isOutlineOnColoredBg =
+                          buttonVariant === 'outline' &&
+                          overlayBackground !== 'rgba(255, 255, 255, 0.65)';
                         return (
                           <HFNButton
                             key={`${button.label}-${idx}`}
@@ -167,7 +177,9 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
                             iconPosition="right"
                             onClick={button.onClick}
                             className={cn(
-                              'rounded-[14px] text-sm font-medium leading-[24px] md:h-[40px] md:text-base'
+                              'text-sm font-medium leading-[24px] md:h-[40px] md:text-base',
+                              isOutlineOnColoredBg &&
+                                'border-white text-white hover:bg-white/10'
                             )}
                           />
                         );

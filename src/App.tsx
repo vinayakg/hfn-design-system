@@ -16,6 +16,8 @@ import CoreComponents from './app/pages/CoreComponents';
 import Blocks from './app/pages/Blocks';
 import Elements from './app/pages/Elements';
 import GettingStarted from './app/pages/GettingStarted';
+import Inspirations from './app/pages/Inspirations';
+import TemplateOnePage from './app/pages/inspiration/TemplateOnePage';
 // import { ThemeProvider } from './context/ThemeContext';
 
 export default function Page() {
@@ -38,6 +40,11 @@ export default function Page() {
           <Route path="/components" element={<CoreComponents />} />
           <Route path="/blocks" element={<Blocks />} />
           <Route path="/elements" element={<Elements />} />
+          <Route path="/inspiration" element={<Inspirations />} />
+          <Route
+            path="/inspiration/template-one"
+            element={<TemplateOnePage />}
+          />
           <Route path="/getting-started" element={<GettingStarted />} />
         </Routes>
       </Layout>
