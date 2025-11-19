@@ -36,13 +36,14 @@ function Layouts() {
             <div key={layout?.id} className="grid-col-12 grid-col-md-4">
               <a target="_blank" href={layout?.route}>
                 <HFNCard
-                  className="hfn-p-4"
+                  className="shadow hover:!shadow-lg"
                   contentPosition="bottom"
                   description={layout?.description}
                   imageAlt={layout?.imageAlt}
                   imageSrc={layout?.imageSrc}
                   title={layout?.title}
                   width="300px"
+                  cardContentClassName="hfn-px-4 hfn-pb-10"
                 />
               </a>
             </div>

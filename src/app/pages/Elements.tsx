@@ -35,13 +35,14 @@ function Elements() {
             <div key={element?.id} className="grid-col-12 grid-col-md-3">
               <a target="_blank" href={element?.route}>
                 <HFNCard
-                  className="hfn-p-4"
+                  className="shadow hover:!shadow-lg mb-6"
                   contentPosition="bottom"
                   description={element?.description}
                   imageAlt={element?.imageAlt}
                   imageSrc={element?.imageSrc}
                   title={element?.title}
                   width="300px"
+                  cardContentClassName="hfn-px-4 hfn-pb-10"
                 />
               </a>
             </div>

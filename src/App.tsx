@@ -16,6 +16,9 @@ import CoreComponents from './app/pages/CoreComponents';
 import Blocks from './app/pages/Blocks';
 import Elements from './app/pages/Elements';
 import GettingStarted from './app/pages/GettingStarted';
+import Vscode from './app/pages/Vscode';
+import Help from './app/pages/Help';
+import ReportIssues from './app/pages/Reportissues';
 import Inspirations from './app/pages/Inspirations';
 import TemplateOnePage from './app/pages/inspiration/TemplateOnePage';
 // import { ThemeProvider } from './context/ThemeContext';
@@ -27,7 +30,7 @@ export default function Page() {
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/install" element={<Install />} />
+          <Route path="/installation" element={<Install />} />
           <Route path="/heading" element={<Heading />} />
           <Route path="/text" element={<Text />} />
           <Route path="/icons" element={<Icons />} />
@@ -40,6 +43,9 @@ export default function Page() {
           <Route path="/components" element={<CoreComponents />} />
           <Route path="/blocks" element={<Blocks />} />
           <Route path="/elements" element={<Elements />} />
+          <Route path="/vscode-extension" element={<Vscode />} />
+          <Route path="/help" element={<Help />} />
+          <Route path="/report-issues" element={<ReportIssues />} />
           <Route path="/inspiration" element={<Inspirations />} />
           <Route
             path="/inspiration/template-one"

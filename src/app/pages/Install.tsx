@@ -1,11 +1,32 @@
+import React from 'react';
+import { Breadcrumb } from '@/components/core/breadcrumb';
+
 function Install() {
+  const breadCrumbItems = [
+    {
+      href: '/',
+      icon: 'home',
+      iconSize: 18,
+      title: 'Home',
+    },
+    {
+      active: true,
+      icon: '',
+      iconSize: 18,
+      title: 'Installation',
+    },
+  ];
   return (
-    <div className="p-10">
-      <h1 className="hfn-h3 border-b py-4 mb-4">Installation</h1>
-      <div className="flex flex-wrap gap-6">
-        <p>npm install {`[<package-spec> ...]`}</p>
+    <>
+      <Breadcrumb className="mb-6" items={breadCrumbItems} />
+      <div className="mb-8">
+        <h3 className="hfn-h3">Installation</h3>
+        <p className="hfn-display-3-sm border-b py-4 mb-12">
+          Basic building blocks of the interface, such as buttons, inputs, and
+          icons, used to construct UI components.
+        </p>
       </div>
-    </div>
+    </>
   );
 }
 
