@@ -1,31 +1,37 @@
 import * as React from 'react';
-import { Sprite } from './Sprite';
-import spriteContent from '../../../../public/images/icons.svg?raw';
+import { ICONS } from '../../../../src/icons';
+
+// 2) Extract the valid icon names
+type IconName = keyof typeof ICONS;
 
 export interface IconProps extends React.HTMLAttributes<HTMLDivElement> {
-  name: string;
+  name: IconName;
   color?: string;
   fill?: string;
   size?: number;
 }
 
 const HFNIcon = React.forwardRef<SVGSVGElement, IconProps>(
-  ({ name, size = 18, color, fill }, ref) => {
+  ({ name, size = 18, color, fill }) => {
     const iconColor = color ?? 'var(--theme-color-primary)';
 
+    const icon = ICONS[name];
+
+    if (!icon) {
+      return <span style={{ color }}>⚠ Unknown icon: {name}</span>;
+    }
+
     return (
-      <>
-        <Sprite spriteContent={spriteContent} />
-        <svg
-          ref={ref}
-          width={size}
-          height={size}
-          style={{ color: iconColor }}
-          fill={fill || 'none'}
-        >
-          <use href={`#${name}`} />
-        </svg>
-      </>
+      <span
+        style={{
+          width: size,
+          height: size,
+          display: 'inline-flex',
+          color: iconColor,
+          fill: fill ?? iconColor,
+        }}
+        dangerouslySetInnerHTML={{ __html: icon.svg }}
+      />
     );
   }
 );

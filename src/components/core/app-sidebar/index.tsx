@@ -1,7 +1,6 @@
 // src/components/core/app-sidebar/index.tsx
 import * as React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
 import {
   Collapsible,
   CollapsibleContent,
@@ -19,6 +18,7 @@ import {
   SidebarRail,
 } from '@/components/ui/sidebar';
 import './sidebar.css';
+import { HFNIcon } from '../icon';
 
 export interface SubItem {
   title: string;
@@ -75,12 +75,16 @@ export function AppSidebar({ menuData, ...sidebarProps }: AppSidebarProps) {
                     {group.url ? (
                       <Link to={group.url} className="flex items-center w-full">
                         {group.title}
-                        <ChevronRight className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
+                        <span className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90">
+                          <HFNIcon name="chevron-right" />
+                        </span>
                       </Link>
                     ) : (
                       <div className="flex items-center w-full">
                         {group.title}
-                        <ChevronRight className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
+                        <span className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90">
+                          <HFNIcon name="chevron-right" />
+                        </span>
                       </div>
                     )}
                   </CollapsibleTrigger>

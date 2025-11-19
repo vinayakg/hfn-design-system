@@ -13,16 +13,22 @@ export interface TextareaProps extends ShadcnTextareaProps {
    * labels/errors/etc around the textarea
    */
   wrapperClassName?: string;
+  error?: boolean;
+  readonly?: boolean;
 }
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ wrapperClassName, className, ...props }, ref) => (
+  ({ wrapperClassName, className, error, readonly, ...props }, ref) => (
     <div className={wrapperClassName}>
       <ShadcnTextarea
+        readOnly={readonly}
         ref={ref}
         className={cn(
-          // your default styles
-          'min-h-[120px] w-full rounded-md border px-3 py-2 font-sans text-base leading-relaxed',
+          // base styles
+          'min-h-[120px] w-full rounded-md px-3 py-2 font-sans text-base leading-relaxed',
+          error
+            ? 'border border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500'
+            : 'border border-gray-300 focus:border-gray-400 focus:ring-1 focus:ring-indigo-200',
           className
         )}
         {...props}

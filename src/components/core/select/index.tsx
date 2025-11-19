@@ -43,7 +43,9 @@ export interface InputSelectProps {
   /** only used for static options */
   loading?: boolean;
   disabled?: boolean;
+  readonly?: boolean;
   className?: string;
+  error?: boolean;
 }
 
 export const InputSelect: React.FC<InputSelectProps> = ({
@@ -56,7 +58,9 @@ export const InputSelect: React.FC<InputSelectProps> = ({
   placeholder = 'Select option',
   loading: staticLoading = false,
   disabled = false,
+  readonly = false,
   className,
+  error = false,
 }) => {
   //
   // 1) Controlled vs Uncontrolled into a single array
@@ -160,8 +164,12 @@ export const InputSelect: React.FC<InputSelectProps> = ({
     <div className="w-full">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
-          disabled={disabled}
-          className={cn('w-full trigger-wrapper', className)}
+          disabled={disabled || readonly}
+          className={cn(
+            'w-full trigger-wrapper',
+            error && 'border border-red-500',
+            className
+          )}
         >
           <div
             className={cn(

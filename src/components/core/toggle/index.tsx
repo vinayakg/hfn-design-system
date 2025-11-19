@@ -23,6 +23,7 @@ export type ToggleProps = Omit<
   variant?: 'default' | 'auto';
   onCheckedChange?: (checked: boolean) => void;
   disabled?: boolean;
+  readonly?: boolean;
 };
 
 const TRACK_SIZES = {
@@ -43,7 +44,6 @@ const VARIANT_TRACK = {
 export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
   (
     {
-      id: providedId,
       label,
       labelPosition = 'right',
       labelProps,
@@ -52,26 +52,46 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
       className,
       onCheckedChange,
       disabled = false,
+      readonly = false,
       ...rest
     },
     ref
   ) => {
-    // Generate an ID for accessibility if none was provided:
-    const reactId = React.useId();
-    const id = providedId ?? reactId;
+    // wrap the user's callback so that if readonly is true we never call it
+    const handleCheckedChange = React.useCallback(
+      (next: boolean) => {
+        if (readonly) return;
+        onCheckedChange?.(next);
+      },
+      [readonly, onCheckedChange]
+    );
 
-    // The switch itself:
+    // prevent the space/enter key from toggling if readonly
+    const handleKeyDown: React.KeyboardEventHandler<HTMLButtonElement> = (
+      e
+    ) => {
+      if (readonly && (e.key === ' ' || e.key === 'Enter')) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      labelProps?.onKeyDown?.(
+        e as unknown as React.KeyboardEvent<HTMLLabelElement>
+      );
+    };
+
     const switchControl = (
       <Switch.Root
         {...rest}
-        id={id}
         ref={ref}
-        disabled={disabled}
-        onCheckedChange={onCheckedChange}
+        disabled={disabled} // only truly disable if disabled===true
+        onCheckedChange={handleCheckedChange}
+        onKeyDown={handleKeyDown}
+        aria-readonly={readonly} // for a11y
         className={clsx(
           'relative shrink-0 rounded-full transition-colors duration-200 ease-in-out',
-          'cursor-pointer disabled:cursor-not-allowed',
-          'disabled:opacity-50',
+          // we still want a pointer cursor even when readonly
+          readonly ? 'cursor-default' : 'cursor-pointer',
+          disabled || readonly ? 'opacity-50' : '',
           TRACK_SIZES[size],
           VARIANT_TRACK[variant],
           className
@@ -90,17 +110,16 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
     );
 
     if (!label) {
-      // No label → just render the switch
       return switchControl;
     }
 
-    // With label → wrap in a <label> for accessibility
     return (
       <label
-        htmlFor={id}
         {...labelProps}
         className={clsx(
-          'inline-flex items-center select-none cursor-pointer',
+          'inline-flex items-center select-none',
+          // if you want the label itself not to be clickable, remove pointer
+          readonly ? 'cursor-default' : 'cursor-pointer',
           labelProps?.className
         )}
       >

@@ -36,7 +36,7 @@ interface CountryData {
 
 export interface PhoneInputProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
-  name: string;
+  name?: string;
   required?: boolean;
   error?: string;
   onChange?: (_data: PhoneInputChange) => void;
@@ -68,7 +68,8 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
     const [isValid, setIsValid] = React.useState(true);
     const [open, setOpen] = React.useState(false);
     const [searchTerm, setSearchTerm] = React.useState('');
-
+    const disabled = props?.disabled || false;
+    const readOnly = props?.readOnly || false;
     React.useEffect(() => {
       if (country) setSelectedCountry(country);
     }, [country]);
@@ -138,8 +139,13 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
       <div className={className}>
         <div className="flex items-start gap-2">
           <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger asChild>
-              <button className="countryCode font-base-size h-[40px] min-w-[80px] rounded-[8px] border border-[#D1D1D1] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer">
+            <PopoverTrigger asChild disabled={disabled || readOnly}>
+              <button
+                className={cn(
+                  'countryCode font-base-size h-[40px] min-w-[80px] rounded-[8px] border border-[#D1D1D1] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer',
+                  disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
+                )}
+              >
                 <span className="flex items-center gap-2 !text-[16px]">
                   <ReactCountryFlag
                     countryCode={selectedCountry}
