@@ -423,19 +423,19 @@ function TemplateOnePage() {
     termsLink: '/terms',
     privacyLink: '/privacy',
     footerLogo: {
-      url: 'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_white.svg',
+      url: 'https://cdn-prod.heartfulness.org/ancillary-assets/hfn_logo_7af84d30df_d3e3e7409e.png',
       width: 150,
       height: 46.5,
       alternativeText: 'Heartfulness Logo',
     },
     playStoreLogo: {
-      url: '/images/google-play-badge.png',
+      url: 'https://cdn-prod.heartfulness.org/ancillary-assets/google_play_d9ec1d55bf_079ac7cdb9.png',
       width: 120,
       height: 40,
       alternativeText: 'Get it on Google Play',
     },
     appStoreLogo: {
-      url: '/images/app-store-badge.png',
+      url: 'https://cdn-prod.heartfulness.org/ancillary-assets/ios_store_09d3653734_9a599af539.png',
       width: 120,
       height: 40,
       alternativeText: 'Download on the App Store',
@@ -482,16 +482,7 @@ function TemplateOnePage() {
       menuItem: [
         {
           icon: {
-            url: '/images/facebook-icon.svg',
-            alternativeText: 'Facebook',
-          },
-          text: 'Facebook',
-          url: 'https://www.facebook.com/heartfulness',
-          newTab: true,
-        },
-        {
-          icon: {
-            url: '/images/whatsapp-icon.svg',
+            url: 'https://cdn-prod.heartfulness.org/ancillary-assets/what_774cf212af_e32840064a.png',
             alternativeText: 'WhatsApp',
           },
           text: 'WhatsApp',
@@ -500,7 +491,7 @@ function TemplateOnePage() {
         },
         {
           icon: {
-            url: '/images/twitter-icon.svg',
+            url: 'https://cdn-prod.heartfulness.org/ancillary-assets/twit_a7a892ec60_213fd878e3.png',
             alternativeText: 'Twitter',
           },
           text: 'Twitter',
@@ -509,7 +500,7 @@ function TemplateOnePage() {
         },
         {
           icon: {
-            url: '/images/linkedin-icon.svg',
+            url: 'https://cdn-prod.heartfulness.org/ancillary-assets/link_0f7ed19716_eab63a6a49.png',
             alternativeText: 'LinkedIn',
           },
           text: 'LinkedIn',
@@ -518,7 +509,7 @@ function TemplateOnePage() {
         },
         {
           icon: {
-            url: '/images/instagram-icon.svg',
+            url: 'https://cdn-prod.heartfulness.org/ancillary-assets/insta_a8d69c0ea8_fb0663d424.png',
             alternativeText: 'Instagram',
           },
           text: 'Instagram',
