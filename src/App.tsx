@@ -22,6 +22,7 @@ import Help from './app/pages/Help';
 import ReportIssues from './app/pages/Reportissues';
 import Inspirations from './app/pages/Inspirations';
 import TemplateOnePage from './app/pages/inspiration/TemplateOnePage';
+import TemplateTwoPage from './app/pages/inspiration/TemplateTwoPage';
 // import { ThemeProvider } from './context/ThemeContext';
 
 // Layout wrapper for routes that need sidebar
@@ -37,8 +38,9 @@ export default function Page() {
   return (
     // <ThemeProvider>
     <Routes>
-      {/* Template One route without app layout */}
+      {/* Template routes without app layout */}
       <Route path="/inspiration/template-one" element={<TemplateOnePage />} />
+      <Route path="/inspiration/template-two" element={<TemplateTwoPage />} />
       {/* All other routes with app layout */}
       <Route
         path="/*"

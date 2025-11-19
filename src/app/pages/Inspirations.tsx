@@ -33,19 +33,16 @@ function Inspirations() {
         <div className="hfn-row">
           {inspirationsData.map((inspiration) => (
             <div key={inspiration?.id} className="grid-col-12 grid-col-md-3">
-              <a
-                href={inspiration?.route}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href={inspiration?.route}>
                 <HFNCard
-                  className="hfn-p-4"
+                  className="hfn-p-4 shadow hover:!shadow-lg mb-6"
                   contentPosition="bottom"
                   description={inspiration?.description}
                   imageAlt={inspiration?.imageAlt}
                   imageSrc={inspiration?.imageSrc}
                   title={inspiration?.title}
                   width="300px"
+                  cardContentClassName="hfn-px-4 hfn-pb-10"
                 />
               </a>
             </div>

@@ -8,4 +8,13 @@ export const inspirationsData = [
     route: '/inspiration/template-one',
     imageAlt: 'Template One',
   },
+  {
+    id: 'template-two',
+    title: 'Template Two',
+    description:
+      'A books showcase template featuring hero banner, author information, and book cards with ratings and actions.',
+    imageSrc: '/dashboard/template-two.png',
+    route: '/inspiration/template-two',
+    imageAlt: 'Template Two',
+  },
 ];
