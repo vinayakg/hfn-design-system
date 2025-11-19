@@ -17,4 +17,13 @@ export const inspirationsData = [
     route: '/inspiration/template-two',
     imageAlt: 'Template Two',
   },
+  {
+    id: 'template-three',
+    title: 'Template Three',
+    description:
+      'A sports academy template featuring hero carousel, facilities showcase, events, accreditations, and more.',
+    imageSrc: '/dashboard/template-three.png',
+    route: '/inspiration/template-three',
+    imageAlt: 'Template Three',
+  },
 ];
