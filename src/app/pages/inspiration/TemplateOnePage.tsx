@@ -1,6 +1,7 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { TemplateOne } from '@/components/inspirations/template-one';
-import { Breadcrumb } from '@/components/core/breadcrumb';
+import { HFNButton } from '@/components/core/button';
 import type {
   CommunityTestimonialSlide,
   BannerHeroSlide,
@@ -8,26 +9,7 @@ import type {
 import type { PressReleaseItem } from '@/components/blocks/press-release';
 
 function TemplateOnePage() {
-  const breadCrumbItems = [
-    {
-      href: '/',
-      icon: 'home',
-      iconSize: 18,
-      title: 'Home',
-    },
-    {
-      href: '/inspiration',
-      icon: '',
-      iconSize: 18,
-      title: 'Inspiration',
-    },
-    {
-      active: true,
-      icon: '',
-      iconSize: 18,
-      title: 'Template One',
-    },
-  ];
+  const navigate = useNavigate();
 
   const defaultHeaderMenuItems = [
     {
@@ -587,9 +569,19 @@ function TemplateOnePage() {
   };
 
   return (
-    <div className="w-full">
-      <div className="w-full px-4 md:px-6 lg:px-8 py-6 max-w-7xl mx-auto">
-        <Breadcrumb className="mb-6" items={breadCrumbItems} />
+    <div className="relative">
+      {/* Back Button */}
+      <div className="fixed z-[9999] top-17 right-6">
+        <HFNButton
+          onClick={() => navigate('/inspiration')}
+          variant="solid"
+          color="primary"
+          size="sm"
+          iconName="arrow-left"
+          iconPosition="left"
+          label="Back"
+          className="hfn-gap-2 hfn-pl-2 hfn-pr-2 hfn-py-2"
+        />
       </div>
       <TemplateOne {...templateOneProps} />
     </div>
