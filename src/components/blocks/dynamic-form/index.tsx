@@ -25,6 +25,7 @@ export interface DynamicFormProps {
   submitButton?: React.ReactNode;
   resetButton?: React.ReactNode;
   columns?: 1 | 2 | 3;
+  buttonGroupProps?: React.HTMLAttributes<HTMLDivElement>;
 }
 
 const defaultRulesByType: Record<string, string[]> = {
@@ -57,7 +58,31 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
   submitButton,
   resetButton,
   columns = 2,
+  buttonGroupProps = {},
 }) => {
+  const {
+    className: buttonGroupClassName,
+    style: buttonGroupStyle,
+    ...restButtonGroupProps
+  } = buttonGroupProps;
+
+  const defaultButtonGroupClasses = [
+    'flex',
+    'items-center',
+    'justify-end',
+    'space-x-2',
+    'mt-4',
+  ];
+
+  const dynamicClassName = buttonGroupClassName
+    ? [buttonGroupClassName] // if override provided, use only that
+    : defaultButtonGroupClasses; // otherwise fall back to defaults
+  const buttonGroupClassNames = dynamicClassName.join(' ');
+
+  const buttonGroupStyles: React.CSSProperties = {
+    ...buttonGroupStyle,
+  };
+
   const [formData, setFormData] = useState(initialValues);
   const [errors, setErrors] = useState<Record<string, Record<string, string>>>(
     {}
@@ -207,7 +232,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
       case 'email':
         return <HFNInputText {...commonProps} error={hasError} />;
       case 'phone':
-        return <HFNPhoneInput {...commonProps} required={hasError} />;
+        return <HFNPhoneInput {...commonProps} error={hasError} />;
       case 'date':
         return <HFNInputCalendar {...commonProps} error={hasError} />;
       case 'city':
@@ -304,9 +329,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
             className={`px-4 pb-10 space-y-4${!isLast ? ' border-b' : ''}`}
           >
             {section.sectionTitle && (
-              <h3 className="text-lg font-semibold border-b pb-2">
-                {section.sectionTitle}
-              </h3>
+              <h3 className="hfn-h3 border-b pb-2">{section.sectionTitle}</h3>
             )}
             {section.sectionDesc && (
               <p className="text-sm text-gray-500">{section.sectionDesc}</p>
@@ -331,7 +354,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
                   <div key={uniqueId} className="space-y-1">
                     <label
                       htmlFor={uniqueId}
-                      className="block text-sm font-medium text-gray-700"
+                      className="block text-sm font-semibold text-gray-700"
                     >
                       {label}
                       {fieldValidations?.includes('required') && (
@@ -355,10 +378,14 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
                     </div>
                     {/* only show hint when there is no error */}
                     {hint && !error && (
-                      <p className="text-xs text-gray-500 mt-1">{hint}</p>
+                      <p className="text-sm text-gray-400 font-normal mt-1">
+                        {hint}
+                      </p>
                     )}
                     {error && (
-                      <p className="text-xs text-red-600 mt-1">{error}</p>
+                      <p className="text-sm text-red-600 font-normal mt-1">
+                        {error}
+                      </p>
                     )}
                   </div>
                 );
@@ -368,22 +395,25 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
         );
       })}
 
-      <div className="flex w-full items-center justify-end space-x-2 mt-4">
-        {submitButton ?? (
-          <HFNButton
-            color="auto"
-            label="Submit"
-            onClick={() => {}}
-            size="md"
-            variant="solid"
-          />
-        )}
-
+      <div
+        className={buttonGroupClassNames}
+        style={buttonGroupStyles}
+        {...restButtonGroupProps}
+      >
         {resetButton ?? (
           <HFNButton
             color="default"
             label="Reset"
             onClick={handleReset}
+            size="md"
+            variant="solid"
+          />
+        )}
+        {submitButton ?? (
+          <HFNButton
+            color="auto"
+            label="Submit"
+            onClick={() => {}}
             size="md"
             variant="solid"
           />

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { IconName } from '../icon';
 
 export interface CarouselStatistic {
   label: string;
@@ -16,7 +17,7 @@ export interface CarouselButton {
     | 'success'
     | 'error'
     | 'default';
-  iconName?: string;
+  iconName?: IconName;
   onClick?: () => void;
 }
 

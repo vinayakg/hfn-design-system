@@ -15,13 +15,13 @@ import {
 } from '@/components/ui/popover';
 import { Check, ChevronUp, ChevronDown, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { HFNIcon } from '../icon';
+import { HFNIcon, IconName } from '../icon';
 import { useFetchOptions, UseFetchOptionsProps } from '@/hooks/useFetchOptions';
 
 export interface SelectOption {
   value: string;
   label: string;
-  icon?: string;
+  icon?: IconName;
 }
 
 export interface InputSelectProps {
@@ -53,7 +53,6 @@ export const InputSelect: React.FC<InputSelectProps> = ({
   fetchProps,
   selected,
   onChange,
-  defaultValue,
   multiple = false,
   placeholder = 'Select option',
   loading: staticLoading = false,
@@ -62,52 +61,33 @@ export const InputSelect: React.FC<InputSelectProps> = ({
   className,
   error = false,
 }) => {
-  //
-  // 1) Controlled vs Uncontrolled into a single array
-  //
-  const isControlled = selected !== undefined && typeof onChange === 'function';
-
-  const [internal, setInternal] = React.useState<SelectOption[]>(() => {
-    // initialize internal from defaultValue
-    if (multiple) {
-      if (Array.isArray(defaultValue)) return defaultValue;
-      if (defaultValue) return [defaultValue];
-      return [];
-    } else {
-      if (Array.isArray(defaultValue)) {
-        return defaultValue.length ? [defaultValue[0]] : [];
-      }
-      return defaultValue ? [defaultValue] : [];
-    }
-  });
-
-  // always deal with an array internally
   const valueArr: SelectOption[] = React.useMemo(() => {
-    if (isControlled) {
-      if (multiple) {
-        return Array.isArray(selected) ? selected : selected ? [selected] : [];
-      }
-      return selected ? [selected as SelectOption] : [];
+    if (!onChange) return [];
+
+    if (multiple) {
+      return Array.isArray(selected) ? selected : selected ? [selected] : [];
     }
-    return internal;
-  }, [isControlled, multiple, selected, internal]);
+
+    return selected ? [selected as SelectOption] : [];
+  }, [selected, multiple]);
 
   // helper to fire onChange / update internal
-  const triggerChange = (next: SelectOption[]) => {
-    if (onChange) {
+  const triggerChange = React.useCallback(
+    (next: SelectOption[]) => {
+      if (!onChange) return;
+
       if (multiple) {
         onChange(next);
       } else {
-        onChange(next[0] || (undefined as unknown));
+        const first: SelectOption | undefined = next[0];
+        onChange(first ?? undefined);
       }
-    }
-    if (!isControlled) {
-      setInternal(next);
-    }
-  };
+    },
+    [onChange, multiple]
+  );
 
   //
-  // 2) Popover + search + fetch
+  // Popover + search + fetch
   //
   const [open, setOpen] = React.useState(false);
   const [searchValue, setSearchValue] = React.useState('');

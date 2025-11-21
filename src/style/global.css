@@ -14,7 +14,7 @@
   select,
   .trigger-wrapper {
     @apply border border-gray-100 rounded-md px-3 py-2;
-
+    border-color: var(--color-border);
     /* Remove ALL focus styles */
     &:focus {
       @apply outline-none ring-0 shadow-none;

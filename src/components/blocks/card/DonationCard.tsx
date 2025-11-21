@@ -8,10 +8,11 @@ import {
 } from '../../../index';
 import clsx from 'clsx';
 import { SmartLink } from '@/components/shared/SmartLink';
+import { IconName } from '@/components/core/icon';
 
 export interface StatDataProps {
   icon?: {
-    name?: string;
+    name?: IconName;
     url?: string;
     size?: number;
     width?: number;

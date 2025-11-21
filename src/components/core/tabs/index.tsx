@@ -2,7 +2,7 @@
 import React, { forwardRef } from 'react';
 import * as RadixTabs from '@radix-ui/react-tabs';
 import clsx from 'clsx';
-import { HFNIcon } from '../icon';
+import { HFNIcon, IconName } from '../icon';
 
 type RootProps = React.ComponentProps<typeof RadixTabs.Root>;
 type ListProps = React.ComponentProps<typeof RadixTabs.List>;
@@ -14,7 +14,7 @@ export interface HFNTabItem {
   label: React.ReactNode;
   content: React.ReactNode;
   title?: string;
-  icon?: string;
+  icon?: IconName;
   iconWidth?: number;
   triggerProps?: TriggerProps;
   contentProps?: ContentProps;

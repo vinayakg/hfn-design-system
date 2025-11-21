@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import clsx from 'clsx';
-import { HFNIcon } from '../icon';
+import { HFNIcon, IconName } from '../icon';
 
 export type CornerPosition =
   | 'top-left'
@@ -18,7 +18,7 @@ export interface OverlayConfig {
 }
 
 export interface ActionIcon {
-  name: string;
+  name: IconName;
   title?: string;
   onClick?: () => void;
   size?: number;
@@ -26,7 +26,7 @@ export interface ActionIcon {
 }
 
 export interface OverlayIcon {
-  name: string;
+  name: IconName;
   position?: CornerPosition;
   size?: number;
   colorClassName?: string;
