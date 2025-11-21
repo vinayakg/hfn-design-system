@@ -246,64 +246,103 @@ export function TemplateThree({
                 competition, and fun.
               </p>
               <div className="hfn-container-grid">
-                <div className="hfn-row hfn-gap-6">
+                <div className="hfn-row hfn-gap-6 items-stretch">
                   {/* Large facility card */}
                   {facilities[0] && (
-                    <div className="grid-col-12 grid-col-lg-5">
-                      <SmartLink href={facilities[0].url}>
+                    <div className="grid-col-12 grid-col-lg-5 flex">
+                      <SmartLink
+                        href={facilities[0].url}
+                        className="flex-1 flex flex-col"
+                      >
                         <HFNCard
                           imageSrc={facilities[0].image}
                           imageAlt={facilities[0].title}
-                          title={facilities[0].title}
-                          width="100%"
-                          className="h-full rounded-xl hover:shadow-md transition-transform duration-300 border hfn-border-stroke-subtle"
-                          cardContentClassName="hfn-p-4"
-                          description={
-                            <HFNButton
-                              variant="text"
-                              color="primary"
-                              label="Enquire Now"
-                              iconName="arrow-right"
-                              iconPosition="right"
-                              className="hfn-title-md font-bold"
-                            />
+                          title={
+                            <div className="flex items-center justify-between w-full">
+                              <h3 className="text-sm font-bold text-gray-900 dark:text-gray-100 flex-1">
+                                {facilities[0].title}
+                              </h3>
+                              <HFNButton
+                                variant="text"
+                                color="primary"
+                                label="Enquire Now"
+                                iconName="arrow-right"
+                                iconPosition="right"
+                                className="hfn-title-md font-bold flex-shrink-0"
+                              />
+                            </div>
                           }
+                          width="100%"
+                          className="h-full flex-1 flex flex-col rounded-xl hover:shadow-md transition-transform duration-300 border hfn-border-stroke-subtle [&_.card-image]:flex-1 [&_.card-image_img]:h-full [&_.card-image_img]:object-cover"
+                          cardContentClassName="hfn-p-4 flex-shrink-0"
                         />
                       </SmartLink>
                     </div>
                   )}
                   {/* Smaller facility cards */}
                   <div className="grid-col-12 grid-col-lg-7">
-                    <div className="hfn-container-grid">
-                      <div className="hfn-row hfn-gap-6">
-                        {facilities.slice(1).map((facility) => (
-                          <div
-                            key={facility.id}
-                            className="grid-col-12 grid-col-sm-6"
-                          >
-                            <SmartLink href={facility.url}>
-                              <HFNCard
-                                imageSrc={facility.image}
-                                imageAlt={facility.title}
-                                title={facility.title}
-                                width="100%"
-                                className="h-full rounded-xl hover:shadow-md transition-transform duration-300 border hfn-border-stroke-subtle"
-                                cardContentClassName="hfn-p-4"
-                                description={
+                    <div className="grid grid-cols-12 gap-6">
+                      {/* First card - full width */}
+                      {facilities[1] && (
+                        <div key={facilities[1].id} className="col-span-12">
+                          <SmartLink href={facilities[1].url}>
+                            <HFNCard
+                              imageSrc={facilities[1].image}
+                              imageAlt={facilities[1].title}
+                              title={
+                                <div className="flex items-center justify-between w-full">
+                                  <h3 className="text-sm font-bold text-gray-900 dark:text-gray-100 flex-1">
+                                    {facilities[1].title}
+                                  </h3>
                                   <HFNButton
                                     variant="text"
                                     color="primary"
                                     label="Enquire Now"
                                     iconName="arrow-right"
                                     iconPosition="right"
-                                    className="hfn-title-md font-bold"
+                                    className="hfn-title-md font-bold flex-shrink-0"
                                   />
-                                }
-                              />
-                            </SmartLink>
-                          </div>
-                        ))}
-                      </div>
+                                </div>
+                              }
+                              width="100%"
+                              className="h-full rounded-xl hover:shadow-md transition-transform duration-300 border hfn-border-stroke-subtle"
+                              cardContentClassName="hfn-p-4"
+                            />
+                          </SmartLink>
+                        </div>
+                      )}
+                      {/* Remaining cards - two columns */}
+                      {facilities.slice(2).map((facility) => (
+                        <div
+                          key={facility.id}
+                          className="col-span-12 sm:col-span-6"
+                        >
+                          <SmartLink href={facility.url}>
+                            <HFNCard
+                              imageSrc={facility.image}
+                              imageAlt={facility.title}
+                              title={
+                                <div className="flex items-center justify-between w-full">
+                                  <h3 className="text-sm font-bold text-gray-900 dark:text-gray-100 flex-1">
+                                    {facility.title}
+                                  </h3>
+                                  <HFNButton
+                                    variant="text"
+                                    color="primary"
+                                    label="Enquire Now"
+                                    iconName="arrow-right"
+                                    iconPosition="right"
+                                    className="hfn-title-md font-bold flex-shrink-0"
+                                  />
+                                </div>
+                              }
+                              width="100%"
+                              className="h-full rounded-xl hover:shadow-md transition-transform duration-300 border hfn-border-stroke-subtle"
+                              cardContentClassName="hfn-p-4"
+                            />
+                          </SmartLink>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
