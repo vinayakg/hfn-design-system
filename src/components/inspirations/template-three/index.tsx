@@ -195,21 +195,13 @@ export function TemplateThree({
         {/* Statistics Section */}
         {statistics.length > 0 && (
           <section className="z-10 relative hfn-container-xl mx-auto hfn-mt-0 lg:hfn-mt-10 hfn-px-[5%]">
-            <div
-              className="border text-card-foreground bg-white rounded-none lg:rounded-[8px] hfn-shadow-lg"
-              style={{ border: '1px solid #e5e7eb' }}
-            >
+            <div className="border hfn-border-stroke-subtle text-card-foreground bg-white rounded-none lg:rounded-[8px] hfn-shadow-lg">
               <div className="hfn-p-4">
                 <div className="flex flex-nowrap justify-between items-start relative">
                   {statistics.map((stat, index) => (
                     <div
                       key={stat.id}
-                      className={`relative flex flex-col items-center justify-center text-center hfn-px-4 hfn-pt-4 flex-1 min-w-0 ${index > 0 ? 'border-l' : ''}`}
-                      style={
-                        index > 0
-                          ? { borderLeft: '1px solid #e5e7eb' }
-                          : undefined
-                      }
+                      className={`relative flex flex-col items-center justify-center text-center hfn-px-4 hfn-pt-4 flex-1 min-w-0 ${index > 0 ? 'border-l hfn-border-stroke-subtle' : ''}`}
                     >
                       <div className="flex justify-center hfn-mb-4">
                         <img
@@ -232,10 +224,7 @@ export function TemplateThree({
                     </div>
                   ))}
                 </div>
-                <div
-                  className="hfn-mt-4 hfn-pt-4"
-                  style={{ borderTop: '1px solid #e5e7eb' }}
-                >
+                <div className="hfn-mt-4 hfn-pt-4 border-t hfn-border-stroke-subtle">
                   <p className="text-sm text-gray-500 text-center">
                     Note: The stats are taken from the PGBA website.
                   </p>
@@ -249,7 +238,7 @@ export function TemplateThree({
         {facilities.length > 0 && (
           <section className="hfn-py-4 hfn-px-4">
             <div className="hfn-container-xl mx-auto">
-              <p className="sm:text-[32px] text-[#333333] text-[24px] font-[700] hfn-mb-4 sm:hfn-mt-8 font-pfDisplay text-center">
+              <p className="sm:text-[32px] hfn-grey-400 text-[24px] font-[700] hfn-mb-4 sm:hfn-mt-8 font-pfDisplay text-center">
                 Explore Our Sports Facilities
               </p>
               <p className="text-center text-gray-600 hfn-mb-8 font-publicSans">
@@ -267,8 +256,7 @@ export function TemplateThree({
                           imageAlt={facilities[0].title}
                           title={facilities[0].title}
                           width="100%"
-                          className="h-full rounded-xl hover:shadow-md transition-transform duration-300"
-                          style={{ border: '1px solid #e5e7eb' }}
+                          className="h-full rounded-xl hover:shadow-md transition-transform duration-300 border hfn-border-stroke-subtle"
                           cardContentClassName="hfn-p-4"
                           description={
                             <HFNButton
@@ -299,8 +287,7 @@ export function TemplateThree({
                                 imageAlt={facility.title}
                                 title={facility.title}
                                 width="100%"
-                                className="h-full rounded-xl hover:shadow-md transition-transform duration-300"
-                                style={{ border: '1px solid #e5e7eb' }}
+                                className="h-full rounded-xl hover:shadow-md transition-transform duration-300 border hfn-border-stroke-subtle"
                                 cardContentClassName="hfn-p-4"
                                 description={
                                   <HFNButton
@@ -328,11 +315,8 @@ export function TemplateThree({
         {/* HISA Info Section */}
         {hisaInfo && (
           <section className="hfn-py-4">
-            <div
-              className="mx-auto"
-              style={{ maxWidth: '1280px', paddingLeft: 0, paddingRight: 0 }}
-            >
-              <p className="sm:text-[32px] text-[#333333] text-[24px] font-[700] hfn-mb-4 sm:hfn-mt-8 font-pfDisplay text-center">
+            <div className="mx-auto max-w-[1280px] hfn-px-0">
+              <p className="sm:text-[32px] hfn-grey-400 text-[24px] font-[700] hfn-mb-4 sm:hfn-mt-8 font-pfDisplay text-center">
                 {hisaInfo.title}
               </p>
               <p className="text-center text-gray-600 hfn-mb-8 font-publicSans">
@@ -351,16 +335,8 @@ export function TemplateThree({
                 </div>
               )}
               <div>
-                <div
-                  className="hfn-container-grid mx-auto"
-                  style={{ paddingLeft: 0, paddingRight: 0 }}
-                >
-                  <div
-                    className="hfn-row hfn-gap-5 justify-center hfn-mb-16 lg:hfn-mb-10 hfn-shadow-sm rounded md:hfn-p-6 hfn-p-1 bg-[#F9FCFE]"
-                    style={{
-                      border: '1px solid #e5e7eb',
-                    }}
-                  >
+                <div className="hfn-container-grid mx-auto hfn-px-0">
+                  <div className="hfn-row hfn-gap-5 justify-center hfn-mb-16 lg:hfn-mb-10 hfn-shadow-sm rounded md:hfn-p-6 hfn-p-1 hfn-bg-background-muted border hfn-border-stroke-subtle">
                     <div className="flex justify-center grid-col-12 grid-col-md-5 hfn-p-2 self-start md:order-1">
                       <img
                         alt={hisaInfo.title}
@@ -424,7 +400,7 @@ export function TemplateThree({
         {events.length > 0 && (
           <section className="hfn-py-5 hfn-px-4 bg-white">
             <div className="hfn-container-lg mx-auto">
-              <p className="sm:text-[32px] text-[#333333] text-[24px] font-[700] hfn-mb-4 sm:hfn-mt-5 font-pfDisplay text-center">
+              <p className="sm:text-[32px] hfn-grey-400 text-[24px] font-[700] hfn-mb-4 sm:hfn-mt-5 font-pfDisplay text-center">
                 Top Upcoming Events
               </p>
               <p className="hfn-caption sm:text-[16px] text-gray-600 hfn-mb-8 text-center font-publicSans">
@@ -443,43 +419,31 @@ export function TemplateThree({
                           {events.map((event) => (
                             <div
                               key={event.id}
-                              className="flex hfn-gap-4 sm:hfn-gap-6 hfn-p-4 sm:hfn-p-6 rounded-xl bg-white"
-                              style={{
-                                border: '1px solid #e5e7eb',
-                              }}
+                              className="flex hfn-gap-4 sm:hfn-gap-6 hfn-p-4 sm:hfn-p-6 rounded-xl bg-white border hfn-border-stroke-subtle"
                             >
                               <div className="text-center min-w-[70px] sm:min-w-[90px] flex flex-col justify-center items-center hfn-pr-2 sm:hfn-pr-4">
                                 <div className="text-xs sm:text-sm text-gray-600 font-medium uppercase mb-1">
                                   {event.day}
                                 </div>
-                                <div
-                                  className="text-3xl sm:text-4xl font-bold leading-none"
-                                  style={{ color: '#0044AA' }}
-                                >
+                                <div className="text-3xl sm:text-4xl font-bold leading-none hfn-blue-P200">
                                   {event.date}
                                 </div>
                               </div>
                               <div className="flex-1 flex flex-col justify-center min-w-0">
-                                <h3 className="font-medium text-[#333333] text-sm sm:text-base hfn-mb-3 leading-relaxed">
+                                <h3 className="font-medium hfn-grey-400 text-sm sm:text-base hfn-mb-3 leading-relaxed">
                                   {event.title}
                                 </h3>
-                                <div
-                                  className="flex flex-wrap hfn-gap-2 sm:hfn-gap-4 text-xs sm:text-sm text-gray-600 hfn-p-2 sm:hfn-p-3 rounded"
-                                  style={{
-                                    backgroundColor: '#f5f5f5',
-                                    border: '1px solid #e5e7eb',
-                                  }}
-                                >
+                                <div className="flex flex-wrap hfn-gap-2 sm:hfn-gap-4 text-xs sm:text-sm text-gray-600 hfn-p-2 sm:hfn-p-3 rounded hfn-bg-background-elevated border hfn-border-stroke-subtle">
                                   <div className="flex items-center gap-2">
-                                    <House className="w-4 h-4 text-[#595959] flex-shrink-0" />
+                                    <House className="w-4 h-4 hfn-grey-300 flex-shrink-0" />
                                     <span>BAI</span>
                                   </div>
                                   <div className="flex items-center gap-2">
-                                    <Calendar className="w-4 h-4 text-[#595959] flex-shrink-0" />
+                                    <Calendar className="w-4 h-4 hfn-grey-300 flex-shrink-0" />
                                     <span>{event.dateFull}</span>
                                   </div>
                                   <div className="flex items-center gap-2">
-                                    <MapPin className="w-4 h-4 text-[#595959] flex-shrink-0" />
+                                    <MapPin className="w-4 h-4 hfn-grey-300 flex-shrink-0" />
                                     <span>{event.location}</span>
                                   </div>
                                 </div>
@@ -500,43 +464,31 @@ export function TemplateThree({
                             internationalEvents.map((event) => (
                               <div
                                 key={event.id}
-                                className="flex hfn-gap-4 sm:hfn-gap-6 hfn-p-4 sm:hfn-p-6 rounded-xl bg-white"
-                                style={{
-                                  border: '1px solid #e5e7eb',
-                                }}
+                                className="flex hfn-gap-4 sm:hfn-gap-6 hfn-p-4 sm:hfn-p-6 rounded-xl bg-white border hfn-border-stroke-subtle"
                               >
                                 <div className="text-center min-w-[70px] sm:min-w-[90px] flex flex-col justify-center items-center hfn-pr-2 sm:hfn-pr-4">
                                   <div className="text-xs sm:text-sm text-gray-600 font-medium uppercase mb-1">
                                     {event.day}
                                   </div>
-                                  <div
-                                    className="text-3xl sm:text-4xl font-bold leading-none"
-                                    style={{ color: '#0044AA' }}
-                                  >
+                                  <div className="text-3xl sm:text-4xl font-bold leading-none hfn-blue-P200">
                                     {event.date}
                                   </div>
                                 </div>
                                 <div className="flex-1 flex flex-col justify-center min-w-0">
-                                  <h3 className="font-medium text-[#333333] text-sm sm:text-base hfn-mb-3 leading-relaxed">
+                                  <h3 className="font-medium hfn-grey-400 text-sm sm:text-base hfn-mb-3 leading-relaxed">
                                     {event.title}
                                   </h3>
-                                  <div
-                                    className="flex flex-wrap hfn-gap-2 sm:hfn-gap-4 text-xs sm:text-sm text-gray-600 hfn-p-2 sm:hfn-p-3 rounded"
-                                    style={{
-                                      backgroundColor: '#f5f5f5',
-                                      border: '1px solid #e5e7eb',
-                                    }}
-                                  >
+                                  <div className="flex flex-wrap hfn-gap-2 sm:hfn-gap-4 text-xs sm:text-sm text-gray-600 hfn-p-2 sm:hfn-p-3 rounded hfn-bg-background-elevated border hfn-border-stroke-subtle">
                                     <div className="flex items-center gap-2">
-                                      <House className="w-4 h-4 text-[#595959] flex-shrink-0" />
+                                      <House className="w-4 h-4 hfn-grey-300 flex-shrink-0" />
                                       <span>BAI</span>
                                     </div>
                                     <div className="flex items-center gap-2">
-                                      <Calendar className="w-4 h-4 text-[#595959] flex-shrink-0" />
+                                      <Calendar className="w-4 h-4 hfn-grey-300 flex-shrink-0" />
                                       <span>{event.dateFull}</span>
                                     </div>
                                     <div className="flex items-center gap-2">
-                                      <MapPin className="w-4 h-4 text-[#595959] flex-shrink-0" />
+                                      <MapPin className="w-4 h-4 hfn-grey-300 flex-shrink-0" />
                                       <span>{event.location}</span>
                                     </div>
                                   </div>
@@ -577,13 +529,7 @@ export function TemplateThree({
                   {accreditations.map((accreditation, index) => (
                     <div
                       key={accreditation.id}
-                      className="grid-col-6 grid-col-md-4 grid-col-lg-2 flex flex-col items-center justify-between text-center relative hfn-my-5 lg:hfn-my-0"
-                      style={{
-                        borderRight:
-                          index < accreditations.length - 1
-                            ? '1px solid #e5e7eb'
-                            : 'none',
-                      }}
+                      className={`grid-col-6 grid-col-md-4 grid-col-lg-2 flex flex-col items-center justify-between text-center relative hfn-my-5 lg:hfn-my-0 ${index < accreditations.length - 1 ? 'border-r hfn-border-stroke-subtle' : ''}`}
                     >
                       <img
                         alt={accreditation.name}
@@ -609,27 +555,17 @@ export function TemplateThree({
 
         {/* Principles Section */}
         {principles.length > 0 && (
-          <section className="hfn-py-0 md:hfn-py-12 hfn-px-5 rounded bg-[#F9FCFE]">
+          <section className="sm:hfn-pb-8 md:hfn-pb-12 hfn-py-8 md:hfn-py-12 hfn-px-5 rounded hfn-bg-background-muted">
             <div className="hfn-container-xl mx-auto">
               <p className="sm:text-[32px] text-[24px] font-[700] hfn-mb-4 sm:hfn-mt-4 font-pfDisplay text-center">
                 Our Principles
               </p>
-              <p className="text-center text-[#595959] hfn-mb-6 font-publicSans">
+              <p className="text-center hfn-grey-300 hfn-mb-6 font-publicSans">
                 Guided by the values of Heartfulness, We Help Aspiring Champions
                 to Achieve Their Dreams
               </p>
               <div className="hfn-container-grid">
-                <div
-                  className="hfn-row md:rounded-xl overflow-hidden"
-                  style={{
-                    gap: 0,
-                    boxSizing: 'border-box',
-                    border: '1px solid #e5e7eb',
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(12, minmax(0, 1fr))',
-                    margin: 0,
-                  }}
-                >
+                <div className="md:rounded-xl overflow-hidden box-border border hfn-border-stroke-subtle grid grid-cols-12 m-0 gap-0 p-0">
                   {principles.map((principle, index) => {
                     const isLastInRow = (index + 1) % 4 === 0;
                     const isFirstInRow = index % 4 === 0;
@@ -640,23 +576,7 @@ export function TemplateThree({
                     return (
                       <div
                         key={principle.id}
-                        className="grid-col-12 grid-col-sm-6 grid-col-md-3 bg-white flex flex-col items-center"
-                        style={{
-                          boxSizing: 'border-box',
-                          borderTop:
-                            currentRow === 0 ? 'none' : '1px solid #e5e7eb',
-                          borderRight: isLastInRow
-                            ? 'none'
-                            : '1px solid #e5e7eb',
-                          borderBottom: isInLastRow
-                            ? 'none'
-                            : '1px solid #e5e7eb',
-                          borderLeft: isFirstInRow
-                            ? 'none'
-                            : '1px solid #e5e7eb',
-                          margin: 0,
-                          padding: '1.5rem 1rem',
-                        }}
+                        className={`grid-col-12 grid-col-sm-6 grid-col-md-3 bg-white flex flex-col items-center box-border m-0 hfn-py-6 hfn-px-4 ${currentRow === 0 ? '' : 'border-t hfn-border-stroke-subtle'} ${isLastInRow ? '' : 'border-r hfn-border-stroke-subtle'} ${isInLastRow ? '' : 'border-b hfn-border-stroke-subtle'} ${isFirstInRow ? '' : 'border-l hfn-border-stroke-subtle'}`}
                       >
                         <div className="flex items-center justify-center hfn-mb-4">
                           <img
@@ -668,10 +588,10 @@ export function TemplateThree({
                             src={principle.icon}
                           />
                         </div>
-                        <h3 className="font-publicSans text-[#595959] font-bold text-sm uppercase hfn-mb-3 text-center">
+                        <h3 className="font-publicSans hfn-grey-300 font-bold text-sm uppercase hfn-mb-3 text-center">
                           {principle.title}
                         </h3>
-                        <p className="text-sm text-[#595959] leading-[22px] text-center">
+                        <p className="text-sm hfn-grey-300 leading-[22px] text-center">
                           {principle.description}
                         </p>
                       </div>
