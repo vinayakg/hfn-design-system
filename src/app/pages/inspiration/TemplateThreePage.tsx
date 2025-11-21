@@ -4,7 +4,7 @@ import { TemplateThree } from '@/components/inspirations/template-three';
 import { HFNButton } from '@/components/core/button';
 import type {
   SplitHeroSlide,
-  CommunityTestimonialSlide,
+  PlayerTestimonialSlide,
 } from '@/components/core/carousel';
 
 function TemplateThreePage() {
@@ -454,6 +454,33 @@ function TemplateThreePage() {
     },
   ];
 
+  const defaultInternationalEvents = [
+    {
+      id: 1,
+      date: '15',
+      day: 'MON',
+      title: 'BWF World Championships 2025 at Copenhagen, Denmark',
+      location: 'CPH',
+      dateFull: '15 August 2025',
+    },
+    {
+      id: 2,
+      date: '10',
+      day: 'WED',
+      title: 'All England Open Badminton Championships 2025 at Birmingham, UK',
+      location: 'BIR',
+      dateFull: '10 March 2025',
+    },
+    {
+      id: 3,
+      date: '05',
+      day: 'FRI',
+      title: 'Asian Games Badminton Championships 2025 at Tokyo, Japan',
+      location: 'TYO',
+      dateFull: '05 July 2025',
+    },
+  ];
+
   const defaultAccreditations = [
     {
       id: 1,
@@ -552,15 +579,76 @@ function TemplateThreePage() {
     },
   ];
 
-  const defaultTestimonials: CommunityTestimonialSlide[] = [
+  const defaultTestimonials: PlayerTestimonialSlide[] = [
     {
-      id: 1,
-      quote:
+      id: 'saina-nehwal',
+      testimonial:
         "Gopi sir always advises to keep pushing and keep on working. And when you are out for matches or tournaments, it's the most important advice you get from your coach. Gopi sir pays attention to even minor things and I'm learning technical tricks from the best.",
-      authorName: 'SAINA NEHWAL',
-      authorImage:
+      playerName: 'SAINA NEHWAL',
+      playerRole: 'Badminton Player',
+      playerImage:
         'https://cdn-prod.heartfulness.org/ancillary-assets/SAINA_NEHWAL_0f47356f91.png',
-      authorImageAlt: 'SAINA NEHWAL',
+      playerImageAlt: 'SAINA NEHWAL',
+    },
+    {
+      id: 'n-sikki-reddy',
+      testimonial:
+        'The training and guidance here has helped me achieve my goals and push beyond my limits.',
+      playerName: 'N. SIKKI REDDY',
+      playerRole: 'Badminton Player',
+      playerImage:
+        'https://cdn-prod.heartfulness.org/ancillary-assets/N_SIKKI_REDDY_0913bd70cc.jpg',
+      playerImageAlt: 'N. SIKKI REDDY',
+    },
+    {
+      id: 'manashi-joshi',
+      testimonial:
+        "Gopi sir always advises to keep pushing and working. When you are out for tournaments, it's the most important support you get from your coach.",
+      playerName: 'MANASHI JOSHI',
+      playerRole: 'Badminton Player',
+      playerImage:
+        'https://cdn-prod.heartfulness.org/ancillary-assets/MANASHI_JOSHI_2_fcd59d8f65.jpg',
+      playerImageAlt: 'MANASHI JOSHI',
+    },
+    {
+      id: 'n-sikki-reddy',
+      testimonial:
+        'The training and guidance here has helped me achieve my goals and push beyond my limits.',
+      playerName: 'N. SIKKI REDDY',
+      playerRole: 'Badminton Player',
+      playerImage:
+        'https://cdn-prod.heartfulness.org/ancillary-assets/N_SIKKI_REDDY_0913bd70cc.jpg',
+      playerImageAlt: 'N. SIKKI REDDY',
+    },
+    {
+      id: 'manashi-joshi',
+      testimonial:
+        "Gopi sir always advises to keep pushing and working. When you are out for tournaments, it's the most important support you get from your coach.",
+      playerName: 'MANASHI JOSHI',
+      playerRole: 'Badminton Player',
+      playerImage:
+        'https://cdn-prod.heartfulness.org/ancillary-assets/MANASHI_JOSHI_2_fcd59d8f65.jpg',
+      playerImageAlt: 'MANASHI JOSHI',
+    },
+    {
+      id: 'n-sikki-reddy',
+      testimonial:
+        'The training and guidance here has helped me achieve my goals and push beyond my limits.',
+      playerName: 'N. SIKKI REDDY',
+      playerRole: 'Badminton Player',
+      playerImage:
+        'https://cdn-prod.heartfulness.org/ancillary-assets/N_SIKKI_REDDY_0913bd70cc.jpg',
+      playerImageAlt: 'N. SIKKI REDDY',
+    },
+    {
+      id: 'manashi-joshi',
+      testimonial:
+        "Gopi sir always advises to keep pushing and working. When you are out for tournaments, it's the most important support you get from your coach.",
+      playerName: 'MANASHI JOSHI',
+      playerRole: 'Badminton Player',
+      playerImage:
+        'https://cdn-prod.heartfulness.org/ancillary-assets/MANASHI_JOSHI_2_fcd59d8f65.jpg',
+      playerImageAlt: 'MANASHI JOSHI',
     },
   ];
 
@@ -802,6 +890,7 @@ function TemplateThreePage() {
     facilities: defaultFacilities,
     hisaInfo: defaultHisaInfo,
     events: defaultEvents,
+    internationalEvents: defaultInternationalEvents,
     accreditations: defaultAccreditations,
     principles: defaultPrinciples,
     testimonials: defaultTestimonials,

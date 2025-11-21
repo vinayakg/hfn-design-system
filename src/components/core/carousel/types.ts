@@ -230,6 +230,15 @@ export interface CommunityTestimonialSlide {
   quoteIcon?: string;
 }
 
+export interface PlayerTestimonialSlide {
+  id: string | number;
+  testimonial: string;
+  playerName: string;
+  playerRole: string;
+  playerImage: string;
+  playerImageAlt?: string;
+}
+
 export type CarouselSlide =
   | BannerHeroSlide
   | CardSlide
@@ -243,4 +252,5 @@ export type CarouselSlide =
   | CaptionedCardSlide
   | SplitHeroSlide
   | ImpactCardSlide
-  | CommunityTestimonialSlide;
+  | CommunityTestimonialSlide
+  | PlayerTestimonialSlide;
