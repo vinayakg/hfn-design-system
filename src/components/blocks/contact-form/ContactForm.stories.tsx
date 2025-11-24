@@ -5,7 +5,7 @@ import DocsPage from './ContactForm.docs.mdx';
 import ContactForm from '.';
 
 const meta: Meta<typeof ContactForm> = {
-  title: 'Blocks/ContactForm',
+  title: 'Blocks/Contact Form',
   tags: ['autodocs'],
   component: ContactForm,
   parameters: {

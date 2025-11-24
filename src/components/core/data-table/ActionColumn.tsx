@@ -90,7 +90,7 @@ export const ActionColumn: React.FC<ActionColumnProps> = ({
     <div className="flex items-center justify-end relative">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className="p-1 text-gray-400 transition-colors hover:text-gray-600">
+          <button className="p-1 text-gray-400 cursor-pointer transition-colors hover:text-gray-600">
             <MoreVertical className="h-4 w-4" />
           </button>
         </DropdownMenuTrigger>

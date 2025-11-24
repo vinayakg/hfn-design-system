@@ -162,11 +162,11 @@ export const GridView: React.FC<GridViewProps> = ({
                     : defaultBodyTemplate(item, column);
 
                 return (
-                  <div key={colIndex} className="flex flex-col">
-                    <span className="text-xs font-medium text-gray-500">
-                      {column.header}
+                  <div key={colIndex} className="flex">
+                    <span className="text-sm font-semibold text-gray-500">
+                      {column.header}:
                     </span>
-                    <span className="text-sm text-gray-900">
+                    <span className="text-sm text-gray-900 hfn-pl-2">
                       {displayValue || '-'}
                     </span>
                   </div>
