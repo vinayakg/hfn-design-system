@@ -121,7 +121,10 @@ const PressRelease: React.FC<PressReleaseProps> = ({
     <div className={cn(backgroundColor, className)}>
       <div className="container-default flex flex-col items-center justify-center py-8 px-4 md:px-6 lg:px-8">
         {title && (
-          <h2 className="mb-[20px] text-center font-playfair text-4xl font-medium leading-none tracking-[-0.72px] text-[#2E4049]">
+          <h2
+            className="hfn-mb-5 text-center font-playfair"
+            style={{ fontSize: '36px', fontWeight: 500, color: '#2E4049' }}
+          >
             {title}
           </h2>
         )}

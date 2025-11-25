@@ -2,7 +2,6 @@ import React from 'react';
 import { HFNCard } from '@/index';
 import { Breadcrumb } from '@/components/core/breadcrumb';
 import { inspirationsData } from '../data/inspirations.data';
-import { Link } from 'react-router-dom';
 
 function Inspirations() {
   const breadCrumbItems = [
@@ -34,7 +33,11 @@ function Inspirations() {
         <div className="hfn-row">
           {inspirationsData.map((inspiration) => (
             <div key={inspiration?.id} className="grid-col-12 grid-col-md-3">
-              <Link to={inspiration?.route}>
+              <a
+                href={inspiration?.route}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <HFNCard
                   className="hfn-p-4"
                   contentPosition="bottom"
@@ -44,7 +47,7 @@ function Inspirations() {
                   title={inspiration?.title}
                   width="300px"
                 />
-              </Link>
+              </a>
             </div>
           ))}
         </div>

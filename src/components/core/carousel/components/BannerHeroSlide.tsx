@@ -196,7 +196,7 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
           <div className="relative z-10 mt-[1 rem] flex w-full justify-center md:mt-[-75px]">
             <div
               className={cn(
-                'grid w-[90%] grid-cols-1 divide-y divide-gray-200 rounded-[14px] border border-gray-300 bg-white px-4 py-3 text-center shadow-md md:grid-cols-3 md:px-6 md:py-5',
+                'grid w-[90%] grid-cols-1 divide-y divide-gray-200 rounded-[14px] border  bg-white px-4 py-3 text-center  md:grid-cols-3 md:px-6 md:py-5',
                 statisticsGridClass,
                 statsCount > 1 ? 'md:divide-x md:divide-y-0' : 'md:divide-y-0'
               )}
