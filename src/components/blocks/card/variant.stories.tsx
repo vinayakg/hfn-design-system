@@ -3,6 +3,7 @@ import type { Meta } from '@storybook/react';
 import DonationCard from './DonationCard';
 import ProfileCard from './ProfileCard';
 import NewsCard from './NewsCard';
+import ProductCard from './ProductCard';
 import { CodeWindow } from '@/components/shared/CodeWindow';
 
 const meta: Meta<typeof DonationCard> = {
@@ -90,6 +91,53 @@ export const Variant = () => {
   readMoreUrl="/test"
   width="360px"
   cardContentClassName="hfn-p-4 hfn-mb-4"
+/>`.trim();
+
+  const productCardCode = `import { HFNProductCard } from 'fs-coreui';
+  
+<HFNProductCard
+  title="The Heartfulness Way"
+  subtitle="Kamlesh D. Patel"
+  description="A practical guide to meditation and mindfulness, offering simple techniques for inner peace and personal growth."
+  image="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+  imageAlt="The Heartfulness Way book cover"
+  badge={{
+    text: "Bestseller",
+    bgColor: "#22c55e",
+    textColor: "#8A001E",
+    borderColor: "#16a34a",
+    borderWidth: "2px",
+    borderRadius: "9999px",
+    padding: "4px 12px"
+  }}
+  ratings={[
+    { platform: "amazon", rating: 4.5, count: 1250 },
+    { platform: "goodreads", rating: 4.3, count: 890 }
+  ]}
+  actions={[
+    {
+      label: "Buy Now",
+      url: "https://example.com/buy",
+      variant: "solid",
+      color: "primary",
+      iconName: "shopping-cart",
+      iconPosition: "right"
+    },
+    {
+      label: "Add to Wishlist",
+      variant: "outline",
+      onClick: () => {},
+      iconName: "heart",
+      iconPosition: "left"
+    }
+  ]}
+  audioLink={{
+    url: "https://example.com/audio",
+    label: "Listen Now",
+    iconName: "headphones"
+  }}
+  knowMoreUrl="https://example.com/know-more"
+  knowMoreLabel="Know More"
 />`.trim();
 
   return (
@@ -198,6 +246,62 @@ export const Variant = () => {
           />
           <div>
             <CodeWindow code={newsCardCode} />
+          </div>
+        </div>
+      </div>
+
+      <div className="hfn-pt-6">
+        <h3 className="hfn-h4">Product Card</h3>
+        <hr />
+        <div className="flex items-start gap-8 flex-col md:flex-row hfn-pt-4">
+          <div style={{ width: '360px' }}>
+            <ProductCard
+              title="The Heartfulness Way"
+              subtitle="Kamlesh D. Patel"
+              description="A practical guide to meditation and mindfulness, offering simple techniques for inner peace and personal growth."
+              image="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+              imageAlt="The Heartfulness Way book cover"
+              badge={{
+                text: 'Bestseller',
+                bgColor: '#22c55e',
+                textColor: '#8A001E',
+                borderColor: '#16a34a',
+                borderWidth: '2px',
+                borderRadius: '9999px',
+                padding: '4px 12px',
+              }}
+              ratings={[
+                { platform: 'amazon', rating: 4.5, count: 1250 },
+                { platform: 'goodreads', rating: 4.3, count: 890 },
+              ]}
+              actions={[
+                {
+                  label: 'Buy Now',
+                  url: 'https://example.com/buy',
+                  variant: 'solid',
+                  color: 'primary',
+                  iconName: 'shopping-cart',
+                  iconPosition: 'right',
+                },
+                {
+                  label: 'Add to Wishlist',
+                  variant: 'outline',
+                  onClick: () => {},
+                  iconName: 'heart',
+                  iconPosition: 'left',
+                },
+              ]}
+              audioLink={{
+                url: 'https://example.com/audio',
+                label: 'Listen Now',
+                iconName: 'headphones',
+              }}
+              knowMoreUrl="https://example.com/know-more"
+              knowMoreLabel="Know More"
+            />
+          </div>
+          <div>
+            <CodeWindow code={productCardCode} />
           </div>
         </div>
       </div>

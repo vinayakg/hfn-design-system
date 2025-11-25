@@ -84,6 +84,11 @@ export {
 } from './components/blocks/card/ProfileCard';
 
 export {
+  ProductCard as HFNProductCard,
+  type ProductCardProps as HFNProductCardProps,
+} from './components/blocks/card/ProductCard';
+
+export {
   Tooltip as HFNTooltip,
   type TooltipProps as HFNTooltipProps,
 } from './components/core/tooltip';
