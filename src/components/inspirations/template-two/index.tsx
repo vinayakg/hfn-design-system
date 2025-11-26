@@ -4,7 +4,7 @@ import { Footer } from '@/components/core/footer';
 import { HFNButton } from '@/components/core/button';
 import { HFNIcon, IconProps } from '@/components/core/icon';
 import { SmartLink } from '@/components/shared/SmartLink';
-import { Card } from '@/components/core/card';
+import ProductCard from '@/components/blocks/card/ProductCard';
 
 export interface BookRating {
   platform: 'amazon' | 'goodreads';
@@ -154,265 +154,6 @@ export interface TemplateTwoProps {
   onSignIn?: () => void;
   className?: string;
 }
-
-const StarRating: React.FC<{
-  rating: number;
-  size?: number;
-  className?: string;
-}> = ({ rating, size = 16, className = '' }) => {
-  const fullStars = Math.floor(rating);
-  const hasHalfStar = rating % 1 >= 0.5;
-  const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
-
-  return (
-    <div className={`flex items-center justify-center ${className}`}>
-      {Array.from({ length: fullStars }).map((_, i) => (
-        <svg
-          key={`full-${i}`}
-          xmlns="http://www.w3.org/2000/svg"
-          width={size}
-          height={size}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="fill-yellow-400 text-yellow-400"
-        >
-          <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-        </svg>
-      ))}
-      {hasHalfStar && (
-        <div className="relative" style={{ width: size, height: size }}>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width={size}
-            height={size}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="absolute text-gray-300"
-          >
-            <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-          </svg>
-          <div
-            className="absolute overflow-hidden"
-            style={{ width: size / 2, height: size }}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={size}
-              height={size}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="fill-yellow-400 text-yellow-400"
-            >
-              <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-            </svg>
-          </div>
-        </div>
-      )}
-      {Array.from({ length: emptyStars }).map((_, i) => (
-        <svg
-          key={`empty-${i}`}
-          xmlns="http://www.w3.org/2000/svg"
-          width={size}
-          height={size}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="text-gray-300"
-        >
-          <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
-        </svg>
-      ))}
-    </div>
-  );
-};
-
-const BookCard: React.FC<{ book: Book }> = ({ book }) => {
-  return (
-    <div className="bg-white text-card-foreground rounded-xl border border-[#EAEAEA] font-publicSans shadow-md transition-transform ease-in-out hover:scale-[1.02] overflow-visible book-card-wrapper">
-      <Card
-        width="100%"
-        contentPosition="bottom"
-        imageSrc={book.image}
-        imageAlt={book.imageAlt || book.title}
-        style={{ border: 'none', boxShadow: 'none' }}
-        className="!border-0 !border-none !shadow-none [&]:!border-0 [&]:!border-none [&]:!shadow-none [&_.card-image]:relative [&_.card-image]:flex [&_.card-image]:justify-center [&_.card-image]:items-center [&_.card-image]:bg-[#F9F9F9] [&_.card-image]:!border-0 [&_.card-image]:!border-none [&_.card-image]:!px-12 [&_.card-image]:!pt-10 [&_.card-image]:!pb-6 [&_.card-image]:overflow-visible [&_.card-image_img]:!h-[270px] [&_.card-image_img]:!w-[180px] [&_.card-image_img]:!rounded-lg [&_.card-image_img]:!object-contain [&_.card-image_img]:shadow-lg [&_.card-image_img]:relative [&_.card-content]:!border-0 [&_.card-content]:!border-none [&_.card-content]:!border-t-0 [&_.card-content]:!border-b-0 [&_.card-content]:!border-l-0 [&_.card-content]:!border-r-0"
-        cardContentClassName="flex h-full flex-col justify-between hfn-p-3 sm:hfn-p-4 md:hfn-p-5 overflow-hidden !border-0 !border-none !border-t-0 !border-b-0"
-        overlays={
-          book.badge
-            ? [
-                {
-                  content: (
-                    <span
-                      className="rounded-xl whitespace-nowrap z-10 font-medium tracking-wide"
-                      style={{
-                        backgroundColor: book.badge.bgColor || undefined,
-                        color: book.badge.textColor || '#8A001E',
-                        fontWeight: 500,
-                        letterSpacing: '0.5px',
-                        border: 'none !important',
-                        outline: 'none !important',
-                        boxShadow: 'none !important',
-                        padding: book.badge.bgColor ? '4px 12px' : undefined,
-                      }}
-                    >
-                      {book.badge.text}
-                    </span>
-                  ),
-                  position: 'top-left',
-                  className:
-                    '!left-[calc(38%-90px-4px)] !top-[27px] !rotate-[-40deg] !z-20 !px-0 !py-0 [&]:!border-0 [&]:!border-none [&]:!outline-none [&]:!shadow-none',
-                  bgClassName: '!bg-transparent',
-                },
-              ]
-            : []
-        }
-        title={
-          <div className="hfn-mb-3 flex items-start justify-between w-full gap-2">
-            <div className="flex-1 min-w-0">
-              <h3 className="hfn-mb-1.5 text-[14px] md:text-[16px] lg:text-[18px] font-[700] leading-[22px] md:leading-[26px] text-[#090C0F] line-clamp-2 overflow-hidden">
-                {book.title}
-              </h3>
-              <p className="text-[13px] md:text-[15px] lg:text-[16px] font-[400] text-[#63676C] line-clamp-1 overflow-hidden">
-                {book.author}
-              </p>
-            </div>
-            {book.hasAudio && book.audioUrl && (
-              <SmartLink
-                href={book.audioUrl}
-                className="flex-shrink-0 whitespace-nowrap text-xs md:text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-8 md:h-9 flex items-center justify-center hfn-gap-1 md:hfn-gap-2 rounded-[8px] border border-[#EAEAEA] hfn-p-2 md:hfn-p-3 hover:scale-105 hover:shadow-lg"
-              >
-                <HFNIcon
-                  name="headphones"
-                  size={14}
-                  className="md:w-4 md:h-4 w-3.5 h-3.5 flex-shrink-0"
-                />
-                <span className="hidden sm:inline text-xs md:text-sm">
-                  Listen Now
-                </span>
-              </SmartLink>
-            )}
-          </div>
-        }
-        description={
-          <div className="flex h-full flex-col">
-            <div className="hfn-mb-4 text-[12px] md:text-[14px] font-[400] leading-5 text-[#63676C] line-clamp-3 overflow-hidden">
-              {book.description}
-            </div>
-
-            {book.ratings && book.ratings.length > 0 && (
-              <div className="hfn-mb-3">
-                <div className="flex flex-col hfn-gap-2 rounded-[8px] border border-[#EAEAEA] hfn-p-2 md:hfn-p-3 text-[12px] md:text-[14px]">
-                  {book.ratings.map((rating, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-center justify-between gap-2"
-                    >
-                      <span className="font-[700] capitalize text-[#090C0F] text-xs md:text-sm truncate">
-                        {rating.platform}
-                      </span>
-                      <div className="flex items-center hfn-gap-1 md:hfn-gap-2 flex-shrink-0">
-                        <StarRating rating={rating.rating} size={12} />
-                        <span className="text-xs md:text-sm text-[#63676C] whitespace-nowrap">
-                          <span className="hidden sm:inline">
-                            {rating.count.toLocaleString()} Ratings
-                          </span>
-                          <span className="sm:hidden">
-                            {rating.count >= 1000
-                              ? `${(rating.count / 1000).toFixed(1)}k`
-                              : rating.count}
-                          </span>
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {book.actions && book.actions.length > 0 && (
-              <div className="flex flex-col hfn-gap-2 md:hfn-gap-3">
-                <div className="grid grid-cols-1 sm:grid-cols-2 hfn-gap-2 md:hfn-gap-3">
-                  {book.actions.map((action, idx) => {
-                    if (action.url) {
-                      return (
-                        <SmartLink
-                          key={idx}
-                          href={action.url}
-                          className={`justify-center hfn-gap-1 md:hfn-gap-2 whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:bg-primary/90 h-8 md:h-9 flex w-full items-center rounded-[8px] hfn-px-2 md:hfn-px-3 hfn-py-2 text-center text-xs md:text-sm font-bold text-white transition-colors hover:scale-105 hover:shadow-lg overflow-hidden ${
-                            action.variant === 'outline'
-                              ? 'bg-white text-[#212B36] border border-[#919EAB52] hover:bg-white'
-                              : 'bg-[#003399]'
-                          }`}
-                        >
-                          <span className="truncate flex-1 min-w-0">
-                            {action.label}
-                          </span>
-                          {action.iconName && (
-                            <HFNIcon
-                              name={action.iconName}
-                              size={10}
-                              className="md:w-3 md:h-3 w-2.5 h-2.5 flex-shrink-0"
-                            />
-                          )}
-                        </SmartLink>
-                      );
-                    }
-                    return (
-                      <HFNButton
-                        key={idx}
-                        variant={action.variant || 'outline'}
-                        color={action.color || 'auto'}
-                        size="sm"
-                        iconName={action.iconName}
-                        iconPosition={action.iconPosition}
-                        onClick={action.onClick}
-                        className="h-8 md:h-10 w-full rounded-[8px] border border-[#919EAB52] shadow text-xs md:text-sm whitespace-nowrap overflow-hidden"
-                      >
-                        <span className="truncate">{action.label}</span>
-                      </HFNButton>
-                    );
-                  })}
-                </div>
-                {book.knowMoreUrl && (
-                  <SmartLink
-                    href={book.knowMoreUrl}
-                    className="inline-flex items-center justify-center hfn-gap-2 whitespace-nowrap text-xs md:text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent h-8 md:h-9 hfn-mt-2 md:hfn-mt-3 w-full rounded-xl border border-[#919EAB52] hfn-px-2 md:hfn-px-3 hfn-py-2 md:hfn-py-3 text-gray-600 transition-colors hover:text-gray-900 hover:scale-105 hover:shadow-lg capitalize overflow-hidden"
-                  >
-                    <span className="truncate flex-1 text-center">
-                      {book.knowMoreLabel || 'Know More'}
-                    </span>
-                    {book.knowMoreUrl.startsWith('http') && (
-                      <HFNIcon
-                        name="external-link"
-                        size={10}
-                        className="md:w-3 md:h-3 w-2.5 h-2.5 flex-shrink-0"
-                      />
-                    )}
-                  </SmartLink>
-                )}
-              </div>
-            )}
-          </div>
-        }
-      />
-    </div>
-  );
-};
 
 export const TemplateTwo: React.FC<TemplateTwoProps> = ({
   headerMenuItems = [],
@@ -583,7 +324,28 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
             )}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 hfn-gap-6 sm:hfn-gap-8 md:hfn-gap-10 lg:hfn-gap-12">
               {booksSection.books.map((book) => (
-                <BookCard key={book.id} book={book} />
+                <ProductCard
+                  key={book.id}
+                  title={book.title}
+                  subtitle={book.author}
+                  description={book.description}
+                  image={book.image}
+                  imageAlt={book.imageAlt}
+                  badge={book.badge}
+                  ratings={book.ratings}
+                  actions={book.actions}
+                  audioLink={
+                    book.hasAudio && book.audioUrl
+                      ? {
+                          url: book.audioUrl,
+                          label: 'Listen Now',
+                          iconName: 'headphones',
+                        }
+                      : undefined
+                  }
+                  knowMoreUrl={book.knowMoreUrl}
+                  knowMoreLabel={book.knowMoreLabel}
+                />
               ))}
             </div>
           </div>

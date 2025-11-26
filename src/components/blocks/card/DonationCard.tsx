@@ -5,13 +5,14 @@ import {
   HFNCard,
   HFNCardProps,
   HFNIcon,
+  IconProps,
 } from '../../../index';
 import clsx from 'clsx';
 import { SmartLink } from '@/components/shared/SmartLink';
 
 export interface StatDataProps {
   icon?: {
-    name?: string;
+    name?: IconProps['name'];
     url?: string;
     size?: number;
     width?: number;
