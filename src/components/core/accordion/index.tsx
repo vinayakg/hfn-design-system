@@ -28,6 +28,8 @@ export interface SingleAccordionProps
   defaultValue?: string;
   collapsible?: boolean;
   variant?: AccordionVariant;
+  /** Additional classes for the trigger button */
+  triggerClassName?: string;
   items: AccordionItem[];
 }
 //
@@ -38,6 +40,8 @@ export interface MultipleAccordionProps
   type: 'multiple';
   defaultValue?: string[];
   variant?: AccordionVariant;
+  /** Additional classes for the trigger button */
+  triggerClassName?: string;
   items: AccordionItem[];
 }
 
@@ -52,7 +56,7 @@ const ITEM_STYLES: Record<AccordionVariant, string> = {
 };
 
 const BASE_TRIGGER =
-  'group flex flex-1 cursor-pointer items-center justify-between px-4 py-2 text-left focus:outline-none disabled:cursor-not-allowed disabled:opacity-50';
+  'group flex flex-1 cursor-pointer items-center justify-between text-left focus:outline-none disabled:cursor-not-allowed disabled:opacity-50';
 
 const TRIGGER_VARIANTS: Record<AccordionVariant, string> = {
   card: 'font-semibold bg-[var(--Samantic-White,#FFF)]',
@@ -67,7 +71,12 @@ const _Accordion = forwardRef<
   AccordionProps
 >((props, ref) => {
   // 1) pull off the fields that exist on both variants
-  const { items, className, variant = 'card' } = props;
+  const {
+    items,
+    className,
+    variant = 'card',
+    triggerClassName = 'px-4 py-2',
+  } = props;
 
   // 2) now narrow on the discriminant
   const isMultiple = props.type === 'multiple';
@@ -96,7 +105,11 @@ const _Accordion = forwardRef<
       >
         <RadixAccordion.Header className="flex">
           <RadixAccordion.Trigger
-            className={clsx(BASE_TRIGGER, TRIGGER_VARIANTS[variant])}
+            className={clsx(
+              BASE_TRIGGER,
+              TRIGGER_VARIANTS[variant],
+              triggerClassName
+            )}
           >
             <span className="flex items-center space-x-2">
               {item.icon && <span className="text-gray-500">{item.icon}</span>}
@@ -122,7 +135,7 @@ const _Accordion = forwardRef<
   return (
     <RadixAccordion.Root
       ref={ref}
-      className={clsx('space-y-2', className)}
+      className={clsx('border-t border-[#e5e7eb] space-y-2', className)}
       {...rootProps}
     >
       {renderItems()}

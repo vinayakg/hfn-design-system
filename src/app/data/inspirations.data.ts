@@ -26,4 +26,12 @@ export const inspirationsData = [
     route: '/inspiration/template-three',
     imageAlt: 'Template Three',
   },
+  {
+    id: 'template-six',
+    title: 'Template Six',
+    description: 'Join the 153rd Birthday Celebration of Lalaji Maharaj',
+    imageSrc: '/dashboard/template-six.png',
+    route: '/inspiration/template-six',
+    imageAlt: 'Template Six',
+  },
 ];
