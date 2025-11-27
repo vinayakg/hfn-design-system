@@ -5,7 +5,7 @@ import DocsPage from './DynamicForm.docs.mdx';
 import { DynamicForm } from '.';
 
 const meta: Meta<typeof DynamicForm> = {
-  title: 'Blocks/DynamicForm',
+  title: 'Blocks/Dynamic Form',
   component: DynamicForm,
   tags: ['autodocs'],
   parameters: {

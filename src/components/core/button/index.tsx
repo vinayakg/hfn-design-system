@@ -2,7 +2,7 @@ import * as React from 'react';
 import type { ButtonHTMLAttributes } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
-import { HFNIcon } from '@/components/core/icon';
+import { HFNIcon, IconName } from '@/components/core/icon';
 
 const buttonVariants = cva(
   [
@@ -177,7 +177,7 @@ export interface ButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'color'>,
     VariantProps<typeof buttonVariants> {
   label?: string;
-  iconName?: string;
+  iconName?: IconName;
   iconPosition?: 'left' | 'right';
 }
 

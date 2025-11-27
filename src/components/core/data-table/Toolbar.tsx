@@ -267,7 +267,7 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
         {toolBarOptions.tabs.map((tab) => (
           <button
             key={tab.value}
-            className={`border-b-2 px-2 py-2 text-sm font-medium transition-colors sm:px-4 ${
+            className={`border-b-2 px-2 py-2 text-sm font-medium transition-colors cursor-pointer sm:px-4 ${
               activeTab === tab.value
                 ? 'border-blue-600 font-bold text-gray-900'
                 : 'border-transparent text-gray-500 hover:text-gray-700'
@@ -305,7 +305,7 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
         {showLayoutToggle && enableCardsView && (
           <div className="inline-flex items-center overflow-hidden rounded-md bg-gray-100 w-full sm:w-auto">
             <button
-              className={`flex h-9 flex-1 sm:w-9 items-center justify-center rounded-l-md transition-colors ${
+              className={`flex h-9 flex-1 sm:w-9 items-center cursor-pointer justify-center rounded-l-md transition-colors ${
                 layout === 'grid'
                   ? 'hfn-bg-blue-P400 text-white'
                   : 'bg-white hfn-text-blue-P400 border border-[#D1D1D1]'
@@ -315,7 +315,7 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
               <Grid3x3 className="h-4 w-4" />
             </button>
             <button
-              className={`flex h-9 flex-1 sm:w-9 items-center justify-center rounded-r-md transition-colors ${
+              className={`flex h-9 flex-1 sm:w-9 items-center cursor-pointer justify-center rounded-r-md transition-colors ${
                 layout === 'list'
                   ? 'hfn-bg-blue-P400 text-white'
                   : 'bg-white hfn-text-blue-P400 border border-[#D1D1D1]'

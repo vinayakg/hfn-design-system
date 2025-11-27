@@ -2,7 +2,7 @@ import * as React from 'react';
 import { ICONS } from '../../../../src/icons';
 
 // 2) Extract the valid icon names
-type IconName = keyof typeof ICONS;
+export type IconName = keyof typeof ICONS;
 
 export interface IconProps extends React.HTMLAttributes<HTMLDivElement> {
   name: IconName;
@@ -11,14 +11,14 @@ export interface IconProps extends React.HTMLAttributes<HTMLDivElement> {
   size?: number;
 }
 
-const HFNIcon = React.forwardRef<SVGSVGElement, IconProps>(
-  ({ name, size = 18, color, fill }) => {
+const HFNIcon = React.forwardRef<HTMLSpanElement, IconProps>(
+  ({ name, size = 18, color, fill }, ref) => {
     const iconColor = color ?? 'var(--theme-color-primary)';
 
     const icon = ICONS[name];
 
     if (!icon) {
-      return <span style={{ color }}>⚠ Unknown icon: {name}</span>;
+      return <span style={{ color }}>Unknown icon: {name}</span>;
     }
 
     return (
@@ -30,6 +30,7 @@ const HFNIcon = React.forwardRef<SVGSVGElement, IconProps>(
           color: iconColor,
           fill: fill ?? iconColor,
         }}
+        ref={ref}
         dangerouslySetInnerHTML={{ __html: icon.svg }}
       />
     );
