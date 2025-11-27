@@ -22,6 +22,7 @@ import {
   SplitShowcaseSlide,
   ImageGallerySlide,
   TestimonialSlide,
+  PlayerTestimonialSlide,
 } from './types';
 import BannerHeroSlideComponent from './components/BannerHeroSlide';
 import CaptionedCardSlideComponent from './components/CaptionedCardSlide';
@@ -35,6 +36,7 @@ import ImageGallerySlideComponent from './components/ImageGallerySlide';
 import ProductGridSlideComponent from './components/ProductGridSlide';
 import SplitHeroSlideComponent from './components/SplitHeroSlide';
 import TestimonialSlideComponent from './components/TestimonialSlide';
+import PlayerTestimonialSlideComponent from './components/PlayerTestimonialSlide';
 import { OverlayInfoLayout } from './components/OverlayInfoLayout';
 
 // ============= Carousel Variants =============
@@ -56,6 +58,7 @@ const carouselVariants = cva('relative w-full overflow-visible', {
         'bg-transparent relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-4',
       impactCard: 'bg-background',
       communityTestimonial: 'bg-background',
+      playerTestimonial: 'bg-transparent',
     },
     autoPlay: {
       true: '',
@@ -85,7 +88,8 @@ export interface HFNCarouselProps
     | 'splitHero'
     | 'captionedCard'
     | 'impactCard'
-    | 'communityTestimonial';
+    | 'communityTestimonial'
+    | 'playerTestimonial';
   slides: CarouselSlide[];
   className?: string;
   autoPlay?: boolean;
@@ -105,6 +109,9 @@ export interface HFNCarouselProps
   };
   // Impact card variant specific
   sectionTitle?: string;
+  // Player testimonial variant specific
+  backgroundImage?: string;
+  sectionTitleText?: string;
 }
 
 // ============= Main Carousel Component =============
@@ -126,6 +133,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       onSlideChange,
       cardsPerView,
       sectionTitle,
+      backgroundImage,
+      sectionTitleText,
     },
     ref
   ) => {
@@ -155,6 +164,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     const isCommunityTestimonialVariant =
       resolvedVariant === 'communityTestimonial';
     const isImageGalleryVariant = resolvedVariant === 'imageGallery';
+    const isPlayerTestimonialVariant = resolvedVariant === 'playerTestimonial';
     const isPagedVariant =
       isProductGridVariant ||
       isCaptionedCardVariant ||
@@ -598,6 +608,13 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               key={index}
             />
           );
+        case 'playerTestimonial':
+          return (
+            <PlayerTestimonialSlideComponent
+              slide={slide as PlayerTestimonialSlide}
+              key={index}
+            />
+          );
         default:
           return <CardSlideComponent slide={slide as CardSlide} key={index} />;
       }
@@ -647,6 +664,274 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               showDots={showDots}
             />
           ) : null}
+        </div>
+      );
+    }
+
+    // Get visible slide indices for player testimonial (showing 5 at once)
+    const getPlayerTestimonialSlideIndices = (centerIndex: number) => {
+      const indices: number[] = [];
+      const total = slides.length;
+
+      // Always show 5 slides: 2 before, center, 2 after
+      for (let i = -2; i <= 2; i++) {
+        let idx = centerIndex + i;
+        if (loop) {
+          // Wrap around
+          while (idx < 0) idx += total;
+          while (idx >= total) idx -= total;
+        } else {
+          // Clamp to bounds
+          if (idx < 0) idx = -1; // Use -1 to indicate hidden
+          if (idx >= total) idx = -1;
+        }
+        indices.push(idx);
+      }
+      return indices;
+    };
+
+    if (isPlayerTestimonialVariant) {
+      const playerSlides = slides as PlayerTestimonialSlide[];
+      const visibleIndices = getPlayerTestimonialSlideIndices(currentIndex);
+
+      // Get transforms for each position (-2, -1, 0, 1, 2)
+      // Calculate pixel-based spacing for better control
+      const getTransform = (offset: number) => {
+        // Use pixel-based spacing: active image at center, others spaced evenly
+        // Active (offset 0): center (0px)
+        // Adjacent (±1): ±150px from center (accounting for active image size + ring + padding)
+        // Far (±2): ±300px from center
+        const baseSpacing = 150; // pixels between adjacent images (increased to prevent overlap)
+        const translateXPx = offset * baseSpacing;
+        const scale = offset === 0 ? 1 : 0.8;
+        // Inactive images should be 60-70% opacity
+        const opacity = offset === 0 ? 1 : Math.abs(offset) === 1 ? 0.65 : 0.6;
+        const zIndex = offset === 0 ? 20 : 10;
+        return { translateXPx, scale, opacity, zIndex };
+      };
+
+      return (
+        <div
+          ref={ref}
+          className={cn(
+            carouselVariants({ variant: resolvedVariant }),
+            className
+          )}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onKeyDown={handleKeyDown}
+          role="region"
+          aria-label="Player testimonials carousel"
+          tabIndex={0}
+        >
+          <section className="relative mt-5 md:mt-0 py-8 md:py-16 overflow-hidden bg-white">
+            <div className="relative w-full min-h-[600px]">
+              {/* Left Side - Background Image (Full Height, Faded) - Absolute positioned */}
+              {backgroundImage && (
+                <div
+                  className="hidden lg:block absolute left-0 top-0 bottom-0 w-5/12 xl:w-4/12 bg-no-repeat bg-bottom-left"
+                  style={{
+                    backgroundImage: `url('${backgroundImage}')`,
+                    opacity: 0.45,
+                    filter: 'grayscale(100%)',
+                    zIndex: 1,
+                    backgroundPosition: 'bottom left',
+                    backgroundSize: 'auto 100%',
+                    pointerEvents: 'none',
+                    willChange: 'opacity',
+                  }}
+                />
+              )}
+
+              {/* Content - Centered on Page */}
+              <div className="relative z-10 w-full flex flex-col items-center justify-center py-8 lg:py-12">
+                <div className="w-full max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+                  {/* Title */}
+                  {sectionTitleText && (
+                    <h2 className="text-[24px] sm:text-[32px] font-[700] font-pfDisplay text-center mb-8">
+                      {sectionTitleText}
+                    </h2>
+                  )}
+
+                  <div className="relative flex flex-col items-center justify-center">
+                    {/* Testimonial Text Row - Only show active testimonial */}
+                    <div
+                      className="relative w-full flex items-center justify-center mb-8"
+                      style={{ minHeight: '100px' }}
+                    >
+                      {visibleIndices.map((slideIdx) => {
+                        if (slideIdx === -1 || slideIdx !== currentIndex) {
+                          return null;
+                        }
+                        const slide = playerSlides[slideIdx];
+
+                        return (
+                          <div
+                            key={`text-${slideIdx}`}
+                            className="absolute transition-all duration-[5000ms] flex justify-center items-center"
+                            style={{
+                              width: '100%',
+                              opacity: 1,
+                              zIndex: 20,
+                            }}
+                          >
+                            <div className="max-w-[600px] w-full px-4">
+                              <p className="text-center text-base leading-relaxed text-gray-700">
+                                {slide.testimonial}
+                              </p>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Player Images Row - Circular Thumbnails (5 images visible in a row) */}
+                    <div
+                      className="relative w-full flex justify-center items-center mb-6 overflow-visible px-4"
+                      style={{
+                        minHeight: '140px',
+                        width: '100%',
+                        paddingLeft: '2rem',
+                        paddingRight: '2rem',
+                      }}
+                    >
+                      {visibleIndices.map((slideIdx, idx) => {
+                        if (slideIdx === -1) {
+                          const offset = idx - 2;
+                          const { translateXPx, opacity, zIndex } =
+                            getTransform(offset);
+                          return (
+                            <div
+                              key={`image-placeholder-${idx}`}
+                              className="absolute transition-all duration-[5000ms] pointer-events-none"
+                              style={{
+                                transform: `translateX(calc(-50% + ${translateXPx}px))`,
+                                opacity,
+                                zIndex,
+                                left: '50%',
+                              }}
+                            >
+                              <div className="relative w-[70px] h-[70px] md:w-[80px] md:h-[80px]"></div>
+                            </div>
+                          );
+                        }
+                        const offset = idx - 2;
+                        const { translateXPx, opacity, zIndex } =
+                          getTransform(offset);
+                        const slide = playerSlides[slideIdx];
+                        const isActive = slideIdx === currentIndex;
+                        // Active: 100-110px, Inactive: 70-80px
+                        const imageSize = isActive
+                          ? 'w-[100px] h-[100px] md:w-[110px] md:h-[110px]'
+                          : 'w-[70px] h-[70px] md:w-[80px] md:h-[80px]';
+
+                        return (
+                          <div
+                            key={`image-${slideIdx}`}
+                            className="absolute transition-all duration-[5000ms] cursor-pointer flex items-center justify-center"
+                            style={{
+                              transform: `translateX(calc(-50% + ${translateXPx}px))`,
+                              opacity,
+                              zIndex,
+                              left: '50%',
+                            }}
+                            onClick={() =>
+                              slideIdx !== currentIndex && goToSlide(slideIdx)
+                            }
+                          >
+                            <div
+                              className={cn(
+                                'relative rounded-full overflow-hidden',
+                                imageSize,
+                                isActive &&
+                                  'ring-4 ring-blue-500 ring-offset-2 shadow-lg'
+                              )}
+                            >
+                              <img
+                                src={slide.playerImage}
+                                alt={slide.playerImageAlt || slide.playerName}
+                                className="w-full h-full object-cover rounded-full"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Player Name and Role Row - Only show active player info */}
+                    <div
+                      className="relative w-full flex justify-center items-center mb-4"
+                      style={{ minHeight: '50px' }}
+                    >
+                      {visibleIndices.map((slideIdx) => {
+                        if (slideIdx === -1 || slideIdx !== currentIndex) {
+                          return null;
+                        }
+                        const slide = playerSlides[slideIdx];
+
+                        return (
+                          <div
+                            key={`name-${slideIdx}`}
+                            className="absolute transition-all duration-[5000ms] flex justify-center items-center"
+                            style={{
+                              width: '100%',
+                              opacity: 1,
+                              zIndex: 20,
+                            }}
+                          >
+                            <div className="text-center">
+                              <h3
+                                className="text-[16px] font-bold mb-1"
+                                style={{ color: '#0044AA' }}
+                              >
+                                {slide.playerName}
+                              </h3>
+                              <p className="text-sm text-gray-600">
+                                {slide.playerRole}
+                              </p>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Pagination Dots - Directly under player info */}
+                    {showDots && totalSlides > 1 && (
+                      <div className="flex justify-center gap-2 mt-4">
+                        {slides.map((_, dotIndex) => (
+                          <button
+                            key={dotIndex}
+                            onClick={() => goToSlide(dotIndex)}
+                            className={cn(
+                              'w-2 h-2 rounded-full transition-all duration-300 cursor-pointer',
+                              dotIndex === currentIndex
+                                ? 'bg-blue-600 w-4'
+                                : 'bg-gray-400'
+                            )}
+                            style={{
+                              transitionDuration: prefersReducedMotion
+                                ? '0ms'
+                                : '300ms',
+                            }}
+                            aria-label={`Go to slide ${dotIndex + 1}`}
+                            aria-current={
+                              dotIndex === currentIndex ? 'true' : undefined
+                            }
+                            type="button"
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
       );
     }
@@ -1197,7 +1482,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           !isSplitHeroVariant &&
           !isImpactCardVariant &&
           !isCommunityTestimonialVariant &&
-          !isImageGalleryVariant && (
+          !isImageGalleryVariant &&
+          !isPlayerTestimonialVariant && (
             <div
               className={cn(
                 'absolute z-10 flex gap-2',
@@ -1334,7 +1620,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           !isSplitHeroVariant &&
           !isImpactCardVariant &&
           !isCommunityTestimonialVariant &&
-          !isImageGalleryVariant && (
+          !isImageGalleryVariant &&
+          !isPlayerTestimonialVariant && (
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
               {Array.from({ length: totalSlides }).map((_, index) => (
                 <button
@@ -1395,4 +1682,5 @@ export type {
   SplitShowcaseSlide,
   ImageGallerySlide,
   TestimonialSlide,
+  PlayerTestimonialSlide,
 } from './types';

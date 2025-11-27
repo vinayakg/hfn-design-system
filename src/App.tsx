@@ -1,3 +1,4 @@
+import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Install from './app/pages/Install';
 import Home from './app/pages/Home';
@@ -21,40 +22,60 @@ import Help from './app/pages/Help';
 import ReportIssues from './app/pages/Reportissues';
 import Inspirations from './app/pages/Inspirations';
 import TemplateOnePage from './app/pages/inspiration/TemplateOnePage';
+import TemplateTwoPage from './app/pages/inspiration/TemplateTwoPage';
+import TemplateThreePage from './app/pages/inspiration/TemplateThreePage';
 // import { ThemeProvider } from './context/ThemeContext';
+
+// Layout wrapper for routes that need sidebar
+function AppLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <SidebarLayout>
+      <Layout>{children}</Layout>
+    </SidebarLayout>
+  );
+}
 
 export default function Page() {
   return (
     // <ThemeProvider>
-    <SidebarLayout>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/installation" element={<Install />} />
-          <Route path="/heading" element={<Heading />} />
-          <Route path="/text" element={<Text />} />
-          <Route path="/icons" element={<Icons />} />
-          <Route path="/shadows" element={<Shadows />} />
-          <Route path="/spacing" element={<Spacing />} />
-          <Route path="/color/semantic" element={<Semantic />} />
-          <Route path="/core/button" element={<Button />} />
-          <Route path="/tokens" element={<Tokens />} />
-          <Route path="/layouts" element={<Layouts />} />
-          <Route path="/components" element={<CoreComponents />} />
-          <Route path="/blocks" element={<Blocks />} />
-          <Route path="/elements" element={<Elements />} />
-          <Route path="/vscode-extension" element={<Vscode />} />
-          <Route path="/help" element={<Help />} />
-          <Route path="/report-issues" element={<ReportIssues />} />
-          <Route path="/inspiration" element={<Inspirations />} />
-          <Route
-            path="/inspiration/template-one"
-            element={<TemplateOnePage />}
-          />
-          <Route path="/getting-started" element={<GettingStarted />} />
-        </Routes>
-      </Layout>
-    </SidebarLayout>
+    <Routes>
+      {/* Template routes without app layout */}
+      <Route path="/inspiration/template-one" element={<TemplateOnePage />} />
+      <Route path="/inspiration/template-two" element={<TemplateTwoPage />} />
+      <Route
+        path="/inspiration/template-three"
+        element={<TemplateThreePage />}
+      />
+      {/* All other routes with app layout */}
+      <Route
+        path="/*"
+        element={
+          <AppLayout>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/installation" element={<Install />} />
+              <Route path="/heading" element={<Heading />} />
+              <Route path="/text" element={<Text />} />
+              <Route path="/icons" element={<Icons />} />
+              <Route path="/shadows" element={<Shadows />} />
+              <Route path="/spacing" element={<Spacing />} />
+              <Route path="/color/semantic" element={<Semantic />} />
+              <Route path="/core/button" element={<Button />} />
+              <Route path="/tokens" element={<Tokens />} />
+              <Route path="/layouts" element={<Layouts />} />
+              <Route path="/components" element={<CoreComponents />} />
+              <Route path="/blocks" element={<Blocks />} />
+              <Route path="/elements" element={<Elements />} />
+              <Route path="/vscode-extension" element={<Vscode />} />
+              <Route path="/help" element={<Help />} />
+              <Route path="/report-issues" element={<ReportIssues />} />
+              <Route path="/inspiration" element={<Inspirations />} />
+              <Route path="/getting-started" element={<GettingStarted />} />
+            </Routes>
+          </AppLayout>
+        }
+      />
+    </Routes>
     // </ThemeProvider>
   );
 }

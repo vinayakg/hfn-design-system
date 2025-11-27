@@ -195,12 +195,17 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
       {(heroTitle || heroSubtitle || heroDescription || bannerSlides) && (
         <div className="hfn-container-xl" data-testid="banner-carousel">
           {(heroTitle || heroSubtitle || heroDescription) && (
-            <div className="hfn-mb-6 hfn-px-2 hfn-pt-6 text-center sm:hfn-mb-8 sm:hfn-px-4 sm:hfn-pt-8 md:hfn-px-0 md:hfn-pt-12 md:hfn-mb-12">
+            <div
+              className={`hfn-px-2 hfn-pt-8 text-center sm:hfn-px-4 sm:hfn-pt-10 hfn-mb-6 md:hfn-px-0 md:hfn-pt-12 ${!bannerSlides || !Array.isArray(bannerSlides) || bannerSlides.length === 0 ? 'hfn-pb-8 sm:hfn-pb-10 md:hfn-pb-12' : ''}`}
+            >
               <div className="content">
                 <div className="prose max-w-none">
                   {(heroTitle || heroSubtitle) && (
-                    <h1 className="hfn-h1 hfn-mb-3 sm:hfn-mb-4 md:hfn-mb-6 hfn-px-2 sm:hfn-px-0">
-                      {heroTitle}{' '}
+                    <h1
+                      className="hfn-mb-3 sm:hfn-mb-4 md:hfn-mb-6 hfn-px-2 sm:hfn-px-0"
+                      style={{ fontSize: '2.75rem' }}
+                    >
+                      <b>{heroTitle}</b>{' '}
                       {heroSubtitle && (
                         <span className="font-normal italic">
                           {heroSubtitle}
@@ -209,7 +214,10 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                     </h1>
                   )}
                   {heroDescription && (
-                    <p className="hfn-display-1 max-w-2xl mx-auto hfn-px-2 sm:hfn-px-0">
+                    <p
+                      className="hfn-display-1 max-w-5xl mx-auto hfn-px-2 sm:hfn-px-0 md:whitespace-nowrap"
+                      style={{ fontSize: '1.25rem' }}
+                    >
                       {heroDescription}
                     </p>
                   )}
@@ -221,16 +229,18 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
           {bannerSlides &&
             Array.isArray(bannerSlides) &&
             bannerSlides.length > 0 && (
-              <HFNCarousel
-                variant="bannerHero"
-                slides={bannerSlides}
-                autoPlay={true}
-                autoPlayInterval={5000}
-                showDots={false}
-                showArrows={true}
-                arrowsPosition="inside"
-                loop={true}
-              />
+              <div className="hfn-pb-8 sm:hfn-pb-10 md:hfn-pb-12">
+                <HFNCarousel
+                  variant="bannerHero"
+                  slides={bannerSlides}
+                  autoPlay={true}
+                  autoPlayInterval={5000}
+                  showDots={false}
+                  showArrows={true}
+                  arrowsPosition="inside"
+                  loop={true}
+                />
+              </div>
             )}
         </div>
       )}
@@ -240,12 +250,12 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
         Array.isArray(recentContributors) &&
         recentContributors.length > 0 && (
           <div className="w-full bg-white">
-            <div className="hfn-container-xl hfn-pt-6 hfn-pb-6 sm:hfn-pt-8 sm:hfn-pb-8">
+            <div className="hfn-container-xl hfn-py-8 sm:hfn-py-10 md:hfn-py-12">
               <div className="hfn-container-grid">
                 <div className="hfn-row">
                   {recentContributorsTitle && (
                     <div className="grid-col-12 grid-col-md-3">
-                      <h2 className="hfn-h5 text-center md:text-left">
+                      <h2 className="text-center font-playfair text-[26px] md:text-[32px] font-medium leading-none tracking-tight text-[#2E4049] md:max-w-[10rem] md:text-start">
                         {recentContributorsTitle}
                       </h2>
                     </div>
@@ -302,15 +312,21 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
         campaignCards.length > 0 && (
           <div className="bg-white">
             {(campaignSectionTitle || campaignSectionDescription) && (
-              <div className="hfn-container-xl hfn-py-4 sm:hfn-py-5 md:hfn-py-6">
+              <div className="hfn-container-xl hfn-pt-8 sm:hfn-pt-10 md:hfn-pt-12">
                 <div className="hfn-mb-4 sm:hfn-mb-5 md:hfn-mb-6 text-center">
                   {campaignSectionTitle && (
-                    <h2 className="hfn-h5 hfn-mb-2 sm:hfn-mb-3 text-center hfn-px-2 sm:hfn-px-0">
+                    <h2
+                      className="hfn-mb-4 text-center font-playfair font-normal leading-normal text-black hfn-px-2 sm:hfn-px-0 md:text-[2.25rem]"
+                      style={{ letterSpacing: '-0.72px' }}
+                    >
                       {campaignSectionTitle}
                     </h2>
                   )}
                   {campaignSectionDescription && (
-                    <p className="hfn-display-3 max-w-4xl mx-auto text-center hfn-px-2 sm:hfn-px-0">
+                    <p
+                      className="hfn-display-3 max-w-4xl mx-auto text-center font-poppins font-normal text-secondary hfn-px-2 sm:hfn-px-0"
+                      style={{ fontSize: '1.1875rem', lineHeight: '28px' }}
+                    >
                       {campaignSectionDescription}
                     </p>
                   )}
@@ -318,7 +334,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
               </div>
             )}
             <div className="bg-paleSky">
-              <div className="hfn-container-grid hfn-container-xl hfn-py-4 sm:hfn-py-5 md:hfn-py-6">
+              <div className="hfn-container-grid hfn-container-xl hfn-pb-8 sm:hfn-pb-10 md:hfn-pb-12">
                 <div className="hfn-row items-stretch">
                   {campaignCards.map((card) => (
                     <div
@@ -383,7 +399,10 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
           <div className="w-full bg-white hfn-py-8 sm:hfn-py-10 md:hfn-py-12">
             <div className="hfn-container-xl">
               {communityTestimonial.title && (
-                <h2 className="hfn-mb-6 sm:hfn-mb-8 text-center hfn-h2 hfn-px-2 sm:hfn-px-0">
+                <h2
+                  className="hfn-mb-6 sm:hfn-mb-8 text-center hfn-h2 hfn-px-2 sm:hfn-px-0 font-medium"
+                  style={{ fontSize: '36px', fontWeight: 500 }}
+                >
                   {communityTestimonial.title}
                 </h2>
               )}
@@ -413,7 +432,10 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
           <div className="w-full bg-white hfn-py-8 sm:hfn-py-10 md:hfn-py-12">
             <div className="hfn-container-xl">
               {statistics.heading && (
-                <h3 className="hfn-mb-8 sm:hfn-mb-10 md:hfn-mb-12 text-center hfn-display-1 max-w-4xl mx-auto hfn-px-2 sm:hfn-px-0">
+                <h3
+                  className="hfn-mb-8 sm:hfn-mb-10 md:hfn-mb-12 text-center hfn-display-1 max-w-5xl mx-auto hfn-px-2 sm:hfn-px-0"
+                  style={{ fontSize: '1.5rem' }}
+                >
                   {statistics.heading}
                 </h3>
               )}
@@ -424,13 +446,13 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                       key={item.id}
                       className="grid-col-12 grid-col-md-6 grid-col-lg-3 flex flex-col text-center hfn-px-2 sm:hfn-px-0"
                     >
-                      <div className="hfn-h1 text-primary hfn-mb-2">
+                      <div className="hfn-mb-2 sm:hfn-mb-4 font-inter text-[32px] md:text-[40px] font-bold text-[#039]">
                         {item.count}
                       </div>
-                      <div className="hfn-h4 text-black hfn-mb-2 sm:hfn-mb-3">
+                      <div className="text-base font-bold text-black lg:text-lg hfn-mb-2 sm:hfn-mb-3">
                         {item.title}
                       </div>
-                      <p className="hfn-caption text-gray-700">
+                      <p className="hfn-pt-2 hfn-display-3 hfn-grey-600 font-normal">
                         {item.description}
                       </p>
                     </div>

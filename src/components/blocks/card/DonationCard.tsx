@@ -5,6 +5,7 @@ import {
   HFNCard,
   HFNCardProps,
   HFNIcon,
+  IconProps,
 } from '../../../index';
 import clsx from 'clsx';
 import { SmartLink } from '@/components/shared/SmartLink';

@@ -8,6 +8,7 @@ import type {
   ImpactCardSlide,
   ImageGallerySlide,
   OverlayInfoSlide,
+  PlayerTestimonialSlide,
   ProductGridSlide,
   SplitHeroSlide,
   SplitShowcaseSlide,
@@ -35,6 +36,7 @@ const meta: Meta<typeof HFNCarousel> = {
         'captionedCard',
         'impactCard',
         'communityTestimonial',
+        'playerTestimonial',
       ],
       description: 'The visual variant of the carousel',
     },
@@ -79,6 +81,14 @@ const meta: Meta<typeof HFNCarousel> = {
     sectionTitle: {
       control: 'text',
       description: 'Section title for impactCard variant',
+    },
+    backgroundImage: {
+      control: 'text',
+      description: 'Background image URL for playerTestimonial variant',
+    },
+    sectionTitleText: {
+      control: 'text',
+      description: 'Section title text for playerTestimonial variant',
     },
   },
 };
@@ -963,6 +973,73 @@ const communityTestimonialPreset: Story['args'] = {
   loop: true,
 };
 
+// ============= Player Testimonials Carousel =============
+
+const playerTestimonialSlides: PlayerTestimonialSlide[] = [
+  {
+    id: 'saina-nehwal',
+    testimonial:
+      "Gopi sir always advises to keep pushing and keep on working. And when you are out for matches or tournaments, it's the most important advice you get from your coach. Gopi sir pays attention to even minor things and I'm learning technical tricks from the best.",
+    playerName: 'SAINA NEHWAL',
+    playerRole: 'Badminton Player',
+    playerImage:
+      'https://cdn-prod.heartfulness.org/ancillary-assets/SAINA_NEHWAL_0f47356f91.png',
+    playerImageAlt: 'SAINA NEHWAL',
+  },
+  {
+    id: 'n-sikki-reddy',
+    testimonial:
+      'Training under Gopi sir has been a transformative experience. His attention to detail and relentless pursuit of excellence pushes me to be better every single day. The technical insights he provides are invaluable.',
+    playerName: 'N. SIKKI REDDY',
+    playerRole: 'Badminton Player',
+    playerImage:
+      'https://cdn-prod.heartfulness.org/ancillary-assets/N_SIKKI_REDDY_0913bd70cc.jpg',
+    playerImageAlt: 'N. SIKKI REDDY',
+  },
+  {
+    id: 'manashi-joshi',
+    testimonial:
+      'The guidance and support from Gopi sir has been instrumental in my growth as an athlete. His coaching methodology and focus on mental strength alongside physical training makes all the difference.',
+    playerName: 'MANASHI JOSHI',
+    playerRole: 'Badminton Player',
+    playerImage:
+      'https://cdn-prod.heartfulness.org/ancillary-assets/MANASHI_JOSHI_2_fcd59d8f65.jpg',
+    playerImageAlt: 'MANASHI JOSHI',
+  },
+  {
+    id: 'parupalli-kashyap',
+    testimonial:
+      "Working with Gopi sir has taught me the importance of discipline and dedication. His approach to training goes beyond just technique - it's about building character and resilience.",
+    playerName: 'PARUPALLI KASHYAP',
+    playerRole: 'Badminton Player',
+    playerImage:
+      'https://cdn-prod.heartfulness.org/ancillary-assets/manashi_joshi_b75ef087f0_2ee56c75d7.png',
+    playerImageAlt: 'PARUPALLI KASHYAP',
+  },
+  {
+    id: 'pranav-chopra',
+    testimonial:
+      "Gopi sir's coaching has been a game-changer for me. His ability to identify weaknesses and work on them systematically has improved my game tremendously. The focus on fundamentals is what sets great coaches apart.",
+    playerName: 'PRANAV CHOPRA',
+    playerRole: 'Badminton Player',
+    playerImage:
+      'https://cdn-prod.heartfulness.org/ancillary-assets/SAINA_NEHWAL_0f47356f91.png',
+    playerImageAlt: 'PRANAV CHOPRA',
+  },
+];
+
+const playerTestimonialPreset: Story['args'] = {
+  variant: 'playerTestimonial',
+  slides: playerTestimonialSlides,
+  backgroundImage: 'https://sports.heartfulness.org/gopichand1.png',
+  sectionTitleText: 'Player Testimonials',
+  autoPlay: true,
+  autoPlayInterval: 5000,
+  showDots: true,
+  showArrows: false,
+  loop: true,
+};
+
 // ============= Demo with All Features =============
 
 const variantPresets: Record<string, Story['args']> = {
@@ -976,6 +1053,7 @@ const variantPresets: Record<string, Story['args']> = {
   split: splitPreset,
   impactCard: impactCardPreset,
   communityTestimonial: communityTestimonialPreset,
+  playerTestimonial: playerTestimonialPreset,
 };
 
 export const Demo: Story = {
