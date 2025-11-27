@@ -1,9 +1,9 @@
 // src/app/components/IconGrid.tsx
 import React, { useState } from 'react';
-import { HFNIcon } from '@/components/core/icon';
+import { HFNIcon, IconName } from '@/components/core/icon';
 
 interface IconGridProps {
-  icons: string[];
+  icons: IconName[];
   size?: number;
   containerClassName?: string;
   itemClassName?: string;

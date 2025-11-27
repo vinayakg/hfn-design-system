@@ -94,7 +94,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({ config, isOpen }) => {
 
   const renderField = (field: FilterField) => {
     const value = formData[field.key] || '';
-    const error = errors[field.key];
+    const error = Boolean(errors[field.key]);
 
     switch (field.type) {
       case 'select': {

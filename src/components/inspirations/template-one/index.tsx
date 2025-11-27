@@ -12,6 +12,7 @@ import {
 } from '@/components/blocks/press-release';
 import { Footer } from '@/components/core/footer';
 import { SmartLink } from '@/components/shared/SmartLink';
+import { IconName } from '@/components/core/icon';
 
 export interface TemplateOneProps {
   headerMenuItems?: Array<{
@@ -78,7 +79,7 @@ export interface TemplateOneProps {
         | 'success'
         | 'error'
         | 'auto';
-      iconName?: string;
+      iconName?: IconName;
       iconPosition?: 'left' | 'right';
       className?: string;
     };
