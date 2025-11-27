@@ -1,0 +1,467 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { TemplateFive } from '@/components/inspirations/template-five';
+import { HFNButton } from '@/components/core/button';
+import type { BannerHeroSlide } from '@/components/core/carousel';
+import type { PressReleaseItem } from '@/components/blocks/press-release';
+
+function TemplateOnePage() {
+  const navigate = useNavigate();
+
+  const defaultHeaderMenuItems = [
+    {
+      id: 1,
+      text: 'About',
+      url: '#',
+      subItems: [
+        {
+          id: 11,
+          text: 'Who we are',
+          url: 'https://heartfulness.org/in-en/about-heartfulness',
+          newTab: true,
+        },
+        {
+          id: 12,
+          text: 'Connect with us',
+          url: 'https://heartfulness.org/in-en/connect-with-us',
+          newTab: true,
+        },
+      ],
+    },
+    {
+      id: 2,
+      text: 'Explore',
+      url: '#',
+      subItems: [
+        {
+          id: 21,
+          text: 'Individual Practice',
+          url: 'https://heartfulness.org/in-en/heartfulness-practices',
+          newTab: true,
+        },
+        {
+          id: 22,
+          text: 'Personal Trainer',
+          url: 'https://heartfulness.org/in-en/meditate-online',
+          newTab: true,
+        },
+        {
+          id: 23,
+          text: 'Group Sessions',
+          url: 'https://heartspots.heartfulness.org/',
+          newTab: true,
+        },
+        {
+          id: 24,
+          text: 'Heartfulness Initiatives',
+          url: 'https://heartfulness.org/in-en/heartfulness-initiatives',
+          newTab: true,
+        },
+      ],
+    },
+    {
+      id: 3,
+      text: 'Insights',
+      url: '#',
+      subItems: [
+        {
+          id: 31,
+          text: 'Heartfulness Research',
+          url: 'https://www.heartfulnessinstitute.org/research/',
+          newTab: true,
+        },
+        {
+          id: 32,
+          text: 'Heartfulness Magazine',
+          url: 'https://heartfulness.org/magazine',
+          newTab: true,
+        },
+        {
+          id: 33,
+          text: 'Bhandara Messages',
+          url: 'https://heartfulness.org/in-en/bhandara-messages',
+          newTab: true,
+        },
+      ],
+    },
+    {
+      id: 4,
+      text: 'Events',
+      url: 'https://heartfulness.org/in-en/events',
+      newTab: true,
+    },
+    {
+      id: 5,
+      text: 'My Donation History',
+      url: 'https://contributions.staging.heartfulness.org/in-en/donation-history',
+    },
+  ];
+
+  const defaultBannerSlides: BannerHeroSlide[] = [
+    {
+      id: 1,
+      title: 'Tiny Drops Make a Mighty Ocean',
+      subtitle: '',
+      description:
+        'Like drops in an ocean, your daily kindness builds a sea of hope and change with Heartfulness.',
+      image:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/tiny_drop_might_ocean_feaatured_banner_948a853e3a.png',
+      buttons: [
+        {
+          label: 'Know More',
+          variant: 'outline',
+          color: 'auto',
+        },
+        {
+          label: 'Donate Now',
+          variant: 'solid',
+          color: 'primary',
+          iconName: 'arrow-right',
+        },
+      ],
+    },
+    {
+      id: 2,
+      title: 'Shahjahanpur Renovation',
+      subtitle: '',
+      description:
+        'Support the renovation of Yogashram for its Golden Jubilee in 2026.',
+      image:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/Rectangle_34624761_b459810874.png',
+      buttons: [
+        {
+          label: 'Know More',
+          variant: 'outline',
+          color: 'auto',
+        },
+        {
+          label: 'Donate Now',
+          variant: 'solid',
+          color: 'primary',
+          iconName: 'arrow-right',
+        },
+      ],
+    },
+    {
+      id: 3,
+      title: 'Bhandara for All',
+      subtitle: '',
+      description:
+        'Support Bhandara at Kanha, a gathering of thousands for peace, unity, and spiritual upliftment.',
+      image:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/20240213_ADV_7276_4_994ec1cbc4.png',
+      buttons: [
+        {
+          label: 'Know More',
+          variant: 'outline',
+          color: 'auto',
+        },
+        {
+          label: 'Donate Now',
+          variant: 'solid',
+          color: 'primary',
+          iconName: 'arrow-right',
+        },
+      ],
+      statistics: [
+        { label: 'Meditation Hall Capacity', value: '1L +' },
+        { label: 'Meals Served Per Day', value: '30K+' },
+        { label: 'Volunteer Participation', value: '3K+' },
+      ],
+    },
+  ];
+
+  const defaultCampaignCards = [
+    {
+      id: 1,
+      title: 'Tiny Drops Make a Mighty Ocean',
+      subtitle: 'How Fifty Rupees a Day Can Change Hundreds of Lives.',
+      description:
+        'Like drops in an ocean, your daily kindness builds a sea of hope and change with Heartfulness.',
+      image:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/tiny_drop_might_ocean_thumbnail_17083de233.png',
+      readMoreUrl: '/in-en/tiny-drop-mighty-ocean',
+      readMoreLabel: 'Know More',
+      statData: {
+        icon: {
+          url: 'https://primary-assets.staging.heartfulness.org/donation-assets/icon_1_650c2d1efa.png',
+          width: 42,
+          height: 43,
+        },
+        title: 'Presence in Countries',
+        value: '160+',
+      },
+      buttonProps: {
+        label: 'DONATE NOW',
+        variant: 'solid' as const,
+        color: 'primary' as const,
+        iconName: 'arrow-right',
+        iconPosition: 'right' as const,
+      },
+    },
+    {
+      id: 2,
+      title: 'Shahjahanpur Renovation',
+      subtitle:
+        "Shahjahanpur—The Sacred Birthplace of Babuji, Rooted in Spiritual Legacy Support the Ashram's Growth and Preservation",
+      description:
+        'Support the renovation of Yogashram for its Golden Jubilee in 2026.',
+      image:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/Mask_group_20fc82f7c2.png',
+      readMoreUrl: '/in-en/general-donation-shahjahanpur',
+      readMoreLabel: 'Know More',
+      statData: {
+        icon: {
+          url: 'https://primary-assets.staging.heartfulness.org/donation-assets/icon_528a031808.png',
+          width: 42,
+          height: 43,
+        },
+        title: 'Founded',
+        value: '1976',
+      },
+      buttonProps: {
+        label: 'DONATE NOW',
+        variant: 'solid' as const,
+        color: 'primary' as const,
+        iconName: 'arrow-right',
+        iconPosition: 'right' as const,
+      },
+    },
+    {
+      id: 3,
+      title: 'Bhandara for All',
+      subtitle: 'Your Support Brings Thousands Hearts Together',
+      description:
+        'Support Bhandara at Kanha, a gathering of thousands for peace, unity, and spiritual upliftment.',
+      image:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/20240213_ADV_7276_2_5a3ae7c44a.png',
+      readMoreUrl: '/in-en/donations-for-bhandara',
+      readMoreLabel: 'Know More',
+      statData: {
+        icon: {
+          url: 'https://primary-assets.staging.heartfulness.org/donation-assets/icon_528a031808.png',
+          width: 42,
+          height: 43,
+        },
+        title: 'Annual Bhandara',
+        value: '4',
+      },
+      buttonProps: {
+        label: 'DONATE NOW',
+        variant: 'solid' as const,
+        color: 'primary' as const,
+        iconName: 'arrow-right',
+        iconPosition: 'right' as const,
+      },
+    },
+  ];
+
+  const defaultPressReleaseItems: PressReleaseItem[] = [
+    {
+      id: '1',
+      logo: {
+        src: 'https://primary-assets.staging.heartfulness.org/donation-assets/TOI_22cf9f7cdd.png',
+        alt: 'The Times of India',
+      },
+      headline:
+        'Judges get lessons on mediation to resolve all disputes amicably',
+      readMoreUrl:
+        'https://timesofindia.indiatimes.com/city/hyderabad/judges-get-lessons-on-mediation-to-resolve-all-disputes-amicably/articleshow/99947785.cms',
+      readMoreNewTab: true,
+    },
+    {
+      id: '2',
+      logo: {
+        src: 'https://primary-assets.staging.heartfulness.org/donation-assets/TT_6dcbeaff86.png',
+        alt: 'Telangana Today',
+      },
+      headline:
+        'Hyderabad: International Sports Centre inaugurated at Kanha Shanti Vanam',
+      readMoreUrl:
+        'https://telanganatoday.com/hyderabad-international-sports-centre-inaugurated-at-kanha-shanti-vanam',
+      readMoreNewTab: true,
+    },
+    {
+      id: '3',
+      logo: {
+        src: 'https://primary-assets.staging.heartfulness.org/donation-assets/ANI_3e9b5672ee.png',
+        alt: 'ANI',
+      },
+      headline:
+        "Govt's vision is to become world's most respected, recognised drugs regulator\": Union Health Minister",
+      readMoreUrl:
+        'https://www.aninews.in/news/national/general-news/govts-vision-is-to-become-worlds-most-respected-recognised-drugs-regulator-union-health-minister20230227203505/',
+      readMoreNewTab: true,
+    },
+    {
+      id: '4',
+      logo: {
+        src: 'https://primary-assets.staging.heartfulness.org/donation-assets/ANI_3e9b5672ee.png',
+        alt: 'ANI',
+      },
+      headline:
+        "2-day Chintan Shivir on drugs' quality regulation, enforcement to begin in Hyderabad tomorrow",
+      readMoreUrl:
+        'https://www.aninews.in/news/national/general-news/2-day-chintan-shivir-on-drugs-quality-regulation-enforcement-to-begin-in-hyderabad-tomorrow20230225232137/',
+      readMoreNewTab: true,
+    },
+  ];
+
+  const defaultFooterData = {
+    playStoreUrl:
+      'https://play.google.com/store/apps/details?id=org.heartfulness',
+    appStoreUrl: 'https://apps.apple.com/app/heartfulness/id123456789',
+    copyRightText: '© 2023 Heartfulness - All rights reserved',
+    termsLink: '/terms',
+    privacyLink: '/privacy',
+    footerLogo: {
+      url: 'https://cdn-prod.heartfulness.org/ancillary-assets/hfn_logo_7af84d30df_d3e3e7409e.png',
+      width: 150,
+      height: 46.5,
+      alternativeText: 'Heartfulness Logo',
+    },
+    playStoreLogo: {
+      url: 'https://cdn-prod.heartfulness.org/ancillary-assets/google_play_d9ec1d55bf_079ac7cdb9.png',
+      width: 120,
+      height: 40,
+      alternativeText: 'Get it on Google Play',
+    },
+    appStoreLogo: {
+      url: 'https://cdn-prod.heartfulness.org/ancillary-assets/ios_store_09d3653734_9a599af539.png',
+      width: 120,
+      height: 40,
+      alternativeText: 'Download on the App Store',
+    },
+    footerMenus: [
+      {
+        title: 'Useful Links',
+        menuItem: [
+          {
+            text: 'About',
+            url: 'https://heartfulness.org/in-en/about-heartfulness',
+            newTab: true,
+          },
+          {
+            text: 'Events',
+            url: 'https://heartfulness.org/in-en/events',
+            newTab: true,
+          },
+          {
+            text: 'Donate',
+            url: '/donate',
+            newTab: false,
+          },
+        ],
+      },
+      {
+        title: 'Insights',
+        menuItem: [
+          {
+            text: 'Heartfulness Research',
+            url: 'https://www.heartfulnessinstitute.org/research/',
+            newTab: true,
+          },
+          {
+            text: 'Heartfulness Magazine',
+            url: 'https://heartfulness.org/magazine',
+            newTab: true,
+          },
+        ],
+      },
+    ],
+    socialMenu: {
+      title: 'Follow Us',
+      menuItem: [
+        {
+          icon: {
+            url: 'https://cdn-prod.heartfulness.org/ancillary-assets/what_774cf212af_e32840064a.png',
+            alternativeText: 'WhatsApp',
+          },
+          text: 'WhatsApp',
+          url: 'https://wa.me/1234567890',
+          newTab: true,
+        },
+        {
+          icon: {
+            url: 'https://cdn-prod.heartfulness.org/ancillary-assets/twit_a7a892ec60_213fd878e3.png',
+            alternativeText: 'Twitter',
+          },
+          text: 'Twitter',
+          url: 'https://twitter.com/heartfulness',
+          newTab: true,
+        },
+        {
+          icon: {
+            url: 'https://cdn-prod.heartfulness.org/ancillary-assets/link_0f7ed19716_eab63a6a49.png',
+            alternativeText: 'LinkedIn',
+          },
+          text: 'LinkedIn',
+          url: 'https://www.linkedin.com/company/heartfulness',
+          newTab: true,
+        },
+        {
+          icon: {
+            url: 'https://cdn-prod.heartfulness.org/ancillary-assets/insta_a8d69c0ea8_fb0663d424.png',
+            alternativeText: 'Instagram',
+          },
+          text: 'Instagram',
+          url: 'https://www.instagram.com/heartfulness',
+          newTab: true,
+        },
+      ],
+    },
+  };
+
+  const templateOneProps = {
+    headerMenuItems: defaultHeaderMenuItems,
+    logo: {
+      url: 'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
+      alt: 'Logo',
+      width: 150,
+      height: 46.5,
+    },
+    locales: [
+      {
+        code: 'IND',
+        label: 'IND',
+        icon: '/images/india.png',
+        link: '#',
+      },
+    ],
+    selectedLocale: 'IND',
+    heroTitle: 'Empower the World',
+    heroSubtitle: 'with the Generosity of Your Heart',
+    heroDescription:
+      'Discover the ultimate joy of giving back to the community and society with Heartfulness.',
+    bannerSlides: defaultBannerSlides,
+    campaignCards: defaultCampaignCards,
+    campaignSectionTitle:
+      'Your Smallest Contribution Can Make the Biggest Change',
+    campaignSectionDescription:
+      "Drop by drop fills the ocean. You might feel that your contribution means nothing in the grand scheme of things. But even your smallest contribution can transform someone's life.",
+    pressReleaseItems: defaultPressReleaseItems,
+    pressReleaseTitle: 'Press Release',
+    footerData: defaultFooterData,
+  };
+
+  return (
+    <div className="relative">
+      {/* Back Button */}
+      <div className="fixed z-[9999] top-17 right-6">
+        <HFNButton
+          onClick={() => navigate('/inspiration')}
+          variant="solid"
+          color="primary"
+          size="sm"
+          iconName="arrow-left"
+          iconPosition="left"
+          label="Back"
+          className="hfn-gap-2 hfn-pl-2 hfn-pr-2 hfn-py-2"
+        />
+      </div>
+      <TemplateFive {...templateOneProps} />
+    </div>
+  );
+}
+
+export default TemplateOnePage;
