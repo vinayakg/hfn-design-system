@@ -1,13 +1,12 @@
 import React from 'react';
 import { Header } from '@/components/core/header';
-import { BannerHeroSlide } from '@/components/core/carousel';
+import {
+  BannerHeroSlide,
+  CardSlide,
+  HFNCarousel,
+} from '@/components/core/carousel';
 import BannerImage from '../../../../public/images/banner-inspiration-5.jpg';
 import DonationIcon from '../../../../public/images/donation-icon.svg';
-
-import {
-  PressRelease,
-  PressReleaseItem,
-} from '@/components/blocks/press-release';
 import { Footer } from '@/components/core/footer';
 import { HFNIcon, IconName } from '@/components/core/icon';
 import { HFNButton } from '@/components/core/button';
@@ -75,7 +74,7 @@ export interface TemplateFiveProps {
       className?: string;
     };
   }>;
-  pressReleaseItems?: PressReleaseItem[];
+  pressReleaseItems?: CardSlide[];
   pressReleaseTitle?: string;
   footerData?: {
     playStoreUrl: string;
@@ -223,7 +222,6 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
   locales = [],
   selectedLocale,
   pressReleaseItems = [],
-  pressReleaseTitle,
   footerData,
   onSignIn,
   className,
@@ -317,7 +315,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
             {donationCard.map((item, index) => {
               return (
                 <div key={index} className={`${item.gridCol}`}>
-                  <div className="bg-card text-card-foreground shadow cursor-pointer rounded-xl border-2 p-2 transition md:p-4 border-primary h-[160px] md:h-[180px]">
+                  <div className="bg-card text-card-foreground shadow cursor-pointer rounded-xl border-2 p-2 md:p-4 shadow border-gray-50 h-[160px] md:h-[180px]">
                     <div className="p-0">
                       <div className="flex flex-col items-start">
                         <div className="flex h-14 flex-row items-center gap-3">
@@ -419,7 +417,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
                 return (
                   <div
                     key={index}
-                    className="grid-col-12 grid-col-md-4 hfn-p-4 bg-[#fff] text-card-foreground rounded-2xl border bg-white shadow-sm transition hover:shadow-md"
+                    className="grid-col-12 grid-col-md-4 hfn-p-4 bg-[#fff] text-card-foreground rounded-2xl border bg-white shadow-sm border-gray-50 hover:shadow-md"
                   >
                     <div className="items-left mb-3 flex flex-col gap-3 md:flex-row md:items-center">
                       <div className="h-10 w-10 rounded-xl border border-solid border-[#B7B9BB] bg-white p-2 shadow-sm">
@@ -452,11 +450,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
       {pressReleaseItems &&
         Array.isArray(pressReleaseItems) &&
         pressReleaseItems.length > 0 && (
-          <PressRelease
-            title={pressReleaseTitle || 'Press Release'}
-            items={pressReleaseItems}
-            backgroundColor="bg-[#fff]"
-          />
+          <HFNCarousel slides={pressReleaseItems} />
         )}
 
       {/* Footer */}

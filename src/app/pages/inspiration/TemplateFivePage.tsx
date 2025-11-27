@@ -2,8 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { TemplateFive } from '@/components/inspirations/template-five';
 import { HFNButton } from '@/components/core/button';
-import type { BannerHeroSlide } from '@/components/core/carousel';
-import type { PressReleaseItem } from '@/components/blocks/press-release';
+import type { BannerHeroSlide, CardSlide } from '@/components/core/carousel';
 
 function TemplateOnePage() {
   const navigate = useNavigate();
@@ -256,54 +255,16 @@ function TemplateOnePage() {
     },
   ];
 
-  const defaultPressReleaseItems: PressReleaseItem[] = [
+  const defaultPressReleaseItems: Array<CardSlide> = [
     {
-      id: '1',
-      logo: {
-        src: 'https://primary-assets.staging.heartfulness.org/donation-assets/TOI_22cf9f7cdd.png',
-        alt: 'The Times of India',
-      },
-      headline:
-        'Judges get lessons on mediation to resolve all disputes amicably',
-      readMoreUrl:
-        'https://timesofindia.indiatimes.com/city/hyderabad/judges-get-lessons-on-mediation-to-resolve-all-disputes-amicably/articleshow/99947785.cms',
-      readMoreNewTab: true,
+      id: 1,
+      title: 'one',
+      description: 'description',
     },
     {
-      id: '2',
-      logo: {
-        src: 'https://primary-assets.staging.heartfulness.org/donation-assets/TT_6dcbeaff86.png',
-        alt: 'Telangana Today',
-      },
-      headline:
-        'Hyderabad: International Sports Centre inaugurated at Kanha Shanti Vanam',
-      readMoreUrl:
-        'https://telanganatoday.com/hyderabad-international-sports-centre-inaugurated-at-kanha-shanti-vanam',
-      readMoreNewTab: true,
-    },
-    {
-      id: '3',
-      logo: {
-        src: 'https://primary-assets.staging.heartfulness.org/donation-assets/ANI_3e9b5672ee.png',
-        alt: 'ANI',
-      },
-      headline:
-        "Govt's vision is to become world's most respected, recognised drugs regulator\": Union Health Minister",
-      readMoreUrl:
-        'https://www.aninews.in/news/national/general-news/govts-vision-is-to-become-worlds-most-respected-recognised-drugs-regulator-union-health-minister20230227203505/',
-      readMoreNewTab: true,
-    },
-    {
-      id: '4',
-      logo: {
-        src: 'https://primary-assets.staging.heartfulness.org/donation-assets/ANI_3e9b5672ee.png',
-        alt: 'ANI',
-      },
-      headline:
-        "2-day Chintan Shivir on drugs' quality regulation, enforcement to begin in Hyderabad tomorrow",
-      readMoreUrl:
-        'https://www.aninews.in/news/national/general-news/2-day-chintan-shivir-on-drugs-quality-regulation-enforcement-to-begin-in-hyderabad-tomorrow20230225232137/',
-      readMoreNewTab: true,
+      id: 2,
+      title: 'two',
+      description: 'description',
     },
   ];
 

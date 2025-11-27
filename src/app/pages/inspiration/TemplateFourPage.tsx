@@ -1,9 +1,9 @@
 import React from 'react';
-import { TemplateSix } from '@/components/inspirations/template-six';
+import { TemplateFour } from '@/components/inspirations/template-four';
 import type { SplitShowcaseSlide } from '@/components/core/carousel';
 import { HFNIcon } from '@/components/core/icon';
 
-function TemplateSixPage() {
+function TemplateFourPage() {
   const defaultHeaderMenuItems = [
     {
       id: 1,
@@ -512,7 +512,7 @@ function TemplateSixPage() {
     },
   };
 
-  const TemplateSixProps = {
+  const TemplateFourProps = {
     headerMenuItems: defaultHeaderMenuItems,
     logo: {
       url: 'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
@@ -558,9 +558,9 @@ function TemplateSixPage() {
           className="hfn-gap-2 hfn-pl-2 hfn-pr-2 hfn-py-2"
         />
       </div> */}
-      <TemplateSix {...TemplateSixProps} />
+      <TemplateFour {...TemplateFourProps} />
     </div>
   );
 }
 
-export default TemplateSixPage;
+export default TemplateFourPage;

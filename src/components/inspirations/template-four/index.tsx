@@ -91,7 +91,7 @@ interface cardDataProps {
   };
 }
 
-export interface TemplateSixProps {
+export interface TemplateFourProps {
   headerMenuItems?: Array<{
     id: number;
     text: string;
@@ -230,7 +230,7 @@ const generateCardDescription = (cardData: cardDataProps) => {
   );
 };
 
-export const TemplateSix: React.FC<TemplateSixProps> = ({
+export const TemplateFour: React.FC<TemplateFourProps> = ({
   headerMenuItems = [],
   logo,
   locales = [],
@@ -471,6 +471,6 @@ export const TemplateSix: React.FC<TemplateSixProps> = ({
   );
 };
 
-TemplateSix.displayName = 'TemplateSix';
+TemplateFour.displayName = 'TemplateFour';
 
-export default TemplateSix;
+export default TemplateFour;
