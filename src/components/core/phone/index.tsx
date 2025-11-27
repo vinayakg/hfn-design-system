@@ -137,7 +137,7 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
 
     return (
       <div className={className}>
-        <div className="flex items-start gap-2">
+        <div className="flex items-start gap-1">
           <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild disabled={disabled || readOnly}>
               <button
@@ -203,8 +203,7 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
             onChange={handlePhoneNumberChange}
             className={cn(
               'h-[40px] rounded-[8px] bg-white px-3 py-2 !text-base text-[#0A0A0B] placeholder:text-gray-400',
-              `${error ? 'error-field' : 'border border-[#D1D1D1]'}`,
-              isValid && phoneNumber && 'border-green-500',
+              `${error ? 'error-field border border-red-500' : 'border border-[#D1D1D1]'}`,
               !isValid && phoneNumber && 'border-red-500'
             )}
             placeholder="98765xxxxx"

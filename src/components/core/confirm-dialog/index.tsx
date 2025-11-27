@@ -2,14 +2,14 @@
 import React from 'react';
 import * as AlertDialog from '@radix-ui/react-alert-dialog';
 import { ButtonProps, HFNButton } from '../button';
-import { HFNIcon } from '../icon';
+import { HFNIcon, IconName } from '../icon';
 
 type HorizontalAlign = 'center' | 'right';
 
 export type ConfirmDialogProps = {
   trigger?: React.ReactNode;
   title: React.ReactNode;
-  icon?: string;
+  icon?: IconName;
   content?: React.ReactNode;
   buttonsAlign?: HorizontalAlign;
 

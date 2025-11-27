@@ -11,6 +11,7 @@ import {
 import { HFNCard } from '@/index';
 import { HFNTab } from '@/index';
 import { HFNNewsCard } from '@/index';
+import { PrinciplesGrid } from '@/components/blocks/principles-grid';
 import { Calendar, MapPin, House } from 'lucide-react';
 
 export interface TemplateThreeProps {
@@ -194,44 +195,11 @@ export function TemplateThree({
 
         {/* Statistics Section */}
         {statistics.length > 0 && (
-          <section className="z-10 relative hfn-container-xl mx-auto hfn-mt-0 lg:hfn-mt-10 hfn-px-[5%]">
-            <div className="border hfn-border-stroke-subtle text-card-foreground bg-white rounded-none lg:rounded-[8px] hfn-shadow-lg">
-              <div className="hfn-p-4">
-                <div className="flex flex-nowrap justify-between items-start relative">
-                  {statistics.map((stat, index) => (
-                    <div
-                      key={stat.id}
-                      className={`relative flex flex-col items-center justify-center text-center hfn-px-4 hfn-pt-4 flex-1 min-w-0 ${index > 0 ? 'border-l hfn-border-stroke-subtle' : ''}`}
-                    >
-                      <div className="flex justify-center hfn-mb-4">
-                        <img
-                          alt={stat.label}
-                          loading="lazy"
-                          width="40"
-                          height="40"
-                          src={stat.icon}
-                        />
-                      </div>
-                      <div className="text-3xl hfn-m-3 text-black font-bold">
-                        {stat.value}
-                      </div>
-                      <div className="hfn-caption font-semibold text-black uppercase">
-                        {stat.label}
-                      </div>
-                      <div className="hfn-display-3 font-publicSans text-gray-600 hfn-mt-3">
-                        <p>{stat.description}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="hfn-mt-4 hfn-pt-4 border-t hfn-border-stroke-subtle">
-                  <p className="text-sm text-gray-500 text-center">
-                    Note: The stats are taken from the PGBA website.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
+          <PrinciplesGrid
+            variant="statistics"
+            items={statistics}
+            bottomNote="Note: The stats are taken from the PGBA website."
+          />
         )}
 
         {/* Facilities Section */}
@@ -246,64 +214,103 @@ export function TemplateThree({
                 competition, and fun.
               </p>
               <div className="hfn-container-grid">
-                <div className="hfn-row hfn-gap-6">
+                <div className="hfn-row hfn-gap-6 items-stretch">
                   {/* Large facility card */}
                   {facilities[0] && (
-                    <div className="grid-col-12 grid-col-lg-5">
-                      <SmartLink href={facilities[0].url}>
+                    <div className="grid-col-12 grid-col-lg-5 flex">
+                      <SmartLink
+                        href={facilities[0].url}
+                        className="flex-1 flex flex-col"
+                      >
                         <HFNCard
                           imageSrc={facilities[0].image}
                           imageAlt={facilities[0].title}
-                          title={facilities[0].title}
-                          width="100%"
-                          className="h-full rounded-xl hover:shadow-md transition-transform duration-300 border hfn-border-stroke-subtle"
-                          cardContentClassName="hfn-p-4"
-                          description={
-                            <HFNButton
-                              variant="text"
-                              color="primary"
-                              label="Enquire Now"
-                              iconName="arrow-right"
-                              iconPosition="right"
-                              className="hfn-title-md font-bold"
-                            />
+                          title={
+                            <div className="flex items-center justify-between w-full">
+                              <h3 className="text-sm font-bold text-gray-900 dark:text-gray-100 flex-1">
+                                {facilities[0].title}
+                              </h3>
+                              <HFNButton
+                                variant="text"
+                                color="primary"
+                                label="Enquire Now"
+                                iconName="arrow-right"
+                                iconPosition="right"
+                                className="hfn-title-md font-bold flex-shrink-0"
+                              />
+                            </div>
                           }
+                          width="100%"
+                          className="h-full flex-1 flex flex-col rounded-xl hover:shadow-md transition-transform duration-300 border hfn-border-stroke-subtle [&_.card-image]:flex-1 [&_.card-image_img]:h-full [&_.card-image_img]:object-cover"
+                          cardContentClassName="hfn-p-4 flex-shrink-0"
                         />
                       </SmartLink>
                     </div>
                   )}
                   {/* Smaller facility cards */}
                   <div className="grid-col-12 grid-col-lg-7">
-                    <div className="hfn-container-grid">
-                      <div className="hfn-row hfn-gap-6">
-                        {facilities.slice(1).map((facility) => (
-                          <div
-                            key={facility.id}
-                            className="grid-col-12 grid-col-sm-6"
-                          >
-                            <SmartLink href={facility.url}>
-                              <HFNCard
-                                imageSrc={facility.image}
-                                imageAlt={facility.title}
-                                title={facility.title}
-                                width="100%"
-                                className="h-full rounded-xl hover:shadow-md transition-transform duration-300 border hfn-border-stroke-subtle"
-                                cardContentClassName="hfn-p-4"
-                                description={
+                    <div className="grid grid-cols-12 gap-6">
+                      {/* First card - full width */}
+                      {facilities[1] && (
+                        <div key={facilities[1].id} className="col-span-12">
+                          <SmartLink href={facilities[1].url}>
+                            <HFNCard
+                              imageSrc={facilities[1].image}
+                              imageAlt={facilities[1].title}
+                              title={
+                                <div className="flex items-center justify-between w-full">
+                                  <h3 className="text-sm font-bold text-gray-900 dark:text-gray-100 flex-1">
+                                    {facilities[1].title}
+                                  </h3>
                                   <HFNButton
                                     variant="text"
                                     color="primary"
                                     label="Enquire Now"
                                     iconName="arrow-right"
                                     iconPosition="right"
-                                    className="hfn-title-md font-bold"
+                                    className="hfn-title-md font-bold flex-shrink-0"
                                   />
-                                }
-                              />
-                            </SmartLink>
-                          </div>
-                        ))}
-                      </div>
+                                </div>
+                              }
+                              width="100%"
+                              className="h-full rounded-xl hover:shadow-md transition-transform duration-300 border hfn-border-stroke-subtle"
+                              cardContentClassName="hfn-p-4"
+                            />
+                          </SmartLink>
+                        </div>
+                      )}
+                      {/* Remaining cards - two columns */}
+                      {facilities.slice(2).map((facility) => (
+                        <div
+                          key={facility.id}
+                          className="col-span-12 sm:col-span-6"
+                        >
+                          <SmartLink href={facility.url}>
+                            <HFNCard
+                              imageSrc={facility.image}
+                              imageAlt={facility.title}
+                              title={
+                                <div className="flex items-center justify-between w-full">
+                                  <h3 className="text-sm font-bold text-gray-900 dark:text-gray-100 flex-1">
+                                    {facility.title}
+                                  </h3>
+                                  <HFNButton
+                                    variant="text"
+                                    color="primary"
+                                    label="Enquire Now"
+                                    iconName="arrow-right"
+                                    iconPosition="right"
+                                    className="hfn-title-md font-bold flex-shrink-0"
+                                  />
+                                </div>
+                              }
+                              width="100%"
+                              className="h-full rounded-xl hover:shadow-md transition-transform duration-300 border hfn-border-stroke-subtle"
+                              cardContentClassName="hfn-p-4"
+                            />
+                          </SmartLink>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -554,54 +561,7 @@ export function TemplateThree({
         )}
 
         {/* Principles Section */}
-        {principles.length > 0 && (
-          <section className="sm:hfn-pb-8 md:hfn-pb-12 hfn-py-8 md:hfn-py-12 hfn-px-5 rounded hfn-bg-background-muted">
-            <div className="hfn-container-xl mx-auto">
-              <p className="sm:text-[32px] text-[24px] font-[700] hfn-mb-4 sm:hfn-mt-4 font-pfDisplay text-center">
-                Our Principles
-              </p>
-              <p className="text-center hfn-grey-300 hfn-mb-6 font-publicSans">
-                Guided by the values of Heartfulness, We Help Aspiring Champions
-                to Achieve Their Dreams
-              </p>
-              <div className="hfn-container-grid">
-                <div className="md:rounded-xl overflow-hidden box-border border hfn-border-stroke-subtle grid grid-cols-12 m-0 gap-0 p-0">
-                  {principles.map((principle, index) => {
-                    const isLastInRow = (index + 1) % 4 === 0;
-                    const isFirstInRow = index % 4 === 0;
-                    const totalRows = Math.ceil(principles.length / 4);
-                    const currentRow = Math.floor(index / 4);
-                    const isInLastRow = currentRow === totalRows - 1;
-
-                    return (
-                      <div
-                        key={principle.id}
-                        className={`grid-col-12 grid-col-sm-6 grid-col-md-3 bg-white flex flex-col items-center box-border m-0 hfn-py-6 hfn-px-4 ${currentRow === 0 ? '' : 'border-t hfn-border-stroke-subtle'} ${isLastInRow ? '' : 'border-r hfn-border-stroke-subtle'} ${isInLastRow ? '' : 'border-b hfn-border-stroke-subtle'} ${isFirstInRow ? '' : 'border-l hfn-border-stroke-subtle'}`}
-                      >
-                        <div className="flex items-center justify-center hfn-mb-4">
-                          <img
-                            alt={principle.title}
-                            loading="lazy"
-                            width="48"
-                            height="48"
-                            className="opacity-70 hover:opacity-100 transition-opacity"
-                            src={principle.icon}
-                          />
-                        </div>
-                        <h3 className="font-publicSans hfn-grey-300 font-bold text-sm uppercase hfn-mb-3 text-center">
-                          {principle.title}
-                        </h3>
-                        <p className="text-sm hfn-grey-300 leading-[22px] text-center">
-                          {principle.description}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
+        {principles.length > 0 && <PrinciplesGrid items={principles} />}
 
         {/* Testimonials Section */}
         {testimonials.length > 0 && (

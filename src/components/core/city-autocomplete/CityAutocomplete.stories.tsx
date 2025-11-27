@@ -23,7 +23,6 @@ const meta: Meta<typeof CityAutocomplete> = {
       control: 'text',
       description: 'Country filter for city search',
     },
-    required: { control: 'boolean' },
     allowClear: { control: 'boolean' },
     value: { table: { disable: true } }, // handled internally by hooks
     onChange: { action: 'changed' },
@@ -42,7 +41,7 @@ const HFNCityAutocomplete: React.FC<CityAutocompleteProps> = (args) => {
       <CityAutocomplete {...args} value={value} onChange={setValue} />
       <p style={{ marginTop: '1rem', fontSize: 14, color: '#666' }}>
         <strong>Selected:</strong>{' '}
-        {value ? `${value.name}, ${value.country}` : 'none'}
+        {value?.id ? `${value.name}, ${value.country}` : 'none'}
       </p>
     </div>
   );
@@ -53,8 +52,6 @@ export const Demo: Story = {
   render: (args) => <HFNCityAutocomplete {...args} />,
   args: {
     dataFetchUrl: 'https://static-api.qa.heartfulness.org',
-    required: false,
-    name: 'city',
     allowClear: true,
   },
   parameters: {
@@ -62,8 +59,6 @@ export const Demo: Story = {
       source: {
         code: `<HFNCityAutocomplete
   dataFetchUrl="https://static-api.qa.heartfulness.org"
-  name="city"
-  required={false}
   allowClear
 />`,
       },

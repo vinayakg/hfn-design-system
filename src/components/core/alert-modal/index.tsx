@@ -1,6 +1,6 @@
 import React from 'react';
 import * as RadixDialog from '@radix-ui/react-dialog';
-import { HFNIcon } from '../icon';
+import { HFNIcon, IconName } from '../icon';
 import { ButtonProps, HFNButton } from '../button';
 import clsx from 'clsx';
 
@@ -9,7 +9,7 @@ export type Align = 'left' | 'center';
 export type AlertModalProps = {
   trigger?: React.ReactNode;
   title?: React.ReactNode;
-  icon?: string;
+  icon?: IconName;
   children?: React.ReactNode;
   defaultHeader?: boolean;
   defaultFooter?: boolean;

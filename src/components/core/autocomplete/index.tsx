@@ -15,7 +15,6 @@ import {
 import { ChevronUp, ChevronDown, Loader2, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import useDebounce from '@/hooks/useDebounce';
-
 import { useFetchOptions, UseFetchOptionsProps } from '@/hooks/useFetchOptions';
 
 export interface SelectOption {
@@ -27,28 +26,17 @@ export interface SelectOption {
 export interface AutocompleteProps {
   className?: string;
 
-  /**
-   * If multiple = false (default), pass a single SelectOption|null.
-   * If multiple = true, pass an array of SelectOption (can be empty).
-   */
-  selected?: SelectOption | SelectOption[] | null;
+  /** fully controlled value */
+  selected: SelectOption | SelectOption[] | null;
 
-  /**
-   * Called with the new value:
-   * - single mode: SelectOption|null
-   * - multiple mode: SelectOption[]
-   */
-  onChange?: (val: SelectOption | SelectOption[] | null) => void;
+  /** must be provided */
+  onChange: (val: SelectOption | SelectOption[] | null) => void;
 
-  /** delegate props for your fetch hook (except searchTerm) */
   fetchProps: Omit<UseFetchOptionsProps, 'searchTerm'>;
 
   placeholder?: string;
-  /** allow clearing of all selections */
   allowClear?: boolean;
-  /** disable the whole control */
   disabled?: boolean;
-  /** enable multi-select mode */
   readonly?: boolean;
   multiple?: boolean;
   invalid?: boolean;
@@ -56,7 +44,7 @@ export interface AutocompleteProps {
 
 export const Autocomplete: FC<AutocompleteProps> = ({
   className,
-  selected = null,
+  selected,
   onChange,
   fetchProps,
   placeholder = 'Select option...',
@@ -67,47 +55,21 @@ export const Autocomplete: FC<AutocompleteProps> = ({
   invalid = false,
 }) => {
   const isMulti = multiple === true;
-  const isControlled = selected !== undefined && typeof onChange === 'function';
   const inputRef = useRef<HTMLInputElement>(null);
 
   //
-  // LOCAL STATE
-  //
-  const [localSingle, setLocalSingle] = useState<SelectOption | null>(
-    !isMulti ? (selected as SelectOption) || null : null
-  );
-  const [localMulti, setLocalMulti] = useState<SelectOption[]>(
-    isMulti ? (selected as SelectOption[]) || [] : []
-  );
-
-  const singleValue: SelectOption | null =
-    isControlled && !isMulti ? (selected as SelectOption) || null : localSingle;
-  const multiValue: SelectOption[] =
-    isControlled && isMulti ? (selected as SelectOption[]) || [] : localMulti;
-
-  //
-  // POPOVER & SEARCH
+  // UI STATES (allowed internally)
   //
   const [open, setOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [debouncedTerm, setDebouncedTerm] = useState('');
 
-  useDebounce(
-    () => {
-      setDebouncedTerm(searchTerm);
-    },
-    500,
-    [searchTerm]
-  );
+  useDebounce(() => setDebouncedTerm(searchTerm), 500, [searchTerm]);
 
   useEffect(() => {
     if (open) {
       inputRef.current?.focus();
-    }
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) {
+    } else {
       setSearchTerm('');
       setDebouncedTerm('');
     }
@@ -120,41 +82,38 @@ export const Autocomplete: FC<AutocompleteProps> = ({
     enabled: shouldFetch,
   });
 
+  //
+  // CONTROLLED VALUE
+  //
+  const singleValue = !isMulti ? (selected as SelectOption | null) : null;
+  const multiValue = isMulti ? (selected as SelectOption[]) || [] : [];
+
+  //
   // HANDLERS
+  //
   const clearAll = (e: MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (onChange) onChange(isMulti ? [] : null);
-    if (isMulti) {
-      setLocalMulti([]);
-    } else {
-      setLocalSingle(null);
-    }
+    onChange(isMulti ? [] : null);
     setSearchTerm('');
     setDebouncedTerm('');
   };
 
   const selectSingle = (opt: SelectOption) => {
-    if (onChange) onChange(opt);
-    if (!isControlled) setLocalSingle(opt);
-    setSearchTerm('');
-    setDebouncedTerm('');
+    onChange(opt);
     setOpen(false);
+    setSearchTerm('');
   };
 
   const selectMulti = (opt: SelectOption) => {
     const next = [...multiValue, opt];
-    if (onChange) onChange(next);
-    if (!isControlled) setLocalMulti(next);
-    setTimeout(() => {
-      inputRef.current?.focus();
-    }, 0);
+    onChange(next);
+    setTimeout(() => inputRef.current?.focus(), 0);
   };
 
   const removeMulti = (opt: SelectOption) => {
     const next = multiValue.filter((o) => o.value !== opt.value);
-    if (onChange) onChange(next);
-    if (!isControlled) setLocalMulti(next);
+    onChange(next);
   };
 
   //
@@ -167,7 +126,7 @@ export const Autocomplete: FC<AutocompleteProps> = ({
           disabled={disabled || readonly}
           className={cn(
             'w-full flex flex-wrap items-center gap-1 border rounded-md px-2 py-1 bg-white min-h-[2.5rem]',
-            invalid && 'border border-red-500',
+            invalid && 'border-red-500',
             disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
           )}
         >
@@ -232,6 +191,7 @@ export const Autocomplete: FC<AutocompleteProps> = ({
               value={searchTerm}
               onValueChange={setSearchTerm}
               className="border-0 px-3 py-2"
+              ref={inputRef}
             />
 
             <CommandList>

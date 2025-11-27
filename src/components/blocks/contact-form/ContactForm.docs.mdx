@@ -1,0 +1,43 @@
+import { Meta, Story, ArgTypes, Canvas } from '@storybook/addon-docs';
+import ContactForm from '.';
+
+<Meta title="Blocks/Contact Form" component={ContactForm} />
+
+# Contact Form
+
+A reusable **Contact Form** built on top of `DynamicForm`.  
+This form internally manages its own schema and only exposes simple props.
+
+---
+
+# Props
+
+- **sectionTitle?**: A short title for the form section. Displayed at the top of the section as a heading.
+- **sectionDescription?**: A longer descriptive text explaining what the section contains or how to fill it out. Appears below the section title.
+- **initialValues?**: FormValues (default: `{}`)
+- **onSubmit**: (values: Object) → void — Called when submit passes validation.  
+- **buttonText?**: string (default: `Contact`)
+- **buttonFullWidth?**: boolean (default: `false`)
+- **buttonPosition?**: 'left' | 'center' | 'right' (default: `center`)
+- **Type:** `Record<string, string>`  
+    An optional object where the keys are field names and the values are the custom labels you want to display.
+    
+    **Example:**
+    `{
+    firstName: "Given Name",
+    lastName: "Family Name"
+    }`
+
+## Import
+
+To use the `HFNContactForm` in your application, import it like this:
+
+ `import { HFNContactForm } from 'fs-coreui';`
+
+## Examples
+
+<Canvas>
+  <Story name="Default">
+  </Story>
+</Canvas>
+

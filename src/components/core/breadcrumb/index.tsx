@@ -1,5 +1,5 @@
 import React, { forwardRef, ReactNode } from 'react';
-import { HFNIcon } from '../icon';
+import { HFNIcon, IconName } from '../icon';
 
 export type SeparatorType = 'arrow' | 'slash' | 'dash';
 
@@ -7,7 +7,7 @@ export interface BreadcrumbItem {
   title: ReactNode;
   href?: string;
   active?: boolean;
-  icon?: string;
+  icon?: IconName;
   iconSize?: number;
 }
 
