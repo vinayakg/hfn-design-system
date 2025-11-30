@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { TemplateFive } from '@/components/inspirations/template-five';
 import { HFNButton } from '@/components/core/button';
 import type { BannerHeroSlide, CardSlide } from '@/components/core/carousel';
+import GalleryImage from '../../../../public/images/image.jpg';
+import { HFNIcon } from '@/components/core/icon';
 
 function TemplateOnePage() {
   const navigate = useNavigate();
@@ -255,16 +257,102 @@ function TemplateOnePage() {
     },
   ];
 
-  const defaultPressReleaseItems: Array<CardSlide> = [
+  const developmentItems: Array<CardSlide> = [
     {
       id: 1,
-      title: 'one',
-      description: 'description',
+      title: 'Kitchen and Dining',
+      description: 'Upgradation of Old Kitchen and Dining facilities',
+      imageBlock: (
+        <div className="hfn-ml-3 hfn-mt-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B2E8A] text-xl text-white">
+            <HFNIcon name="battery-charging" color="white" />
+          </div>
+        </div>
+      ),
     },
     {
       id: 2,
-      title: 'two',
-      description: 'description',
+      title: 'Babuji Vanam',
+      description: 'Landscape improvements in Babuji Vanam',
+      imageBlock: (
+        <div className="hfn-ml-3 hfn-mt-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B2E8A] text-xl text-white">
+            <HFNIcon name="battery-charging" color="white" />
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: 3,
+      title: 'Smart Utility Upgrades',
+      description: 'Electrical, Plumbing, and Solar Integration Enhancements',
+      imageBlock: (
+        <div className="hfn-ml-3 hfn-mt-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B2E8A] text-xl text-white">
+            <HFNIcon name="battery-charging" color="white" />
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: 4,
+      title: 'Enhancement and Conservation',
+      description:
+        'Strengthening and conserving structures built under Pujya Shri Babuji Maharaj.',
+      imageBlock: (
+        <div className="hfn-ml-3 hfn-mt-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B2E8A] text-xl text-white">
+            <HFNIcon name="battery-charging" color="white" />
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: 5,
+      title: 'Dormitories',
+      description: 'New G+1 A/C Dormitories for visiting abhyasis',
+      imageBlock: (
+        <div className="hfn-ml-3 hfn-mt-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B2E8A] text-xl text-white">
+            <HFNIcon name="battery-charging" color="white" />
+          </div>
+        </div>
+      ),
+    },
+  ];
+
+  const galleryItems: Array<CardSlide> = [
+    {
+      id: 1,
+      description: 'Babuji overlooking the construction',
+      image: GalleryImage,
+      imageHeightClass: 'h-[400px]',
+    },
+    {
+      id: 2,
+      description:
+        'Babuji and Chariji with volunteers at the construction site',
+      image: GalleryImage,
+      imageHeightClass: 'h-[400px]',
+    },
+    {
+      id: 3,
+      description: 'Babuji overlooking the construction',
+      image: GalleryImage,
+      imageHeightClass: 'h-[400px]',
+    },
+    {
+      id: 4,
+      description:
+        'Babuji and Chariji with volunteers at the construction site',
+      image: GalleryImage,
+      imageHeightClass: 'h-[400px]',
+    },
+    {
+      id: 5,
+      description: 'Babuji overlooking the construction',
+      image: GalleryImage,
+      imageHeightClass: 'h-[400px]',
     },
   ];
 
@@ -400,8 +488,8 @@ function TemplateOnePage() {
       'Your Smallest Contribution Can Make the Biggest Change',
     campaignSectionDescription:
       "Drop by drop fills the ocean. You might feel that your contribution means nothing in the grand scheme of things. But even your smallest contribution can transform someone's life.",
-    pressReleaseItems: defaultPressReleaseItems,
-    pressReleaseTitle: 'Press Release',
+    developmentItems: developmentItems,
+    galleryItems: galleryItems,
     footerData: defaultFooterData,
   };
 

@@ -74,8 +74,8 @@ export interface TemplateFiveProps {
       className?: string;
     };
   }>;
-  pressReleaseItems?: CardSlide[];
-  pressReleaseTitle?: string;
+  developmentItems?: CardSlide[];
+  galleryItems?: CardSlide[];
   footerData?: {
     playStoreUrl: string;
     appStoreUrl: string;
@@ -221,7 +221,8 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
   logo,
   locales = [],
   selectedLocale,
-  pressReleaseItems = [],
+  developmentItems = [],
+  galleryItems = [],
   footerData,
   onSignIn,
   className,
@@ -412,6 +413,9 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
       <div className="bg-[#F5F8FF]">
         <div className="hfn-container-xl hfn-my-10">
           <div className="hfn-container-grid">
+            <h3 className="hfn-h3 hfn-pt-6 text-center">
+              Existing Facilities Overview
+            </h3>
             <div className="hfn-row hfn-py-10">
               {facilities.map((item, index) => {
                 return (
@@ -446,12 +450,37 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
         </div>
       </div>
 
-      {/* Press Release Section */}
-      {pressReleaseItems &&
-        Array.isArray(pressReleaseItems) &&
-        pressReleaseItems.length > 0 && (
-          <HFNCarousel slides={pressReleaseItems} />
-        )}
+      <div className="hfn-container-xl hfn-my-10">
+        <h3 className="hfn-h3 hfn-pb-8 text-center">
+          Development & Restoration Plan
+        </h3>
+        {/* Development & Restoration Plan Section */}
+        {developmentItems &&
+          Array.isArray(developmentItems) &&
+          developmentItems.length > 0 && (
+            <HFNCarousel
+              slides={developmentItems}
+              cardsPerView={{ desktop: 4, tablet: 3, mobile: 1 }}
+              wrapperClass="h-[260px] hfn-mb-3"
+              variant="impactCard"
+            />
+          )}
+      </div>
+
+      <div className="hfn-container-xl hfn-mb-10 hfn-mt-12">
+        <h3 className="hfn-h3 hfn-pb-8 text-center">Gallery</h3>
+        {/* Gallery Section */}
+        {galleryItems &&
+          Array.isArray(galleryItems) &&
+          galleryItems.length > 0 && (
+            <HFNCarousel
+              slides={galleryItems}
+              cardsPerView={{ desktop: 3, tablet: 2, mobile: 1 }}
+              wrapperClass="h-[500px] w-[400px] hfn-mb-3"
+              variant="impactCard"
+            />
+          )}
+      </div>
 
       {/* Footer */}
       {footerData && <Footer data={footerData} />}

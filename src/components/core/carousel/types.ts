@@ -48,10 +48,12 @@ export interface BannerHeroSlide {
 
 export interface CardSlide {
   id: string | number;
-  title: string;
+  title?: string;
   subtitle?: string;
   description?: string;
   image?: string;
+  imageBlock?: React.ReactNode;
+  imageHeightClass?: string;
   imageAlt?: string;
   rating?: number;
   buttonLabel?: string;
@@ -216,10 +218,13 @@ export interface SplitHeroSlide {
 
 export interface ImpactCardSlide {
   id: string | number;
-  title: string;
-  description: string;
-  image: string;
+  title?: string;
+  description?: string;
+  image?: string;
+  imageHeightClass?: string;
+  imageBlock?: React.ReactNode;
   imageAlt?: string;
+  content?: React.ReactNode;
 }
 
 export interface CommunityTestimonialSlide {
