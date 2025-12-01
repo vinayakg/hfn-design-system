@@ -4,6 +4,14 @@ import { cn } from '@/lib/utils';
 
 import type { CardSlide } from '../types';
 
+const getStarColor = (idx: number, rating?: number): string => {
+  const clamped = Math.min(5, Math.max(0, rating ?? 0));
+
+  if (idx + 1 <= Math.floor(clamped)) return 'text-yellow-400';
+  if (idx < clamped) return 'text-yellow-400';
+  return 'text-gray-300';
+};
+
 const CardSlideComponent: React.FC<{ slide: CardSlide }> = ({ slide }) => {
   return (
     <div className="p-4">
@@ -31,11 +39,7 @@ const CardSlideComponent: React.FC<{ slide: CardSlide }> = ({ slide }) => {
                   key={idx}
                   className={cn(
                     'text-lg',
-                    idx < Math.floor(slide.rating)
-                      ? 'text-yellow-400'
-                      : idx < slide.rating
-                        ? 'text-yellow-400'
-                        : 'text-gray-300'
+                    getStarColor(idx, slide.rating ?? 0)
                   )}
                 >
                   ★

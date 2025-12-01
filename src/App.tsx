@@ -24,6 +24,8 @@ import Inspirations from './app/pages/Inspirations';
 import TemplateOnePage from './app/pages/inspiration/TemplateOnePage';
 import TemplateTwoPage from './app/pages/inspiration/TemplateTwoPage';
 import TemplateThreePage from './app/pages/inspiration/TemplateThreePage';
+import TemplateFivePage from './app/pages/inspiration/TemplateFivePage';
+import TemplateFour from './app/pages/inspiration/TemplateFourPage';
 // import { ThemeProvider } from './context/ThemeContext';
 
 // Layout wrapper for routes that need sidebar
@@ -46,6 +48,8 @@ export default function Page() {
         path="/inspiration/template-three"
         element={<TemplateThreePage />}
       />
+      <Route path="/inspiration/template-five" element={<TemplateFivePage />} />
+      <Route path="/inspiration/template-four" element={<TemplateFour />} />
       {/* All other routes with app layout */}
       <Route
         path="/*"

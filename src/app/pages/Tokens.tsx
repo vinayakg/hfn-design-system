@@ -1,10 +1,10 @@
 import React from 'react';
 import { HFNCard } from '@/index';
 import { tokensData } from '../data/tokens.data';
-import { Breadcrumb } from '@/components/core/breadcrumb';
+import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 
 function Tokens() {
-  const breadCrumbItems = [
+  const breadCrumbItems: Array<BreadcrumbItem> = [
     {
       href: '/',
       icon: 'home',
@@ -13,7 +13,6 @@ function Tokens() {
     },
     {
       active: true,
-      icon: '',
       iconSize: 18,
       title: 'Tokens',
     },

@@ -3,6 +3,7 @@ import { AccordionItem, HFNAccordion } from '../../../index';
 
 export interface FAQProps {
   items: AccordionItem[];
+  triggerClass?: string;
   className?: string;
   defaultValue?: React.ComponentProps<typeof HFNAccordion>['defaultValue'];
   emptyMessage?: string;
@@ -11,6 +12,7 @@ export interface FAQProps {
 export const FAQ: React.FC<FAQProps> = ({
   items,
   className,
+  triggerClass,
   emptyMessage = 'No FAQs available.',
 }) => {
   if (!items || items.length === 0) {
@@ -19,7 +21,12 @@ export const FAQ: React.FC<FAQProps> = ({
 
   return (
     <div className={className}>
-      <HFNAccordion type="single" items={items} variant="list" />
+      <HFNAccordion
+        type="single"
+        triggerClassName={triggerClass}
+        items={items}
+        variant="list"
+      />
     </div>
   );
 };

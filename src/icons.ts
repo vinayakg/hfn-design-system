@@ -2745,4 +2745,4 @@ export const ICONS = {
       </svg>
     `,
   },
-} as const;
+};

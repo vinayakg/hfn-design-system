@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react';
-import { Breadcrumb } from '@/components/core/breadcrumb';
+import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 import { gettingStartedData } from '../data/gettingStartedData.data';
 import { useLocation } from 'react-router-dom';
 
 function GettingStarted() {
   const location = useLocation();
 
-  const breadCrumbItems = [
+  const breadCrumbItems: Array<BreadcrumbItem> = [
     {
       href: '/',
       icon: 'home',
@@ -15,7 +15,6 @@ function GettingStarted() {
     },
     {
       active: true,
-      icon: '',
       iconSize: 18,
       title: 'Get Started',
     },

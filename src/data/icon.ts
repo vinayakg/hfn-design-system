@@ -1,4 +1,6 @@
-export const ICON_CLASSES = [
+import { IconName } from '@/components/core/icon';
+
+export const ICON_CLASSES: Array<IconName> = [
   'activity',
   'airplay',
   'alert-circle',

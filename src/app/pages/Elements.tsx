@@ -1,10 +1,10 @@
 import React from 'react';
 import { HFNCard } from '@/index';
-import { Breadcrumb } from '@/components/core/breadcrumb';
+import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 import { elementsData } from '../data/elements.data';
 
 function Elements() {
-  const breadCrumbItems = [
+  const breadCrumbItems: Array<BreadcrumbItem> = [
     {
       href: '/',
       icon: 'home',
@@ -13,7 +13,6 @@ function Elements() {
     },
     {
       active: true,
-      icon: '',
       iconSize: 18,
       title: 'Elements',
     },

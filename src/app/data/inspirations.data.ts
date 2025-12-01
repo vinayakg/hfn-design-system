@@ -26,4 +26,21 @@ export const inspirationsData = [
     route: '/inspiration/template-three',
     imageAlt: 'Template Three',
   },
+  {
+    id: 'template-four',
+    title: 'Template Four',
+    description: 'Join the 153rd Birthday Celebration of Lalaji Maharaj',
+    imageSrc: '/dashboard/template-four.png',
+    route: '/inspiration/template-four',
+    imageAlt: 'Template Four',
+  },
+  {
+    id: 'template-five',
+    title: 'Template Five',
+    description:
+      'Shahjahanpur Renovation Shahjahanpur—The Sacred Birthplace of Babuji',
+    imageSrc: '/dashboard/template-five.png',
+    route: '/inspiration/template-five',
+    imageAlt: 'Template Five',
+  },
 ];
