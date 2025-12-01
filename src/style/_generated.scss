@@ -1,0 +1,10 @@
+@use './breakpoints';
+@use './typography';
+@use './grid';
+@use './mixins';
+
+@each $name, $sizes in typography.$typography-classes {
+  @include mixins.generate-typography($name, $sizes);
+}
+
+@include mixins.generate-containers(breakpoints.$breakpoints);

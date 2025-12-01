@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+/* -------------------------------------------------------
+   BASE RESET & INPUT NORMALIZATION
+-------------------------------------------------------- */
+@layer base {
+  * {
+    border-style: solid;
+    border-color: var(--color-border);
+  }
+
+  input,
+  textarea,
+  select,
+  .trigger-wrapper {
+    @apply border border-gray-100 rounded-md px-3 py-2;
+    border-color: var(--color-border);
+    /* Remove ALL focus styles */
+    &:focus {
+      @apply outline-none ring-0 shadow-none;
+      --tw-ring-color: transparent;
+      --tw-ring-shadow: none;
+      box-shadow: none !important;
+    }
+  }
+}
+
+/* -------------------------------------------------------
+   OTHER STYLES
+-------------------------------------------------------- */
+.hoverStyles:hover {
+  background-color: var(--theme-notification-bg, #c0daee);
+}
+
+.required {
+  color: red;
+}
+
+a.custom {
+  border-bottom: solid 1px;
+  padding: 0 0 1px 0;
+  display: inline-block;
+  color: #0058c2;
+}

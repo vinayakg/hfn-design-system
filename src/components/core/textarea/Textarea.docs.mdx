@@ -1,0 +1,59 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs'
+
+
+<Meta title="Elements/Textarea" />
+
+# Textarea
+
+---
+
+A simple wrapper around Shadcn UI’s `Textarea` with our default styling.
+
+
+## Props
+
+Below is a manually written “list‐style” summary of all props.  
+We deliberately skip `<ArgsTable>` because we want a bullet‐list format.
+
+- **wrapperClassName**: `string`  
+  an optional wrapper classname if you want to position labels/errors/etc around the textarea
+
+- **className**: `string`  
+  any additional classes to apply directly to the textarea
+
+- **id**: `string`  
+  standard HTML id
+
+- **placeholder**: `string`  
+  hint text
+
+- **defaultValue**: `string | number`  
+  uncontrolled initial value
+
+- **value**: `string | number`  
+  controlled value
+
+- **onChange**: `(event: React.ChangeEvent<HTMLTextAreaElement>) => void`  
+  change handler
+
+- **disabled**: `boolean`  
+  disable the textarea
+
+- **autoFocus**: `boolean`  
+  autofocus on mount
+
+_(…and any other props forwarded from the underlying ShadcnTextarea.)_
+
+
+## Import
+
+To use the `HFNTextarea` in your application, import it like this:
+
+ `import { HFNTextarea } from 'fs-coreui';`
+
+## Example
+
+<Canvas>
+  <Story name="Default">
+  </Story>
+</Canvas>

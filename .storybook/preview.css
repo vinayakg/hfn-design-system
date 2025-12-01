@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap');
+@import url('/src/style/global.css');
+
+body {
+  font-family: 'Roboto', sans-serif;
+  border-color: rgb(182, 182, 182);
+}
+.sb-story-decorator {
+  min-height: 300px;
+}
+
+hr {
+  border-color: var(--color-border);
+  margin: 24px 0px;
+}

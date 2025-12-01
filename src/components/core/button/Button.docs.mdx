@@ -1,0 +1,84 @@
+import {
+  Meta,
+  Title,
+  Subtitle,
+  Description,
+  Canvas,
+  Story
+} from '@storybook/blocks';
+import { HFNButton } from './index';
+
+<Meta
+  title="Components/Button"
+  component={HFNButton}
+  args={{
+    children: 'Click me',
+    variant: 'solid',
+    color: 'auto',
+    size: 'm',
+    iconName: '',
+    iconPosition: 'left',
+    disabled: false
+  }}
+  argTypes={{
+    variant: {
+      control: { type: 'select' },
+      options: ['solid', 'outline', 'text']
+    },
+    color: {
+      control: { type: 'select' },
+      options: ['auto', 'primary', 'secondary', 'warning', 'success', 'error', 'default']
+    },
+    size: {
+      control: { type: 'select' },
+      options: ['l', 'm', 's', 'icon']
+    },
+    iconName: {
+      control: { type: 'text' },
+      description: 'See Icon story for valid names'
+    },
+    iconPosition: {
+      control: { type: 'select' },
+      options: ['left', 'right']
+    },
+    disabled: {
+      control: { type: 'boolean' }
+    },
+    onClick: {
+      action: 'clicked'
+    }
+  }}
+/>
+
+# Button
+
+---
+
+A flexible button component with variants, colors, sizes, and optional icons.
+
+## Props
+
+- **variant**: `'solid'` \| `'outline'` \| `'text'`  
+- **color**: `'primary'` \| `'secondary'` \| `'warning'` \| `'success'` \| `'error'` \| `'default'`  
+- **size**: `'l'` \| `'m'` \| `'s'` \| `'icon'`  
+- **iconName**: `string` — the name of the icon to render (see Icon story)  
+- **iconPosition**: `'left'` \| `'right'`  
+- **disabled**: `boolean`  
+- **onClick**: `(event) => void` — click handler (logged in the Actions panel - Ref Demo Page)
+
+
+## Import
+
+To use the `HFNButton` in your application, import it like this:
+
+ `import { HFNButton } from 'fs-coreui';`
+
+---
+
+## Examples
+
+<Canvas>
+  <Story name="Default">
+    <HFNButton>Default</HFNButton>
+  </Story>
+</Canvas>

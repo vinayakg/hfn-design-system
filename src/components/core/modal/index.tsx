@@ -1,0 +1,103 @@
+import React from 'react';
+import * as RadixDialog from '@radix-ui/react-dialog';
+import { HFNIcon, IconName } from '../icon';
+
+export type ModalProps = {
+  trigger?: React.ReactNode;
+  title?: React.ReactNode;
+  icon?: IconName;
+  children?: React.ReactNode;
+  defaultHeader?: boolean;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  onClose?: () => void;
+  closeOnInteractOutside?: boolean;
+  closeOnEscapeKeyDown?: boolean;
+  showCloseButton?: boolean;
+};
+
+export const Modal: React.FC<ModalProps> = ({
+  trigger,
+  title,
+  icon,
+  children,
+  defaultHeader = true,
+  open,
+  defaultOpen,
+  onOpenChange,
+  onClose,
+  showCloseButton = true,
+  closeOnInteractOutside = true,
+  closeOnEscapeKeyDown = true,
+}) => {
+  // Handle controlled/uncontrolled open  fire onClose when it actually closes.
+  const handleOpenChange = (isOpen: boolean) => {
+    onOpenChange?.(isOpen);
+    if (!isOpen) onClose?.();
+  };
+
+  return (
+    <RadixDialog.Root
+      open={open}
+      defaultOpen={defaultOpen}
+      onOpenChange={handleOpenChange}
+    >
+      {trigger && <RadixDialog.Trigger asChild>{trigger}</RadixDialog.Trigger>}
+
+      <RadixDialog.Portal>
+        <RadixDialog.Overlay className="fixed inset-0 bg-black/50" />
+
+        <RadixDialog.Content
+          onInteractOutside={(e) => {
+            if (!closeOnInteractOutside) e.preventDefault();
+          }}
+          onEscapeKeyDown={(e) => {
+            if (!closeOnEscapeKeyDown) e.preventDefault();
+          }}
+          className="
+            fixed top-1/2 left-1/2
+            w-[90%] max-w-md
+            bg-white rounded-lg
+            shadow-lg
+            transform -translate-x-1/2 -translate-y-1/2
+            focus:outline-none
+          "
+        >
+          {/* HEADER */}
+          {defaultHeader && (title || icon) && (
+            <RadixDialog.Title asChild>
+              <div className="flex items-center justify-between p-6 w-full font-medium text-[16px]">
+                {/* the title  icon flex is now purely centered if align==='center' */}
+                <div className={'flex items-center gap-2'}>
+                  {icon && (
+                    <HFNIcon name={icon} size={18} color="currentColor" />
+                  )}
+                  {title}
+                </div>
+                {/* absolute close button no longer disturbs the centering */}
+                {showCloseButton && (
+                  <RadixDialog.Close asChild>
+                    <button
+                      aria-label="Close"
+                      className="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-200 focus:outline-none"
+                    >
+                      <HFNIcon name="x" size={16} color="currentColor" />
+                    </button>
+                  </RadixDialog.Close>
+                )}
+              </div>
+            </RadixDialog.Title>
+          )}
+
+          {/* CONTENT */}
+          <RadixDialog.Description asChild>
+            <div className="text-sm text-gray-700">{children}</div>
+          </RadixDialog.Description>
+        </RadixDialog.Content>
+      </RadixDialog.Portal>
+    </RadixDialog.Root>
+  );
+};
+
+Modal.displayName = 'HFNModal';

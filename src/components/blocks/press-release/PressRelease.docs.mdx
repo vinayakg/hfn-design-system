@@ -1,0 +1,115 @@
+import { Meta, Canvas } from '@storybook/addon-docs';
+import { PressRelease } from './index';
+
+<Meta title="Blocks/PressRelease" />
+
+# PressRelease
+
+The PressRelease component displays a carousel of press release items with logos, headlines, and "Read More" links. It features responsive design with navigation controls and progress indicators.
+
+## Features
+
+- **Responsive Layout**: Automatically adjusts the number of items displayed based on screen size (1 on mobile, 2 on tablet, 3 on desktop)
+- **Carousel Navigation**: Includes previous/next buttons and progress bar indicators
+- **Touch Support**: Swipe gestures for mobile devices
+- **Accessibility**: ARIA labels and keyboard navigation support
+- **Customizable**: Configurable title, background color, and styling
+
+## Usage
+
+```tsx
+import { PressRelease } from '@/components/blocks/press-release';
+
+const items = [
+  {
+    id: '1',
+    logo: {
+      src: '/path/to/logo.png',
+      alt: 'Company Logo',
+    },
+    headline: 'Your press release headline here',
+    readMoreUrl: 'https://example.com/article',
+    readMoreNewTab: true,
+  },
+  // ... more items
+];
+
+<PressRelease title="Press Release" items={items} />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `title` | `string` | `'Press Release'` | The title displayed at the top of the section |
+| `items` | `PressReleaseItem[]` | **Required** | Array of press release items to display |
+| `className` | `string` | `undefined` | Additional CSS classes to apply to the root element |
+| `backgroundColor` | `string` | `'bg-[#E6EBF5]'` | Background color class for the section |
+
+### PressReleaseItem
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `id` | `string \| number` | - | Unique identifier for the item |
+| `logo` | `{ src: string; alt: string }` | - | Logo image source and alt text |
+| `headline` | `string` | - | The headline text for the press release |
+| `readMoreUrl` | `string` | - | URL for the "Read More" link |
+| `readMoreNewTab` | `boolean` | `true` | Whether to open the link in a new tab |
+
+## Examples
+
+<Canvas>
+  {{
+    component: PressRelease,
+    args: {
+      title: 'Press Release',
+      items: [
+        {
+          id: '1',
+          logo: {
+            src: 'https://primary-assets.staging.heartfulness.org/donation-assets/TOI_22cf9f7cdd.png',
+            alt: 'The Times of India',
+          },
+          headline: 'Judges get lessons on mediation to resolve all disputes amicably',
+          readMoreUrl: 'https://timesofindia.indiatimes.com/city/hyderabad/judges-get-lessons-on-mediation-to-resolve-all-disputes-amicably/articleshow/99947785.cms',
+          readMoreNewTab: true,
+        },
+        {
+          id: '2',
+          logo: {
+            src: 'https://primary-assets.staging.heartfulness.org/donation-assets/TT_6dcbeaff86.png',
+            alt: 'Telangana Today',
+          },
+          headline: 'Hyderabad: International Sports Centre inaugurated at Kanha Shanti Vanam',
+          readMoreUrl: 'https://telanganatoday.com/hyderabad-international-sports-centre-inaugurated-at-kanha-shanti-vanam',
+          readMoreNewTab: true,
+        },
+        {
+          id: '3',
+          logo: {
+            src: 'https://primary-assets.staging.heartfulness.org/donation-assets/ANI_3e9b5672ee.png',
+            alt: 'ANI',
+          },
+          headline: "Govt's vision is to become world's most respected, recognised drugs regulator\": Union Health Minister",
+          readMoreUrl: 'https://www.aninews.in/news/national/general-news/govts-vision-is-to-become-worlds-most-respected-recognised-drugs-regulator-union-health-minister20230227203505/',
+          readMoreNewTab: true,
+        },
+      ],
+    },
+  }}
+</Canvas>
+
+## Responsive Behavior
+
+- **Mobile (< 640px)**: 1 item per view
+- **Tablet (640px - 768px)**: 2 items per view
+- **Desktop (≥ 768px)**: 3 items per view
+
+## Accessibility
+
+The component includes:
+- ARIA labels for carousel navigation
+- Keyboard navigation support
+- Screen reader friendly structure
+- Respects `prefers-reduced-motion` for animations
+

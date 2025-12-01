@@ -1,0 +1,118 @@
+import { Meta, Canvas, Story } from "@storybook/blocks";
+import { Header } from "./index";
+
+<Meta title="Components/Header" component={Header} />
+
+# Header
+
+A site header with logo, navigation, locale selector and user actions.
+
+## Props
+
+- **logo?** (object)  
+  ‣ url: string – image source  
+  ‣ alt?: string – alt text  
+  ‣ width?: number – image width in px  
+  ‣ height?: number – image height in px  
+
+- **menuItems?** (MenuItem[])  
+  ‣ id: number – unique identifier  
+  ‣ text: string – link text  
+  ‣ url: string – link URL  
+  ‣ newTab?: boolean – open in new tab  
+  ‣ subItems?: MenuItem[] – nested menu items  
+
+- **locales?** (Locale[])  
+  ‣ code: string – locale key (e.g. "en")  
+  ‣ label: string – display label  
+  ‣ icon?: ReactNode | string – optional icon  
+  ‣ link: string – link URL  
+  ‣ newTab?: boolean – open in new tab 
+
+- **selectedLocale?** (string) – currently active locale code  
+- **onLocaleChange?** (code: string) => void – handler when user picks a locale  
+- **onSignIn?** () => void – called when “Sign In” is clicked  
+- **onSignOut?** () => void – called when “Sign Out” is clicked  
+
+- **user?** (User | null)  
+  ‣ name: string – user’s full name  
+  ‣ email: string – user’s email  
+  ‣ photo_url?: string – avatar URL  
+  ‣ abhyas_stage?: string – custom user stage  
+
+-  **LinkComponent**   - Optional override for link rendering. Pass your own link component (e.g. React-Router `<Link>` or Next.js `<Link>`).
+
+---
+
+## Import
+
+To use the `HFNHeader` in your application, import it like this:
+
+ `import { HFNHeader } from 'fs-coreui';`
+
+## Examples
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>
+
+
+## NextJS Examples
+
+```jsx
+import Link from "next/link";
+
+<HFNHeader
+  locales={[]}
+  logo={{
+    alt: 'Demo Logo',
+    height: 40,
+    url: './images/hfn-logo.svg',
+    width: 140
+  }}
+  menuItems={[
+    {
+      id: 1,
+      text: 'Home',
+      url: '/'
+    },
+    {
+      id: 2,
+      subItems: [
+        {
+          id: 21,
+          text: 'Our Team',
+          url: '/about/team'
+        },
+        {
+          id: 22,
+          text: 'Our Vision',
+          url: '/about/vision'
+        }
+      ],
+      text: 'About',
+      url: '/about'
+    },
+  ]}
+   LinkComponent={({ href, children, ...props }) => (
+      <Link href={href} {...props}>
+        {children}
+      </Link>
+    )}
+/>
+
+```
+
+## ReactJS Examples
+```jsx
+import { Link } from "react-router-dom";
+
+<HFNHeader
+  /* same props as above */
+  LinkComponent={({ href, children, ...props }) => (
+    <Link href={href} {...props}>
+      {children}
+    </Link>
+  )}
+/>
+```

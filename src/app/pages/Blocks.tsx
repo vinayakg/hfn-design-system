@@ -1,0 +1,58 @@
+import React from 'react';
+import { HFNCard } from '@/index';
+import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
+import { blocksData } from '../data/blocks.data';
+
+function Blocks() {
+  const breadCrumbItems: Array<BreadcrumbItem> = [
+    {
+      href: '/',
+      icon: 'home',
+      iconSize: 18,
+      title: 'Home',
+    },
+    {
+      active: true,
+      iconSize: 18,
+      title: 'Blocks',
+    },
+  ];
+  return (
+    <>
+      <Breadcrumb className="mb-6" items={breadCrumbItems} />
+      <div className="mb-8">
+        <h3 className="hfn-h3">Blocks</h3>
+        <p className="hfn-display-3-sm border-b py-4 mb-12">
+          Reusable content sections or layout modules that help structure pages
+          consistently across the application.
+        </p>
+      </div>
+
+      <div className="hfn-container-grid">
+        <div className="hfn-row">
+          {blocksData?.map((block) => (
+            <div
+              key={block?.id}
+              className="grid-col-12 grid-col-md-3 grid-col-sm-12"
+            >
+              <a target="_blank" href={block?.route}>
+                <HFNCard
+                  className="shadow hover:!shadow-lg mb-6"
+                  contentPosition="bottom"
+                  description={block?.description}
+                  imageAlt={block?.imageAlt}
+                  imageSrc={block?.imageSrc}
+                  title={block?.title}
+                  width="230px"
+                  cardContentClassName="hfn-px-4 hfn-pb-10"
+                />
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default Blocks;

@@ -1,0 +1,149 @@
+$colors: (
+  // Primary Color
+  'blue': (
+      // Primary Royal Blue (Smalt)
+      'P50': #e6ebf5,
+      'P75': #96abd5,
+      'P100': #6b89c4,
+      'P200': #2b56aa,
+      'P300': #003399,
+      'P400': #00246b,
+      'P500': #001f5d
+    ),
+
+  'teel': (
+    // Primary Deep Teal (Mosque)
+    'P50': #e6efef,
+    'P75': #96bdbd,
+    'P100': #6ba2a2,
+    'P200': #2b7a7a,
+    'P300': #005f5f,
+    'P400': #004343,
+    'P500': #003a3a
+  ),
+
+  // Secondary Color
+  'violet': (
+      // Secondary Vivid Violet
+      'S50': #f4e9f6,
+      'S75': #d1a5d8,
+      'S100': #bd80c8,
+      'S200': #a149b0,
+      'S300': #8e24a0,
+      'S400': #631970,
+      'S500': #571662
+    ),
+
+  'burgundy': (
+    // Secondary Burgundy
+    'S50': #f3e6e9,
+    'S75': #cf96a3,
+    'S100': #bc6b7d,
+    'S200': #9f2b45,
+    'S300': #8b001f,
+    'S400': #610016,
+    'S500': #550013
+  ),
+
+  // Tertiary Color
+  'tertiary': (
+      // Tertiary Timber Green
+      'T50': #ebedec,
+      'T75': #aeb5b0,
+      'T100': #8d9690,
+      'T200': #5b6960,
+      'T300': #3a4a3f,
+      'T400': #29342c,
+      'T500': #232d26
+    ),
+
+  // Success Green
+  'success': (
+      'S50': #e7f8f0,
+      'S75': #9ee1c2,
+      'S100': #76d5a9,
+      'S200': #3ac383,
+      'S300': #3ac383,
+      'S400': #0d804a,
+      'S500': #232d26,
+    ),
+
+  // Warning
+  'warning': (
+      'W50': #fef4e6,
+      'W75': #fcd19a,
+      'W100': #fabf70,
+      'W200': #f8a333,
+      'W300': #f79009,
+      'W400': #ad6506,
+      'W500': #975805,
+    ),
+
+  // Error
+  'error': (
+      'E50': #feeceb,
+      'E75': #f9b2ad,
+      'E100': #f6938c,
+      'E200': #f3645a,
+      'E300': #f04438,
+      'E400': #a83027,
+      'E500': #922922,
+    ),
+  'grey': (
+    '50': #e8e8e9,
+    '100': #b7b9bb,
+    '200': #94979a,
+    '300': #63676c,
+    '400': #454950,
+    '500': #161c24,
+    '600': #141921,
+    '700': #10141a,
+    '800': #0c0f14,
+    '900': #090c0f,
+  ),
+  // Semantic Colors
+  'semantic': (
+      'error': #f04438,
+      'warning': #f78f08,
+      'success': #12b569,
+      'success-light': #e7f8f0,
+      'error-light': #feedec,
+      'warning-light': #fef4e7,
+      'white': #fff,
+    ),
+
+  // Text Colors
+  'text': (
+      'light': var(--color-gray-200, #94979a),
+      'semi-dark': var(--color-gray-300, #63676c),
+      'disabled': var(--color-gray-100, #94979a),
+      'normal': var(--color-gray-400, #454950),
+      'dark': (
+        --color-gray-900,
+        #090c0f,
+      ),
+    ),
+
+  // Background Colors
+  'background': (
+      'light': #ffffff,
+      'dark': #1f2937,
+      'muted': #f9fafb,
+      'elevated': #f3f4f6,
+      'overlay': rgba(0, 0, 0, 0.5),
+    ),
+
+  // Stroke / Border Colors
+  'stroke': (
+      'default': #d1d5db,
+      'strong': #9ca3af,
+      'subtle': #e5e7eb,
+    ),
+
+  // Icon Colors
+  'icon': (
+      'active': #374151,
+      'inactive': #9ca3af,
+      'disabled': #d1d5db,
+    )
+);

@@ -1,0 +1,29 @@
+export const layoutsData = [
+  {
+    id: 'container',
+    title: 'Container',
+    description:
+      'Provides a flexible wrapper that adapts to screen sizes and ensures consistent horizontal padding across all breakpoints.',
+    imageSrc: '/dashboard/container.png',
+    route: 'play/?path=/story/layout-container--variants',
+    imageAlt: 'Colors',
+  },
+  {
+    id: 'grid',
+    title: 'Grid',
+    description:
+      'A 12-column grid system that allows content to align perfectly and maintain visual rhythm across different viewports.',
+    imageSrc: '/dashboard/grid.png',
+    imageAlt: 'Shadows',
+    route: 'play/?path=/docs/layout-grid--docs',
+  },
+  {
+    id: 'spacing',
+    title: 'Spacing',
+    description:
+      'Standardized spacing tokens to maintain consistent padding, margins, and gaps across UI elements and layouts.',
+    imageSrc: '/dashboard/spacing.png',
+    imageAlt: 'Typography',
+    route: 'play/?path=/story/layout-spacing--margins',
+  },
+];

@@ -1,0 +1,233 @@
+$typography-classes: (
+  hfn-h1: (
+    weight: 400,
+    sizes: (
+      base: (
+        24px,
+        34px,
+      ),
+      md: (
+        44px,
+        60px,
+      ),
+      lg: (
+        64px,
+        80px,
+      ),
+    ),
+  ),
+  hfn-h2: (
+    weight: 600,
+    sizes: (
+      base: (
+        22px,
+        30px,
+      ),
+      md: (
+        34px,
+        46px,
+      ),
+      lg: (
+        48px,
+        64px,
+      ),
+    ),
+  ),
+  hfn-h3: (
+    weight: 600,
+    sizes: (
+      base: (
+        18px,
+        24px,
+      ),
+      md: (
+        25px,
+        48px,
+      ),
+      lg: (
+        32px,
+        48px,
+      ),
+    ),
+  ),
+  hfn-h4: (
+    weight: 600,
+    sizes: (
+      base: (
+        16px,
+        36px,
+      ),
+      md: (
+        16px,
+        24px,
+      ),
+      lg: (
+        20px,
+        24px,
+      ),
+    ),
+  ),
+  hfn-h5: (
+    weight: 600,
+    sizes: (
+      base: (
+        20px,
+        30px,
+      ),
+      md: (
+        18px,
+        24px,
+      ),
+      lg: (
+        18px,
+        24px,
+      ),
+    ),
+  ),
+  hfn-h6: (
+    weight: 600,
+    sizes: (
+      base: (
+        18px,
+        26px,
+      ),
+      md: (
+        16px,
+        24px,
+      ),
+      lg: (
+        16px,
+        24px,
+      ),
+    ),
+  ),
+  hfn-title-lg: (
+    weight: 600,
+    sizes: (
+      base: (
+        16px,
+        24px,
+      ),
+      md: (
+        16px,
+        24px,
+      ),
+      lg: (
+        16px,
+        24px,
+      ),
+    ),
+  ),
+  hfn-title-md: (
+    weight: 600,
+    sizes: (
+      base: (
+        14px,
+        22px,
+      ),
+      md: (
+        14px,
+        22px,
+      ),
+      lg: (
+        14px,
+        22px,
+      ),
+    ),
+  ),
+  hfn-display-1: (
+    weight: 400,
+    sizes: (
+      base: (
+        16px,
+        24px,
+      ),
+      md: (
+        16px,
+        24px,
+      ),
+      lg: (
+        16px,
+        24px,
+      ),
+    ),
+  ),
+  hfn-display-2: (
+    weight: 600,
+    sizes: (
+      base: (
+        16px,
+        24px,
+      ),
+      md: (
+        16px,
+        24px,
+      ),
+      lg: (
+        16px,
+        24px,
+      ),
+    ),
+  ),
+  hfn-display-3: (
+    weight: 400,
+    sizes: (
+      base: (
+        14px,
+        22px,
+      ),
+      md: (
+        14px,
+        22px,
+      ),
+      lg: (
+        14px,
+        22px,
+      ),
+    ),
+  ),
+  hfn-display-4: (
+    weight: 600,
+    sizes: (
+      base: (
+        14px,
+        22px,
+      ),
+      md: (
+        14px,
+        22px,
+      ),
+      lg: (
+        14px,
+        22px,
+      ),
+    ),
+  ),
+  hfn-caption: (
+    weight: 500,
+    sizes: (
+      base: (
+        12px,
+        18px,
+      ),
+      md: (
+        12px,
+        18px,
+      ),
+      lg: (
+        12px,
+        18px,
+      ),
+    ),
+  ),
+  hfn-overline: (
+    weight: 600,
+    transform: uppercase,
+    sizes: (
+      base: (
+        12px,
+        18px,
+      ),
+    ),
+  ),
+);

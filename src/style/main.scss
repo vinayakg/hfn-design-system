@@ -1,0 +1,14 @@
+@use 'breakpoints';
+@use 'typography';
+@use 'grid';
+@use 'mixins';
+@use 'generated';
+@use 'utilities/spacing';
+@use 'utilities/shadows';
+@use 'utilities/colors';
+
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@100;200;300;400;500;600;700&display=swap');
+
+body {
+  font-family: 'Public Sans';
+}

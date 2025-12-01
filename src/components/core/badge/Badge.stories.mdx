@@ -1,0 +1,57 @@
+import { Meta, Title, Subtitle, Description, Canvas, Story } from '@storybook/addon-docs'
+import { Badge as HFNBadge} from './index'
+
+<Meta title="Components/Badge" component={HFNBadge} />
+
+# Badge
+
+A small label or counter with optional icons/decorators.
+
+---
+
+## Props
+
+<ul>
+  <li>
+    <strong>color</strong> <em>(Color = 'gray')</em><br />
+    One of <code>gray</code> | <code>blue</code> | <code>red</code> | <code>green</code> | <code>yellow</code> | <code>purple</code> | <code>indigo</code> | <code>pink</code>
+  </li>
+  <li>
+    <strong>variant</strong> <em>(Variant = 'solid')</em><br />
+    One of <code>solid</code> | <code>subtle</code> | <code>outline</code>
+  </li>
+  <li>
+    <strong>startDecorator</strong> <em>(ReactNode)</em><br />
+    Element to render before the text (e.g. an icon).
+  </li>
+  <li>
+    <strong>endDecorator</strong> <em>(ReactNode)</em><br />
+    Element to render after the text (e.g. a badge count).
+  </li>
+  <li>
+    <strong>children</strong> <em>(ReactNode)</em><br />
+    The badge label or content.
+  </li>
+  <li>
+    <strong>iconOnly</strong> <em>(boolean = false)</em><br />
+    When true, only the <code>startDecorator</code> icon is rendered and <code>children</code> are visually hidden (for compact icon-only badges).
+  </li>
+  <li>
+    <strong>…props</strong> <em>(HTMLSpanElement attributes)</em><br />
+    Any other native <code>&lt;span&gt;</code> props (className, style, etc).
+  </li>
+</ul>
+
+## Import
+
+To use the `HFNBadge` in your application, import it like this:
+
+ `import { HFNBadge } from 'fs-coreui';`
+
+## Examples
+
+<Canvas>
+  <Story name="Default">
+    <HFNBadge />
+  </Story>
+</Canvas>

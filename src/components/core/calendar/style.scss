@@ -1,0 +1,54 @@
+.rdp-button_previous,
+.rdp-button_next {
+  cursor: pointer;
+}
+div#radix-\:r0\: {
+  background-color: #fff;
+}
+
+.rdp-day {
+  // make it a square block
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2rem;
+  height: 2rem;
+  font-size: 14px;
+  margin: 0.25rem;
+  padding: 0; // reset default
+  border-radius: 50%; // full circle
+  cursor: pointer;
+
+  &:hover,
+  &.rdp-selected {
+    background-color: var(--theme-color-primary, #003399);
+    color: var(--theme-color-secondary-text, #fff);
+    border: none !important;
+    &:hover {
+      background-color: var(--theme-color-primary-hover, #00246b);
+    }
+  }
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+.rdp-dropdown {
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+span.has-focus\:border-ring.border-input.shadow-xs.has-focus\:ring-ring\/50.has-focus\:ring-\[3px\].relative.rounded-md.border.rdp-dropdown_root {
+  outline: none;
+  box-shadow: none;
+}
+
+.calendar-wrapper {
+  width: auto;
+}

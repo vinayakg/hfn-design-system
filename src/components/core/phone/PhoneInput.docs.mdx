@@ -1,0 +1,43 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs'
+
+<Meta title="Elements/Phone Input" />
+
+# Phone Input
+
+---
+
+This component renders an international phone‐number input with a country selector.
+
+
+## Props
+
+- **name** (string, required)  
+  The `name` attribute applied to the underlying `<input />`.
+
+- **required** (boolean)  
+  Marks the field as required (adds a `*` to the label).
+
+- **error** (string)  
+  If set, renders the field with an error style and displays this message.
+
+- **onChange** (_data: PhoneInputChange) => void  
+  Callback that receives `{ countryCode, phoneNumber, isValid }` on every change.
+
+- **country** (CountryCode)  
+  The default country ISO code (e.g. `"IN"`, `"US"`).
+
+- **className** (string)  
+  Optional additional CSS class names passed to the container.
+
+## Import
+
+To use the `HFNPhoneInput` in your application, import it like this:
+
+ `import { HFNPhoneInput } from 'fs-coreui';`
+
+## Example
+
+<Canvas>
+  <Story name="Default">
+  </Story>
+</Canvas>

@@ -18,10 +18,21 @@ export default tseslint.config(
       'react-refresh': reactRefresh,
     },
     rules: {
+      // keep your existing rules
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },
+      ],
+
+      // ---- new rules ----
+      // warn on any console.* except console.warn / console.error
+      'no-console': ['warn', { allow: ['warn', 'error'] }],
+
+      // use the TS version of no-unused-vars
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
     },
   }

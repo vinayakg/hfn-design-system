@@ -1,0 +1,36 @@
+import { Meta, Canvas, Story } from '@storybook/blocks';
+import { HFNIcon } from './index';
+
+<Meta
+  title="Components/Icon"
+  component={HFNIcon}
+  includeStories={['Default']}
+/>
+
+# Icon
+
+---
+
+The `Icon` component renders an SVG.
+
+## Props
+
+- **name**: Name of the icon. Refer to the All Icons story page for more details. (e.g. `"home"`, `"search"`). Required.
+
+- **size**: Width & height in pixels. Default: `32`.
+
+- **color**: Accepts any valid CSS color. Optional.
+
+## Import
+
+To use the `HFNIcon` in your application, import it like this:
+
+ `import { HFNIcon } from 'fs-coreui';`
+
+## Example
+
+<Canvas>
+  <Story name="Home Icon">
+    <HFNIcon>Default</HFNIcon>
+  </Story>
+</Canvas>

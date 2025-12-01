@@ -1,0 +1,68 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs'
+import { AlertModal } from './index'
+
+<Meta title="Components/Alert Modal" component={AlertModal} />
+
+# Alert Modal
+
+Specialized modal for critical, destructive, or high-impact actions.
+
+Not easily dismissible:
+
+Requires the user to explicitly choose an action.
+
+Pressing <kbd>Esc</kbd> or clicking outside will not just close it (to prevent accidental dismissal).
+
+Always conveys destructive or irreversible consequences.
+
+## Props
+
+- **trigger?** (React.ReactNode)  
+  Custom trigger element (e.g. a button) to open the Alert Modal.
+- **title?** (React.ReactNode)  
+  Title or heading content shown in the header.
+- **icon?** (string)  
+  Name of the icon to display next to the title.
+- **children?** (React.ReactNode)  
+  Main content of the Alert Modal.
+- **footer?** (React.ReactNode)  
+  Custom footer. If provided, `defaultFooter` is ignored.
+- **defaultHeader?** (boolean)  
+  Show the default header (title + optional close button). Default `true`.
+- **defaultFooter?** (boolean)  
+  Show the default cancel footer if no `footer` is provided. Default `true`.
+- **open?** (boolean)  
+  Controlled open state.
+- **defaultOpen?** (boolean)  
+  Uncontrolled initial open state.
+- **onOpenChange?** ((open: boolean) => void)  
+  Called whenever the open state changes (before `onClose`).
+- **onCancel?** (() => void)  
+  Callback when the Cancel button is clicked.
+- **onClose?** (() => void)  
+  Called only when the Alert Modal actually closes.
+- **showCloseButton?** (boolean) 
+  Show the close button in the header. Default `true`.
+- **cancelButtonProps?** ButtonProps
+  Props passed to the default cancel button.
+- **contentAlign?** (`'left'` \| `'center'` \| `'right'`)  
+  Text alignment of the content. Default `'left'`.
+- **footerAlign?** (`'left'` \| `'center'` \| `'right'`)  
+  Alignment of footer items. Default `'right'`.
+- **footerVariant?** (`'default'` \| `'full-w'` \| `'half-w'`)  
+  Layout strategy for the default footer. Default `'default'`.
+
+---
+
+## Import
+
+To use the `HFNAlertModal` in your application, import it like this:
+
+ `import { HFNAlertModal } from 'fs-coreui';`
+
+## Examples
+
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>

@@ -1,0 +1,77 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs'
+import { Tabs as HFNTab } from './index';
+
+<Meta
+  title="Components/Tab"
+  component={HFNTab}
+/>
+
+# Tab
+
+---
+A thin wrapper around Radix UI Tabs that takes an array of `items` rather 
+than manually composing `<Trigger>` + `<Content>`.
+
+
+## Props
+
+- **items**: `HFNTabItem[]`  
+  Array of tabs. Each item must have:
+  - `id: string`  
+  - `label: React.ReactNode`  
+  - `content: React.ReactNode`  
+  - `triggerProps?: RadixTabs.TriggerProps`  
+  - `contentProps?: RadixTabs.ContentProps`
+
+- **defaultValue**: `string`  
+  The value of the tab to select by default (Optional).
+
+- **onValueChange**: `(value: string) => void`  
+  Callback fired when the active tab changes (Optional).
+
+- **orientation**: `'horizontal' | 'vertical'`  
+   Optional Layout direction (default: `horizontal`).
+
+- **activationMode**: `'automatic' | 'manual'`  
+  Whether tabs activate on focus or click (default: `automatic`) - Optional.
+
+- **dir**: `'ltr' | 'rtl'`  
+   Optional Text‐direction of the tabs (default: `ltr`).
+
+
+- **listProps**: `RadixTabs.ListProps`  
+  Props forwarded to the `<RadixTabs.List>` wrapper (Optional).
+
+
+## Import
+
+To use the `HFNTab` in your application, import it like this:
+
+ `import { HFNTab } from 'fs-coreui';`
+
+## Examples
+
+<Canvas>
+  <Story name="Default Tabs">
+    <HFNTab
+      items={[
+        {
+          id: 'tab1',
+          label: 'Tab One',
+          content: <div style={{ padding: 16 }}>This is the first tab’s content.</div>,
+        },
+        {
+          id: 'tab2',
+          label: 'Tab Two',
+          content: <div style={{ padding: 16 }}>Here’s some more content in tab two.</div>,
+        },
+        {
+          id: 'tab3',
+          label: 'Tab Three',
+          content: <div style={{ padding: 16 }}>And this is tab three!</div>,
+        },
+      ]}
+      defaultValue="tab1"
+    />
+  </Story>
+</Canvas>

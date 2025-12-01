@@ -1,0 +1,81 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs';
+
+# Autocomplete
+
+A versatile autocomplete component with support for single or multiple selection modes, async fetching, debounced input, and clearable selections.
+
+## Props
+
+- **className**?: `string`  
+  Optional container className for custom styling.
+
+- **selected**?: `SelectOption \| SelectOption[] \| null`  
+  Controlled value.  
+  - In single mode (`multiple={false}`), pass a single `SelectOption` or `null`.  
+  - In multi mode (`multiple={true}`), pass an array of `SelectOption`.
+
+- **onChange**?: `(val: SelectOption \| SelectOption[] \| null) => void`  
+  Callback invoked when selection changes. Returns the new value(s) matching the shape of `selected`.
+
+- **fetchProps**: `Omit<UseFetchOptionsProps, 'searchTerm'>`  
+  Props to drive the internal data‐fetch hook (URL, method, headers, etc.). The component handles `searchTerm` and debouncing automatically.
+
+
+- **placeholder**?: `string`  
+  Placeholder text shown when there's no selection.  
+  Default: `"Select option..."`  
+
+- **allowClear**?: `boolean`  
+  If `true`, shows a clear button to reset all selections.  
+  Default: `false`
+
+- **disabled**?: `boolean`  
+  Disables the entire control when `true`.  
+  Default: `false`
+
+- **multiple**?: `boolean`  
+  Enables multi-select mode when `true`.  
+  Default: `false`
+
+---
+
+## fetchProps (detailed)
+
+When you need to load options from a server, pass a `fetchProps` object with the following shape:
+
+- `baseUrl: string`  
+  The root endpoint to hit (e.g. `"https://api.example.com/items"`). Do **not** include query parameters.
+
+- `dataPath: string`  
+  The key in the JSON response where the array of items resides.  
+  For example, `"items"` will extract `response.items`.
+
+
+- `optionLabelKey: string`  
+  The key on each fetched object to use as the visible label.  
+  e.g. `"name"` if your items look like `{ id: 1, name: "Banana" }`.
+
+
+- `queryParam?: string`  
+  The name of the query parameter to send your searchTerm under.  
+  e.g. `"search"`.
+
+- `optionValueKey: string`  
+  The key on each fetched object to use as the internal value.  
+  e.g. `"id"`.
+
+- `headers?: (object)`  
+  Any additional HTTP headers you need to pass (for auth, custom tokens, etc.).
+  e.g. `{ "x-client-id": "abc123" }`
+
+## Import
+
+To use the `HFNAutocomplete` in your application, import it like this:
+
+ `import { HFNAutocomplete } from 'fs-coreui';`
+
+## Example
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>

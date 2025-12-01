@@ -1,0 +1,21 @@
+@use 'sass:map';
+@use '../tokens/colors' as *;
+
+@each $group, $values in $colors {
+  @each $key, $value in $values {
+    .hfn-bg-#{$group}-#{$key} {
+      background-color: $value;
+    }
+    .hfn-#{$group}-#{$key} {
+      color: $value;
+    }
+    .hfn-border-#{$group}-#{$key} {
+      border-color: $value;
+    }
+    .hfn-fill-#{$group}-#{$key} {
+      fill: $value;
+    }
+  }
+}
+
+// bg-primary-P100 text-primary-P500 border-primary-P200

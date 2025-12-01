@@ -1,0 +1,58 @@
+import { Meta, Story, ArgTypes, Canvas } from '@storybook/addon-docs';
+import { Accordion } from "./index"
+import { Accordion as HFNAccordion } from './index';
+
+<Meta
+  title="Components/Accordion"
+  component={Accordion}
+/>
+
+# Accordion
+
+A flexible accordion supports single or multiple open panels, custom icons, disabled panels, and more.
+
+## Props
+
+- **type**: `"single"` | `"multiple"`  
+  default: `"single"`
+
+- **defaultValue**:  
+  • `string` when `type="single"`  
+  • `string[]` when `type="multiple"`
+
+- **items**: `AccordionItem[]`  
+  An array of objects describing each panel:
+  - `id` (string) — unique panel key  
+  - `header` (`ReactNode`) — what shows in the trigger  
+  - `content` (`ReactNode`) — the panel content  
+  - `icon?` (`ReactNode`) — optional icon before your header  
+  - `disabled?` (`boolean`) — disable opening this panel  
+
+- **collapsible?**: `boolean`  
+  Only when `type="single"`, allows closing an open panel by clicking it again.
+
+- **onValueChange?**: `(value: string | string[]) => void`  
+  Callback fired when the open value(s) change.
+
+- **className?**: `string`  
+  Additional CSS class(es) on the root element.
+
+- **variant?**: `"card"` \| `"list"`  
+  Changes the overall style of the accordion.
+
+---
+
+## Import
+
+To use the `HFNAccordion` in your application, import it like this:
+
+ `import { HFNAccordion } from 'fs-coreui';`
+
+## Examples
+
+<Canvas>
+  <Story name="Default">
+    <HFNAccordion />
+  </Story>
+</Canvas>
+

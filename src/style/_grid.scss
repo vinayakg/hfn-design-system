@@ -1,0 +1,82 @@
+@use 'sass:math';
+
+$grid-columns: 12;
+$gutter: 1rem;
+
+$breakpoints: (
+  'sm': 640px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
+);
+
+// Flex columns
+@mixin generate-flex-cols($prefix: '') {
+  @for $i from 1 through $grid-columns {
+    .#{$prefix}col-#{$i} {
+      width: math.percentage(math.div($i, $grid-columns));
+      padding-left: math.div($gutter, 2);
+      padding-right: math.div($gutter, 2);
+    }
+  }
+}
+
+// Grid columns
+@mixin generate-grid-cols($prefix: '') {
+  @for $i from 1 through $grid-columns {
+    .#{$prefix}col-#{$i} {
+      grid-column: span $i / span $i;
+    }
+  }
+}
+
+// Responsive columns for flex/grid
+@mixin responsive-cols($type: 'flex', $prefix: '') {
+  @each $break, $size in $breakpoints {
+    @media (min-width: #{$size}) {
+      @for $i from 1 through $grid-columns {
+        @if $type == 'flex' {
+          .#{$prefix}col-#{$break}-#{$i} {
+            width: math.percentage(math.div($i, $grid-columns));
+          }
+        } @else if $type == 'grid' {
+          .#{$prefix}col-#{$break}-#{$i} {
+            grid-column: span $i / span $i;
+          }
+        }
+      }
+    }
+  }
+}
+
+.hfn-container-flex,
+.hfn-container-grid {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $gutter;
+  padding-right: $gutter;
+}
+
+// Flex
+.hfn-container-flex .hfn-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -(math.div($gutter, 2));
+  margin-right: -(math.div($gutter, 2));
+}
+
+// Grid
+.hfn-container-grid .hfn-row {
+  display: grid;
+  gap: $gutter;
+  grid-template-columns: repeat($grid-columns, minmax(0, 1fr));
+}
+
+// Flex utilities
+@include generate-flex-cols(''); // .col-1 to .col-12
+@include responsive-cols('flex', ''); // .col-md-6, etc.
+
+// Grid utilities
+@include generate-grid-cols('grid-'); // .grid-col-1 to .grid-col-12
+@include responsive-cols('grid', 'grid-'); // .grid-col-md-6, etc.

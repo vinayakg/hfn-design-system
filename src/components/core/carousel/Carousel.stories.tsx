@@ -1,0 +1,1082 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import type { Meta, StoryObj } from '@storybook/react';
+import { HFNCarousel } from './index';
+import type {
+  BannerHeroSlide,
+  CaptionedCardSlide,
+  CommunityTestimonialSlide,
+  ImpactCardSlide,
+  ImageGallerySlide,
+  OverlayInfoSlide,
+  PlayerTestimonialSlide,
+  ProductGridSlide,
+  SplitHeroSlide,
+  SplitShowcaseSlide,
+  TestimonialSlide,
+} from './index';
+
+const meta: Meta<typeof HFNCarousel> = {
+  title: 'Components/Carousel',
+  component: HFNCarousel,
+  tags: ['autodocs'],
+  parameters: {
+    layout: 'fullwidth',
+  },
+  argTypes: {
+    variant: {
+      control: { type: 'select' },
+      options: [
+        'bannerHero',
+        'testimonial',
+        'imageGallery',
+        'productGrid',
+        'split',
+        'overlayInfo',
+        'splitHero',
+        'captionedCard',
+        'impactCard',
+        'communityTestimonial',
+        'playerTestimonial',
+      ],
+      description: 'The visual variant of the carousel',
+    },
+    autoPlay: {
+      control: 'boolean',
+      description: 'Enable automatic slide transitions',
+    },
+    autoPlayInterval: {
+      control: { type: 'number', min: 1000, max: 10000, step: 1000 },
+      description: 'Interval between auto-play transitions (in milliseconds)',
+    },
+    showDots: {
+      control: 'boolean',
+      description: 'Show pagination dots',
+    },
+    showArrows: {
+      control: 'boolean',
+      description: 'Show navigation arrows',
+    },
+    arrowsPosition: {
+      control: { type: 'radio' },
+      options: ['inside', 'outside'],
+      description: 'Position of navigation arrows',
+    },
+    slidesPerView: {
+      control: { type: 'number', min: 1, max: 4, step: 1 },
+      description:
+        'Number of slides to show at once (works best with card variant)',
+    },
+    spaceBetween: {
+      control: { type: 'number', min: 0, max: 50, step: 4 },
+      description: 'Space between slides in pixels',
+    },
+    loop: {
+      control: 'boolean',
+      description: 'Enable continuous loop mode',
+    },
+    onSlideChange: {
+      action: 'slide-changed',
+      description: 'Callback when slide changes',
+    },
+    sectionTitle: {
+      control: 'text',
+      description: 'Section title for impactCard variant',
+    },
+    backgroundImage: {
+      control: 'text',
+      description: 'Background image URL for playerTestimonial variant',
+    },
+    sectionTitleText: {
+      control: 'text',
+      description: 'Section title text for playerTestimonial variant',
+    },
+  },
+};
+
+export default meta;
+type Story = StoryObj<typeof HFNCarousel>;
+
+// ============= Hero Carousel =============
+
+const bannerHeroSlides: BannerHeroSlide[] = [
+  {
+    id: 1,
+    title: 'Tiny Drops Make a Mighty Ocean',
+    subtitle: '',
+    description:
+      'Like drops in an ocean, your daily kindness builds a sea of hope and change with Heartfulness.',
+    image:
+      'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200&h=600&fit=crop',
+    // backgroundColor is dynamically extracted from the image
+    buttons: [
+      {
+        label: 'Know More',
+        variant: 'solid',
+        color: 'primary',
+      },
+      {
+        label: 'Donate Now',
+        variant: 'solid',
+        color: 'primary',
+        iconName: 'arrow-right',
+      },
+    ],
+    statistics: [
+      { label: 'Meditation Places', value: '6K+' },
+      { label: 'Retreat Centers', value: '280+' },
+      { label: 'Trees restored', value: '10K+' },
+    ],
+  },
+  {
+    id: 2,
+    title: 'Tiny Drops Make a Mighty Ocean',
+    subtitle: 'Your Contribution Matters',
+    description:
+      'Like drops in an ocean, your daily kindness builds a sea of hope and change with Heartfulness.',
+    image:
+      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=600&fit=crop',
+    // backgroundColor is dynamically extracted from the image
+    buttons: [
+      {
+        label: 'Learn More',
+        variant: 'outline',
+        color: 'default',
+      },
+      {
+        label: 'Get Started',
+        variant: 'solid',
+        color: 'primary',
+      },
+    ],
+  },
+  {
+    id: 3,
+    title: 'Transform Lives Through Meditation',
+    subtitle: 'Join the Global Movement',
+    description:
+      'Experience the power of meditation and mindfulness in creating positive change in the world.',
+    image:
+      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=600&fit=crop',
+    // backgroundColor is dynamically extracted from the image
+    buttons: [
+      {
+        label: 'Explore',
+        variant: 'solid',
+        color: 'primary',
+      },
+    ],
+    statistics: [
+      { label: 'Active Practitioners', value: '2M+' },
+      { label: 'Countries', value: '160+' },
+      { label: 'Meditation Sessions', value: '50M+' },
+    ],
+  },
+];
+
+const bannerHeroPreset: Story['args'] = {
+  variant: 'bannerHero',
+  slides: bannerHeroSlides,
+  autoPlay: true,
+  autoPlayInterval: 5000,
+  showDots: true,
+  showArrows: true,
+  arrowsPosition: 'inside',
+  loop: true,
+};
+
+const splitHeroSlides: SplitHeroSlide[] = [
+  {
+    id: 1,
+    title: 'Where Passion Meets Precision',
+    description:
+      'Crafting Champions Through Discipline, Heartfulness, and World-Class Badminton Training.',
+    primaryAction: {
+      label: 'Know More',
+      href: '/about-us/hisa-at-kanha',
+    },
+    secondaryAction: {
+      label: 'Join us Now',
+      href: '/join-us',
+      showIcon: true,
+    },
+    image: {
+      src: 'https://cdn-prod.heartfulness.org/ancillary-assets/banner_6_d744f12316_1b73a40f5a.png',
+      alt: 'Athletes training at the Heartfulness International Sports Academy badminton courts',
+      position: 'center top',
+    },
+  },
+  {
+    id: 2,
+    title: 'Creating Champions of the Champions',
+    description: 'Guiding Athletes and Performers to Win the World.',
+    primaryAction: {
+      label: 'Know More',
+      href: '/about-us/hisa-at-kanha',
+    },
+    secondaryAction: {
+      label: 'Join us Now',
+      href: '/join-us',
+      showIcon: true,
+    },
+    image: {
+      src: 'https://cdn-prod.heartfulness.org/ancillary-assets/Website_Banner_927x556_f071dc2fc1.png',
+      alt: 'Panoramic view of the HISA badminton training facility',
+      position: 'center top',
+    },
+  },
+  {
+    id: 3,
+    title: 'Shaping the Future of Cricket',
+    description: 'Empowering Young Talent to Rise — One Boundary at a Time.',
+    primaryAction: {
+      label: 'Know More',
+      href: '/about-us/hisa-at-kanha',
+    },
+    secondaryAction: {
+      label: 'Join us Now',
+      href: '/join-us',
+      showIcon: true,
+    },
+    image: {
+      src: 'https://cdn-prod.heartfulness.org/ancillary-assets/httpsdocs_google_comformsde1_FA_Ip_QL_Sf1_R_Yg_RCN_YB_9w4_Py_F3_B_T7_Usfia_Cc_D5_Usiu_QAO_569g_MZ_5vgviewform_7a2bb24509.png',
+      alt: 'Young cricketers practising in the nets at HISA',
+      position: 'center top',
+    },
+  },
+];
+
+const splitHeroPreset: Story['args'] = {
+  variant: 'splitHero',
+  slides: splitHeroSlides,
+  autoPlay: true,
+  autoPlayInterval: 6000,
+  showDots: true,
+  showArrows: true,
+  loop: true,
+};
+
+// ============= Research Hero Carousel =============
+
+const researchHeroBackground =
+  'https://primary-assets.heartfulness.org/strapi-assets/banner_4b3668ba24_6f039c1877.png';
+
+const overlayInfoSlides: OverlayInfoSlide[] = [
+  {
+    id: 'pre-experimental-study',
+    hero: {
+      backgroundImage: researchHeroBackground,
+      title: 'Insights from Heartfulness Research Centre PhD program',
+      description:
+        'Discover research on meditation’s impact on mental health, cognitive function, and overall well-being across the globe.',
+      stats: [
+        { value: '18', label: 'Registered scholars' },
+        { value: '9', label: 'PhD scholars' },
+        { value: '50+', label: 'Published studies' },
+      ],
+    },
+    card: {
+      category: 'Healthcare',
+      title:
+        'Impact of the Heartfulness program on stress and sleep among Healthcare Professionals',
+      description:
+        'Findings suggest that Heartfulness meditation may serve as an effective, non-invasive tool for promoting mental well-being in high-stress healthcare environments.',
+      date: 'May 2024',
+      ctaLabel: 'Read More',
+      ctaUrl: 'https://pubmed.ncbi.nlm.nih.gov/38948578/',
+    },
+  },
+  {
+    id: 'sleep-in-chronic-insomnia',
+    hero: {
+      backgroundImage: researchHeroBackground,
+      title: 'Insights from Heartfulness Research Centre PhD program',
+      description:
+        'Discover research on meditation’s impact on mental health, cognitive function, and overall well-being across the globe.',
+      stats: [
+        { value: '18', label: 'Registered scholars' },
+        { value: '9', label: 'PhD scholars' },
+        { value: '50+', label: 'Published studies' },
+      ],
+    },
+    card: {
+      category: 'Healthcare',
+      title: 'Heartfulness Meditation Improves Sleep in Chronic Insomnia',
+      description:
+        'Participants with chronic insomnia who practiced Heartfulness meditation experienced significant improvements in overall sleep quality.',
+      date: 'August 2019',
+      ctaLabel: 'Read More',
+      ctaUrl: 'https://pubmed.ncbi.nlm.nih.gov/32128052/',
+    },
+  },
+  {
+    id: 'quality-of-life-outcomes',
+    hero: {
+      backgroundImage: researchHeroBackground,
+      title: 'Insights from Heartfulness Research Centre PhD program',
+      description:
+        'Discover research on meditation’s impact on mental health, cognitive function, and overall well-being across the globe.',
+      stats: [
+        { value: '18', label: 'Registered scholars' },
+        { value: '9', label: 'PhD scholars' },
+        { value: '50+', label: 'Published studies' },
+      ],
+    },
+    card: {
+      category: 'Healthcare',
+      title:
+        'Health-Related Quality of Life Outcomes With Regular Yoga and Heartfulness Meditation',
+      description:
+        'Individuals with over two years of Heartfulness meditation experience reported the most substantial benefits across multiple quality of life measures.',
+      date: 'May 2022',
+      ctaLabel: 'Read More',
+      ctaUrl: 'https://pubmed.ncbi.nlm.nih.gov/35470800/',
+    },
+  },
+  {
+    id: 'loneliness-in-high-schoolers',
+    hero: {
+      backgroundImage: researchHeroBackground,
+      title: 'Insights from Heartfulness Research Centre PhD program',
+      description:
+        'Discover research on meditation’s impact on mental health, cognitive function, and overall well-being across the globe.',
+      stats: [
+        { value: '18', label: 'Registered scholars' },
+        { value: '9', label: 'PhD scholars' },
+        { value: '50+', label: 'Published studies' },
+      ],
+    },
+    card: {
+      category: 'Education',
+      title:
+        'Impact of the Heartfulness Program on Loneliness in High Schoolers',
+      description:
+        'A randomized survey study showed that students practicing Heartfulness reported a significant decrease in loneliness and better emotional wellbeing.',
+      date: 'April 2022',
+      ctaLabel: 'Read More',
+      ctaUrl: 'https://pubmed.ncbi.nlm.nih.gov/35384302/',
+    },
+  },
+];
+
+const overlayInfoPreset: Story['args'] = {
+  variant: 'overlayInfo',
+  slides: overlayInfoSlides,
+  autoPlay: true,
+  showDots: true,
+  showArrows: false,
+  loop: true,
+};
+
+// ============= Testimonial Carousel =============
+
+const testimonialSlides: TestimonialSlide[] = [
+  {
+    id: 1,
+    title: 'The Heartfulness Way Book 2',
+    author: 'Philip Goldberg, Author of American Veda and Roaming Free',
+    description:
+      'Kamlesh Patel, known as Daaji, has a unique way of illuminating the transforming insights in ways that both novices and experienced meditators will find valuable. ',
+    image:
+      'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop',
+  },
+  {
+    id: 2,
+    title: 'Designing Destiny',
+    author: 'Dr. Jane Smith, Meditation Practitioner',
+    description:
+      'This transformative book has changed my perspective on meditation and personal growth. The practical wisdom shared by Daaji is invaluable for anyone on a spiritual journey.',
+    image:
+      'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop',
+  },
+  {
+    id: 3,
+    title: 'Spiritual Anatomy',
+    author: 'Prof. Michael Chen, Yoga Instructor',
+    description:
+      'A profound exploration of the human spiritual experience. This book bridges ancient wisdom with modern understanding in a way that is both accessible and deeply meaningful.',
+    image:
+      'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop',
+  },
+];
+
+const testimonialPreset: Story['args'] = {
+  variant: 'testimonial',
+  slides: testimonialSlides,
+  autoPlay: true,
+  autoPlayInterval: 7000,
+  showDots: true,
+  showArrows: false,
+  arrowsPosition: 'inside',
+  loop: true,
+};
+
+// ============= Image Gallery Carousel =============
+
+const imageGallerySlides: ImageGallerySlide[] = [
+  {
+    id: 1,
+    image:
+      'https://images.unsplash.com/photo-1517164850305-99a3e65bb47e?w=1200&h=800&fit=crop',
+    caption: 'Creating Champions of the Champions - Badminton Training',
+  },
+  {
+    id: 2,
+    image:
+      'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1200&h=800&fit=crop',
+    caption: 'Guiding Athletes and Performers to Win the World',
+  },
+  {
+    id: 3,
+    image:
+      'https://images.unsplash.com/photo-1519311965067-36d3e5f33d39?w=1200&h=800&fit=crop',
+    caption: 'Professional Sports Training Facilities',
+  },
+  {
+    id: 4,
+    image:
+      'https://images.unsplash.com/photo-1551958219-acbc608c6377?w=1200&h=800&fit=crop',
+    caption: 'Team Building and Collaboration',
+  },
+];
+
+const imageGalleryPreset: Story['args'] = {
+  variant: 'imageGallery',
+  slides: imageGallerySlides,
+  autoPlay: true,
+  autoPlayInterval: 4000,
+  showDots: true,
+  showArrows: true,
+  arrowsPosition: 'inside',
+  loop: true,
+};
+
+// ============= Captioned Cards Carousel =============
+
+const captionedCardSlides: CaptionedCardSlide[] = [
+  {
+    id: 'diwali-awakening',
+    title: "The Light of Consciousness: Diwali's Spiritual Awakening",
+    image:
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&h=600&fit=crop',
+    href: '',
+  },
+  {
+    id: 'purpose-of-existence',
+    title: 'Exploring the Purpose of Our Existence',
+    image:
+      'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&h=600&fit=crop',
+    href: '',
+  },
+  {
+    id: 'inner-journey',
+    title: 'Journey Within: Navigating the Inner Universe',
+    image:
+      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900&h=600&fit=crop',
+    href: '',
+  },
+  {
+    id: 'purpose-of-existence',
+    title: 'Exploring the Purpose of Our Existence',
+    image:
+      'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&h=600&fit=crop',
+    href: '',
+  },
+  {
+    id: 'inner-journey',
+    title: 'Journey Within: Navigating the Inner Universe',
+    image:
+      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900&h=600&fit=crop',
+    href: '',
+  },
+];
+
+const captionedCardPreset: Story['args'] = {
+  variant: 'captionedCard',
+  slides: captionedCardSlides,
+  autoPlay: true,
+  autoPlayInterval: 5000,
+  showDots: true,
+  showArrows: false,
+  loop: true,
+  cardsPerView: {
+    desktop: 3,
+    tablet: 2,
+    mobile: 1,
+  },
+};
+
+// ============= Books Carousel =============
+
+const productGridSlides: ProductGridSlide[] = [
+  {
+    id: 'holy-tirthankar',
+    title: 'Holy Tirthankar',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop',
+      alt: 'Holy Tirthankar book cover',
+    },
+    rating: {
+      score: 5,
+      count: 120,
+    },
+    description:
+      'A beautifully illustrated coffee-table book by Daaji that blends ancient Jain teachings with Heartfulness meditation.',
+    learnMoreUrl: '/books/holy-tirthankar',
+    metadata: { author: 'Daaji' },
+  },
+  {
+    id: 'power-of-paradox',
+    title: 'The Power of Paradox',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop',
+      alt: 'The Power of Paradox book cover',
+    },
+    rating: {
+      score: 5,
+      count: 95,
+    },
+    description:
+      'Embracing Contradictions for spiritual growth and personal development.',
+    learnMoreUrl: '/books/power-of-paradox',
+    metadata: { author: 'Daaji' },
+  },
+  {
+    id: 'spiritual-anatomy',
+    title: 'Spiritual Anatomy',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop',
+      alt: 'Spiritual Anatomy book cover',
+    },
+    rating: {
+      score: 4,
+      count: 87,
+    },
+    description:
+      "The book explores our embodied existence, in both its physical and spiritual dimensions, to life's boundless potential.",
+    learnMoreUrl: '/books/spiritual-anatomy',
+    metadata: { author: 'Daaji' },
+  },
+  {
+    id: 'wisdom-bridge',
+    title: 'Wisdom Bridge',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&h=600&fit=crop',
+      alt: 'Wisdom Bridge book cover',
+    },
+    rating: {
+      score: 3,
+      count: 65,
+    },
+    description:
+      'In this book, you will find a life that inspires your children, grandchildren and loved ones.',
+    learnMoreUrl: '/books/wisdom-bridge',
+    metadata: { author: 'Daaji' },
+  },
+  {
+    id: 'designing-destiny',
+    title: 'Designing Destiny',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=400&h=600&fit=crop',
+      alt: 'Designing Destiny book cover',
+    },
+    rating: {
+      score: 4.5,
+      count: 150,
+    },
+    description:
+      'Learn how to design your own destiny through the practice of heartfulness meditation.',
+    learnMoreUrl: '/books/designing-destiny',
+    metadata: { author: 'Daaji' },
+  },
+  {
+    id: 'authentic-yoga',
+    title: 'The Authentic Yoga',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400&h=600&fit=crop',
+      alt: 'The Authentic Yoga book cover',
+    },
+    rating: {
+      score: 4,
+      count: 78,
+    },
+    description:
+      'Discover the authentic practice of yoga and meditation for modern times.',
+    learnMoreUrl: '/books/authentic-yoga',
+    metadata: { author: 'Daaji' },
+  },
+  {
+    id: 'heartfulness-way',
+    title: 'The Heartfulness Way',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&h=600&fit=crop',
+      alt: 'The Heartfulness Way book cover',
+    },
+    rating: {
+      score: 5,
+      count: 200,
+    },
+    description:
+      'A comprehensive guide to Heartfulness meditation practices and principles.',
+    learnMoreUrl: '/books/heartfulness-way',
+    metadata: { author: 'Daaji' },
+  },
+  {
+    id: 'meditation-for-life',
+    title: 'Meditation for Life',
+    coverImage: {
+      src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop',
+      alt: 'Meditation for Life book cover',
+    },
+    rating: {
+      score: 4.5,
+      count: 110,
+    },
+    description:
+      'Transform your daily life through the practice of meditation and mindfulness.',
+    learnMoreUrl: '/books/meditation-for-life',
+    metadata: { author: 'Daaji' },
+  },
+];
+
+const productGridPreset: Story['args'] = {
+  variant: 'productGrid',
+  slides: productGridSlides,
+  autoPlay: false,
+  showDots: false,
+  showArrows: true,
+  spaceBetween: 20,
+  loop: false,
+  cardsPerView: {
+    desktop: 4,
+    tablet: 2,
+    mobile: 1,
+  },
+};
+
+// ============= Event Split Hero Carousel =============
+
+const splitShowcaseSlides: SplitShowcaseSlide[] = [
+  {
+    id: 'basant-2026',
+    title: 'Basant Bhandara Celebration 2026',
+    batches: [
+      {
+        id: 'batch1',
+        label: 'Batch 1',
+        dateRange: '22-24 January 2026',
+      },
+      {
+        id: 'batch2',
+        label: 'Batch 2',
+        dateRange: '01-03 February 2026',
+      },
+    ],
+    venue: {
+      name: 'Kanha Shanti Vanam',
+      region: 'Telangana',
+      mapUrl: 'https://maps.google.com',
+    },
+    images: [
+      {
+        src: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop',
+        alt: 'Crowd gathering at Basant Bhandara celebration',
+        priority: true,
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800&h=600&fit=crop',
+        alt: 'Stage setup at the event venue',
+        priority: false,
+      },
+    ],
+    cta: {
+      primary: {
+        label: 'Register Now',
+        url: '/register?event=basant-2026',
+      },
+      secondary: {
+        label: 'Know More',
+        url: '/events/basant-2026',
+      },
+    },
+  },
+  {
+    id: 'shahjahanpur-2026',
+    title: 'Extended Basant celebrations at Shahjahanpur Ashram',
+    batches: [
+      {
+        id: 'batch1',
+        label: 'Batch 1',
+        dateRange: '12-14 February 2026',
+      },
+      {
+        id: 'batch2',
+        label: 'Batch 2',
+        dateRange: '16-18 February 2026',
+      },
+      {
+        id: 'batch3',
+        label: 'Batch 3',
+        dateRange: '20-22 February 2026',
+      },
+      {
+        id: 'batch4',
+        label: 'Batch 4',
+        dateRange: '24-26 February 2026',
+      },
+      {
+        id: 'batch5',
+        label: 'Batch 5',
+        dateRange: '28 February - 02 March 2026',
+      },
+    ],
+    venue: {
+      name: 'Shahjahanpur',
+      region: 'Uttar Pradesh',
+      mapUrl: 'https://maps.google.com',
+    },
+    images: [
+      {
+        src: 'https://images.unsplash.com/photo-1544306094-e2dcf9479da3?w=800&h=600&fit=crop',
+        alt: 'Beautiful ashram architecture with dome',
+        priority: true,
+      },
+    ],
+    cta: {
+      primary: {
+        label: 'Register Now',
+        url: '/register?event=shahjahanpur-2026',
+      },
+      secondary: {
+        label: 'Know More',
+        url: '/events/shahjahanpur-2026',
+      },
+    },
+  },
+  {
+    id: 'global-wellness-2026',
+    title: 'Global Wellness Retreat 2026',
+    batches: [
+      {
+        id: 'batch1',
+        label: 'Batch 1',
+        dateRange: '05-08 March 2026',
+      },
+      {
+        id: 'batch2',
+        label: 'Batch 2',
+        dateRange: '12-15 March 2026',
+      },
+    ],
+    venue: {
+      name: 'Kanha Shanti Vanam',
+      region: 'Hyderabad',
+      mapUrl: 'https://maps.google.com',
+    },
+    images: [
+      {
+        src: 'https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=800&h=600&fit=crop',
+        alt: 'Retreat participants practicing meditation outdoors',
+        priority: true,
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=800&h=600&fit=crop',
+        alt: 'Lavish wellness retreat facilities',
+      },
+    ],
+    cta: {
+      primary: {
+        label: 'Reserve Your Spot',
+        url: '/register?event=global-wellness-2026',
+      },
+      secondary: {
+        label: 'View Itinerary',
+        url: '/events/global-wellness-2026',
+      },
+    },
+  },
+  {
+    id: 'youth-summit-2026',
+    title: 'Heartfulness Youth Leadership Summit',
+    batches: [
+      {
+        id: 'batch1',
+        label: 'Leadership Cohort',
+        dateRange: '18-20 April 2026',
+      },
+      {
+        id: 'batch2',
+        label: 'Innovation Cohort',
+        dateRange: '25-27 April 2026',
+      },
+      {
+        id: 'batch3',
+        label: 'Impact Cohort',
+        dateRange: '02-04 May 2026',
+      },
+    ],
+    venue: {
+      name: 'Heartfulness Headquarters',
+      region: 'Hyderabad',
+      mapUrl: 'https://maps.google.com',
+    },
+    images: [
+      {
+        src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&h=600&fit=crop',
+        alt: 'Youth leaders celebrating at a summit',
+        priority: true,
+      },
+    ],
+    cta: {
+      primary: {
+        label: 'Apply Now',
+        url: '/register?event=youth-summit-2026',
+      },
+      secondary: {
+        label: 'Program Details',
+        url: '/events/youth-summit-2026',
+      },
+    },
+  },
+];
+
+const splitPreset: Story['args'] = {
+  variant: 'split',
+  slides: splitShowcaseSlides,
+  autoPlay: false,
+  showDots: true,
+  showArrows: true,
+  loop: true,
+};
+
+// ============= Impact Cards Carousel =============
+
+const impactCardSlides: ImpactCardSlide[] = [
+  {
+    id: 'education',
+    title: 'Bring Education to All',
+    description:
+      'Heartfulness is dedicated to making education accessible to everyone, regardless of background or privilege. Even the smallest daily contribution can help expand these initiatives and change lives.',
+    image:
+      'https://primary-assets.staging.heartfulness.org/donation-assets/image_62_1_90998375ee.png',
+    imageAlt: 'Bring Education to All',
+  },
+  {
+    id: 'greener-planet',
+    title: 'Create a Greener Planet',
+    description:
+      'Kanha Shanti Vanam, once barren land, now thrives with over 80,000 trees, forming a vibrant ecosystem. Imagine the impact of your contribution—turning more dry lands into lush green forests.',
+    image:
+      'https://primary-assets.staging.heartfulness.org/donation-assets/image_63_8568d31204.png',
+    imageAlt: 'Create a Greener Planet',
+  },
+  {
+    id: 'meditation-centers',
+    title: 'Expand Meditation Centers',
+    description:
+      'More meditation centers worldwide mean more people gaining access to Heartfulness meditation with certified trainers. Your small contribution can help make this vision a reality, bringing peace and calmness to more people.',
+    image:
+      'https://primary-assets.staging.heartfulness.org/donation-assets/image_64_74f2bea6a6.png',
+    imageAlt: 'Expand Meditation Centers',
+  },
+  {
+    id: 'healthcare',
+    title: 'Support Healthcare Initiatives',
+    description:
+      'Heartfulness healthcare programs provide medical support to underserved communities. Your contribution helps bring quality healthcare to those who need it most.',
+    image:
+      'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop',
+    imageAlt: 'Support Healthcare Initiatives',
+  },
+  {
+    id: 'youth-programs',
+    title: 'Empower Youth Programs',
+    description:
+      'Youth development programs create opportunities for young people to grow, learn, and contribute to society. Help us expand these transformative programs.',
+    image:
+      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop',
+    imageAlt: 'Empower Youth Programs',
+  },
+  {
+    id: 'community-support',
+    title: 'Strengthen Community Support',
+    description:
+      'Community support initiatives bring people together and create lasting positive change. Your contribution helps build stronger, more connected communities.',
+    image:
+      'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop',
+    imageAlt: 'Strengthen Community Support',
+  },
+];
+
+const impactCardPreset: Story['args'] = {
+  variant: 'impactCard',
+  slides: impactCardSlides,
+  sectionTitle: 'The Changes You Can Make Every Day',
+  autoPlay: false,
+  showDots: false,
+  showArrows: true,
+  loop: true,
+  cardsPerView: {
+    desktop: 3,
+    tablet: 2,
+    mobile: 1,
+  },
+};
+
+// ============= Community Testimonials Carousel =============
+
+const communityTestimonialSlides: CommunityTestimonialSlide[] = [
+  {
+    id: 'dhilipan',
+    quote:
+      "I've seen the positive effects of meditation on my students and my own family. This campaign is a fantastic opportunity to extend these benefits to more people. Your donation will help provide access to meditation resources and workshops, making a real difference in many lives.",
+    authorName: 'Dhilipan Gruz',
+    authorImage:
+      'https://primary-assets.staging.heartfulness.org/donation-assets/user1_5fb21020de.png',
+    authorImageAlt: 'Dhilipan Gruz',
+  },
+  {
+    id: 'manikandan',
+    quote:
+      "Meditation has been a source of creativity and inspiration in my life. By donating to this campaign, you're helping others discover this powerful tool for unlocking their own potential. It's a beautiful way to support the growth and expression of individuals everywhere",
+    authorName: 'Manikandan',
+    authorImage:
+      'https://primary-assets.staging.heartfulness.org/donation-assets/user1_5fb21020de.png',
+    authorImageAlt: 'Manikandan',
+  },
+  {
+    id: 'jayabalan',
+    quote:
+      "Donating to this campaign was one of the best decisions I've made. This helps individuals find inner peace but also fosters a sense of community. I've seen firsthand how meditation can transform lives, and it's incredible to support a cause that makes such a positive impact.",
+    authorName: 'Jayabalan',
+    authorImage:
+      'https://primary-assets.staging.heartfulness.org/donation-assets/user1_5fb21020de.png',
+    authorImageAlt: 'Jayabalan',
+  },
+  {
+    id: 'priyanka',
+    quote:
+      'As a student juggling multiple responsibilities, meditation has been a lifesaver. It helps me stay centered and manage my anxiety. Contributing to this campaign means more students can discover these benefits and thrive both academically and personally.',
+    authorName: 'Priyanka',
+    authorImage:
+      'https://primary-assets.staging.heartfulness.org/donation-assets/user1_5fb21020de.png',
+    authorImageAlt: 'Priyanka',
+  },
+];
+
+const communityTestimonialPreset: Story['args'] = {
+  variant: 'communityTestimonial',
+  slides: communityTestimonialSlides,
+  sectionTitle: 'Join a Community of Changemakers',
+  autoPlay: false,
+  showDots: true,
+  showArrows: false,
+  loop: true,
+};
+
+// ============= Player Testimonials Carousel =============
+
+const playerTestimonialSlides: PlayerTestimonialSlide[] = [
+  {
+    id: 'saina-nehwal',
+    testimonial:
+      "Gopi sir always advises to keep pushing and keep on working. And when you are out for matches or tournaments, it's the most important advice you get from your coach. Gopi sir pays attention to even minor things and I'm learning technical tricks from the best.",
+    playerName: 'SAINA NEHWAL',
+    playerRole: 'Badminton Player',
+    playerImage:
+      'https://cdn-prod.heartfulness.org/ancillary-assets/SAINA_NEHWAL_0f47356f91.png',
+    playerImageAlt: 'SAINA NEHWAL',
+  },
+  {
+    id: 'n-sikki-reddy',
+    testimonial:
+      'Training under Gopi sir has been a transformative experience. His attention to detail and relentless pursuit of excellence pushes me to be better every single day. The technical insights he provides are invaluable.',
+    playerName: 'N. SIKKI REDDY',
+    playerRole: 'Badminton Player',
+    playerImage:
+      'https://cdn-prod.heartfulness.org/ancillary-assets/N_SIKKI_REDDY_0913bd70cc.jpg',
+    playerImageAlt: 'N. SIKKI REDDY',
+  },
+  {
+    id: 'manashi-joshi',
+    testimonial:
+      'The guidance and support from Gopi sir has been instrumental in my growth as an athlete. His coaching methodology and focus on mental strength alongside physical training makes all the difference.',
+    playerName: 'MANASHI JOSHI',
+    playerRole: 'Badminton Player',
+    playerImage:
+      'https://cdn-prod.heartfulness.org/ancillary-assets/MANASHI_JOSHI_2_fcd59d8f65.jpg',
+    playerImageAlt: 'MANASHI JOSHI',
+  },
+  {
+    id: 'parupalli-kashyap',
+    testimonial:
+      "Working with Gopi sir has taught me the importance of discipline and dedication. His approach to training goes beyond just technique - it's about building character and resilience.",
+    playerName: 'PARUPALLI KASHYAP',
+    playerRole: 'Badminton Player',
+    playerImage:
+      'https://cdn-prod.heartfulness.org/ancillary-assets/manashi_joshi_b75ef087f0_2ee56c75d7.png',
+    playerImageAlt: 'PARUPALLI KASHYAP',
+  },
+  {
+    id: 'pranav-chopra',
+    testimonial:
+      "Gopi sir's coaching has been a game-changer for me. His ability to identify weaknesses and work on them systematically has improved my game tremendously. The focus on fundamentals is what sets great coaches apart.",
+    playerName: 'PRANAV CHOPRA',
+    playerRole: 'Badminton Player',
+    playerImage:
+      'https://cdn-prod.heartfulness.org/ancillary-assets/SAINA_NEHWAL_0f47356f91.png',
+    playerImageAlt: 'PRANAV CHOPRA',
+  },
+];
+
+const playerTestimonialPreset: Story['args'] = {
+  variant: 'playerTestimonial',
+  slides: playerTestimonialSlides,
+  backgroundImage: 'https://sports.heartfulness.org/gopichand1.png',
+  sectionTitleText: 'Player Testimonials',
+  autoPlay: true,
+  autoPlayInterval: 5000,
+  showDots: true,
+  showArrows: false,
+  loop: true,
+};
+
+// ============= Demo with All Features =============
+
+const variantPresets: Record<string, Story['args']> = {
+  bannerHero: bannerHeroPreset,
+  splitHero: splitHeroPreset,
+  overlayInfo: overlayInfoPreset,
+  testimonial: testimonialPreset,
+  imageGallery: imageGalleryPreset,
+  captionedCard: captionedCardPreset,
+  productGrid: productGridPreset,
+  split: splitPreset,
+  impactCard: impactCardPreset,
+  communityTestimonial: communityTestimonialPreset,
+  playerTestimonial: playerTestimonialPreset,
+};
+
+export const Demo: Story = {
+  args: {
+    variant: bannerHeroPreset.variant,
+    slides: bannerHeroPreset.slides,
+    autoPlay: bannerHeroPreset.autoPlay,
+    autoPlayInterval: bannerHeroPreset.autoPlayInterval,
+    showDots: bannerHeroPreset.showDots,
+    showArrows: bannerHeroPreset.showArrows,
+    arrowsPosition: bannerHeroPreset.arrowsPosition,
+    slidesPerView: bannerHeroPreset.slidesPerView ?? 1,
+    spaceBetween: bannerHeroPreset.spaceBetween ?? 0,
+    loop: bannerHeroPreset.loop,
+  },
+  render: (args) => {
+    const variant = (args.variant as string) ?? 'bannerHero';
+    const preset = variantPresets[variant] ?? variantPresets.bannerHero ?? {};
+    const merged = {
+      ...preset,
+      ...args,
+      slides: preset?.slides ?? args.slides ?? bannerHeroSlides,
+    };
+    return <HFNCarousel {...merged} />;
+  },
+};
