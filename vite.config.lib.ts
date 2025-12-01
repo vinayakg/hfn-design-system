@@ -21,7 +21,7 @@ export default defineConfig({
     lib: {
       entry: path.resolve(__dirname, 'src/index.ts'),
       name: 'DesignSystem',
-      fileName: (format) => `fs-coreui.${format}.js`,
+      fileName: (format) => `hfn-coreui.${format}.js`,
     },
     rollupOptions: {
       external: ['react', 'react-dom'],
