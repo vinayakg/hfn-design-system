@@ -4,6 +4,8 @@ import { ChevronDown, Menu } from 'lucide-react';
 import UserProfile from './UserProfile';
 import { SmartLink } from '@/components/shared/SmartLink';
 import './style.scss';
+import { ContainerProps } from '@/components/shared/Container';
+import { Container } from '@/components/shared/Container';
 
 type MenuItem = {
   id: number;
@@ -48,6 +50,7 @@ export type HeaderProps = {
   onSignIn?: () => void;
   onSignOut?: () => void;
   user?: User | null;
+  containerSize?: ContainerProps['size'];
   /** Optional override for link rendering */
   LinkComponent?: ComponentType<LinkComponentProps>;
 } & React.HTMLAttributes<HTMLElement>;
@@ -147,6 +150,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
       onSignOut,
       user,
       LinkComponent,
+      containerSize = 'lg',
       ...props
     },
     ref
@@ -166,80 +170,82 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
         className="sticky top-0 z-50 bg-white border-b-2 border-[var(--color-border-primary)]"
         {...props}
       >
-        <div className="flex h-16 items-center justify-between">
-          {/* Logo */}
-          {logo && (
-            <div className="cursor-pointer">
-              <img
-                src={logo.url}
-                alt={logo.alt || 'Logo'}
-                width={logo.width || 120}
-                height={logo.height || 40}
-                className="hfn-logo"
-              />
-            </div>
-          )}
+        <Container size={containerSize}>
+          <div className="flex h-16 items-center justify-between">
+            {/* Logo */}
+            {logo && (
+              <div className="cursor-pointer">
+                <img
+                  src={logo.url}
+                  alt={logo.alt || 'Logo'}
+                  width={logo.width || 120}
+                  height={logo.height || 40}
+                  className="hfn-logo"
+                />
+              </div>
+            )}
 
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-2">
-            <DesktopMenu items={menuItems} LinkComponent={LinkComponent} />
-          </nav>
+            {/* Desktop nav */}
+            <nav className="hidden md:flex items-center gap-2">
+              <DesktopMenu items={menuItems} LinkComponent={LinkComponent} />
+            </nav>
 
-          {/* Right section */}
-          <div className="flex items-center gap-3">
-            {/* Locale selector */}
-            {locales.length > 0 && (
-              <select
-                className="border rounded hfn-p-1 hfn-mx-1 text-sm uppercase"
-                value={selectedLocale}
-                onChange={(e) => {
-                  const code = e.target.value;
-                  const locale = locales.find((l) => l.code === code);
-                  if (locale?.link) {
-                    if (locale.newTab) {
-                      window.open(locale.link, '_blank');
+            {/* Right section */}
+            <div className="flex items-center gap-3">
+              {/* Locale selector */}
+              {locales.length > 0 && (
+                <select
+                  className="border rounded hfn-p-1 hfn-mx-1 text-sm uppercase"
+                  value={selectedLocale}
+                  onChange={(e) => {
+                    const code = e.target.value;
+                    const locale = locales.find((l) => l.code === code);
+                    if (locale?.link) {
+                      if (locale.newTab) {
+                        window.open(locale.link, '_blank');
+                      } else {
+                        window.location.href = locale.link;
+                      }
                     } else {
-                      window.location.href = locale.link;
+                      onLocaleChange?.(code);
                     }
-                  } else {
-                    onLocaleChange?.(code);
-                  }
-                }}
-              >
-                {locales.map((locale) => (
-                  <option key={locale.code} value={locale.code}>
-                    {locale.code}
-                  </option>
-                ))}
-              </select>
-            )}
+                  }}
+                >
+                  {locales.map((locale) => (
+                    <option key={locale.code} value={locale.code}>
+                      {locale.code}
+                    </option>
+                  ))}
+                </select>
+              )}
 
-            {/* User / Auth */}
-            {!user ? (
+              {/* User / Auth */}
+              {!user ? (
+                <button
+                  className="px-3 py-2 text-sm font-medium hover:bg-[#c0daee]"
+                  onClick={onSignIn}
+                >
+                  Sign In
+                </button>
+              ) : (
+                <UserProfile
+                  user={user}
+                  onSignOut={() => onSignOut?.()}
+                  onMyAccount={() => {}}
+                />
+              )}
+
+              {/* Mobile toggle */}
               <button
-                className="px-3 py-2 text-sm font-medium hover:bg-[#c0daee]"
-                onClick={onSignIn}
+                type="button"
+                className="md:hidden p-2 hover:bg-[#c0daee] rounded"
+                onClick={() => setIsMenuOpen((prev) => !prev)}
               >
-                Sign In
+                <Menu className="h-6 w-6" />
               </button>
-            ) : (
-              <UserProfile
-                user={user}
-                onSignOut={() => onSignOut?.()}
-                onMyAccount={() => {}}
-              />
-            )}
-
-            {/* Mobile toggle */}
-            <button
-              type="button"
-              className="md:hidden p-2 hover:bg-[#c0daee] rounded"
-              onClick={() => setIsMenuOpen((prev) => !prev)}
-            >
-              <Menu className="h-6 w-6" />
-            </button>
+            </div>
           </div>
-        </div>
+        </Container>
 
         {/* Mobile nav */}
         {isMenuOpen && (

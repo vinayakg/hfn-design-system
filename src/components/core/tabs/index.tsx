@@ -34,12 +34,15 @@ export type TabVariant = 'line' | 'enclosed' | 'solid-rounded';
 export type TabSize = 'sm' | 'md' | 'lg';
 
 export interface HFNTabProps extends Omit<RootProps, 'children'> {
+  /** Optional header/title for the entire Tabs component */
+  header?: React.ReactNode;
   items: HFNTabItem[];
   listProps?: ListProps;
   variant?: TabVariant;
   size?: TabSize;
   colors?: TabColors;
   triggerMinWidth?: string | number;
+  listAlignment?: 'left' | 'center' | 'right';
 }
 
 const DEFAULT_COLORS: Required<TabColors> = {
@@ -62,6 +65,8 @@ export const Tabs = forwardRef<
     colors,
     size = 'md',
     triggerMinWidth,
+    listAlignment = 'left',
+    header,
     className: rootClass,
     ...rootProps
   },
@@ -79,6 +84,7 @@ export const Tabs = forwardRef<
   } as React.CSSProperties;
 
   const orientation = rootProps.orientation ?? 'horizontal';
+  const hasHeader = header != null;
   const isVertical = orientation === 'vertical';
 
   const rootCN = clsx(isVertical ? 'flex h-full' : 'w-full', rootClass);
@@ -130,7 +136,7 @@ export const Tabs = forwardRef<
     ),
   };
 
-  const contentCN = clsx('p-4', isVertical && 'flex-1');
+  const contentCN = clsx('hfn-py-4', isVertical && 'flex-1');
 
   return (
     <RadixTabs.Root
@@ -139,44 +145,57 @@ export const Tabs = forwardRef<
       className={rootCN}
       style={rootStyle}
     >
-      <RadixTabs.List {...listProps} className={listCN}>
-        {items.map((item) => {
-          // allow either item.disabled or triggerProps.disabled to win
-          const isDisabled = item.triggerProps?.disabled ?? item.disabled;
-          const triggerStyle = {
-            ...item.triggerProps?.style,
-            ...(triggerMinWidth != null ? { minWidth: triggerMinWidth } : {}),
-          };
-          return (
-            <RadixTabs.Trigger
-              key={item.id}
-              value={item.id}
-              title={item.title}
-              disabled={isDisabled}
-              {...item.triggerProps}
-              style={triggerStyle}
-              className={clsx(
-                triggerBase,
-                triggerVariants[variant],
-                // user-defined className from triggerProps
-                item.triggerProps?.className
-              )}
-            >
-              {item.icon && (
-                <span className="m-1">
-                  <HFNIcon
-                    name={item.icon}
-                    size={item?.iconWidth || 18}
-                    color="currentColor"
-                  />
-                </span>
-              )}
-              <span>{item.label}</span>
-            </RadixTabs.Trigger>
-          );
-        })}
-      </RadixTabs.List>
-
+      <div
+        className={clsx(
+          'flex flex-col sm:flex-row sm:items-center',
+          hasHeader
+            ? 'justify-between'
+            : listAlignment === 'left'
+              ? 'justify-start'
+              : listAlignment === 'right'
+                ? 'justify-end'
+                : 'justify-center'
+        )}
+      >
+        {hasHeader && <div className="mb-2 sm:mb-0 sm:mr-4">{header}</div>}
+        <RadixTabs.List {...listProps} className={listCN}>
+          {items.map((item) => {
+            // allow either item.disabled or triggerProps.disabled to win
+            const isDisabled = item.triggerProps?.disabled ?? item.disabled;
+            const triggerStyle = {
+              ...item.triggerProps?.style,
+              ...(triggerMinWidth != null ? { minWidth: triggerMinWidth } : {}),
+            };
+            return (
+              <RadixTabs.Trigger
+                key={item.id}
+                value={item.id}
+                title={item.title}
+                disabled={isDisabled}
+                {...item.triggerProps}
+                style={triggerStyle}
+                className={clsx(
+                  triggerBase,
+                  triggerVariants[variant],
+                  // user-defined className from triggerProps
+                  item.triggerProps?.className
+                )}
+              >
+                {item.icon && (
+                  <span className="m-1">
+                    <HFNIcon
+                      name={item.icon}
+                      size={item?.iconWidth || 18}
+                      color="currentColor"
+                    />
+                  </span>
+                )}
+                <span>{item.label}</span>
+              </RadixTabs.Trigger>
+            );
+          })}
+        </RadixTabs.List>
+      </div>
       {items.map((item) => (
         <RadixTabs.Content
           key={item.id}

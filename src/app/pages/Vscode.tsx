@@ -1,8 +1,8 @@
 import React from 'react';
-import { Breadcrumb } from '@/components/core/breadcrumb';
+import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 
 function Inspiration() {
-  const breadCrumbItems = [
+  const breadCrumbItems: Array<BreadcrumbItem> = [
     {
       href: '/',
       icon: 'home',
@@ -11,7 +11,6 @@ function Inspiration() {
     },
     {
       active: true,
-      icon: '',
       iconSize: 18,
       title: 'Vscode Extension',
     },

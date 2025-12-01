@@ -91,6 +91,7 @@ export interface HFNCarouselProps
     | 'communityTestimonial'
     | 'playerTestimonial';
   slides: CarouselSlide[];
+  wrapperClass?: string;
   className?: string;
   autoPlay?: boolean;
   autoPlayInterval?: number;
@@ -103,9 +104,9 @@ export interface HFNCarouselProps
   onSlideChange?: (index: number) => void;
   // Books carousel specific
   cardsPerView?: {
-    desktop?: number;
-    tablet?: number;
-    mobile?: number;
+    desktop: number;
+    tablet: number;
+    mobile: number;
   };
   // Impact card variant specific
   sectionTitle?: string;
@@ -120,6 +121,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
   (
     {
       slides,
+      wrapperClass,
       variant = 'card',
       className,
       autoPlay = false,
@@ -131,7 +133,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       spaceBetween: _spaceBetween = 16,
       loop = true,
       onSlideChange,
-      cardsPerView,
+      cardsPerView = { desktop: 4, tablet: 3, mobile: 1 },
       sectionTitle,
       backgroundImage,
       sectionTitleText,
@@ -175,36 +177,16 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     const getCardsPerView = React.useCallback(() => {
       if (!isPagedVariant) return 1;
 
-      const defaultCards =
-        resolvedVariant === 'productGrid'
-          ? {
-              desktop: 4,
-              tablet: 2,
-              mobile: 1,
-            }
-          : resolvedVariant === 'impactCard'
-            ? {
-                desktop: 3,
-                tablet: 2,
-                mobile: 1,
-              }
-            : {
-                desktop: 3,
-                tablet: 2,
-                mobile: 1,
-              };
+      const defaultCards = cardsPerView ?? {
+        desktop: 4,
+        tablet: 3,
+        mobile: 1,
+      };
 
-      const config = cardsPerView
-        ? {
-            ...defaultCards,
-            ...cardsPerView,
-          }
-        : defaultCards;
-
-      if (windowWidth >= 1024) return config.desktop || defaultCards.desktop;
-      if (windowWidth >= 768) return config.tablet || defaultCards.tablet;
-      return config.mobile || defaultCards.mobile;
-    }, [isPagedVariant, resolvedVariant, cardsPerView, windowWidth]);
+      if (windowWidth >= 1024) return defaultCards.desktop;
+      if (windowWidth >= 768) return defaultCards.tablet;
+      return defaultCards.mobile;
+    }, [isPagedVariant, cardsPerView, windowWidth]);
 
     const cardsPerViewCount = getCardsPerView();
 
@@ -296,7 +278,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     ]);
 
     const goToNext = React.useCallback(() => {
-      if (isProductGridVariant) {
+      if (isProductGridVariant || isImpactCardVariant) {
         // Paged navigation (books)
         const nextPage =
           currentPage >= totalPages - 1
@@ -308,11 +290,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         const maxIndex = Math.max(totalSlides - cardsPerViewCount, 0);
         setCurrentIndex(Math.min(nextIndex, maxIndex));
         onSlideChange?.(nextIndex);
-      } else if (
-        isCaptionedCardVariant ||
-        isImpactCardVariant ||
-        isCommunityTestimonialVariant
-      ) {
+      } else if (isCaptionedCardVariant || isCommunityTestimonialVariant) {
         if (isCommunityTestimonialVariant) {
           // Single slide navigation for community testimonials
           const nextIndex =
@@ -361,18 +339,14 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     ]);
 
     const goToPrev = React.useCallback(() => {
-      if (isProductGridVariant) {
+      if (isProductGridVariant || isImpactCardVariant) {
         // Paged navigation (books)
         const prevPage =
           currentPage <= 0 ? (loop ? totalPages - 1 : 0) : currentPage - 1;
         const prevIndex = prevPage * cardsPerViewCount;
         setCurrentIndex(Math.max(prevIndex, 0));
         onSlideChange?.(prevIndex);
-      } else if (
-        isCaptionedCardVariant ||
-        isImpactCardVariant ||
-        isCommunityTestimonialVariant
-      ) {
+      } else if (isCaptionedCardVariant || isCommunityTestimonialVariant) {
         if (isCommunityTestimonialVariant) {
           // Single slide navigation for community testimonials
           const prevIndex =
@@ -523,7 +497,11 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       totalSlides,
     ]);
 
-    const renderSlide = (slide: CarouselSlide, index: number) => {
+    const renderSlide = (
+      slide: CarouselSlide,
+      wrapperClass = '',
+      index: number
+    ) => {
       switch (resolvedVariant) {
         case 'bannerHero':
           return (
@@ -598,6 +576,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           return (
             <ImpactCardSlideComponent
               slide={slide as ImpactCardSlide}
+              sliderWrapperClass={wrapperClass}
               key={index}
             />
           );
@@ -1048,7 +1027,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                         }
                       >
                         <div className="relative">
-                          {renderSlide(slide, index)}
+                          {renderSlide(slide, wrapperClass, index)}
                           {/* Pagination Dots at bottom of testimonial box */}
                           {showDots && totalSlides > 1 && (
                             <div className="absolute bottom-6 left-0 right-0 flex justify-center">
@@ -1084,61 +1063,6 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                       </div>
                     ))}
                   </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        ) : isImpactCardVariant ? (
-          <div className="container-default-less-padding relative flex flex-col items-center justify-center w-full max-w-7xl mx-auto">
-            <div
-              className="relative w-full"
-              role="region"
-              aria-roledescription="carousel"
-            >
-              <div className="overflow-hidden">
-                <div
-                  className="flex transition-transform ease-in-out"
-                  style={{
-                    transform: `translateX(-${currentPage * 100}%)`,
-                    transitionDuration: prefersReducedMotion ? '0ms' : '500ms',
-                  }}
-                >
-                  {Array.from({ length: totalPages }).map((_, pageIndex) => {
-                    const pageSlides = slides.slice(
-                      pageIndex * cardsPerViewCount,
-                      (pageIndex + 1) * cardsPerViewCount
-                    );
-
-                    return (
-                      <div
-                        key={pageIndex}
-                        role="group"
-                        aria-roledescription="slide"
-                        className="min-w-0 shrink-0 grow-0 w-full"
-                        aria-current={
-                          pageIndex === currentPage ? 'true' : undefined
-                        }
-                      >
-                        <div className="flex -ml-4">
-                          {pageSlides.map((slide, slideIndex) => (
-                            <div
-                              key={slideIndex}
-                              className="min-w-0 shrink-0 grow-0 pl-4 basis-full sm:basis-1/2 md:basis-1/3"
-                              style={{
-                                display: 'flex',
-                                alignItems: 'stretch',
-                              }}
-                            >
-                              {renderSlide(
-                                slide,
-                                pageIndex * cardsPerViewCount + slideIndex
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })}
                 </div>
               </div>
             </div>
@@ -1197,6 +1121,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                       >
                         {renderSlide(
                           slide,
+                          wrapperClass,
                           pageIndex * cardsPerViewCount + slideIndex
                         )}
                       </div>
@@ -1263,6 +1188,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                           >
                             {renderSlide(
                               slide,
+                              wrapperClass,
                               pageIndex * cardsPerViewCount + slideIndex
                             )}
                           </div>
@@ -1273,7 +1199,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                 : // Other variants: single slide per view
                   slides.map((slide, index) => (
                     <div key={index} className="flex-shrink-0 w-full">
-                      {renderSlide(slide, index)}
+                      {renderSlide(slide, wrapperClass, index)}
                     </div>
                   ))}
             </div>
@@ -1552,7 +1478,16 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
         {/* Impact Card Variant - Progress Bar & Navigation */}
         {isImpactCardVariant && totalPages > 1 && (
-          <div className="container-default-less-padding flex w-11/12 items-center justify-between gap-2 md:gap-12 pt-10 mx-auto">
+          <div
+            className="flex items-center"
+            style={{
+              margin: '20px auto',
+              gap: '12px',
+              maxWidth: '90%',
+            }}
+            role="tablist"
+            aria-label="carousel pages"
+          >
             <div className="flex-1">
               <div className="flex justify-center gap-1">
                 {Array.from({ length: totalPages }).map((_, index) => (

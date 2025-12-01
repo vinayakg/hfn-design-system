@@ -40,6 +40,7 @@ export interface CardProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   imageSrc?: string;
   imageAlt?: string;
+  imageWrapperClass?: string;
   overlays?: OverlayConfig[];
   overlayIcons?: OverlayIcon[];
   title?: string | React.ReactNode;
@@ -51,6 +52,7 @@ export interface CardProps
   cardContentClassName?: string;
   showProfileIcon?: boolean;
   contentPosition?: 'top' | 'left' | 'right' | 'bottom';
+  imagePosition?: 'top' | 'middle' | 'bottom';
 }
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(
@@ -59,8 +61,10 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       width,
       contentPosition = 'bottom',
       className,
-      imageSrc = 'https://via.placeholder.com/400x240',
+      imageSrc = '',
       imageAlt = '',
+      imagePosition = 'top',
+      imageWrapperClass = '',
       overlays = [],
       overlayIcons = [],
       title,
@@ -97,6 +101,93 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         ? 'flex-col-reverse'
         : 'flex-col';
 
+    const renderImageBlock = () => {
+      return (
+        <div
+          className={`card-image relative flex-shrink-0 ${imageWrapperClass}`}
+        >
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            className="w-full cursor-pointer object-cover rounded-t-[8px]"
+            loading="lazy"
+          />
+
+          {/* dynamic overlays */}
+          {overlays.map((ovl, i) => {
+            // pick position class
+            const pos =
+              ovl.position && ovl.position.endsWith('-full')
+                ? fullMap[ovl.position as 'top-full' | 'bottom-full']
+                : cornerMap[ovl.position as CornerPosition] ||
+                  fullMap['bottom-full'];
+
+            return (
+              <div
+                key={i}
+                className={clsx(
+                  'absolute px-4 py-2',
+                  pos,
+                  ovl.bgClassName || 'bg-black bg-opacity-60',
+                  ovl.textClassName || 'text-white',
+                  ovl.className
+                )}
+              >
+                {ovl.content}
+              </div>
+            );
+          })}
+
+          {/* legacy corner icons (optional) */}
+          {overlayIcons.map(
+            (
+              {
+                name,
+                position = 'top-left',
+                size,
+                colorClassName,
+                bgClassName,
+                shapeClassName,
+                onClick,
+                className,
+              },
+              i
+            ) => (
+              <div
+                key={i}
+                onClick={onClick}
+                className={clsx(
+                  'absolute p-2',
+                  cornerMap[position],
+                  bgClassName ?? 'bg-white bg-white/90',
+                  shapeClassName ?? 'rounded-full',
+                  className
+                )}
+              >
+                <HFNIcon name={name} size={size} color={colorClassName} />
+              </div>
+            )
+          )}
+          {showProfileIcon && (
+            <div
+              className={clsx(
+                'absolute bg-white hfn-p-2 hfn-shadow-z1',
+                'bottom-7 right-10',
+                'translate-y-full'
+              )}
+            >
+              <HFNIcon
+                name="opening-double-quotes"
+                fill="#F79009"
+                color="#F79009"
+                size={30}
+              />
+            </div>
+          )}
+        </div>
+      );
+    };
+
     return (
       <div
         className={clsx('card', 'flex hfn-shadow-z8', flexDir, className)}
@@ -105,88 +196,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         {...rest}
       >
         {/* 1) IMAGE  OVERLAYS */}
-        {imageSrc && (
-          <div className="card-image relative flex-shrink-0">
-            <img
-              src={imageSrc}
-              alt={imageAlt}
-              className="h-48 w-full cursor-pointer object-cover rounded-t-[8px]"
-              loading="lazy"
-            />
-
-            {/* dynamic overlays */}
-            {overlays.map((ovl, i) => {
-              // pick position class
-              const pos =
-                ovl.position && ovl.position.endsWith('-full')
-                  ? fullMap[ovl.position as 'top-full' | 'bottom-full']
-                  : cornerMap[ovl.position as CornerPosition] ||
-                    fullMap['bottom-full'];
-
-              return (
-                <div
-                  key={i}
-                  className={clsx(
-                    'absolute px-4 py-2',
-                    pos,
-                    ovl.bgClassName || 'bg-black bg-opacity-60',
-                    ovl.textClassName || 'text-white',
-                    ovl.className
-                  )}
-                >
-                  {ovl.content}
-                </div>
-              );
-            })}
-
-            {/* legacy corner icons (optional) */}
-            {overlayIcons.map(
-              (
-                {
-                  name,
-                  position = 'top-left',
-                  size,
-                  colorClassName,
-                  bgClassName,
-                  shapeClassName,
-                  onClick,
-                  className,
-                },
-                i
-              ) => (
-                <div
-                  key={i}
-                  onClick={onClick}
-                  className={clsx(
-                    'absolute p-2',
-                    cornerMap[position],
-                    bgClassName ?? 'bg-white bg-white/90',
-                    shapeClassName ?? 'rounded-full',
-                    className
-                  )}
-                >
-                  <HFNIcon name={name} size={size} color={colorClassName} />
-                </div>
-              )
-            )}
-            {showProfileIcon && (
-              <div
-                className={clsx(
-                  'absolute bg-white hfn-p-2 hfn-shadow-z1',
-                  'bottom-7 right-10',
-                  'translate-y-full'
-                )}
-              >
-                <HFNIcon
-                  name="opening-double-quotes"
-                  fill="#F79009"
-                  color="#F79009"
-                  size={30}
-                />
-              </div>
-            )}
-          </div>
-        )}
+        {imageSrc && imagePosition === 'top' && renderImageBlock()}
 
         <div
           className={clsx(
@@ -218,6 +228,8 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
             </div>
           )}
 
+          {imageSrc && imagePosition === 'middle' && renderImageBlock()}
+
           {/* 3) ACTION ICONS */}
           {actions.length > 0 && (
             <div className="flex items-center justify-center hfn-pt-4 flex-shrink-0">
@@ -247,6 +259,8 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
 
           {/* 4) More */}
           {moreContent && <div className="flex-shrink-0">{moreContent}</div>}
+
+          {imageSrc && imagePosition === 'bottom' && renderImageBlock()}
         </div>
       </div>
     );

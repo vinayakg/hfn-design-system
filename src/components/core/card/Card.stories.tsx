@@ -23,6 +23,11 @@ const meta: Meta<CardProps> = {
       options: ['top', 'left', 'right', 'bottom'],
       description: 'Position of the content block relative to the image',
     },
+    imagePosition: {
+      control: { type: 'select' },
+      options: ['top', 'middle', 'bottom'],
+      description: 'Position of the image block',
+    },
     imageSrc: { control: 'text' },
     imageAlt: { control: 'text' },
     overlays: { control: 'object' },
@@ -32,8 +37,9 @@ const meta: Meta<CardProps> = {
     actions: { control: 'object' },
     description: { control: 'text' },
     // hide native html props
-    className: { table: { disable: true } },
-    cardContentClassName: { table: { disable: true } },
+    className: { control: 'text' },
+    imageWrapperClass: { control: 'text' },
+    cardContentClassName: { control: 'text' },
   },
   tags: ['autodocs'],
   parameters: {
