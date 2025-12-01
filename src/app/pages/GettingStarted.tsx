@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
-import { gettingStartedData } from '../data/gettingStartedData.data';
 import { useLocation } from 'react-router-dom';
 
 function GettingStarted() {
@@ -38,25 +37,132 @@ function GettingStarted() {
       </div>
 
       <div className="space-y-6">
-        {gettingStartedData.map((section) => (
-          <div
-            key={section.id}
-            id={section.id}
-            className="scroll-mt-24 transition-all duration-300 "
-          >
-            <div className="mb-14">
-              {/* Content Section */}
-              <div className="">
-                <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
-                  {section.title}
-                </h2>
-                <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-                  {section.description}
-                </p>
-              </div>
+        <div className="scroll-mt-24 transition-all duration-300">
+          <div className="mb-14">
+            {/* Content Section */}
+            <div className="" id="developers">
+              <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
+                For Developers
+              </h2>
+              <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+                Build faster with a consistent, scalable, and fully-typed
+                component library. Our design system provides production-ready
+                React components that work seamlessly with all React frameworks,
+                and all modern build setups.
+              </p>
+              <ul className="hfn-my-6">
+                <li className="hfn-mb-3">
+                  <b>Reusable React Components</b> — UI components built with
+                  performance, and best practices.
+                </li>
+                <li className="hfn-mb-3">
+                  <b>Global Styling</b> — Lightweight CSS framework with global
+                  style guidlines.
+                </li>
+                <li className="hfn-mb-3">
+                  <b>Customizable Themes</b> — Tokens, colors, spacing, and
+                  typography for theming.
+                </li>
+                <li className="hfn-mb-3">
+                  <b>Clear Documentation</b> — Code samples, usage guidelines,
+                  and real-world implementation tips.
+                </li>
+                <li className="hfn-mb-3">
+                  <b>TypeScript Support</b> — Fully typed APIs for better DX,
+                  autocompletion, and error safety.
+                </li>
+              </ul>
+              <p>
+                Spend less time reinventing UI and more time building features.
+                Your app stays consistent, maintainable, and future-proof.
+              </p>
+              <p className="hfn-mt-2">
+                Get start with the{' '}
+                <a href="" target="_blank" className="custom">
+                  Installation
+                </a>
+              </p>
             </div>
           </div>
-        ))}
+
+          <div className="mb-14" id="designers">
+            {/* Content Section */}
+            <div className="">
+              <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
+                For Designers
+              </h2>
+              <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+                Create interfaces that look great and stay consistent across all
+                platforms. Our design system includes clear visual guidelines,
+                reusable patterns, and component specs built for collaborative
+                workflows.
+              </p>
+              <ul className="hfn-my-6">
+                <li className="hfn-mb-3">
+                  <b>Figma UI Kit</b> — Pixel-perfect components matching the
+                  React implementation
+                </li>
+                <li className="hfn-mb-3">
+                  <b>Design Tokens</b> — Shared values for colors, spacing,
+                  typography, radii, and shadows.
+                </li>
+                <li className="hfn-mb-3">
+                  <b>Interaction States</b> — Hover, focus, press, and disabled
+                  states defined for every component.
+                </li>
+                <li className="hfn-mb-3">
+                  <b>Documentation for Patterns</b> — Navigation, forms,
+                  dialogs, alerts, layout grids, and more.
+                </li>
+              </ul>
+              <p>
+                Create consistent designs without starting from scratch.
+                Everything you design aligns perfectly with the code developers
+                implement.
+              </p>
+              <p className="hfn-mt-2">
+                Check the{' '}
+                <a href="" target="_blank" className="custom">
+                  Figma design system
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <div className="mb-14" id="content-writer">
+            {/* Content Section */}
+            <div className="">
+              <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
+                For Content Creators
+              </h2>
+              <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+                Craft clear, on-brand, and accessible content using standardized
+                language and tone guidelines.
+              </p>
+              <ul className="hfn-my-6">
+                <li className="hfn-mb-3">
+                  <b>Content Patterns</b> — Templates for error messages, form
+                  labels, buttons, empty states, and success screens.
+                </li>
+                <li className="hfn-mb-3">
+                  <b>Documentation Style Guide</b> — Standards for headings,
+                  descriptions references, and examples.
+                </li>
+              </ul>
+              <p>
+                Ensure every piece of text—whether UI microcopy or long-form
+                documentation—feels consistent, thoughtful, and aligned with the
+                brand.
+              </p>
+              <p className="hfn-mt-2">
+                Check{' '}
+                <a href="" target="_blank" className="custom">
+                  Figma for content placements
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </>
   );

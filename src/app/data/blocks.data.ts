@@ -1,5 +1,32 @@
 export const blocksData = [
   {
+    id: 'card',
+    title: 'Card',
+    description:
+      'A flexible UI container for displaying details with headers, media, and actions.',
+    imageSrc: '/dashboard/FAQ.png',
+    route: 'play/?path=/story/blocks-card--variant',
+    imageAlt: 'Card',
+  },
+  {
+    id: 'contactForm',
+    title: 'Contact Form',
+    description:
+      'A structured form component for capturing user details such as name, email, phone etc.',
+    imageSrc: '/dashboard/FAQ.png',
+    route: 'play/?path=/docs/blocks-contact-form--docs',
+    imageAlt: 'Contact Form',
+  },
+  {
+    id: 'dynamicForm',
+    title: 'Dynamic Form',
+    description:
+      'A structured form component for capturing user details such as name, email, phone etc.',
+    imageSrc: '/dashboard/FAQ.png',
+    route: 'play/?path=/docs/blocks-dynamic-form--docs',
+    imageAlt: 'Dynamic Form',
+  },
+  {
     id: 'faq',
     title: 'FAQ',
     description:
