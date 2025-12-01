@@ -1,18 +1,18 @@
 {
-  "name": "hfn-design-system",
-  "private": true,
-  "version": "0.1.0",
+  "name": "@hfn-uicore/core",
+  "private": false,
+  "version": "0.1.2",
   "type": "module",
-  "main": "dist/fs-coreui.umd.js",
-  "module": "dist/fs-coreui.es.js",
+  "main": "dist/hfn-coreui.umd.js",
+  "module": "dist/hfn-coreui.es.js",
   "types": "dist/index.d.ts",
   "files": [
     "dist"
   ],
   "exports": {
     ".": {
-      "import": "./dist/fs-coreui.es.js",
-      "require": "./dist/fs-coreui.umd.js"
+      "import": "./dist/hfn-coreui.es.js",
+      "require": "./dist/hfn-coreui.umd.js"
     },
     "./css": "./dist/designsystem.css"
   },
@@ -29,7 +29,8 @@
     "prepare": "husky install",
     "lint-staged": "lint-staged",
     "storybook": "storybook dev -p 6006 --config-dir .storybook",
-    "build-storybook": "storybook build --config-dir .storybook"
+    "build-storybook": "storybook build --config-dir .storybook",
+    "publish:aws": "npm publish --registry https://hfnnpm-502390415551.d.codeartifact.ap-south-1.amazonaws.com/npm/HFN_npm_packages/"
   },
   "dependencies": {
     "@fontsource/public-sans": "^5.2.6",
