@@ -35,3 +35,10 @@
 .required {
   color: red;
 }
+
+a.custom {
+  border-bottom: solid 1px;
+  padding: 0 0 1px 0;
+  display: inline-block;
+  color: #0058c2;
+}

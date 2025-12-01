@@ -23,9 +23,8 @@ function CoreComponents() {
       <div className="mb-8">
         <h3 className="hfn-h3">Components</h3>
         <p className="hfn-display-3-sm border-b py-4 mb-12">
-          Build consistent and scalable UIs faster with our shared design
-          components. These building blocks follow our internal design system to
-          ensure reusability, clarity, and speed across all projects.
+          Components are reusable building blocks that meet specific interaction
+          needs. They combine to create intuitive user experiences.
         </p>
       </div>
 

@@ -18,6 +18,15 @@ export const coreData = [
     route: 'play/?path=/docs/components-alert-modal--docs',
   },
   {
+    id: 'avatar',
+    title: 'Avatar',
+    description:
+      'A compact component used to represent users with an image, initials..',
+    imageSrc: '/dashboard/Alert-Modal.png',
+    imageAlt: 'Avatar',
+    route: 'play/?path=/docs/components-avatar--docs',
+  },
+  {
     id: 'badge',
     title: 'Badge',
     description:
@@ -57,7 +66,7 @@ export const coreData = [
     id: 'carousel',
     title: 'Carousel',
     description:
-      'Versatile slideshow component supporting multiple variants like hero banners, card galleries, events, testimonials, and more.',
+      'Versatile slider component like hero banners, card galleries, testimonials etc.',
     imageSrc: '/dashboard/Card.png',
     imageAlt: 'Carousel',
     route: 'play/?path=/docs/components-carousel--docs',
@@ -69,6 +78,15 @@ export const coreData = [
     imageSrc: '/dashboard/confirm-dialog.png',
     imageAlt: 'Confirm Dialog',
     route: 'play/?path=/docs/components-confirm-dialog--docs',
+  },
+  {
+    id: 'dataTable',
+    title: 'DataTable',
+    description:
+      'A flexible table component for rendering and managing tabular data.',
+    imageSrc: '/dashboard/confirm-dialog.png',
+    imageAlt: 'DataTable',
+    route: 'play/?path=/docs/components-datatable--docs',
   },
   {
     id: 'footer',

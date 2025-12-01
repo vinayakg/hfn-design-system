@@ -24,9 +24,8 @@ function Layouts() {
       <div className="mb-8">
         <h3 className="hfn-h3">Layouts</h3>
         <p className="hfn-display-3-sm border-b py-4 mb-12">
-          Build consistent and scalable UIs faster with our shared design
-          components. These building blocks follow our internal design system to
-          ensure reusability, clarity, and speed across all projects.
+          Layout components and utilities provides a flexible way to structure
+          contents and components in web page.
         </p>
       </div>
 

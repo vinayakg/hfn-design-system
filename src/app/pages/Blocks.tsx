@@ -32,7 +32,10 @@ function Blocks() {
       <div className="hfn-container-grid">
         <div className="hfn-row">
           {blocksData?.map((block) => (
-            <div key={block?.id} className="grid-col-12 grid-col-md-3">
+            <div
+              key={block?.id}
+              className="grid-col-12 grid-col-md-3 grid-col-sm-12"
+            >
               <a target="_blank" href={block?.route}>
                 <HFNCard
                   className="shadow hover:!shadow-lg mb-6"
@@ -41,7 +44,7 @@ function Blocks() {
                   imageAlt={block?.imageAlt}
                   imageSrc={block?.imageSrc}
                   title={block?.title}
-                  width="300px"
+                  width="230px"
                   cardContentClassName="hfn-px-4 hfn-pb-10"
                 />
               </a>
