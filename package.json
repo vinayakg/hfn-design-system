@@ -14,15 +14,15 @@
       "import": "./dist/hfn-coreui.es.js",
       "require": "./dist/hfn-coreui.umd.js"
     },
-    "./css": "./dist/designsystem.css"
+    "./css": "./dist/hfncore.css"
   },
   "scripts": {
     "dev": "vite",
     "clean": "rimraf dist",
     "build": "npm run clean && vite build && npm run build:css",
     "build:lib": "npm run clean && tsc -p tsconfig.build.json && vite build -c vite.config.lib.ts && npm run build:css",
-    "build:css:unix": "postcss src/style/tokens.css -o dist/tailwind.css --no-map && sass src/style/main.scss dist/scss.css --style=compressed --no-source-map && cat dist/tailwind.css dist/scss.css > dist/designsystem.css && rm dist/tailwind.css dist/scss.css",
-    "build:css:windows": "postcss src/style/tokens.css -o dist/tailwind.css --no-map && sass src/style/main.scss dist/scss.css --style=compressed --no-source-map && type dist\\tailwind.css dist\\scss.css > dist\\designsystem.css && del dist\\tailwind.css dist\\scss.css",
+    "build:css:unix": "postcss src/style/tokens.css -o dist/tailwind.css --no-map && sass src/style/main.scss dist/scss.css --style=compressed --no-source-map && cat dist/tailwind.css dist/scss.css > dist/hfncore.css && rm dist/tailwind.css dist/scss.css",
+    "build:css:windows": "postcss src/style/tokens.css -o dist/tailwind.css --no-map && sass src/style/main.scss dist/scss.css --style=compressed --no-source-map && type dist\\tailwind.css dist\\scss.css > dist\\hfncore.css && del dist\\tailwind.css dist\\scss.css",
     "build:css": "node -e \"require('os').platform() === 'win32' ? require('child_process').execSync('npm run build:css:windows', { stdio: 'inherit' }) : require('child_process').execSync('npm run build:css:unix', { stdio: 'inherit' })\"",
     "lint": "eslint .",
     "preview": "vite preview",
