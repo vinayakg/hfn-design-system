@@ -450,7 +450,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
         </div>
       </div>
 
-      <div className="hfn-container-xl hfn-my-10">
+      <div className="hfn-container-xl hfn-my-4">
         <h3 className="hfn-h3 hfn-pb-8 text-center">
           Development & Restoration Plan
         </h3>
@@ -467,7 +467,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
           )}
       </div>
 
-      <div className="hfn-container-xl hfn-mb-10 hfn-mt-12">
+      <div className="hfn-container-xl hfn-my-16">
         <h3 className="hfn-h3 hfn-pb-8 text-center">Gallery</h3>
         {/* Gallery Section */}
         {galleryItems &&

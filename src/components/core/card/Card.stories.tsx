@@ -30,6 +30,10 @@ const meta: Meta<CardProps> = {
     },
     imageSrc: { control: 'text' },
     imageAlt: { control: 'text' },
+    imageHeight: {
+      control: 'text',
+      description: 'Height of the image (px)',
+    },
     overlays: { control: 'object' },
     overlayIcons: { control: 'object' },
     title: { control: 'text' },
