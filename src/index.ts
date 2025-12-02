@@ -155,7 +155,7 @@ export {
 } from './components/core/carousel';
 
 export {
-  PressRelease,
+  PressRelease as HFNPressRelease,
   type PressReleaseProps,
   type PressReleaseItem,
 } from './components/blocks/press-release';
