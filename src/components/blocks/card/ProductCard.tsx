@@ -218,7 +218,7 @@ export const ProductCard: FC<ProductCardProps> = memo(
           imageAlt={imageAlt || title}
           style={{ border: 'none', boxShadow: 'none' }}
           className={`!border-0 !border-none !shadow-none [&]:!border-0 [&]:!border-none [&]:!shadow-none ${defaultImageStyles} ${cardClassName} ${imageClassName}`}
-          cardContentClassName={`flex h-full flex-col justify-between hfn-p-3 sm:hfn-p-4 md:hfn-p-5 overflow-hidden !border-0 !border-none !border-t-0 !border-b-0 ${cardContentClassName}`}
+          cardContentClassName={`flex h-full flex-col justify-between hfn-p-5 sm:hfn-p-4 md:hfn-p-5 overflow-hidden !border-0 !border-none !border-t-0 !border-b-0 ${cardContentClassName}`}
           overlays={
             badge
               ? [
@@ -256,7 +256,7 @@ export const ProductCard: FC<ProductCardProps> = memo(
               : []
           }
           title={
-            <div className="hfn-mb-3 flex items-start justify-between w-full gap-2">
+            <div className="hfn-mb-4 flex items-start justify-between w-full gap-2">
               <div className="flex-1 min-w-0">
                 <h3
                   className={`hfn-mb-1.5 text-[14px] md:text-[16px] lg:text-[18px] font-[700] leading-[22px] md:leading-[26px] text-[#090C0F] line-clamp-2 overflow-hidden ${titleClassName}`}
@@ -292,14 +292,14 @@ export const ProductCard: FC<ProductCardProps> = memo(
             <div className="flex h-full flex-col">
               {description && (
                 <div
-                  className={`hfn-mb-4 text-[12px] md:text-[14px] font-[400] leading-5 text-[#63676C] line-clamp-3 overflow-hidden ${descriptionClassName}`}
+                  className={`hfn-mb-6 text-[12px] md:text-[14px] font-[400] leading-5 text-[#63676C] line-clamp-3 overflow-hidden ${descriptionClassName}`}
                 >
                   {description}
                 </div>
               )}
 
               {ratings.length > 0 && (
-                <div className="hfn-mb-3">
+                <div className="hfn-mt-2 hfn-mb-6">
                   <div className="flex flex-col hfn-gap-2 rounded-[8px] border border-[#EAEAEA] hfn-p-2 md:hfn-p-3 text-[12px] md:text-[14px]">
                     {ratings.map((rating, idx) => (
                       <div
@@ -332,7 +332,7 @@ export const ProductCard: FC<ProductCardProps> = memo(
               )}
 
               {actions.length > 0 && (
-                <div className="flex flex-col hfn-gap-2 md:hfn-gap-3">
+                <div className="flex flex-col hfn-my-3 hfn-gap-2 md:hfn-gap-3">
                   <div
                     className={`grid grid-cols-1 ${
                       actionsGridCols === 2 ? 'sm:grid-cols-2' : ''
@@ -382,7 +382,7 @@ export const ProductCard: FC<ProductCardProps> = memo(
                   {knowMoreUrl && (
                     <SmartLink
                       href={knowMoreUrl}
-                      className="inline-flex items-center justify-center hfn-gap-2 whitespace-nowrap text-xs md:text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent h-8 md:h-9 hfn-mt-2 md:hfn-mt-3 w-full rounded-xl border border-[#919EAB52] hfn-px-2 md:hfn-px-3 hfn-py-2 md:hfn-py-3 text-gray-600 transition-colors hover:text-gray-900 hover:scale-105 hover:shadow-lg capitalize overflow-hidden"
+                      className="inline-flex items-center justify-center hfn-gap-2 whitespace-nowrap text-xs md:text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent h-8 md:h-9 hfn-mt-2 md:hfn-mt-3 w-full rounded-xl border border-[#919EAB52] hfn-px-2 md:hfn-px-3 hfn-py- md:hfn-py-3 text-gray-600 transition-colors hover:text-gray-900 hover:scale-105 hover:shadow-lg capitalize overflow-hidden"
                     >
                       <span className="truncate flex-1 text-center">
                         {knowMoreLabel}

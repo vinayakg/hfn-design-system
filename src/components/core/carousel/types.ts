@@ -17,6 +17,7 @@ export interface CarouselButton {
     | 'success'
     | 'error'
     | 'default';
+  size?: 'sm' | 'md' | 'lg';
   iconName?: IconName;
   onClick?: () => void;
 }
@@ -39,6 +40,7 @@ export interface BannerHeroSlide {
   description?: string;
   image: string;
   imageAlt?: string;
+  imageHeight?: string;
   backgroundColor?: string;
   buttons?: CarouselButton[];
   buttonLayout?: ButtonLayoutConfig;

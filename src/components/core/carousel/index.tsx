@@ -1215,7 +1215,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               variant="outline"
               color="auto"
               className={cn(
-                'h-9 w-9 md:h-10 md:w-10 rounded-full border-2 border-white bg-transparent p-0',
+                'h-11 w-11 md:h-10 md:w-10 rounded-full border-1 border-white bg-transparent p-0',
                 'flex items-center justify-center transition-all duration-300 hover:bg-white/10',
                 'disabled:cursor-not-allowed disabled:opacity-40'
               )}
@@ -1230,7 +1230,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               variant="outline"
               color="auto"
               className={cn(
-                'h-9 w-9 md:h-10 md:w-10 rounded-full border-2 border-white bg-transparent p-0',
+                'h-11 w-11 md:h-10 md:w-10 rounded-full border-1 border-white bg-transparent p-0',
                 'flex items-center justify-center transition-all duration-300 hover:bg-white/10',
                 'disabled:cursor-not-allowed disabled:opacity-40'
               )}

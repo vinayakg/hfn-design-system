@@ -555,16 +555,15 @@ function TemplateTwoPage() {
   return (
     <div className="relative">
       {/* Back Button */}
-      <div className="fixed z-[9999] top-17 right-6">
+      <div className="fixed z-[9999] top-30 right-6">
         <HFNButton
           onClick={() => navigate('/inspiration')}
           variant="solid"
           color="primary"
-          size="sm"
+          size="md"
           iconName="arrow-left"
           iconPosition="left"
           label="Back"
-          className="hfn-gap-2 hfn-pl-2 hfn-pr-2 hfn-py-2"
         />
       </div>
       <TemplateTwo {...templateTwoProps} />

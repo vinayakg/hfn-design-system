@@ -163,10 +163,6 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
                     >
                       {slide.buttons.map((button, idx) => {
                         const buttonVariant = button.variant || 'solid';
-                        // For outline buttons on colored backgrounds, use white border and text
-                        const isOutlineOnColoredBg =
-                          buttonVariant === 'outline' &&
-                          overlayBackground !== 'rgba(255, 255, 255, 0.65)';
                         return (
                           <HFNButton
                             key={`${button.label}-${idx}`}
@@ -174,13 +170,9 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
                             variant={buttonVariant}
                             color={button.color || 'auto'}
                             iconName={button.iconName}
+                            size={button.size || 'md'}
                             iconPosition="right"
                             onClick={button.onClick}
-                            className={cn(
-                              'text-sm font-medium leading-[24px] md:h-[40px] md:text-base',
-                              isOutlineOnColoredBg &&
-                                'border-white text-white hover:bg-white/10'
-                            )}
                           />
                         );
                       })}
@@ -196,7 +188,7 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
           <div className="relative z-10 mt-[1 rem] flex w-full justify-center md:mt-[-75px]">
             <div
               className={cn(
-                'grid w-[90%] grid-cols-1 divide-y divide-gray-200 rounded-[14px] border  bg-white px-4 py-3 text-center  md:grid-cols-3 md:px-6 md:py-5',
+                'grid w-[90%] grid-cols-1 divide-y divide-gray-50 rounded-[14px] border border-gray-50 shadow-md bg-white px-4 py-3 text-center  md:grid-cols-3 md:px-6 md:py-5',
                 statisticsGridClass,
                 statsCount > 1 ? 'md:divide-x md:divide-y-0' : 'md:divide-y-0'
               )}
