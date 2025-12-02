@@ -359,46 +359,6 @@ function TemplateTwoPage() {
         knowMoreUrl: 'https://www.daaji.org/designing-destiny',
         knowMoreLabel: 'Know More',
       },
-      {
-        id: 7,
-        title: 'The Heartfulness Way',
-        author: 'Daaji, Joshua Pollock',
-        description:
-          'The Heartfulness Way will allow you to centre yourself and find true meaning and contentment.',
-        image:
-          'https://primary-assets.heartfulness.org/strapi-assets/Daaji_JP_THW_080218_lowres_7029ee058d_ceb3bc8537.png',
-        imageAlt: 'The Heartfulness Way',
-        badge: {
-          text: 'Best Seller',
-          bgColor: '#F3E7EA',
-          textColor: '#8A001E',
-        },
-        hasAudio: true,
-        audioUrl:
-          'https://www.audible.in/pd/The-Heartfulness-Way-Audiobook/B07QMW1M26',
-        ratings: [
-          { platform: 'amazon', rating: 4.5, count: 883 },
-          { platform: 'goodreads', rating: 4.5, count: 1399 },
-        ],
-        actions: [
-          {
-            label: 'Preview',
-            variant: 'outline',
-            color: 'auto',
-            iconName: 'book-open',
-          },
-          {
-            label: 'Buy now',
-            url: 'https://www.amazon.in/Heartfulness-Way-Heart-Based-Meditations-Transformation/dp/9393986304',
-            variant: 'solid',
-            color: 'primary',
-            iconName: 'external-link',
-            iconPosition: 'right',
-          },
-        ],
-        knowMoreUrl: 'https://heartfulness.org/global/the-heartfulness-way',
-        knowMoreLabel: 'Know More',
-      },
     ],
   };
 

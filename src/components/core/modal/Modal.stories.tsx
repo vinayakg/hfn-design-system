@@ -39,7 +39,7 @@ export const Demo: Story = {
     title: 'Modal Title',
     icon: 'check-circle',
     children: (
-      <p className="hfn-px-6">
+      <p className="hfn-p-6">
         This is the modal content. You can put any ReactNode here.
       </p>
     ),

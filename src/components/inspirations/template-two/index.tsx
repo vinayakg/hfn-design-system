@@ -180,6 +180,7 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
             locales={locales}
             selectedLocale={selectedLocale}
             onSignIn={onSignIn}
+            containerSize="xl"
           />
         )}
 
@@ -310,7 +311,7 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
       {/* Popular Books Section */}
       {booksSection && booksSection.books && booksSection.books.length > 0 && (
         <section
-          className="hfn-px-4 sm:hfn-px-6 md:hfn-px-8 lg:hfn-px-12 xl:hfn-px-16 hfn-py-8 md:hfn-py-10 lg:hfn-py-12"
+          className="hfn-px-4 hfn-mb-10 sm:hfn-px-6 md:hfn-px-8 lg:hfn-px-12 xl:hfn-px-16 hfn-py-8 md:hfn-py-10 lg:hfn-py-12"
           style={{ backgroundColor: 'transparent' }}
           id="BookGrid"
         >
@@ -353,7 +354,7 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
       )}
 
       {/* Footer */}
-      {footerData && <Footer data={footerData} />}
+      {footerData && <Footer data={footerData} containerSize="xl" />}
     </div>
   );
 };

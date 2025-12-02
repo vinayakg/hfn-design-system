@@ -72,16 +72,6 @@ export const Demo: Story = {
             },
           },
           {
-            fieldName: 'description',
-
-            properties: {
-              type: 'textarea',
-              label: 'Event Description',
-              hint: 'Max length 500 character',
-              validations: ['required'],
-            },
-          },
-          {
             fieldName: 'start_date',
 
             properties: {

@@ -209,12 +209,12 @@ const SplitHeroSlideComponent: React.FC<SplitHeroSlideComponentProps> = ({
             </div>
             {isActive && showArrows && (
               <div className="absolute inset-x-0 bottom-3 px-4 hfn-mx-4 md:px-0 z-20 flex justify-end">
-                <div className="flex items-center gap-4">
+                <div className="flex items-center hfn-mx-6 gap-4">
                   <button
                     onClick={goToPrev}
                     className={cn(
-                      'p-3 rounded-full border border-white/70 text-white transition-colors',
-                      'hover:bg-white/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70',
+                      'p-3 rounded-full border border-white/70 text-white transition-colors cursor-pointer',
+                      'focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70',
                       disablePrev && 'opacity-50 cursor-not-allowed'
                     )}
                     aria-label="Previous slide"
@@ -226,8 +226,8 @@ const SplitHeroSlideComponent: React.FC<SplitHeroSlideComponentProps> = ({
                   <button
                     onClick={goToNext}
                     className={cn(
-                      'p-3 rounded-full border border-white/70 text-white transition-colors',
-                      'hover:bg-white/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70',
+                      'p-3 rounded-full border border-white/70 text-white transition-colors cursor-pointer',
+                      'focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70',
                       disableNext && 'opacity-50 cursor-not-allowed'
                     )}
                     aria-label="Next slide"
