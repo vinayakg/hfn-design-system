@@ -97,17 +97,19 @@ const Swatch: React.FC<SwatchProps> = ({
       {children && <span className="text-sm">{children}</span>}
     </div>
 
-    <div className="mt-1.5 text-xs text-center font-mono break-all">
+    <div className="mt-1.5 text-xs text-center break-all flex justify-center">
       {label}
-      <span
-        className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors"
-        onClick={() => {
-          copyClassName(label);
-        }}
-        title="Copy to clipboard"
-      >
-        <HFNIcon name="copy" color="currentColor" />
-      </span>
+      {label?.includes('hfn-') && (
+        <span
+          className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors"
+          onClick={() => {
+            copyClassName(label);
+          }}
+          title="Copy to clipboard"
+        >
+          <HFNIcon name="copy" color="currentColor" />
+        </span>
+      )}
     </div>
 
     {hex && <div className="text-gray-600 text-xs">{hex}</div>}

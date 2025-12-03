@@ -60,7 +60,7 @@ const renderCopyIcon = (className: string) => {
 const DemoBox: React.FC<DemoBoxProps> = ({ className = '', ...rest }) => {
   return (
     <div
-      className="grid-col-4 grid-col-md-3 grid-col-lg-3 hfn-bg-blue-P50 hfn-p-2 text-center"
+      className="grid-col-4 grid-col-md-3 grid-col-lg-3 hfn-bg-blue-P50 hfn-p-2 flex justify-between items-center"
       {...rest}
     >
       <span>

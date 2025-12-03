@@ -34,10 +34,10 @@ export const AllShadows: React.FC = () => (
           >
             {key}
           </div>
-          <p className="hfn-mt-4">
-            hfn-shadow-{key}
+          <div className="hfn-mt-4 flex items-center">
+            <span>hfn-shadow-{key}</span>
             <span
-              className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors"
+              className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors inline-flex items-center"
               onClick={() => {
                 navigator.clipboard.writeText(`hfn-shadow-${key}`);
                 alert('Class copied!');
@@ -46,7 +46,7 @@ export const AllShadows: React.FC = () => (
             >
               <HFNIcon name="copy" color="currentColor" />
             </span>
-          </p>
+          </div>
         </div>
       ))}
     </div>

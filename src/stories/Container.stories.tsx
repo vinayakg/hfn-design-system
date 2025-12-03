@@ -46,7 +46,7 @@ const copyClassName = (className: string) => {
 const renderCopyIcon = (className: string) => {
   return (
     <span
-      className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors"
+      className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors inline-flex items-center"
       onClick={() => {
         copyClassName(className);
       }}
@@ -63,22 +63,30 @@ export const Variants: React.FC = () => (
     <hr />
     <div className="hfn-container-sm" style={boxStyle}>
       <h4>hfn-container-sm</h4>
-      <p>max-width: 640px {renderCopyIcon('hfn-container-sm')}</p>
+      <p className="flex justify-start items-center">
+        max-width: 640px {renderCopyIcon('hfn-container-sm')}
+      </p>
     </div>
 
     <div className="hfn-container-md" style={boxStyle}>
       <h4>hfn-container-md</h4>
-      <p>max-width: 768px {renderCopyIcon('hfn-container-md')}</p>
+      <p className="flex justify-start items-center">
+        max-width: 768px {renderCopyIcon('hfn-container-md')}
+      </p>
     </div>
 
     <div className="hfn-container-lg" style={boxStyle}>
       <h4>hfn-container-lg</h4>
-      <p>max-width: 1024px {renderCopyIcon('hfn-container-lg')}</p>
+      <p className="flex justify-start items-center">
+        max-width: 1024px {renderCopyIcon('hfn-container-lg')}
+      </p>
     </div>
 
     <div className="hfn-container-xl" style={boxStyle}>
       <h4>hfn-container-xl</h4>
-      <p>max-width: 1280px {renderCopyIcon('hfn-container-xl')}</p>
+      <p className="flex justify-start items-center">
+        max-width: 1280px {renderCopyIcon('hfn-container-xl')}
+      </p>
     </div>
   </div>
 );

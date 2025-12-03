@@ -77,10 +77,10 @@ export const Headings = () => (
         </div>
 
         <div style={detailBoxStyle} className="hfn-p-2">
-          <p>
+          <p className="flex justify-start items-center">
             Class Name: <b>{row.classList.title}</b>
             <span
-              className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors"
+              className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors inline-flex items-center"
               onClick={() => {
                 copyClassName(row.classList.title);
               }}
@@ -118,10 +118,13 @@ export const TextVariants = () => (
         </div>
 
         <div style={detailBoxStyle} className="hfn-p-2">
-          <p style={{ marginTop: 6, fontSize: 14 }}>
+          <p
+            style={{ marginTop: 6, fontSize: 14 }}
+            className="flex justify-start items-center"
+          >
             Class Name: <b>{row.classList.title}</b>
             <span
-              className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors"
+              className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors inline-flex items-center"
               onClick={() => {
                 copyClassName(row.classList.title);
               }}
