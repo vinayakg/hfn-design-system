@@ -39,14 +39,13 @@ const boxStyle: React.CSSProperties = {
 
 const copyClassName = (className: string) => {
   navigator.clipboard.writeText(className);
-  alert('Class copied!');
   return true;
 };
 
 const renderCopyIcon = (className: string) => {
   return (
     <span
-      className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors inline-flex items-center"
+      className="hfn-ml-2 cursor-pointer inline-flex items-center"
       onClick={() => {
         copyClassName(className);
       }}
