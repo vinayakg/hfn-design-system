@@ -150,6 +150,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       React.useState(false);
     const touchStartX = React.useRef<number>(0);
     const touchEndX = React.useRef<number>(0);
+    const impactCardContainerRef = React.useRef<HTMLDivElement>(null);
+    const [cardWidth, setCardWidth] = React.useState<number>(0);
 
     const resolvedVariant = (variant ?? 'card') as NonNullable<
       HFNCarouselProps['variant']
@@ -220,6 +222,27 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       }
     }, [cardsPerViewCount, isPagedVariant, currentPage, totalPages]);
 
+    // Measure card width for impact card variant
+    React.useEffect(() => {
+      if (!isImpactCardVariant || !impactCardContainerRef.current) return;
+
+      const updateCardWidth = () => {
+        const container = impactCardContainerRef.current;
+        if (!container) return;
+
+        const containerWidth = container.offsetWidth;
+        const gap = 24;
+        const cardWidthWithGap =
+          (containerWidth - (cardsPerViewCount - 1) * gap) / cardsPerViewCount +
+          gap;
+        setCardWidth(cardWidthWithGap);
+      };
+
+      updateCardWidth();
+      window.addEventListener('resize', updateCardWidth);
+      return () => window.removeEventListener('resize', updateCardWidth);
+    }, [isImpactCardVariant, cardsPerViewCount, windowWidth]);
+
     // Check prefers-reduced-motion
     React.useEffect(() => {
       if (typeof window === 'undefined') return;
@@ -278,7 +301,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     ]);
 
     const goToNext = React.useCallback(() => {
-      if (isProductGridVariant || isImpactCardVariant) {
+      if (isProductGridVariant) {
         // Paged navigation (books)
         const nextPage =
           currentPage >= totalPages - 1
@@ -289,6 +312,16 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         const nextIndex = nextPage * cardsPerViewCount;
         const maxIndex = Math.max(totalSlides - cardsPerViewCount, 0);
         setCurrentIndex(Math.min(nextIndex, maxIndex));
+        onSlideChange?.(nextIndex);
+      } else if (isImpactCardVariant) {
+        // Single card navigation for impact cards (one card at a time)
+        const nextIndex =
+          currentIndex >= totalSlides - 1
+            ? loop
+              ? 0
+              : currentIndex
+            : currentIndex + 1;
+        setCurrentIndex(nextIndex);
         onSlideChange?.(nextIndex);
       } else if (isCaptionedCardVariant || isCommunityTestimonialVariant) {
         if (isCommunityTestimonialVariant) {
@@ -339,12 +372,18 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     ]);
 
     const goToPrev = React.useCallback(() => {
-      if (isProductGridVariant || isImpactCardVariant) {
+      if (isProductGridVariant) {
         // Paged navigation (books)
         const prevPage =
           currentPage <= 0 ? (loop ? totalPages - 1 : 0) : currentPage - 1;
         const prevIndex = prevPage * cardsPerViewCount;
         setCurrentIndex(Math.max(prevIndex, 0));
+        onSlideChange?.(prevIndex);
+      } else if (isImpactCardVariant) {
+        // Single card navigation for impact cards (one card at a time)
+        const prevIndex =
+          currentIndex <= 0 ? (loop ? totalSlides - 1 : 0) : currentIndex - 1;
+        setCurrentIndex(prevIndex);
         onSlideChange?.(prevIndex);
       } else if (isCaptionedCardVariant || isCommunityTestimonialVariant) {
         if (isCommunityTestimonialVariant) {
@@ -411,12 +450,17 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
     const goToSlide = React.useCallback(
       (index: number) => {
-        if (isProductGridVariant || isImpactCardVariant) {
+        if (isProductGridVariant) {
           // For paged variants, index represents page number
           const slideIndex = index * cardsPerViewCount;
           setCurrentIndex(
             Math.min(slideIndex, totalSlides - cardsPerViewCount)
           );
+          onSlideChange?.(slideIndex);
+        } else if (isImpactCardVariant) {
+          // For impact cards, index represents card index (one card at a time)
+          const slideIndex = Math.max(0, Math.min(index, totalSlides - 1));
+          setCurrentIndex(slideIndex);
           onSlideChange?.(slideIndex);
         } else {
           // For single slide variants (including community testimonials)
@@ -477,19 +521,26 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     };
 
     const canScrollPrev = React.useMemo(() => {
+      if (isImpactCardVariant) {
+        return loop || currentIndex > 0;
+      }
       if (isPagedVariant) {
         return loop || currentPage > 0;
       }
       return loop || currentIndex > 0;
-    }, [isPagedVariant, loop, currentPage, currentIndex]);
+    }, [isPagedVariant, isImpactCardVariant, loop, currentPage, currentIndex]);
 
     const canScrollNext = React.useMemo(() => {
+      if (isImpactCardVariant) {
+        return loop || currentIndex < totalSlides - 1;
+      }
       if (isPagedVariant) {
         return loop || currentPage < totalPages - 1;
       }
       return loop || currentIndex < totalSlides - 1;
     }, [
       isPagedVariant,
+      isImpactCardVariant,
       loop,
       currentPage,
       currentIndex,
@@ -1138,77 +1189,110 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               isCaptionedCardVariant && 'pb-3'
             )}
             style={isCaptionedCardVariant ? { padding: '0 0 8px' } : undefined}
+            ref={isImpactCardVariant ? impactCardContainerRef : undefined}
           >
             <div
               className="flex transition-transform ease-in-out"
               style={{
-                transform: isPagedVariant
-                  ? `translateX(-${currentPage * 100}%)`
-                  : `translateX(-${currentIndex * 100}%)`,
+                transform: isImpactCardVariant
+                  ? cardWidth > 0
+                    ? `translateX(-${currentIndex * cardWidth}px)`
+                    : 'translateX(0)'
+                  : isPagedVariant
+                    ? `translateX(-${currentPage * 100}%)`
+                    : `translateX(-${currentIndex * 100}%)`,
                 transitionDuration: prefersReducedMotion ? '0ms' : '500ms',
               }}
             >
-              {isPagedVariant
-                ? Array.from({ length: totalPages }).map((_, pageIndex) => {
-                    const pageSlides = slides.slice(
-                      pageIndex * cardsPerViewCount,
-                      (pageIndex + 1) * cardsPerViewCount
-                    );
-                    const itemsInPage = pageSlides.length || 1;
-                    const effectiveColumns = Math.min(
-                      cardsPerViewCount,
-                      itemsInPage
-                    );
-                    const gap = isCaptionedCardVariant ? 20 : 24;
-                    const flexBasis = `calc((100% - (${effectiveColumns - 1} * ${gap}px)) / ${effectiveColumns})`;
-
+              {isImpactCardVariant ? (
+                // Impact cards: render all cards in a continuous row, move one at a time
+                <div className="flex items-stretch" style={{ gap: '24px' }}>
+                  {slides.map((slide, index) => {
+                    const gap = 24;
+                    const flexBasis = `calc((100% - (${cardsPerViewCount - 1} * ${gap}px)) / ${cardsPerViewCount})`;
                     return (
                       <div
-                        key={pageIndex}
-                        className={cn(
-                          'flex-shrink-0 w-full flex items-stretch',
-                          isCaptionedCardVariant && 'justify-center'
-                        )}
-                        style={{ gap: `${gap}px` }}
+                        key={index}
+                        style={{
+                          flex: `0 0 ${flexBasis}`,
+                          maxWidth: flexBasis,
+                          display: 'flex',
+                          alignItems: 'stretch',
+                        }}
                         role="group"
                         aria-roledescription="slide"
                         aria-current={
-                          pageIndex === currentPage ? 'true' : undefined
+                          index === currentIndex ? 'true' : undefined
                         }
                       >
-                        {pageSlides.map((slide, slideIndex) => (
-                          <div
-                            key={slideIndex}
-                            style={{
-                              flex: `0 0 ${flexBasis}`,
-                              maxWidth: flexBasis,
-                              display: 'flex',
-                              alignItems: 'stretch',
-                            }}
-                          >
-                            {renderSlide(
-                              slide,
-                              wrapperClass,
-                              pageIndex * cardsPerViewCount + slideIndex
-                            )}
-                          </div>
-                        ))}
+                        {renderSlide(slide, wrapperClass, index)}
                       </div>
                     );
-                  })
-                : // Other variants: single slide per view
-                  slides.map((slide, index) => (
-                    <div key={index} className="flex-shrink-0 w-full">
-                      {renderSlide(slide, wrapperClass, index)}
+                  })}
+                </div>
+              ) : isPagedVariant ? (
+                Array.from({ length: totalPages }).map((_, pageIndex) => {
+                  const pageSlides = slides.slice(
+                    pageIndex * cardsPerViewCount,
+                    (pageIndex + 1) * cardsPerViewCount
+                  );
+                  const itemsInPage = pageSlides.length || 1;
+                  const effectiveColumns = Math.min(
+                    cardsPerViewCount,
+                    itemsInPage
+                  );
+                  const gap = isCaptionedCardVariant ? 20 : 24;
+                  const flexBasis = `calc((100% - (${effectiveColumns - 1} * ${gap}px)) / ${effectiveColumns})`;
+
+                  return (
+                    <div
+                      key={pageIndex}
+                      className={cn(
+                        'flex-shrink-0 w-full flex items-stretch',
+                        isCaptionedCardVariant && 'justify-center'
+                      )}
+                      style={{ gap: `${gap}px` }}
+                      role="group"
+                      aria-roledescription="slide"
+                      aria-current={
+                        pageIndex === currentPage ? 'true' : undefined
+                      }
+                    >
+                      {pageSlides.map((slide, slideIndex) => (
+                        <div
+                          key={slideIndex}
+                          style={{
+                            flex: `0 0 ${flexBasis}`,
+                            maxWidth: flexBasis,
+                            display: 'flex',
+                            alignItems: 'stretch',
+                          }}
+                        >
+                          {renderSlide(
+                            slide,
+                            wrapperClass,
+                            pageIndex * cardsPerViewCount + slideIndex
+                          )}
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  );
+                })
+              ) : (
+                // Other variants: single slide per view
+                slides.map((slide, index) => (
+                  <div key={index} className="flex-shrink-0 w-full">
+                    {renderSlide(slide, wrapperClass, index)}
+                  </div>
+                ))
+              )}
             </div>
           </div>
         )}
 
         {/* Navigation Arrows - For Hero Variant - Bottom Right of Image Section */}
         {showArrows && isBannerHeroVariant && (
-          <div className="absolute bottom-[209px] md:bottom-[225px] right-8 md:right-12 z-30 flex gap-2">
+          <div className="absolute bottom-[209px] md:bottom-[225px] right-8 md:right-12 z-30 hidden gap-2 md:flex">
             <HFNButton
               type="button"
               onClick={goToPrev}
@@ -1477,7 +1561,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         )}
 
         {/* Impact Card Variant - Progress Bar & Navigation */}
-        {isImpactCardVariant && totalPages > 1 && (
+        {isImpactCardVariant && totalSlides > 1 && (
           <div
             className="flex items-center"
             style={{
@@ -1486,29 +1570,21 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               maxWidth: '90%',
             }}
             role="tablist"
-            aria-label="carousel pages"
+            aria-label="carousel progress"
           >
             <div className="flex-1">
-              <div className="flex justify-center gap-1">
-                {Array.from({ length: totalPages }).map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => goToSlide(index)}
-                    className="h-1 flex-1 transition-all cursor-pointer"
-                    style={{
-                      backgroundColor:
-                        index === currentPage ? '#003399' : '#E0E0E0',
-                      transitionDuration: prefersReducedMotion
-                        ? '0ms'
-                        : '300ms',
-                      borderRadius: '2px',
-                      border: 'none',
-                    }}
-                    aria-label={`Go to page ${index + 1}`}
-                    aria-current={index === currentPage ? 'page' : undefined}
-                    type="button"
-                  />
-                ))}
+              <div className="relative h-1 bg-gray-200 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-[#003399] transition-all"
+                  style={{
+                    width: `${((currentIndex + 1) / totalSlides) * 100}%`,
+                    transitionDuration: prefersReducedMotion ? '0ms' : '300ms',
+                  }}
+                  role="progressbar"
+                  aria-valuenow={currentIndex + 1}
+                  aria-valuemin={1}
+                  aria-valuemax={totalSlides}
+                />
               </div>
             </div>
             {showArrows && (
