@@ -71,7 +71,6 @@ export const Demo: Story = {
             <h4 className="hfn-h4 hfn-mb-2">Live Preview Mode</h4>
             <p>
               Through simple meditation, Heartfulness helps you find balance,
-              sharpen focus, and cultivate a deeper sense of awareness.
             </p>
           </div>
         ),
@@ -108,14 +107,12 @@ export const Demo: Story = {
     actions: [
       {
         name: 'edit',
-        title: 'Edit',
         size: 20,
         colorClassName: 'text-gray-600',
         onClick: () => {},
       },
       {
         name: 'share',
-        title: 'Share',
         size: 20,
         colorClassName: 'text-gray-600',
         onClick: () => {},

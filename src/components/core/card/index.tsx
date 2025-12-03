@@ -83,8 +83,8 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     const widthClass = imageHeight ? `h-[${imageHeight}]` : 'h-full';
     // map corners to Tailwind absolute positions
     const cornerMap: Record<CornerPosition, string> = {
-      'top-left': 'top-2 left-2',
-      'top-right': 'top-2 right-2',
+      'top-left': 'top-4 left-2',
+      'top-right': 'top-4 right-2',
       'bottom-left': 'bottom-2 left-2',
       'bottom-right': 'bottom-2 right-2',
     };

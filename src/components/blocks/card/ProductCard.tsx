@@ -229,6 +229,8 @@ export const ProductCard: FC<ProductCardProps> = memo(
                         style={{
                           backgroundColor: badge.bgColor || undefined,
                           color: badge.textColor || '#8A001E',
+                          margin: '12px',
+                          fontSize: '14px',
                           fontWeight: badge.fontWeight || 500,
                           letterSpacing: badge.letterSpacing || '0.5px',
                           border:

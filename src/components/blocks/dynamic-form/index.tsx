@@ -214,7 +214,17 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
     additionProps: any, // eslint-disable-line @typescript-eslint/no-explicit-any
     errorMessage?: string
   ) => {
+    // Ensure no box-shadow on any input component
+    const {
+      className: extraClass = '',
+      style: extraStyle = {},
+      ...restProps
+    } = additionProps;
+    const className = [extraClass, 'shadow-none'].filter(Boolean).join(' ');
+    const style: React.CSSProperties = { ...extraStyle, boxShadow: 'none' };
+
     const { validations: fieldValidations = [] } = additionProps;
+
     const commonProps = {
       value,
       onChange: (e: HTMLFormElementEvent) => {
@@ -225,6 +235,9 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
         handleBlur(sectionKey, fieldName, type, value, fieldValidations);
       },
       ...additionProps,
+      ...restProps,
+      className,
+      style,
     };
     const hasError: boolean = !!errorMessage;
     switch (type) {

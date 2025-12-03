@@ -925,7 +925,7 @@ function Venue() {
     },
   ];
   return (
-    <div className="hfn-container-xl">
+    <div className="hfn-container-xl hfn-mb-8">
       <div className="mb-8 p-4 pb-0 text-center md:text-left">
         <div className="">
           <HFNTab

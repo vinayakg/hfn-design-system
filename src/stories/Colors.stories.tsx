@@ -2,6 +2,7 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import ColorBox, { ColorBoxProps } from '@/components/demo/ColorBox';
+import { HFNIcon } from '@/components/core/icon';
 
 export default {
   title: 'Tokens/Colors',
@@ -31,6 +32,12 @@ function getCustomProp(name: string): string {
     .getPropertyValue(name)
     .trim();
 }
+
+const copyClassName = (className: string) => {
+  navigator.clipboard.writeText(className);
+  alert('Class copied!');
+  return true;
+};
 
 // your tokens map
 const colorTokens: Record<string, string[]> = {
@@ -90,8 +97,19 @@ const Swatch: React.FC<SwatchProps> = ({
       {children && <span className="text-sm">{children}</span>}
     </div>
 
-    <div className="mt-1.5 text-xs text-center font-mono break-all">
+    <div className="mt-1.5 text-xs text-center break-all flex justify-center">
       {label}
+      {label?.includes('hfn-') && (
+        <span
+          className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors"
+          onClick={() => {
+            copyClassName(label);
+          }}
+          title="Copy to clipboard"
+        >
+          <HFNIcon name="copy" color="currentColor" />
+        </span>
+      )}
     </div>
 
     {hex && <div className="text-gray-600 text-xs">{hex}</div>}
@@ -165,32 +183,46 @@ BgClassVariants.parameters = {
 
 export const TextClassVariants: StoryFn = () => (
   <div>
-    <h3 className="hfn-h4">Text Color Classes</h3>
+    <h3 className="hfn-h4">Text Color Classes (List View)</h3>
     <hr />
 
-    {Object.entries(textTokens).map(([group, shades]) => (
-      <section key={group} className="mb-8">
-        <div className="flex flex-wrap gap-4">
-          {shades.map((shade) => {
-            const cls = `hfn-${group}-${shade}`;
-            const label = cls;
+    <ul className="list-none p-0">
+      {Object.entries(textTokens).map(([group, shades]) => (
+        <li key={group} className="mb-6">
+          <ul className="list-none p-0 ml-4 space-y-4">
+            {shades.map((shade) => {
+              const cls = `hfn-${group}-${shade}`;
+              return (
+                <li
+                  key={shade}
+                  className="group p-3 border rounded cursor-pointer hover:bg-gray-50"
+                >
+                  {/* Row 1: Sample Text */}
+                  <div className={cls}>Sample Text</div>
 
-            return (
-              <Swatch key={shade} label={label} textClass={cls}>
-                <h3 className="hfn-h3">What is Lorem?</h3>
-                <p>
-                  Lorem Ipsum is simply dummy text of the printing and
-                  typesetting industry. Lorem Ipsum has been the industry's
-                  standard dummy text ever since the 1500s
-                </p>
-              </Swatch>
-            );
-          })}
-        </div>
-      </section>
-    ))}
+                  {/* Row 2: Classname + Copy Button */}
+                  <div className="mt-1 flex justify-between items-center text-xs font-mono break-all">
+                    <span>{cls}</span>
+                    <span
+                      className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors"
+                      onClick={() => {
+                        copyClassName(cls);
+                      }}
+                      title="Copy to clipboard"
+                    >
+                      <HFNIcon name="copy" color="currentColor" />
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </li>
+      ))}
+    </ul>
   </div>
 );
+
 TextClassVariants.parameters = {
   controls: { disable: true },
 };

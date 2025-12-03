@@ -581,7 +581,7 @@ export function TemplateThree({
         {/* News Section */}
         {news.length > 0 && (
           <section className="sm:hfn-pb-8 md:hfn-pb-12 hfn-px-4 bg-[#f9fafb] hfn-py-5">
-            <div className="hfn-container-xl mx-auto">
+            <div className="hfn-container-xl mx-auto hfn-mb-12">
               <p className="sm:text-[32px] text-[24px] font-[700] font-pfDisplay text-center hfn-pt-12 hfn-mb-2">
                 Latest News & Updates
               </p>
@@ -679,6 +679,7 @@ export function TemplateThree({
                 }
               : undefined,
           }}
+          containerSize="xl"
         />
       )}
     </div>

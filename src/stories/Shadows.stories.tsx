@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta } from '@storybook/react';
+import { HFNIcon } from '@/components/core/icon';
 
 export default {
   title: 'Tokens/Shadows',
@@ -14,7 +15,7 @@ export const AllShadows: React.FC = () => (
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
         gap: '1rem',
         padding: '1rem',
       }}
@@ -33,7 +34,19 @@ export const AllShadows: React.FC = () => (
           >
             {key}
           </div>
-          <p className="hfn-mt-4">hfn-shadow-{key}</p>
+          <div className="hfn-mt-4 flex items-center">
+            <span>hfn-shadow-{key}</span>
+            <span
+              className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors inline-flex items-center"
+              onClick={() => {
+                navigator.clipboard.writeText(`hfn-shadow-${key}`);
+                alert('Class copied!');
+              }}
+              title="Copy to clipboard"
+            >
+              <HFNIcon name="copy" color="currentColor" />
+            </span>
+          </div>
         </div>
       ))}
     </div>

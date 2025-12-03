@@ -2,6 +2,7 @@ import React from 'react';
 import { typographyHeadingData, typographyTextData } from '../data/typography';
 import type { Meta, StoryFn } from '@storybook/react';
 import TypographyBox from '@/components/demo/TypographyBox';
+import { HFNIcon } from '@/components/core/icon';
 
 const meta: Meta<typeof TypographyBox> = {
   title: 'Tokens/Typography',
@@ -57,6 +58,12 @@ const getFontDetail = (rowData: fontDetailsType, screen = '') => {
   );
 };
 
+const copyClassName = (className: string) => {
+  navigator.clipboard.writeText(className);
+  alert('Class copied!');
+  return true;
+};
+
 const defaultText = `Lorem Ipsum is simply dummy text of the printing and typesetting industry.`;
 
 export const Headings = () => (
@@ -70,8 +77,17 @@ export const Headings = () => (
         </div>
 
         <div style={detailBoxStyle} className="hfn-p-2">
-          <p>
+          <p className="flex justify-start items-center">
             Class Name: <b>{row.classList.title}</b>
+            <span
+              className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors inline-flex items-center"
+              onClick={() => {
+                copyClassName(row.classList.title);
+              }}
+              title="Copy to clipboard"
+            >
+              <HFNIcon name="copy" color="currentColor" />
+            </span>
           </p>
           {getFontDetail(row)}
           {row.md && getFontDetail(row.md as fontDetailsType, 'md')}
@@ -102,8 +118,20 @@ export const TextVariants = () => (
         </div>
 
         <div style={detailBoxStyle} className="hfn-p-2">
-          <p style={{ marginTop: 6, fontSize: 14 }}>
+          <p
+            style={{ marginTop: 6, fontSize: 14 }}
+            className="flex justify-start items-center"
+          >
             Class Name: <b>{row.classList.title}</b>
+            <span
+              className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors inline-flex items-center"
+              onClick={() => {
+                copyClassName(row.classList.title);
+              }}
+              title="Copy to clipboard"
+            >
+              <HFNIcon name="copy" color="currentColor" />
+            </span>
           </p>
           {getFontDetail(row)}
           {row.md && getFontDetail(row.md as fontDetailsType, 'md')}

@@ -240,6 +240,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
             locales={locales}
             selectedLocale={selectedLocale}
             onSignIn={onSignIn}
+            containerSize="xl"
           />
         )}
 
@@ -483,7 +484,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
       </div>
 
       {/* Footer */}
-      {footerData && <Footer data={footerData} />}
+      {footerData && <Footer data={footerData} containerSize="xl" />}
     </div>
   );
 };

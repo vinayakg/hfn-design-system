@@ -1,4 +1,5 @@
 // src/stories/Spacing.stories.tsx
+import { HFNIcon } from '@/components/core/icon';
 import React from 'react';
 
 export default {
@@ -36,16 +37,36 @@ interface DemoBoxProps extends React.HTMLAttributes<HTMLDivElement> {
   step: number;
 }
 
+const copyClassName = (className: string) => {
+  navigator.clipboard.writeText(className);
+  alert('Class copied!');
+  return true;
+};
+
+const renderCopyIcon = (className: string) => {
+  return (
+    <span
+      className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors flex justify-end"
+      onClick={() => {
+        copyClassName(className);
+      }}
+      title="Copy to clipboard"
+    >
+      <HFNIcon name="copy" color="currentColor" />
+    </span>
+  );
+};
+
 const DemoBox: React.FC<DemoBoxProps> = ({ className = '', ...rest }) => {
-  console.log(rest);
   return (
     <div
-      className="grid-col-4 grid-col-md-3 grid-col-lg-3 hfn-bg-blue-P50 hfn-p-2 text-center"
+      className="grid-col-4 grid-col-md-3 grid-col-lg-3 hfn-bg-blue-P50 hfn-p-2 flex justify-between items-center"
       {...rest}
     >
       <span>
         {className} ({rest?.step * 4}px)
       </span>
+      {renderCopyIcon(className)}
     </div>
   );
 };

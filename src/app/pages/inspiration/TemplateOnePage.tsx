@@ -251,7 +251,7 @@ function TemplateOnePage() {
       description:
         'Support the renovation of Yogashram for its Golden Jubilee in 2026.',
       image:
-        'https://primary-assets.staging.heartfulness.org/donation-assets/Mask_group_20fc82f7c2.png',
+        'https://primary-assets.staging.heartfulness.org/donation-assets/Donation_Kanha_building_4_2_9692ee2cf1.png',
       imageHeight: '200px',
       readMoreUrl: '/in-en/general-donation-shahjahanpur',
       readMoreLabel: 'Know More',
