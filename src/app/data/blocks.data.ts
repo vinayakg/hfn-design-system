@@ -35,4 +35,22 @@ export const blocksData = [
     route: 'play/?path=/docs/blocks-faq--docs',
     imageAlt: 'FAQ',
   },
+  {
+    id: 'pressrelease',
+    title: 'Press Release',
+    description:
+      'Rotating content slider that showcases press releases with headlines, summaries and dates',
+    imageSrc: '/dashboard/FAQ.png',
+    route: 'play/?path=/docs/blocks-pressrelease--docs',
+    imageAlt: 'Press Realease',
+  },
+  {
+    id: 'principlegrid',
+    title: 'Principle Grid',
+    description:
+      'Structured grid that displays key details with an icon, title, and description',
+    imageSrc: '/dashboard/FAQ.png',
+    route: 'play/?path=/docs/blocks-pressrelease--docs',
+    imageAlt: 'Press Realease',
+  },
 ];

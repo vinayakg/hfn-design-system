@@ -22,7 +22,7 @@ function Blocks() {
       <Breadcrumb className="mb-6" items={breadCrumbItems} />
       <div className="mb-8">
         <h3 className="hfn-h3">Blocks</h3>
-        <p className="hfn-display-3-sm border-b py-4 mb-12">
+        <p className="hfn-text-normal hfn-display-3-sm border-b py-4 mb-12">
           Reusable content sections or layout modules that help structure pages
           consistently across the application.
         </p>
