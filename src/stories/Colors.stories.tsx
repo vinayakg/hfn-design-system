@@ -35,7 +35,6 @@ function getCustomProp(name: string): string {
 
 const copyClassName = (className: string) => {
   navigator.clipboard.writeText(className);
-  alert('Class copied!');
   return true;
 };
 
@@ -97,17 +96,17 @@ const Swatch: React.FC<SwatchProps> = ({
       {children && <span className="text-sm">{children}</span>}
     </div>
 
-    <div className="mt-1.5 text-xs text-center break-all flex justify-center">
+    <div className="hfn-mt-3 text-xs text-center break-all flex justify-center">
       {label}
       {label?.includes('hfn-') && (
         <span
-          className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors"
+          className="hfn-ml-2 cursor-pointer transition-colors"
           onClick={() => {
             copyClassName(label);
           }}
           title="Copy to clipboard"
         >
-          <HFNIcon name="copy" color="currentColor" />
+          <HFNIcon name="copy" color="#6f6f6f" size={14} />
         </span>
       )}
     </div>
@@ -193,24 +192,21 @@ export const TextClassVariants: StoryFn = () => (
             {shades.map((shade) => {
               const cls = `hfn-${group}-${shade}`;
               return (
-                <li
-                  key={shade}
-                  className="group p-3 border rounded cursor-pointer hover:bg-gray-50"
-                >
+                <li key={shade} className="group p-3 border rounded">
                   {/* Row 1: Sample Text */}
                   <div className={cls}>Sample Text</div>
 
                   {/* Row 2: Classname + Copy Button */}
-                  <div className="mt-1 flex justify-between items-center text-xs font-mono break-all">
+                  <div className="mt-1 flex justify-between items-center text-xs break-all">
                     <span>{cls}</span>
                     <span
-                      className="hfn-ml-2 cursor-pointer hover:text-[var(--theme-color-primary)] transition-colors"
+                      className="hfn-ml-2 cursor-pointer transition-colors"
                       onClick={() => {
                         copyClassName(cls);
                       }}
                       title="Copy to clipboard"
                     >
-                      <HFNIcon name="copy" color="currentColor" />
+                      <HFNIcon name="copy" color="#6f6f6f" size={14} />
                     </span>
                   </div>
                 </li>

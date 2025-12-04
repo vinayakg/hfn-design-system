@@ -42,6 +42,9 @@
 [data-sidebar='menu-item'],
 [data-sidebar='menu-sub-item'] {
   list-style: none;
+}
+
+[data-sidebar='menu'] {
   margin: 0.25rem 0rem;
 }
 

@@ -186,7 +186,7 @@ export const ProductCard: FC<ProductCardProps> = memo(
     ratings = [],
     ratingStarSize = 12,
     actions = [],
-    actionsGridCols = 2,
+    actionsGridCols = actions.length || 0,
     audioLink,
     knowMoreUrl,
     knowMoreLabel = 'Know More',
@@ -346,20 +346,34 @@ export const ProductCard: FC<ProductCardProps> = memo(
                           <SmartLink
                             key={idx}
                             href={action.url}
-                            className={`justify-center hfn-gap-1 md:hfn-gap-2 whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:bg-primary/90 h-8 md:h-9 flex w-full items-center rounded-[8px] hfn-px-2 md:hfn-px-3 hfn-py-2 text-center text-xs md:text-sm font-bold text-white transition-colors hover:scale-105 hover:shadow-lg overflow-hidden ${
-                              action.variant === 'outline'
-                                ? 'bg-white text-[#212B36] border border-[#919EAB52] hover:bg-white'
-                                : 'bg-[#003399]'
-                            }`}
+                            className={`
+                              flex w-full items-center justify-center
+                              h-8 md:h-9
+                              rounded-[8px]
+                              font-bold text-white text-xs md:text-sm text-center
+                              transition-colors overflow-hidden shadow
+                              hfn-gap-1 md:hfn-gap-2 hfn-px-2 md:hfn-px-3 hfn-py-2
+
+                              focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring
+                              disabled:pointer-events-none disabled:opacity-50
+                              hover:scale-105 hover:shadow-lg
+                              
+                              ${
+                                action.variant === 'outline'
+                                  ? 'bg-white text-[#212B36] border border-[#919EAB52] hover:bg-white'
+                                  : 'bg-[#003399] hover:bg-primary/90'
+                              }
+                            `}
                           >
                             <span className="truncate flex-1 min-w-0">
                               {action.label}
                             </span>
+
                             {action.iconName && (
                               <HFNIcon
                                 name={action.iconName}
                                 size={10}
-                                className="md:w-3 md:h-3 w-2.5 h-2.5 flex-shrink-0"
+                                className="w-2.5 h-2.5 md:w-3 md:h-3 flex-shrink-0"
                               />
                             )}
                           </SmartLink>
