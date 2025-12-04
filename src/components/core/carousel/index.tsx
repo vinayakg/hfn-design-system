@@ -1579,13 +1579,16 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                 <div
                   className="h-full bg-[#003399] transition-all"
                   style={{
-                    width: `${((currentIndex + 1) / totalSlides) * 100}%`,
+                    width: `${((currentIndex + 1) / Math.max(1, totalSlides - cardsPerViewCount + 1)) * 100}%`,
                     transitionDuration: prefersReducedMotion ? '0ms' : '300ms',
                   }}
                   role="progressbar"
                   aria-valuenow={currentIndex + 1}
                   aria-valuemin={1}
-                  aria-valuemax={totalSlides}
+                  aria-valuemax={Math.max(
+                    1,
+                    totalSlides - cardsPerViewCount + 1
+                  )}
                 />
               </div>
             </div>
