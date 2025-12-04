@@ -269,7 +269,7 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
             key={tab.value}
             className={`border-b-2 px-2 py-2 text-sm font-medium transition-colors cursor-pointer sm:px-4 ${
               activeTab === tab.value
-                ? 'border-blue-600 font-bold text-gray-900'
+                ? 'border-blue-600 font-bold text-[#212529]'
                 : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
             style={{
@@ -307,8 +307,8 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
             <button
               className={`flex h-9 flex-1 sm:w-9 items-center cursor-pointer justify-center rounded-l-md transition-colors ${
                 layout === 'grid'
-                  ? 'hfn-bg-blue-P400 text-white'
-                  : 'bg-white hfn-text-blue-P400 border border-[#D1D1D1]'
+                  ? 'hfn-bg-blue-P300 text-white'
+                  : 'bg-white hfn-text-blue-P400 border border-[#eff2f5]'
               }`}
               onClick={() => handleTableState?.('layout', 'grid')}
             >
@@ -317,8 +317,8 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
             <button
               className={`flex h-9 flex-1 sm:w-9 items-center cursor-pointer justify-center rounded-r-md transition-colors ${
                 layout === 'list'
-                  ? 'hfn-bg-blue-P400 text-white'
-                  : 'bg-white hfn-text-blue-P400 border border-[#D1D1D1]'
+                  ? 'hfn-bg-blue-P300 text-white'
+                  : 'bg-white hfn-text-blue-P400 border border-[#eff2f5]'
               }`}
               onClick={() => handleTableState?.('layout', 'list')}
             >
@@ -570,11 +570,11 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
   const titleOnSeparateRow = hasTitle && hasTabs;
 
   return (
-    <div className="rounded-t-lg border border-[#D1D1D1] bg-white">
+    <div className="rounded-t-lg border border-[#eff2f5] bg-white">
       {/* Row 1: Title (only when tabs are also shown) */}
       {titleOnSeparateRow && (
-        <div className="border-b border-[#D1D1D1] px-4 py-3">
-          <h4 className="text-lg font-semibold text-gray-900">
+        <div className="border-b border-[#eff2f5] px-4 py-3">
+          <h4 className="text-lg font-semibold text-[#212529]">
             {toolBarOptions.title}
           </h4>
         </div>
@@ -586,7 +586,7 @@ const Toolbar = forwardRef<ToolbarHandle, ToolbarProps>((props, ref) => {
         <div className="flex flex-wrap items-center gap-3">
           {/* Show title in tabs position when tabs are hidden */}
           {!titleOnSeparateRow && hasTitle && (
-            <h4 className="text-lg font-semibold text-gray-900">
+            <h4 className="text-lg font-semibold text-[#212529]">
               {toolBarOptions.title}
             </h4>
           )}
