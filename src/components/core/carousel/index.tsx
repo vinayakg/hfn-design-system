@@ -150,8 +150,6 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       React.useState(false);
     const touchStartX = React.useRef<number>(0);
     const touchEndX = React.useRef<number>(0);
-    const impactCardContainerRef = React.useRef<HTMLDivElement>(null);
-    const [cardWidth, setCardWidth] = React.useState<number>(0);
 
     const resolvedVariant = (variant ?? 'card') as NonNullable<
       HFNCarouselProps['variant']
@@ -221,38 +219,6 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         setCurrentIndex(0);
       }
     }, [cardsPerViewCount, isPagedVariant, currentPage, totalPages]);
-
-    // Measure card width for impact card variant
-    React.useEffect(() => {
-      if (!isImpactCardVariant || !impactCardContainerRef.current) return;
-
-      const updateCardWidth = () => {
-        const container = impactCardContainerRef.current;
-        if (!container) return;
-
-        // Get the inner flex container that has the padding
-        const flexContainer = container.querySelector(
-          '.flex.items-stretch'
-        ) as HTMLElement;
-        if (!flexContainer) return;
-
-        const containerWidth = flexContainer.offsetWidth;
-        // Responsive gap: 12px (mobile), 16px (sm), 24px (md+)
-        const gap = windowWidth >= 768 ? 24 : windowWidth >= 640 ? 16 : 12;
-        const cardWidthWithGap =
-          (containerWidth - (cardsPerViewCount - 1) * gap) / cardsPerViewCount +
-          gap;
-        setCardWidth(cardWidthWithGap);
-      };
-
-      // Small delay to ensure DOM is ready
-      const timer = setTimeout(updateCardWidth, 100);
-      window.addEventListener('resize', updateCardWidth);
-      return () => {
-        clearTimeout(timer);
-        window.removeEventListener('resize', updateCardWidth);
-      };
-    }, [isImpactCardVariant, cardsPerViewCount, windowWidth]);
 
     // Check prefers-reduced-motion
     React.useEffect(() => {
@@ -1204,110 +1170,82 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           <div
             className={cn(
               'relative overflow-hidden',
-              isCaptionedCardVariant && 'pb-3',
-              isImpactCardVariant && 'px-4 sm:px-6 md:px-0'
+              isCaptionedCardVariant && 'pb-3'
             )}
             style={isCaptionedCardVariant ? { padding: '0 0 8px' } : undefined}
-            ref={isImpactCardVariant ? impactCardContainerRef : undefined}
           >
             <div
               className="flex transition-transform ease-in-out"
               style={{
-                transform: isImpactCardVariant
-                  ? cardWidth > 0
-                    ? `translateX(-${currentIndex * cardWidth}px)`
-                    : 'translateX(0)'
-                  : isPagedVariant
-                    ? `translateX(-${currentPage * 100}%)`
-                    : `translateX(-${currentIndex * 100}%)`,
+                transform: isPagedVariant
+                  ? `translateX(-${currentPage * 100}%)`
+                  : `translateX(-${currentIndex * 100}%)`,
                 transitionDuration: prefersReducedMotion ? '0ms' : '500ms',
               }}
             >
-              {isImpactCardVariant ? (
-                // Impact cards: render all cards in a continuous row, move one at a time
-                <div className="flex items-stretch gap-3 sm:gap-4 md:gap-6">
-                  {slides.map((slide, index) => {
-                    // Responsive gap: 12px (mobile), 16px (sm), 24px (md+)
-                    const gap =
-                      windowWidth >= 768 ? 24 : windowWidth >= 640 ? 16 : 12;
-                    const flexBasis = `calc((100% - (${cardsPerViewCount - 1} * ${gap}px)) / ${cardsPerViewCount})`;
+              {isPagedVariant
+                ? Array.from({ length: totalPages }).map((_, pageIndex) => {
+                    const pageSlides = slides.slice(
+                      pageIndex * cardsPerViewCount,
+                      (pageIndex + 1) * cardsPerViewCount
+                    );
+                    const itemsInPage = pageSlides.length || 1;
+                    const effectiveColumns = Math.min(
+                      cardsPerViewCount,
+                      itemsInPage
+                    );
+                    const gap = isCaptionedCardVariant
+                      ? 20
+                      : isImpactCardVariant
+                        ? windowWidth >= 768
+                          ? 24
+                          : windowWidth >= 640
+                            ? 16
+                            : 12
+                        : 24;
+                    const flexBasis = `calc((100% - (${effectiveColumns - 1} * ${gap}px)) / ${effectiveColumns})`;
+
                     return (
                       <div
-                        key={index}
-                        style={{
-                          flex: `0 0 ${flexBasis}`,
-                          width: flexBasis,
-                          maxWidth: flexBasis,
-                          minWidth: flexBasis,
-                        }}
-                        className="flex items-stretch"
+                        key={pageIndex}
+                        className={cn(
+                          'flex-shrink-0 w-full flex items-stretch',
+                          isCaptionedCardVariant && 'justify-center',
+                          isImpactCardVariant && 'px-4 sm:px-6 md:px-0'
+                        )}
+                        style={{ gap: `${gap}px` }}
                         role="group"
                         aria-roledescription="slide"
                         aria-current={
-                          index === currentIndex ? 'true' : undefined
+                          pageIndex === currentPage ? 'true' : undefined
                         }
                       >
-                        {renderSlide(slide, wrapperClass, index)}
+                        {pageSlides.map((slide, slideIndex) => (
+                          <div
+                            key={slideIndex}
+                            style={{
+                              flex: `0 0 ${flexBasis}`,
+                              maxWidth: flexBasis,
+                              display: 'flex',
+                              alignItems: 'stretch',
+                            }}
+                          >
+                            {renderSlide(
+                              slide,
+                              wrapperClass,
+                              pageIndex * cardsPerViewCount + slideIndex
+                            )}
+                          </div>
+                        ))}
                       </div>
                     );
-                  })}
-                </div>
-              ) : isPagedVariant ? (
-                Array.from({ length: totalPages }).map((_, pageIndex) => {
-                  const pageSlides = slides.slice(
-                    pageIndex * cardsPerViewCount,
-                    (pageIndex + 1) * cardsPerViewCount
-                  );
-                  const itemsInPage = pageSlides.length || 1;
-                  const effectiveColumns = Math.min(
-                    cardsPerViewCount,
-                    itemsInPage
-                  );
-                  const gap = isCaptionedCardVariant ? 20 : 24;
-                  const flexBasis = `calc((100% - (${effectiveColumns - 1} * ${gap}px)) / ${effectiveColumns})`;
-
-                  return (
-                    <div
-                      key={pageIndex}
-                      className={cn(
-                        'flex-shrink-0 w-full flex items-stretch',
-                        isCaptionedCardVariant && 'justify-center'
-                      )}
-                      style={{ gap: `${gap}px` }}
-                      role="group"
-                      aria-roledescription="slide"
-                      aria-current={
-                        pageIndex === currentPage ? 'true' : undefined
-                      }
-                    >
-                      {pageSlides.map((slide, slideIndex) => (
-                        <div
-                          key={slideIndex}
-                          style={{
-                            flex: `0 0 ${flexBasis}`,
-                            maxWidth: flexBasis,
-                            display: 'flex',
-                            alignItems: 'stretch',
-                          }}
-                        >
-                          {renderSlide(
-                            slide,
-                            wrapperClass,
-                            pageIndex * cardsPerViewCount + slideIndex
-                          )}
-                        </div>
-                      ))}
+                  })
+                : // Other variants: single slide per view
+                  slides.map((slide, index) => (
+                    <div key={index} className="flex-shrink-0 w-full">
+                      {renderSlide(slide, wrapperClass, index)}
                     </div>
-                  );
-                })
-              ) : (
-                // Other variants: single slide per view
-                slides.map((slide, index) => (
-                  <div key={index} className="flex-shrink-0 w-full">
-                    {renderSlide(slide, wrapperClass, index)}
-                  </div>
-                ))
-              )}
+                  ))}
             </div>
           </div>
         )}
