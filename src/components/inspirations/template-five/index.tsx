@@ -451,8 +451,8 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
         </div>
       </div>
 
-      <div className="hfn-container-xl hfn-my-4">
-        <h3 className="hfn-h3 hfn-pb-8 text-center">
+      <div className="hfn-container-xl hfn-my-4 hfn-px-4 sm:hfn-px-6 lg:hfn-px-8">
+        <h3 className="hfn-h3 hfn-pb-4 sm:hfn-pb-6 md:hfn-pb-8 text-center">
           Development & Restoration Plan
         </h3>
         {/* Development & Restoration Plan Section */}
@@ -462,15 +462,17 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
             <HFNCarousel
               slides={developmentItems}
               cardsPerView={{ desktop: 4, tablet: 3, mobile: 1 }}
-              wrapperClass="h-[260px] hfn-mb-3"
+              wrapperClass="h-[380px] sm:h-[320px] md:h-[280px] lg:h-[260px] hfn-mb-3"
               variant="impactCard"
               loop={false}
             />
           )}
       </div>
 
-      <div className="hfn-container-xl hfn-my-16">
-        <h3 className="hfn-h3 hfn-pb-8 text-center">Gallery</h3>
+      <div className="hfn-container-xl hfn-my-8 sm:hfn-my-12 md:hfn-my-16 hfn-px-4 sm:hfn-px-6 lg:hfn-px-8">
+        <h3 className="hfn-h3 hfn-pb-4 sm:hfn-pb-6 md:hfn-pb-8 text-center">
+          Gallery
+        </h3>
         {/* Gallery Section */}
         {galleryItems &&
           Array.isArray(galleryItems) &&
@@ -478,7 +480,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
             <HFNCarousel
               slides={galleryItems}
               cardsPerView={{ desktop: 3, tablet: 2, mobile: 1 }}
-              // wrapperClass="h-[500px] w-[400px] hfn-mb-3"
+              wrapperClass="h-[420px] sm:h-[380px] md:h-[340px] lg:h-[500px] hfn-mb-3"
               variant="impactCard"
               loop={false}
             />
