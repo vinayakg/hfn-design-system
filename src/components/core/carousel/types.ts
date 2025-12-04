@@ -227,6 +227,8 @@ export interface ImpactCardSlide {
   imageBlock?: React.ReactNode;
   imageAlt?: string;
   content?: React.ReactNode;
+  icon?: string;
+  iconAlt?: string;
 }
 
 export interface CommunityTestimonialSlide {
