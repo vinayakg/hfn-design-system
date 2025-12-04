@@ -231,7 +231,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         if (!container) return;
 
         const containerWidth = container.offsetWidth;
-        const gap = 24;
+        // Responsive gap: 12px (mobile), 16px (sm), 24px (md+)
+        const gap = windowWidth >= 768 ? 24 : windowWidth >= 640 ? 16 : 12;
         const cardWidthWithGap =
           (containerWidth - (cardsPerViewCount - 1) * gap) / cardsPerViewCount +
           gap;
@@ -1004,10 +1005,10 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         {/* Section Title for Impact Card and Community Testimonial Variants */}
         {(isImpactCardVariant || isCommunityTestimonialVariant) &&
           sectionTitle && (
-            <div className="container-default-less-padding -mt-[14px] flex flex-col items-center justify-center">
+            <div className="container-default-less-padding -mt-[14px] flex flex-col items-center justify-center px-4 sm:px-6">
               <div>
                 <div>
-                  <h4 className="mb-4 pb-4 mt-6 text-center impact-title">
+                  <h4 className="mb-3 pb-3 mt-4 sm:mb-4 sm:pb-4 sm:mt-6 text-center impact-title text-lg sm:text-xl md:text-2xl">
                     {sectionTitle}
                   </h4>
                 </div>
@@ -1188,7 +1189,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           <div
             className={cn(
               'relative overflow-hidden',
-              isCaptionedCardVariant && 'pb-3'
+              isCaptionedCardVariant && 'pb-3',
+              isImpactCardVariant && 'px-4 sm:px-6 md:px-0'
             )}
             style={isCaptionedCardVariant ? { padding: '0 0 8px' } : undefined}
             ref={isImpactCardVariant ? impactCardContainerRef : undefined}
@@ -1208,9 +1210,11 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
             >
               {isImpactCardVariant ? (
                 // Impact cards: render all cards in a continuous row, move one at a time
-                <div className="flex items-stretch" style={{ gap: '24px' }}>
+                <div className="flex items-stretch gap-3 sm:gap-4 md:gap-6">
                   {slides.map((slide, index) => {
-                    const gap = 24;
+                    // Responsive gap: 12px (mobile), 16px (sm), 24px (md+)
+                    const gap =
+                      windowWidth >= 768 ? 24 : windowWidth >= 640 ? 16 : 12;
                     const flexBasis = `calc((100% - (${cardsPerViewCount - 1} * ${gap}px)) / ${cardsPerViewCount})`;
                     return (
                       <div
@@ -1565,12 +1569,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         {/* Impact Card Variant - Progress Bar & Navigation */}
         {isImpactCardVariant && totalSlides > 1 && (
           <div
-            className="flex items-center"
-            style={{
-              margin: '20px auto',
-              gap: '12px',
-              maxWidth: '90%',
-            }}
+            className="flex items-center gap-2 sm:gap-3 mx-auto my-4 sm:my-5 px-4 sm:px-6 md:px-0 max-w-[90%]"
             role="tablist"
             aria-label="carousel progress"
           >
@@ -1593,11 +1592,11 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               </div>
             </div>
             {showArrows && (
-              <div className="flex space-x-2 flex-shrink-0">
+              <div className="flex gap-1.5 sm:gap-2 flex-shrink-0">
                 <button
                   onClick={goToPrev}
                   className={cn(
-                    'flex items-center justify-center rounded-full p-2 transition-colors border border-gray-400',
+                    'flex items-center justify-center rounded-full p-1.5 sm:p-2 transition-colors border border-gray-400',
                     !loop && !canScrollPrev
                       ? 'cursor-not-allowed text-gray-400'
                       : 'bg-background hover:bg-gray-100 text-gray-700 cursor-pointer'
@@ -1606,12 +1605,12 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                   aria-label="Previous Slide"
                   type="button"
                 >
-                  <ChevronLeft className="h-6 w-6" />
+                  <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6" />
                 </button>
                 <button
                   onClick={goToNext}
                   className={cn(
-                    'flex items-center justify-center rounded-full bg-background p-2 transition-colors border border-gray-400',
+                    'flex items-center justify-center rounded-full bg-background p-1.5 sm:p-2 transition-colors border border-gray-400',
                     !loop && !canScrollNext
                       ? 'cursor-not-allowed text-gray-400'
                       : 'hover:bg-gray-100 text-gray-700 cursor-pointer'
@@ -1620,7 +1619,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                   aria-label="Next Slide"
                   type="button"
                 >
-                  <ChevronRight className="h-6 w-6" />
+                  <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6" />
                 </button>
               </div>
             )}
