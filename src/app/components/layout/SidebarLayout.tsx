@@ -33,7 +33,6 @@ const myMenu: NavItem[] = [
   { title: 'Inspiration', url: '/inspiration' },
   { title: 'VSCode', url: '/vscode-extension' },
   { title: 'Help', url: '/help' },
-  { title: 'Report Issues', url: '/report-issues' },
 ];
 
 interface SidebarLayoutProps {
