@@ -1204,7 +1204,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           <div
             className={cn(
               'relative overflow-hidden',
-              isCaptionedCardVariant && 'pb-3'
+              isCaptionedCardVariant && 'pb-3',
+              isImpactCardVariant && 'px-4 sm:px-6 md:px-0'
             )}
             style={isCaptionedCardVariant ? { padding: '0 0 8px' } : undefined}
             ref={isImpactCardVariant ? impactCardContainerRef : undefined}
@@ -1224,7 +1225,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
             >
               {isImpactCardVariant ? (
                 // Impact cards: render all cards in a continuous row, move one at a time
-                <div className="flex items-stretch gap-3 sm:gap-4 md:gap-6 px-4 sm:px-6 md:px-0">
+                <div className="flex items-stretch gap-3 sm:gap-4 md:gap-6">
                   {slides.map((slide, index) => {
                     // Responsive gap: 12px (mobile), 16px (sm), 24px (md+)
                     const gap =

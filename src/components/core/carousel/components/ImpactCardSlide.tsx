@@ -15,9 +15,9 @@ const ImpactCardSlideComponent: React.FC<ImpactCardSlideComponentProps> = ({
   if (slide?.icon) {
     return (
       <div
-        className={`text-card-foreground h-full rounded-2xl border border-gray-50 bg-white shadow-sm hover:shadow-md transition-shadow ${sliderWrapperClass}`}
+        className={`text-card-foreground h-full rounded-2xl border border-gray-50 bg-white shadow-sm hover:shadow-md transition-shadow w-full ${sliderWrapperClass}`}
       >
-        <div className="p-4">
+        <div className="p-4 sm:p-5 md:p-6">
           <div className="items-left mb-3 flex flex-col gap-3 md:flex-row md:items-center">
             <div className="h-10 w-10 rounded-xl border border-solid border-[#B7B9BB] bg-white p-2 shadow-sm flex-shrink-0">
               <img
@@ -62,7 +62,7 @@ const ImpactCardSlideComponent: React.FC<ImpactCardSlideComponentProps> = ({
           </div>
         )}
         {slide?.imageBlock}
-        <div className="flex flex-1 flex-col p-3 sm:p-4 md:p-5 lg:p-6">
+        <div className="flex flex-1 flex-col p-2 sm:p-3 md:p-4 lg:p-5">
           <h3 className="mb-2 sm:mb-3 font-poppins text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-[#0A0A0B] leading-snug">
             {slide.title}
           </h3>
