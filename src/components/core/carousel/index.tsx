@@ -1613,7 +1613,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                   className={cn(
                     'flex items-center justify-center rounded-full p-1.5 sm:p-2 transition-colors border border-gray-400',
                     !loop && !canScrollPrev
-                      ? 'cursor-not-allowed text-gray-400'
+                      ? 'cursor-not-allowed text-gray-400 opacity-50'
                       : 'bg-background hover:bg-gray-100 text-gray-700 cursor-pointer'
                   )}
                   disabled={!loop && !canScrollPrev}
@@ -1627,7 +1627,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                   className={cn(
                     'flex items-center justify-center rounded-full bg-background p-1.5 sm:p-2 transition-colors border border-gray-400',
                     !loop && !canScrollNext
-                      ? 'cursor-not-allowed text-gray-400'
+                      ? 'cursor-not-allowed text-gray-400 opacity-50'
                       : 'hover:bg-gray-100 text-gray-700 cursor-pointer'
                   )}
                   disabled={!loop && !canScrollNext}
