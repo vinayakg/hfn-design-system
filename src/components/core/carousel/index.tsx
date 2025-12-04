@@ -230,7 +230,13 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         const container = impactCardContainerRef.current;
         if (!container) return;
 
-        const containerWidth = container.offsetWidth;
+        // Get the inner flex container that has the padding
+        const flexContainer = container.querySelector(
+          '.flex.items-stretch'
+        ) as HTMLElement;
+        if (!flexContainer) return;
+
+        const containerWidth = flexContainer.offsetWidth;
         // Responsive gap: 12px (mobile), 16px (sm), 24px (md+)
         const gap = windowWidth >= 768 ? 24 : windowWidth >= 640 ? 16 : 12;
         const cardWidthWithGap =
@@ -239,9 +245,13 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         setCardWidth(cardWidthWithGap);
       };
 
-      updateCardWidth();
+      // Small delay to ensure DOM is ready
+      const timer = setTimeout(updateCardWidth, 100);
       window.addEventListener('resize', updateCardWidth);
-      return () => window.removeEventListener('resize', updateCardWidth);
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener('resize', updateCardWidth);
+      };
     }, [isImpactCardVariant, cardsPerViewCount, windowWidth]);
 
     // Check prefers-reduced-motion
@@ -316,14 +326,17 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         onSlideChange?.(nextIndex);
       } else if (isImpactCardVariant) {
         // Single card navigation for impact cards (one card at a time)
-        const nextIndex =
-          currentIndex >= totalSlides - 1
-            ? loop
-              ? 0
-              : currentIndex
-            : currentIndex + 1;
-        setCurrentIndex(nextIndex);
-        onSlideChange?.(nextIndex);
+        const maxIndex = totalSlides - cardsPerViewCount;
+        if (currentIndex < maxIndex || loop) {
+          const nextIndex =
+            currentIndex >= maxIndex
+              ? loop
+                ? 0
+                : currentIndex
+              : currentIndex + 1;
+          setCurrentIndex(nextIndex);
+          onSlideChange?.(nextIndex);
+        }
       } else if (isCaptionedCardVariant || isCommunityTestimonialVariant) {
         if (isCommunityTestimonialVariant) {
           // Single slide navigation for community testimonials
@@ -382,10 +395,12 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         onSlideChange?.(prevIndex);
       } else if (isImpactCardVariant) {
         // Single card navigation for impact cards (one card at a time)
-        const prevIndex =
-          currentIndex <= 0 ? (loop ? totalSlides - 1 : 0) : currentIndex - 1;
-        setCurrentIndex(prevIndex);
-        onSlideChange?.(prevIndex);
+        if (currentIndex > 0 || loop) {
+          const prevIndex =
+            currentIndex <= 0 ? (loop ? totalSlides - 1 : 0) : currentIndex - 1;
+          setCurrentIndex(prevIndex);
+          onSlideChange?.(prevIndex);
+        }
       } else if (isCaptionedCardVariant || isCommunityTestimonialVariant) {
         if (isCommunityTestimonialVariant) {
           // Single slide navigation for community testimonials
@@ -1189,8 +1204,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           <div
             className={cn(
               'relative overflow-hidden',
-              isCaptionedCardVariant && 'pb-3',
-              isImpactCardVariant && 'px-4 sm:px-6 md:px-0'
+              isCaptionedCardVariant && 'pb-3'
             )}
             style={isCaptionedCardVariant ? { padding: '0 0 8px' } : undefined}
             ref={isImpactCardVariant ? impactCardContainerRef : undefined}
@@ -1210,7 +1224,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
             >
               {isImpactCardVariant ? (
                 // Impact cards: render all cards in a continuous row, move one at a time
-                <div className="flex items-stretch gap-3 sm:gap-4 md:gap-6">
+                <div className="flex items-stretch gap-3 sm:gap-4 md:gap-6 px-4 sm:px-6 md:px-0">
                   {slides.map((slide, index) => {
                     // Responsive gap: 12px (mobile), 16px (sm), 24px (md+)
                     const gap =
@@ -1221,10 +1235,11 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                         key={index}
                         style={{
                           flex: `0 0 ${flexBasis}`,
+                          width: flexBasis,
                           maxWidth: flexBasis,
-                          display: 'flex',
-                          alignItems: 'stretch',
+                          minWidth: flexBasis,
                         }}
+                        className="flex items-stretch"
                         role="group"
                         aria-roledescription="slide"
                         aria-current={

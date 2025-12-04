@@ -15,24 +15,26 @@ const ImpactCardSlideComponent: React.FC<ImpactCardSlideComponentProps> = ({
   if (slide?.icon) {
     return (
       <div
-        className={`text-card-foreground h-full rounded-xl border bg-white p-6 shadow-sm ${sliderWrapperClass}`}
+        className={`text-card-foreground h-full rounded-2xl border border-gray-50 bg-white shadow-sm hover:shadow-md transition-shadow ${sliderWrapperClass}`}
       >
-        <div className="p-0">
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B2E8A] text-xl text-white">
-            <img
-              alt={slide.iconAlt || 'Card Icon'}
-              loading="lazy"
-              width={24}
-              height={24}
-              decoding="async"
-              src={slide.icon}
-              style={{ color: 'transparent' }}
-            />
+        <div className="p-4">
+          <div className="items-left mb-3 flex flex-col gap-3 md:flex-row md:items-center">
+            <div className="h-10 w-10 rounded-xl border border-solid border-[#B7B9BB] bg-white p-2 shadow-sm flex-shrink-0">
+              <img
+                alt={slide.iconAlt || 'Card Icon'}
+                loading="lazy"
+                width={24}
+                height={24}
+                decoding="async"
+                src={slide.icon}
+                style={{ color: 'transparent' }}
+              />
+            </div>
+            <h3 className="text-sm font-semibold md:text-lg text-gray-900">
+              {slide.title}
+            </h3>
           </div>
-          <h3 className="mb-2 text-lg font-semibold text-gray-900">
-            {slide.title}
-          </h3>
-          <p className="text-sm leading-relaxed text-gray-600">
+          <p className="text-[12px] leading-relaxed text-gray-600 md:text-sm">
             {slide.description}
           </p>
         </div>
@@ -42,36 +44,36 @@ const ImpactCardSlideComponent: React.FC<ImpactCardSlideComponentProps> = ({
 
   // Otherwise, use the image-based layout
   const heightClass =
-    slide?.imageHeightClass || 'h-[140px] sm:h-[155px] md:h-[165px]';
+    slide?.imageHeightClass || 'h-[180px] sm:h-[200px] md:h-[220px]';
   return (
     <div
-      className={`text-card-foreground shadow-md hover:shadow-lg transition-shadow overflow-hidden rounded-[16px] border border-gray-200 bg-white w-full ${sliderWrapperClass}`}
+      className={`text-card-foreground shadow-md hover:shadow-lg transition-shadow overflow-hidden rounded-xl sm:rounded-[16px] border border-gray-200 bg-white w-full ${sliderWrapperClass}`}
     >
       <div className="flex h-full flex-col p-0">
         {slide?.image && (
-          <div className={`relative w-full ${heightClass}`}>
+          <div className={`relative w-full flex-shrink-0 ${heightClass}`}>
             <img
               src={slide.image}
               alt={slide.imageAlt || slide.title || 'Impact card image'}
-              className="rounded-t-[16px] object-cover h-full w-full"
+              className="rounded-t-xl sm:rounded-t-[16px] object-cover h-full w-full"
               loading="lazy"
               decoding="async"
             />
           </div>
         )}
         {slide?.imageBlock}
-        <div className="flex flex-1 flex-col p-4 sm:p-5 md:p-6 justify-between">
-          <div>
-            <h3 className="mb-3 sm:mb-4 font-poppins text-base sm:text-lg md:text-xl font-semibold text-[#0A0A0B] leading-tight">
-              {slide.title}
-            </h3>
-            <div className="font-poppins text-sm sm:text-base font-normal leading-relaxed text-gray-700">
-              {slide.description}
-            </div>
-            <div className="font-poppins text-sm sm:text-base font-normal leading-relaxed text-gray-700 mt-2">
+        <div className="flex flex-1 flex-col p-3 sm:p-4 md:p-5 lg:p-6">
+          <h3 className="mb-2 sm:mb-3 font-poppins text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-[#0A0A0B] leading-snug">
+            {slide.title}
+          </h3>
+          <p className="font-poppins text-xs sm:text-sm md:text-base font-normal leading-relaxed text-gray-700 line-clamp-3">
+            {slide.description}
+          </p>
+          {slide.content && (
+            <p className="font-poppins text-xs sm:text-sm md:text-base font-normal leading-relaxed text-gray-700 mt-1 sm:mt-2 line-clamp-2">
               {slide.content}
-            </div>
-          </div>
+            </p>
+          )}
         </div>
       </div>
     </div>

@@ -462,7 +462,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
             <HFNCarousel
               slides={developmentItems}
               cardsPerView={{ desktop: 4, tablet: 3, mobile: 1 }}
-              wrapperClass="h-auto min-h-[240px] hfn-mb-3"
+              wrapperClass="h-auto min-h-[180px] hfn-mb-3"
               variant="impactCard"
               loop={false}
             />
@@ -480,7 +480,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
             <HFNCarousel
               slides={galleryItems}
               cardsPerView={{ desktop: 3, tablet: 2, mobile: 1 }}
-              wrapperClass="h-[420px] sm:h-[380px] md:h-[340px] lg:h-[500px] hfn-mb-3"
+              wrapperClass="h-auto min-h-[320px] sm:min-h-[380px] md:min-h-[420px] lg:min-h-[480px] hfn-mb-3"
               variant="impactCard"
               loop={false}
             />
