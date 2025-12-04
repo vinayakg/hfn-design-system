@@ -15,50 +15,46 @@ const ImpactCardSlideComponent: React.FC<ImpactCardSlideComponentProps> = ({
     return (
       <div className="w-full h-full">
         {/* Mobile Version - Optimized for small screens */}
-        <div className="md:hidden text-card-foreground rounded-2xl border border-gray-50 bg-white shadow-sm hover:shadow-md transition-shadow w-full h-[140px]">
-          <div className="p-3 h-full flex flex-col">
-            <div className="mb-2 flex items-center gap-2">
-              <div className="h-9 w-9 rounded-xl border border-solid border-[#B7B9BB] bg-white p-1.5 shadow-sm flex-shrink-0">
-                <img
-                  alt={slide.iconAlt || 'Card Icon'}
-                  loading="lazy"
-                  width={24}
-                  height={24}
-                  decoding="async"
-                  src={slide.icon}
-                  style={{ color: 'transparent' }}
-                />
-              </div>
-              <h3 className="text-sm font-semibold text-gray-900 leading-tight">
-                {slide.title}
-              </h3>
+        <div className="md:hidden text-card-foreground rounded-xl border bg-white p-6 shadow-sm w-full h-[140px]">
+          <div className="p-0 h-full flex flex-col">
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B2E8A] text-xl text-white flex-shrink-0">
+              <img
+                alt={slide.iconAlt || 'Card Icon'}
+                loading="lazy"
+                width={24}
+                height={24}
+                decoding="async"
+                src={slide.icon}
+                style={{ color: 'transparent' }}
+              />
             </div>
-            <p className="text-xs leading-snug text-gray-600 line-clamp-4">
+            <h3 className="mb-2 text-lg font-semibold text-gray-900">
+              {slide.title}
+            </h3>
+            <p className="text-sm leading-relaxed text-gray-600 line-clamp-3">
               {slide.description}
             </p>
           </div>
         </div>
 
         {/* Desktop Version - Optimized for larger screens */}
-        <div className="hidden md:block text-card-foreground rounded-2xl border border-gray-50 bg-white shadow-sm hover:shadow-md transition-shadow w-full h-[150px]">
-          <div className="p-4 h-full flex flex-col">
-            <div className="mb-2 flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl border border-solid border-[#B7B9BB] bg-white p-2 shadow-sm flex-shrink-0">
-                <img
-                  alt={slide.iconAlt || 'Card Icon'}
-                  loading="lazy"
-                  width={24}
-                  height={24}
-                  decoding="async"
-                  src={slide.icon}
-                  style={{ color: 'transparent' }}
-                />
-              </div>
-              <h3 className="text-base font-semibold text-gray-900 leading-tight">
-                {slide.title}
-              </h3>
+        <div className="hidden md:block text-card-foreground rounded-xl border bg-white p-6 shadow-sm w-full h-[150px]">
+          <div className="p-0 h-full flex flex-col">
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B2E8A] text-xl text-white flex-shrink-0">
+              <img
+                alt={slide.iconAlt || 'Card Icon'}
+                loading="lazy"
+                width={24}
+                height={24}
+                decoding="async"
+                src={slide.icon}
+                style={{ color: 'transparent' }}
+              />
             </div>
-            <p className="text-sm leading-snug text-gray-600 line-clamp-4">
+            <h3 className="mb-2 text-lg font-semibold text-gray-900">
+              {slide.title}
+            </h3>
+            <p className="text-sm leading-relaxed text-gray-600 line-clamp-3">
               {slide.description}
             </p>
           </div>
