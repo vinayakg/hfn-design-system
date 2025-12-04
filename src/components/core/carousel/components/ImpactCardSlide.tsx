@@ -45,7 +45,7 @@ const ImpactCardSlideComponent: React.FC<ImpactCardSlideComponentProps> = ({
     slide?.imageHeightClass || 'h-[140px] sm:h-[155px] md:h-[165px]';
   return (
     <div
-      className={`text-card-foreground shadow-md hover:shadow-lg transition-shadow overflow-y-auto rounded-[16px] border border-gray-200 bg-white w-full ${sliderWrapperClass}`}
+      className={`text-card-foreground shadow-md hover:shadow-lg transition-shadow overflow-hidden rounded-[16px] border border-gray-200 bg-white w-full ${sliderWrapperClass}`}
     >
       <div className="flex h-full flex-col p-0">
         {slide?.image && (
