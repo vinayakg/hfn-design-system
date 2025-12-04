@@ -532,7 +532,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
     const canScrollNext = React.useMemo(() => {
       if (isImpactCardVariant) {
-        return loop || currentIndex < totalSlides - 1;
+        // For impact cards, disable next when last card is in view
+        return loop || currentIndex < totalSlides - cardsPerViewCount;
       }
       if (isPagedVariant) {
         return loop || currentPage < totalPages - 1;
@@ -546,6 +547,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       currentIndex,
       totalPages,
       totalSlides,
+      cardsPerViewCount,
     ]);
 
     const renderSlide = (
