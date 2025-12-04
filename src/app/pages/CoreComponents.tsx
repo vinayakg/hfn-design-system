@@ -21,7 +21,7 @@ function CoreComponents() {
       <Breadcrumb className="mb-6" items={breadCrumbItems} />
       <div className="mb-8">
         <h3 className="hfn-h3">Components</h3>
-        <p className="hfn-display-3-sm border-b py-4 mb-12">
+        <p className="hfn-text-normal hfn-display-3-sm border-b py-4 mb-12">
           Components are reusable building blocks that meet specific interaction
           needs. They combine to create intuitive user experiences.
         </p>

@@ -125,6 +125,15 @@ export const coreData = [
     route: 'play/?path=/docs/components-modal--docs',
   },
   {
+    id: 'slider',
+    title: 'Slider',
+    description:
+      'A horizontal or vertical control that lets users select a value or range.',
+    imageSrc: '/dashboard/Modal.png',
+    imageAlt: 'Slider',
+    route: 'play/?path=/docs/components-slider--docs',
+  },
+  {
     id: 'tab',
     title: 'Tab',
     description:
@@ -141,5 +150,14 @@ export const coreData = [
     imageSrc: '/dashboard/Toaster.png',
     imageAlt: 'Toaster',
     route: 'play/?path=/docs/components-toaster--docs',
+  },
+  {
+    id: 'tooltip',
+    title: 'Tooltip',
+    description:
+      'A small, contextual message that appears on hover or focus to provide helpful information.',
+    imageSrc: '/dashboard/Tab.png',
+    imageAlt: 'Tab',
+    route: 'play/?path=/docs/components-tooltip--docs',
   },
 ];

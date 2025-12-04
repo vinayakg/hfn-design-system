@@ -36,7 +36,7 @@ function GettingStarted() {
         <h3 className="hfn-h3">Get Started</h3>
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-6 hfn-text-normal">
         <div className="scroll-mt-24 transition-all duration-300">
           <div className="mb-14">
             {/* Content Section */}
@@ -44,13 +44,14 @@ function GettingStarted() {
               <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
                 For Developers
               </h2>
-              <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+              <p className="hfn-text-normal text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
                 Build faster with a consistent, scalable, and fully-typed
                 component library. Our design system provides production-ready
                 React components that work seamlessly with all React frameworks,
                 and all modern build setups.
               </p>
-              <ul className="hfn-my-6">
+              <p></p>
+              <ul className="hfn-my-6 hfn-text-normal">
                 <li className="hfn-mb-3">
                   <b>Reusable React Components</b> — UI components built with
                   performance, and best practices.
@@ -78,7 +79,7 @@ function GettingStarted() {
               </p>
               <p className="hfn-mt-2">
                 Get start with the{' '}
-                <a href="" target="_blank" className="custom">
+                <a href="/installation" className="custom">
                   Installation
                 </a>
               </p>
@@ -91,7 +92,7 @@ function GettingStarted() {
               <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
                 For Designers
               </h2>
-              <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+              <p className="text-sm sm:text-base leading-relaxed">
                 Create interfaces that look great and stay consistent across all
                 platforms. Our design system includes clear visual guidelines,
                 reusable patterns, and component specs built for collaborative
@@ -122,7 +123,11 @@ function GettingStarted() {
               </p>
               <p className="hfn-mt-2">
                 Check the{' '}
-                <a href="" target="_blank" className="custom">
+                <a
+                  href="https://www.figma.com/design/4Sqpr8flwzWW8pSUsw72S9/HFN-Design-System?node-id=91-13805&t=5kMVOEn0KTk34pUo-0"
+                  target="_blank"
+                  className="custom"
+                >
                   Figma design system
                 </a>
               </p>
@@ -135,7 +140,7 @@ function GettingStarted() {
               <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
                 For Content Creators
               </h2>
-              <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+              <p className="text-sm sm:text-base leading-relaxed">
                 Craft clear, on-brand, and accessible content using standardized
                 language and tone guidelines.
               </p>
@@ -156,7 +161,11 @@ function GettingStarted() {
               </p>
               <p className="hfn-mt-2">
                 Check{' '}
-                <a href="" target="_blank" className="custom">
+                <a
+                  href="https://www.figma.com/design/4Sqpr8flwzWW8pSUsw72S9/HFN-Design-System?node-id=91-13805&t=5kMVOEn0KTk34pUo-0"
+                  target="_blank"
+                  className="custom"
+                >
                   Figma for content placements
                 </a>
               </p>

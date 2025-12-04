@@ -23,26 +23,26 @@ function Tokens() {
       <Breadcrumb className="mb-6" items={breadCrumbItems} />
       <div className="mb-8">
         <h3 className="hfn-h3">Tokens</h3>
-        <p className="hfn-display-4-sm border-b py-4 mb-12">
+        <p className="hfn-text-normal hfn-display-4-sm border-b py-4 mb-12">
           Design tokens are name and value pairings that represent small,
           repeatable design decisions. A token can be a color, font style etc.
         </p>
       </div>
 
-      <div className="hfn-container-grid">
+      <div className="hfn-container-grid ">
         <div className="hfn-row">
           {tokensData?.map((token) => (
             <div key={token?.id} className="grid-col-12 grid-col-md-4">
               <a target="_blank" href={token?.route}>
                 <HFNCard
-                  className="shadow hover:!shadow-lg"
+                  className="shadow hover:!shadow-lg hfn-text-normal"
                   contentPosition="bottom"
                   description={token?.description}
                   imageAlt={token?.imageAlt}
                   imageSrc={token?.imageSrc}
                   title={token?.title}
                   width="300px"
-                  cardContentClassName="hfn-px-4 hfn-pb-10"
+                  cardContentClassName="hfn-px-4 hfn-pb-10 hfn-text-normal"
                 />
               </a>
             </div>

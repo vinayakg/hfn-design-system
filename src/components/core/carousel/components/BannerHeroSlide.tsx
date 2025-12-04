@@ -13,7 +13,7 @@ const getButtonLayoutClasses = (
   if (!layout) {
     return {
       container:
-        'flex flex-wrap items-center justify-start gap-[14px] md:flex-nowrap md:gap-5',
+        'flex flex-wrap items-center justify-start gap-[14px] md:flex-nowrap md:gap-5 md:h-[60px]',
     };
   }
 
@@ -48,7 +48,7 @@ const getButtonLayoutClasses = (
       mobileClasses,
       tabletClasses,
       desktopClasses,
-      'h-[60px] min-h-[60px]'
+      'min-h-[60px] md:h-[60px]'
     ),
     gap: gap,
   };
@@ -96,6 +96,32 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
   return (
     <div className="relative flex w-full flex-col items-center justify-center bg-palebrightSky md:bg-transparent">
       <div className="relative w-full max-w-[1214px] px-4 md:px-0">
+        {/* Mobile: Top section with title and subtitle */}
+        <div className="flex w-full flex-col items-center justify-center bg-palebrightSky py-4 text-center md:hidden">
+          {hasCustomLeftContent ? (
+            <div
+              className="banner-hero-custom-content"
+              dangerouslySetInnerHTML={{ __html: customLeftContent }}
+            />
+          ) : (
+            <>
+              {slide.subtitle ? (
+                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-charcoalBlack">
+                  {slide.subtitle}
+                </p>
+              ) : null}
+              <h2 className="mb-2 font-playfair text-2xl font-bold leading-7 text-charcoalBlack">
+                {slide.title}
+              </h2>
+              {slide.description ? (
+                <p className="font-poppins text-sm leading-5 text-charcoalBlack">
+                  {slide.description}
+                </p>
+              ) : null}
+            </>
+          )}
+        </div>
+
         <div
           className="relative mx-auto aspect-[1214/619] h-[183px] w-full overflow-hidden bg-gray-100 md:h-[534px] md:rounded-[14px] lg:h-[590px]"
           role="group"
@@ -114,8 +140,9 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
             />
           )}
 
+          {/* Desktop: Left overlay with content */}
           <div
-            className="absolute bottom-0 flex h-[20%] min-h-[80px] w-full flex-col items-start justify-center p-6 backdrop-blur-[5px] md:inset-0 md:h-full md:w-[50%] md:items-start md:justify-start md:rounded-l-[14px] md:backdrop-blur-[12px] lg:w-[40%] lg:items-start lg:justify-center z-10"
+            className="absolute inset-0 hidden h-full w-[50%] flex-col items-start justify-start rounded-l-[14px] backdrop-blur-[12px] p-6 lg:w-[40%] lg:items-start lg:justify-center md:flex z-10"
             style={{ background: overlayBackground }}
           >
             <div className="max-w-lg text-left">
@@ -127,27 +154,17 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
               ) : (
                 <>
                   {slide.subtitle ? (
-                    <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-charcoalBlack md:mb-4 md:text-base">
+                    <p className="mb-4 text-base font-semibold uppercase tracking-wide text-charcoalBlack">
                       {slide.subtitle}
                     </p>
                   ) : null}
 
-                  <h2 className="mb-3 font-playfair text-2xl font-bold leading-7 text-charcoalBlack md:hidden">
+                  <h2 className="mb-[32px] min-h-[46px] font-playfair text-[38px] font-bold leading-[46px] text-charcoalBlack">
                     {slide.title}
                   </h2>
 
                   {slide.description ? (
-                    <p className="mb-6 font-poppins text-base leading-6 text-charcoalBlack md:hidden">
-                      {slide.description}
-                    </p>
-                  ) : null}
-
-                  <h2 className="mb-[32px] hidden min-h-[46px] font-playfair text-[38px] font-bold leading-[46px] text-charcoalBlack md:block">
-                    {slide.title}
-                  </h2>
-
-                  {slide.description ? (
-                    <p className="mb-[68px] hidden min-h-[28px] font-poppins text-xl font-normal leading-[28px] text-charcoalBlack md:block lg:mb-[98px]">
+                    <p className="mb-[68px] min-h-[28px] font-poppins text-xl font-normal leading-[28px] text-charcoalBlack lg:mb-[98px]">
                       {slide.description}
                     </p>
                   ) : null}
@@ -182,6 +199,37 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
               )}
             </div>
           </div>
+
+          {/* Mobile: Bottom overlay with buttons only */}
+          {slide.buttons && slide.buttons.length > 0 && (
+            <div
+              className="absolute bottom-0 left-0 right-0 flex w-full flex-col items-center justify-end p-4 backdrop-blur-[5px] md:hidden z-10"
+              style={{ background: overlayBackground }}
+            >
+              <div
+                className={getButtonLayoutClasses(slide.buttonLayout).container}
+                style={{
+                  gap: `${getButtonLayoutClasses(slide.buttonLayout).gap}px`,
+                }}
+              >
+                {slide.buttons.map((button, idx) => {
+                  const buttonVariant = button.variant || 'solid';
+                  return (
+                    <HFNButton
+                      key={`${button.label}-${idx}`}
+                      label={button.label}
+                      variant={buttonVariant}
+                      color={button.color || 'auto'}
+                      iconName={button.iconName}
+                      size={button.size || 'md'}
+                      iconPosition="right"
+                      onClick={button.onClick}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
 
         {statsCount > 0 && (

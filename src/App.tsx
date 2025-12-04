@@ -19,7 +19,6 @@ import Elements from './app/pages/Elements';
 import GettingStarted from './app/pages/GettingStarted';
 import Vscode from './app/pages/Vscode';
 import Help from './app/pages/Help';
-import ReportIssues from './app/pages/Reportissues';
 import Inspirations from './app/pages/Inspirations';
 import TemplateOnePage from './app/pages/inspiration/TemplateOnePage';
 import TemplateTwoPage from './app/pages/inspiration/TemplateTwoPage';
@@ -72,7 +71,6 @@ export default function Page() {
               <Route path="/elements" element={<Elements />} />
               <Route path="/vscode-extension" element={<Vscode />} />
               <Route path="/help" element={<Help />} />
-              <Route path="/report-issues" element={<ReportIssues />} />
               <Route path="/inspiration" element={<Inspirations />} />
               <Route path="/getting-started" element={<GettingStarted />} />
             </Routes>
