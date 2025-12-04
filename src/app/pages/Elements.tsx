@@ -22,9 +22,10 @@ function Elements() {
       <Breadcrumb className="mb-6" items={breadCrumbItems} />
       <div className="mb-8">
         <h3 className="hfn-h3">Elements</h3>
-        <p className="hfn-display-3-sm border-b py-4 mb-12">
-          Basic building blocks of the interface, such as buttons, inputs, and
-          icons, used to construct UI components.
+        <p className="hfn-text-normal hfn-display-3-sm border-b py-4 mb-12">
+          A collection of input controls—such as text fields, checkboxes,
+          radios, selects, and sliders—used to capture user data and support
+          interactive form workflows.
         </p>
       </div>
 
@@ -40,7 +41,7 @@ function Elements() {
                   imageAlt={element?.imageAlt}
                   imageSrc={element?.imageSrc}
                   title={element?.title}
-                  width="300px"
+                  width="230px"
                   cardContentClassName="hfn-px-4 hfn-pb-10"
                 />
               </a>
