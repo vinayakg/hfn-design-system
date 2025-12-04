@@ -52,6 +52,7 @@ export interface TemplateOneProps {
   }>;
   recentContributorsTitle?: string;
   campaignCards?: Array<{
+    imageHeight?: string | undefined;
     id: number;
     title: string;
     subtitle: string;
@@ -80,6 +81,7 @@ export interface TemplateOneProps {
         | 'error'
         | 'auto';
       iconName?: IconName;
+      size?: 'sm' | 'md' | 'lg';
       iconPosition?: 'left' | 'right';
       className?: string;
     };
@@ -189,6 +191,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
             locales={locales}
             selectedLocale={selectedLocale}
             onSignIn={onSignIn}
+            containerSize="xl"
           />
         )}
 
@@ -197,7 +200,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
         <div className="hfn-container-xl" data-testid="banner-carousel">
           {(heroTitle || heroSubtitle || heroDescription) && (
             <div
-              className={`hfn-px-2 hfn-pt-8 text-center sm:hfn-px-4 sm:hfn-pt-10 hfn-mb-6 md:hfn-px-0 md:hfn-pt-12 ${!bannerSlides || !Array.isArray(bannerSlides) || bannerSlides.length === 0 ? 'hfn-pb-8 sm:hfn-pb-10 md:hfn-pb-12' : ''}`}
+              className={`hfn-px-2 hfn-mt-10 text-center sm:hfn-px-4 sm:hfn-pt-10 hfn-mb-6 md:hfn-px-0 md:hfn-pt-10 ${!bannerSlides || !Array.isArray(bannerSlides) || bannerSlides.length === 0 ? 'hfn-pb-8 sm:hfn-pb-10 md:hfn-pb-12' : ''}`}
             >
               <div className="content">
                 <div className="prose max-w-none">
@@ -230,7 +233,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
           {bannerSlides &&
             Array.isArray(bannerSlides) &&
             bannerSlides.length > 0 && (
-              <div className="hfn-pb-8 sm:hfn-pb-10 md:hfn-pb-12">
+              <div className="hfn-pb-6 hfn-mt-2 sm:hfn-pb-8 md:hfn-pb-10">
                 <HFNCarousel
                   variant="bannerHero"
                   slides={bannerSlides}
@@ -307,90 +310,93 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
           </div>
         )}
 
-      {/* Campaign Cards Section */}
-      {campaignCards &&
-        Array.isArray(campaignCards) &&
-        campaignCards.length > 0 && (
-          <div className="bg-white">
-            {(campaignSectionTitle || campaignSectionDescription) && (
-              <div className="hfn-container-xl hfn-pt-8 sm:hfn-pt-10 md:hfn-pt-12">
-                <div className="hfn-mb-4 sm:hfn-mb-5 md:hfn-mb-6 text-center">
-                  {campaignSectionTitle && (
-                    <h2
-                      className="hfn-mb-4 text-center font-playfair font-normal leading-normal text-black hfn-px-2 sm:hfn-px-0 md:text-[2.25rem]"
-                      style={{ letterSpacing: '-0.72px' }}
-                    >
-                      {campaignSectionTitle}
-                    </h2>
-                  )}
-                  {campaignSectionDescription && (
-                    <p
-                      className="hfn-display-3 max-w-4xl mx-auto text-center font-poppins font-normal text-secondary hfn-px-2 sm:hfn-px-0"
-                      style={{ fontSize: '1.1875rem', lineHeight: '28px' }}
-                    >
-                      {campaignSectionDescription}
-                    </p>
-                  )}
+      <div className="bg-[#f9fcfe]">
+        {/* Campaign Cards Section */}
+        {campaignCards &&
+          Array.isArray(campaignCards) &&
+          campaignCards.length > 0 && (
+            <div>
+              {(campaignSectionTitle || campaignSectionDescription) && (
+                <div className="hfn-container-xl hfn-pt-8 sm:hfn-pt-10 md:hfn-pt-12">
+                  <div className="hfn-mb-4 sm:hfn-mb-5 md:hfn-mb-6 text-center">
+                    {campaignSectionTitle && (
+                      <h2
+                        className="hfn-mb-4 text-center font-playfair font-normal leading-normal text-black hfn-px-2 sm:hfn-px-0 md:text-[2.25rem]"
+                        style={{ letterSpacing: '-0.72px' }}
+                      >
+                        {campaignSectionTitle}
+                      </h2>
+                    )}
+                    {campaignSectionDescription && (
+                      <p
+                        className="hfn-display-3 max-w-4xl hfn-pb-3 mx-auto text-center font-poppins font-normal text-secondary hfn-px-2 sm:hfn-px-0"
+                        style={{ fontSize: '1.1875rem', lineHeight: '28px' }}
+                      >
+                        {campaignSectionDescription}
+                      </p>
+                    )}
+                  </div>
                 </div>
-              </div>
-            )}
-            <div className="bg-paleSky">
-              <div className="hfn-container-grid hfn-container-xl hfn-pb-8 sm:hfn-pb-10 md:hfn-pb-12">
-                <div className="hfn-row items-stretch">
-                  {campaignCards.map((card) => (
-                    <div
-                      key={card.id}
-                      className="grid-col-12 grid-col-md-6 grid-col-lg-4 h-full"
-                    >
-                      <DonationCard
-                        width="100%"
-                        contentPosition="bottom"
-                        imageSrc={card.image}
-                        imageAlt={card.title}
-                        title={
-                          <SmartLink
-                            href={card.readMoreUrl}
-                            className="hfn-mb-2 cursor-pointer hfn-title-lg text-black hover:text-primary line-clamp-2"
-                          >
-                            {card.title}
-                          </SmartLink>
-                        }
-                        subtitle={
-                          <p className="hfn-mb-4 hfn-caption text-secondary line-clamp-2">
-                            {card.subtitle}
-                          </p>
-                        }
-                        description={
-                          <p className="hfn-mt-4 hfn-caption text-secondary line-clamp-3">
-                            {card.description}
-                          </p>
-                        }
-                        readMoreUrl={card.readMoreUrl}
-                        readMoreLabel={card.readMoreLabel}
-                        statData={card.statData}
-                        buttonProps={card.buttonProps}
-                        overlayIcons={[
-                          {
-                            name: 'share-2',
-                            position: 'bottom-right',
-                            size: 20,
-                            bgClassName: 'hfn-bg-blue-P400',
-                            colorClassName: '#ffffff',
-                            shapeClassName: 'rounded-[5px]',
-                            className:
-                              'h-9 w-9 flex items-center justify-center hover:hfn-bg-blue-P500',
-                          },
-                        ]}
-                        className="shadow-xs rounded-[8px] border-[0.5px] border-[#E6E6E6] bg-white flex flex-col overflow-hidden h-full"
-                        cardContentClassName="flex flex-col flex-1"
-                      />
-                    </div>
-                  ))}
+              )}
+              <div className="bg-paleSky">
+                <div className="hfn-container-grid hfn-container-xl hfn-pb-8 sm:hfn-pb-10 md:hfn-pb-12">
+                  <div className="hfn-row items-stretch">
+                    {campaignCards.map((card) => (
+                      <div
+                        key={card.id}
+                        className="grid-col-12 grid-col-md-6 grid-col-lg-4 h-full"
+                      >
+                        <DonationCard
+                          width="100%"
+                          contentPosition="bottom"
+                          imageSrc={card.image}
+                          imageHeight={card.imageHeight}
+                          imageAlt={card.title}
+                          title={
+                            <SmartLink
+                              href={card.readMoreUrl}
+                              className="hfn-mb-2 cursor-pointer hfn-title-lg text-black hover:text-primary line-clamp-2"
+                            >
+                              {card.title}
+                            </SmartLink>
+                          }
+                          subtitle={
+                            <p className="hfn-mb-4 hfn-text-normal line-clamp-2">
+                              {card.subtitle}
+                            </p>
+                          }
+                          description={
+                            <p className="hfn-mt-4 hfn-text-normal line-clamp-3">
+                              {card.description}
+                            </p>
+                          }
+                          readMoreUrl={card.readMoreUrl}
+                          readMoreLabel={card.readMoreLabel}
+                          statData={card.statData}
+                          buttonProps={card.buttonProps}
+                          overlayIcons={[
+                            {
+                              name: 'share-2',
+                              position: 'bottom-right',
+                              size: 20,
+                              bgClassName: 'hfn-bg-blue-P400',
+                              colorClassName: '#ffffff',
+                              shapeClassName: 'rounded-[5px]',
+                              className:
+                                'h-9 w-9 flex items-center justify-center hover:hfn-bg-blue-P500',
+                            },
+                          ]}
+                          className="shadow-xs rounded-[8px] border-[0.5px] border-[#E6E6E6] bg-white flex flex-col overflow-hidden h-full"
+                          cardContentClassName="flex flex-col flex-1"
+                        />
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
+      </div>
 
       {/* Join a Community of Changemakers Section */}
       {communityTestimonial &&
@@ -401,7 +407,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
             <div className="hfn-container-xl">
               {communityTestimonial.title && (
                 <h2
-                  className="hfn-mb-6 sm:hfn-mb-8 text-center hfn-h2 hfn-px-2 sm:hfn-px-0 font-medium"
+                  className="hfn-mb-8 sm:hfn-mb-10 text-center hfn-h2 hfn-px-2 sm:hfn-px-0 font-medium"
                   style={{ fontSize: '36px', fontWeight: 500 }}
                 >
                   {communityTestimonial.title}
@@ -434,14 +440,14 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
             <div className="hfn-container-xl">
               {statistics.heading && (
                 <h3
-                  className="hfn-mb-8 sm:hfn-mb-10 md:hfn-mb-12 text-center hfn-display-1 max-w-5xl mx-auto hfn-px-2 sm:hfn-px-0"
+                  className="hfn-pb-16 sm:hfn-mb-10 md:hfn-mb-12 text-center hfn-display-1 max-w-5xl mx-auto hfn-px-2 sm:hfn-px-0"
                   style={{ fontSize: '1.5rem' }}
                 >
                   {statistics.heading}
                 </h3>
               )}
               <div className="hfn-container-grid">
-                <div className="hfn-row">
+                <div className="hfn-row hfn-pb-6">
                   {statistics.items.map((item) => (
                     <div
                       key={item.id}
@@ -468,15 +474,17 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
       {pressReleaseItems &&
         Array.isArray(pressReleaseItems) &&
         pressReleaseItems.length > 0 && (
-          <PressRelease
-            title={pressReleaseTitle || 'Press Release'}
-            items={pressReleaseItems}
-            backgroundColor="bg-[#E6EBF5]"
-          />
+          <div className="hfn-pb-8">
+            <PressRelease
+              title={pressReleaseTitle || 'Press Release'}
+              items={pressReleaseItems}
+              backgroundColor="bg-[#f9fcfe]"
+            />
+          </div>
         )}
 
       {/* Footer */}
-      {footerData && <Footer data={footerData} />}
+      {footerData && <Footer data={footerData} containerSize="xl" />}
     </div>
   );
 };

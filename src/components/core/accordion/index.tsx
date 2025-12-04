@@ -56,7 +56,7 @@ const ITEM_STYLES: Record<AccordionVariant, string> = {
 };
 
 const BASE_TRIGGER =
-  'group flex flex-1 cursor-pointer items-center justify-between text-left focus:outline-none disabled:cursor-not-allowed disabled:opacity-50';
+  'group flex flex-1 hfn-p-4 cursor-pointer items-center justify-between text-left focus:outline-none disabled:cursor-not-allowed disabled:opacity-50';
 
 const TRIGGER_VARIANTS: Record<AccordionVariant, string> = {
   card: 'font-semibold bg-[var(--Samantic-White,#FFF)]',

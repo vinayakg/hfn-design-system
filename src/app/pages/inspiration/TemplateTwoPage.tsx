@@ -359,46 +359,6 @@ function TemplateTwoPage() {
         knowMoreUrl: 'https://www.daaji.org/designing-destiny',
         knowMoreLabel: 'Know More',
       },
-      {
-        id: 7,
-        title: 'The Heartfulness Way',
-        author: 'Daaji, Joshua Pollock',
-        description:
-          'The Heartfulness Way will allow you to centre yourself and find true meaning and contentment.',
-        image:
-          'https://primary-assets.heartfulness.org/strapi-assets/Daaji_JP_THW_080218_lowres_7029ee058d_ceb3bc8537.png',
-        imageAlt: 'The Heartfulness Way',
-        badge: {
-          text: 'Best Seller',
-          bgColor: '#F3E7EA',
-          textColor: '#8A001E',
-        },
-        hasAudio: true,
-        audioUrl:
-          'https://www.audible.in/pd/The-Heartfulness-Way-Audiobook/B07QMW1M26',
-        ratings: [
-          { platform: 'amazon', rating: 4.5, count: 883 },
-          { platform: 'goodreads', rating: 4.5, count: 1399 },
-        ],
-        actions: [
-          {
-            label: 'Preview',
-            variant: 'outline',
-            color: 'auto',
-            iconName: 'book-open',
-          },
-          {
-            label: 'Buy now',
-            url: 'https://www.amazon.in/Heartfulness-Way-Heart-Based-Meditations-Transformation/dp/9393986304',
-            variant: 'solid',
-            color: 'primary',
-            iconName: 'external-link',
-            iconPosition: 'right',
-          },
-        ],
-        knowMoreUrl: 'https://heartfulness.org/global/the-heartfulness-way',
-        knowMoreLabel: 'Know More',
-      },
     ],
   };
 
@@ -555,16 +515,15 @@ function TemplateTwoPage() {
   return (
     <div className="relative">
       {/* Back Button */}
-      <div className="fixed z-[9999] top-17 right-6">
+      <div className="fixed z-[9999] top-30 right-6">
         <HFNButton
           onClick={() => navigate('/inspiration')}
           variant="solid"
           color="primary"
-          size="sm"
+          size="md"
           iconName="arrow-left"
           iconPosition="left"
           label="Back"
-          className="hfn-gap-2 hfn-pl-2 hfn-pr-2 hfn-py-2"
         />
       </div>
       <TemplateTwo {...templateTwoProps} />

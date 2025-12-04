@@ -222,7 +222,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
               {/* User / Auth */}
               {!user ? (
                 <button
-                  className="px-3 py-2 text-sm font-medium hover:bg-[#c0daee]"
+                  className="px-3 py-2 cursor-pointer text-sm font-medium hover:bg-[#c0daee]"
                   onClick={onSignIn}
                 >
                   Sign In

@@ -164,7 +164,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
                   {valueArr.map((v) => (
                     <span
                       key={v.value}
-                      className="inline-flex items-center px-2 py-0.5 bg-gray-100 rounded text-sm"
+                      className="inline-flex items-center px-2 py-0.5 bg-[#dfdfdf] rounded text-sm"
                     >
                       {v.icon && (
                         <HFNIcon

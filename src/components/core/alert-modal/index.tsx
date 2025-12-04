@@ -120,7 +120,7 @@ export const AlertModal: React.FC<AlertModalProps> = ({
                       aria-label="Close"
                       // absolutely position the X so it never disturbs your centering
                       className="absolute top-1/2 right-6 -translate-y-1/2 inline-flex items-center justify-center 
-                                w-8 h-8 rounded-full hover:bg-gray-200 focus:outline-none"
+                                w-8 h-8 rounded-full hover:bg-gray-200 focus:outline-none cursor-pointer"
                     >
                       <HFNIcon name="x" size={16} color="currentColor" />
                     </button>
