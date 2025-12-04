@@ -6,11 +6,10 @@ import DocsPage from './Autocomplete.stories.mdx';
 
 //  We assume your useFetchOptions accepts a fetchFn returning a Promise<SelectOption[]>.
 const mockFetchProps = {
-  baseUrl:
-    'https://profile.srcm.net/uep/events/?page=1&page_size=10&reporting_only=true',
-  queryParam: 'search',
-  dataPath: 'results',
-  optionLabelKey: 'name',
+  baseUrl: 'https://api.escuelajs.co/api/v1/products/',
+  queryParam: 'title',
+  dataPath: '',
+  optionLabelKey: 'title',
   optionValueKey: 'id',
   headers: {
     Authorization: 'Bearer abc...',
@@ -46,7 +45,7 @@ export const Single: Story = {
   },
   args: {
     fetchProps: mockFetchProps,
-    placeholder: 'Select a fruit…',
+    placeholder: 'Select a product…',
     allowClear: true,
   },
 };
@@ -68,7 +67,7 @@ export const Multiple: Story = {
   args: {
     fetchProps: mockFetchProps,
     multiple: true,
-    placeholder: 'Select one or more fruits…',
+    placeholder: 'Select one or more product…',
     allowClear: true,
   },
 };

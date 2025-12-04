@@ -51,7 +51,7 @@ const renderCopyIcon = (className: string) => {
       }}
       title="Copy to clipboard"
     >
-      <HFNIcon name="copy" color="currentColor" />
+      <HFNIcon name="copy" color="#6f6f6f" size={14} />
     </span>
   );
 };

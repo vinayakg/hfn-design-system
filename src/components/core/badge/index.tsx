@@ -55,34 +55,34 @@ const colorStyles: Record<Color, Record<Variant, string>> = {
       'border border-[var(--color-gray-800)] text-[var(--color-gray-800)] bg-[var(--color-white)]',
   },
   primary: {
-    solid: 'bg-[var(--color-primary-50)] text-[var(--color-primary-300)]',
-    subtle: 'bg-[var(--color-primary-300)] text-[var(--color-white)]',
+    solid: 'bg-[var(--color-primary-50)] text-[var(--color-primary-500)]',
+    subtle: 'bg-[var(--color-primary-500)] text-[var(--color-white)]',
     outline:
-      'border border-[var(--color-primary-300)] text-[var(--color-primary-300)] bg-[var(--color-white)]',
+      'border border-[var(--color-primary-500)] text-[var(--color-primary-500)] bg-[var(--color-white)]',
   },
   red: {
-    solid: 'bg-[var(--color-error-50)] text-[var(--color-error-300)]',
-    subtle: 'bg-[var(--color-error-300)] text-[var(--color-white)]',
+    solid: 'bg-[var(--color-error-50)] text-[var(--color-error-500)]',
+    subtle: 'bg-[var(--color-error-500)] text-[var(--color-white)]',
     outline:
-      'border border-[var(--color-error-300)] text-[var(--color-error-300)] bg-[var(--color-white)]',
+      'border border-[var(--color-error-500)] text-[var(--color-error-500)] bg-[var(--color-white)]',
   },
   green: {
-    solid: 'bg-[var(--color-accent-50)] text-[var(--color-accent-300)]',
-    subtle: 'bg-[var(--color-accent-300)] text-[var(--color-white)]',
+    solid: 'bg-[var(--color-accent-50)] text-[var(--color-accent-500)]',
+    subtle: 'bg-[var(--color-accent-500)] text-[var(--color-white)]',
     outline:
-      'border border-[var(--color-accent-300)] text-[var(--color-accent-300)] bg-[var(--color-white)]',
+      'border border-[var(--color-accent-500)] text-[var(--color-accent-500)] bg-[var(--color-white)]',
   },
   yellow: {
-    solid: 'bg-[var(--color-warning-50)] text-[var(--color-warning-300)]',
-    subtle: 'bg-[var(--color-warning-300)] text-[var(--color-white)]',
+    solid: 'bg-[var(--color-warning-50)] text-[var(--color-warning-500)]',
+    subtle: 'bg-[var(--color-warning-500)] text-[var(--color-white)]',
     outline:
-      'border border-[var(--color-warning-300)] text-[var(--color-warning-300)] bg-[var(--color-white)]',
+      'border border-[var(--color-warning-500)] text-[var(--color-warning-500)] bg-[var(--color-white)]',
   },
 };
 
 const sizeStyles: Record<Size, string> = {
-  sm: 'text-xs px-2 py-0.5', // 10px font, slimmer padding
-  md: 'text-sm px-2.5 py-0.5', // 12px font
+  sm: 'text-xs px-2 py-1', // 10px font, slimmer padding
+  md: 'text-sm px-3 py-1', // 12px font
   lg: 'text-base px-3 py-1', // 14px font, more padding
 };
 

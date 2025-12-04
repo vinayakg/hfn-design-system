@@ -191,7 +191,7 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
         <PopoverTrigger
           disabled={disabled || readonly}
           className={cn(
-            'w-full trigger-wrapper',
+            'w-full trigger-wrapper text-[#333] text-sm',
             error && 'border border-red-500',
             disabled && 'opacity-50 cursor-not-allowed'
           )}
@@ -234,7 +234,7 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
             rounded-t-none
             bg-white
             p-0
-            !text-base
+            text-[#333] text-sm
             w-full
             max-w-none
           "
@@ -261,10 +261,8 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
                     className="cursor-pointer"
                   >
                     <div>
-                      <div className="font-medium text-primary">
-                        {city.name}
-                      </div>
-                      <div className="text-gray-600">
+                      <div className="text-[#333] text-sm">{city.name}</div>
+                      <div className="text-[#333] text-sm">
                         {city.complete_name
                           ?.split('/')
                           .reverse()

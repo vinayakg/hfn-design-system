@@ -60,7 +60,7 @@ const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
       <div className={className}>
         <div className="relative flex items-center">
           {leading && (
-            <div className="absolute left-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+            <div className="absolute left-3 hfn-mt-1 pointer-events-none">
               {leading}
             </div>
           )}
@@ -87,7 +87,7 @@ const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
           />
 
           {trailing && (
-            <div className="absolute right-3 top-1/2 transform -translate-y-1/2 flex items-center gap-2 pointer-events-auto">
+            <div className="absolute right-3 flex items-center gap-2 pointer-events-auto">
               {trailing}
             </div>
           )}
