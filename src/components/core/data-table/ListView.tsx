@@ -135,10 +135,10 @@ export const ListView: React.FC<ListViewProps> = ({
   };
 
   return (
-    <div className="overflow-hidden border-x border-b border-[#eff2f5] bg-white">
+    <div className="overflow-hidden border-x border-b border-[#e4e4e4] bg-white">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-[#eff2f5]">
-          <thead style={{ backgroundColor: '#00a3ff05' }}>
+        <table className="min-w-full divide-y divide-[#e4e4e4]">
+          <thead style={{ backgroundColor: '#f5f5f5' }}>
             <tr>
               {enableSelection && (
                 <th className="px-6 py-3 text-left" style={{ width: '50px' }}>
@@ -245,7 +245,7 @@ export const ListView: React.FC<ListViewProps> = ({
               </tr>
             )}
           </thead>
-          <tbody className="divide-y divide-[#eff2f5] bg-white">
+          <tbody className="divide-y divide-[#e4e4e4] bg-white">
             {loading ? (
               <tr>
                 <td
@@ -280,7 +280,7 @@ export const ListView: React.FC<ListViewProps> = ({
               </tr>
             ) : (
               data.map((row, rowIndex) => (
-                <tr key={rowIndex} className="hover:bg-[#00a3ff05]">
+                <tr key={rowIndex} className="hover:bg-[#f5f5f5]">
                   {enableSelection && (
                     <td className="whitespace-nowrap px-6 py-4">
                       <Checkbox
