@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 import type { SplitShowcaseSlide, ButtonLayoutConfig } from '../types';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const getButtonLayoutClasses = (
   layout?: ButtonLayoutConfig,
@@ -296,46 +297,32 @@ const SplitShowcaseSlideComponent: React.FC<
       {showArrows && (
         <div className="absolute bottom-4 right-4 flex items-center gap-2 z-30 pointer-events-auto">
           <button
-            type="button"
             onClick={goToPrev}
-            aria-label="Previous slide"
-            className="bg-white/90 rounded-full p-2 shadow flex items-center justify-center transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            className={cn(
+              'flex items-center justify-center rounded-full p-2 cursor-pointer transition-colors',
+              'border border-neutral-400 dark:border-neutral-600',
+              'bg-white/80 dark:bg-black/40',
+              'text-neutral-800 dark:text-neutral-200',
+              'hover:bg-neutral-200 dark:hover:bg-neutral-700'
+            )}
+            aria-label="Previous Slide"
+            type="button"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-4 h-4 text-gray-800"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M15 19l-7-7 7-7"
-              />
-            </svg>
+            <ChevronLeft className="h-6 w-6" />
           </button>
           <button
-            type="button"
             onClick={goToNext}
-            aria-label="Next slide"
-            className="bg-white/90 rounded-full p-2 shadow flex items-center justify-center transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            className={cn(
+              'flex items-center justify-center rounded-full p-2 cursor-pointer transition-colors',
+              'border border-neutral-400 dark:border-neutral-600',
+              'bg-white/80 dark:bg-black/40',
+              'text-neutral-800 dark:text-neutral-200',
+              'hover:bg-neutral-200 dark:hover:bg-neutral-700'
+            )}
+            aria-label="Next Slide"
+            type="button"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-4 h-4 text-gray-800"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
+            <ChevronRight className="h-6 w-6" />
           </button>
         </div>
       )}

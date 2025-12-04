@@ -33,7 +33,7 @@ export default function DiscoverPurpose() {
 
   return (
     <section>
-      <div className="md:container-default-less-padding mx-auto px-4 text-center">
+      <div className="md:container-default-less-padding mx-auto hfn-my-6 px-4 text-center">
         <h2 className="font-pfDisplay text-2xl font-semibold md:text-3xl">
           Discover the Deeper Purpose
         </h2>

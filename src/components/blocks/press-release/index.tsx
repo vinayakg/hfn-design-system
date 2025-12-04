@@ -29,7 +29,7 @@ const PressRelease: React.FC<PressReleaseProps> = ({
   className,
   backgroundColor = 'bg-[#E6EBF5]', // paleSky - using primary-50 blue
 }) => {
-  const [currentPage, setCurrentPage] = React.useState(0);
+  const [currentIndex, setCurrentIndex] = React.useState(0);
   const [windowWidth, setWindowWidth] = React.useState(() => {
     if (typeof window !== 'undefined') return window.innerWidth;
     return 1200;
@@ -37,6 +37,8 @@ const PressRelease: React.FC<PressReleaseProps> = ({
   const [prefersReducedMotion, setPrefersReducedMotion] = React.useState(false);
   const touchStartX = React.useRef<number>(0);
   const touchEndX = React.useRef<number>(0);
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const [cardWidth, setCardWidth] = React.useState<number>(0);
 
   const totalItems = items.length;
   const itemsPerView = React.useMemo(() => {
@@ -45,7 +47,7 @@ const PressRelease: React.FC<PressReleaseProps> = ({
     return 1; // mobile: 1 item
   }, [windowWidth]);
 
-  const totalPages = Math.ceil(totalItems / itemsPerView);
+  const totalNavigablePositions = Math.max(1, totalItems - itemsPerView + 1);
 
   // Handle window resize
   React.useEffect(() => {
@@ -59,6 +61,27 @@ const PressRelease: React.FC<PressReleaseProps> = ({
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  // Measure card width
+  React.useEffect(() => {
+    if (!containerRef.current) return;
+
+    const updateCardWidth = () => {
+      const container = containerRef.current;
+      if (!container) return;
+
+      const containerWidth = container.offsetWidth;
+      // Responsive gap: 12px (mobile), 16px (sm), 24px (md+)
+      const gap = windowWidth >= 768 ? 24 : windowWidth >= 640 ? 16 : 12;
+      const cardWidthWithGap =
+        (containerWidth - (itemsPerView - 1) * gap) / itemsPerView + gap;
+      setCardWidth(cardWidthWithGap);
+    };
+
+    updateCardWidth();
+    window.addEventListener('resize', updateCardWidth);
+    return () => window.removeEventListener('resize', updateCardWidth);
+  }, [itemsPerView, windowWidth]);
 
   // Check prefers-reduced-motion
   React.useEffect(() => {
@@ -75,26 +98,27 @@ const PressRelease: React.FC<PressReleaseProps> = ({
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
 
-  // Reset to first page when itemsPerView changes
+  // Reset to first index when itemsPerView changes
   React.useEffect(() => {
-    if (currentPage >= totalPages && totalPages > 0) {
-      setCurrentPage(0);
+    if (
+      currentIndex >= totalNavigablePositions &&
+      totalNavigablePositions > 0
+    ) {
+      setCurrentIndex(0);
     }
-  }, [itemsPerView, currentPage, totalPages]);
+  }, [itemsPerView, currentIndex, totalNavigablePositions]);
 
   const goToNext = React.useCallback(() => {
-    const nextPage = currentPage >= totalPages - 1 ? 0 : currentPage + 1;
-    setCurrentPage(nextPage);
-  }, [currentPage, totalPages]);
+    if (currentIndex < totalItems - itemsPerView) {
+      setCurrentIndex(currentIndex + 1);
+    }
+  }, [currentIndex, totalItems, itemsPerView]);
 
   const goToPrev = React.useCallback(() => {
-    const prevPage = currentPage <= 0 ? totalPages - 1 : currentPage - 1;
-    setCurrentPage(prevPage);
-  }, [currentPage, totalPages]);
-
-  const goToPage = React.useCallback((pageIndex: number) => {
-    setCurrentPage(pageIndex);
-  }, []);
+    if (currentIndex > 0) {
+      setCurrentIndex(currentIndex - 1);
+    }
+  }, [currentIndex]);
 
   // Touch handlers for mobile swipe
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -114,86 +138,81 @@ const PressRelease: React.FC<PressReleaseProps> = ({
     }
   };
 
-  const canScrollPrev = currentPage > 0 || totalPages > 1;
-  const canScrollNext = currentPage < totalPages - 1 || totalPages > 1;
+  const canScrollPrev = currentIndex > 0;
+  const canScrollNext = currentIndex < totalItems - itemsPerView;
 
   return (
     <div className={cn(backgroundColor, className)}>
-      <div className="container-default flex flex-col items-center justify-center py-8 px-4 md:px-6 lg:px-8">
+      <div className="container-default flex flex-col items-center justify-center py-6 sm:py-8 md:py-10 px-4 sm:px-6 lg:px-8">
         {title && (
           <h2
-            className="hfn-mb-5 text-center font-playfair"
-            style={{ fontSize: '36px', fontWeight: 500, color: '#2E4049' }}
+            className="mb-3 sm:mb-4 md:mb-5 text-center font-playfair text-2xl sm:text-3xl md:text-4xl"
+            style={{ fontWeight: 500, color: '#2E4049' }}
           >
             {title}
           </h2>
         )}
-        <div className="relative flex flex-col items-center justify-center w-full max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+        <div className="relative flex flex-col items-center justify-center w-full max-w-7xl mx-auto px-2 sm:px-4 md:px-6 lg:px-8">
           <div
             className="relative w-full"
             role="region"
             aria-roledescription="carousel"
+            ref={containerRef}
           >
             <div className="overflow-hidden">
               <div
-                className="flex transition-transform ease-in-out"
+                className="flex transition-transform ease-in-out gap-3 sm:gap-4 md:gap-6"
                 style={{
-                  transform: `translate3d(-${currentPage * 100}%, 0px, 0px)`,
+                  transform:
+                    cardWidth > 0
+                      ? `translateX(-${currentIndex * cardWidth}px)`
+                      : 'translateX(0)',
                   transitionDuration: prefersReducedMotion ? '0ms' : '500ms',
                 }}
                 onTouchStart={handleTouchStart}
                 onTouchMove={handleTouchMove}
                 onTouchEnd={handleTouchEnd}
               >
-                {Array.from({ length: totalPages }).map((_, pageIndex) => {
-                  const startIndex = pageIndex * itemsPerView;
-                  const endIndex = Math.min(
-                    startIndex + itemsPerView,
-                    totalItems
-                  );
-                  const pageItems = items.slice(startIndex, endIndex);
+                {items.map((item, index) => {
+                  const gap =
+                    windowWidth >= 768 ? 24 : windowWidth >= 640 ? 16 : 12;
+                  const flexBasis = `calc((100% - (${itemsPerView - 1} * ${gap}px)) / ${itemsPerView})`;
 
                   return (
                     <div
-                      key={pageIndex}
+                      key={item.id}
+                      style={{
+                        flex: `0 0 ${flexBasis}`,
+                        maxWidth: flexBasis,
+                        display: 'flex',
+                        alignItems: 'stretch',
+                      }}
                       role="group"
                       aria-roledescription="slide"
-                      className="min-w-0 shrink-0 grow-0 w-full"
-                      aria-current={
-                        pageIndex === currentPage ? 'true' : undefined
-                      }
+                      aria-current={index === currentIndex ? 'true' : undefined}
                     >
-                      <div className="flex -ml-4">
-                        {pageItems.map((item) => (
-                          <div
-                            key={item.id}
-                            className="min-w-0 shrink-0 grow-0 pl-4 basis-full sm:basis-1/2 md:basis-1/3"
+                      <div className="text-card-foreground border my-[20px] h-full w-full rounded-[8px] border-none bg-white shadow-none hover:cursor-grab active:cursor-grabbing">
+                        <div className="h-full p-[20px]">
+                          <img
+                            alt={item.logo.alt || 'Press Release Logo'}
+                            loading="lazy"
+                            width={260}
+                            height={104}
+                            decoding="async"
+                            className="press-image mb-4 w-[auto] h-auto"
+                            src={item.logo.src}
+                          />
+                          <p className="mb-4 text-sm font-normal text-gray-600">
+                            {item.headline}
+                          </p>
+                          <SmartLink
+                            href={item.readMoreUrl}
+                            newTab={item.readMoreNewTab ?? true}
+                            className="float-right font-poppins text-sm font-bold text-primary underline"
                           >
-                            <div className="text-card-foreground border my-[20px] h-full rounded-[8px] border-none bg-white shadow-none hover:cursor-grab active:cursor-grabbing">
-                              <div className="h-full p-[20px]">
-                                <img
-                                  alt={item.logo.alt || 'Press Release Logo'}
-                                  loading="lazy"
-                                  width={260}
-                                  height={104}
-                                  decoding="async"
-                                  className="press-image mb-4 w-[auto] h-auto"
-                                  src={item.logo.src}
-                                />
-                                <p className="mb-4 text-sm font-normal text-gray-600">
-                                  {item.headline}
-                                </p>
-                                <SmartLink
-                                  href={item.readMoreUrl}
-                                  newTab={item.readMoreNewTab ?? true}
-                                  className="float-right font-poppins text-sm font-bold text-primary underline"
-                                >
-                                  Read More
-                                </SmartLink>
-                              </div>
-                            </div>
-                          </div>
-                        ))}
+                            Read More
+                          </SmartLink>
+                        </div>
                       </div>
                     </div>
                   );
@@ -201,57 +220,53 @@ const PressRelease: React.FC<PressReleaseProps> = ({
               </div>
             </div>
           </div>
-          {totalPages > 1 && (
-            <div className="flex w-full items-center justify-between gap-2 md:gap-12 pt-10 px-4">
+          {totalItems > itemsPerView && (
+            <div className="flex w-full items-center justify-between gap-2 sm:gap-3 md:gap-12 pt-6 sm:pt-8 md:pt-10 px-2 sm:px-4">
               <div className="flex-1">
-                <div className="flex justify-center gap-1">
-                  {Array.from({ length: totalPages }).map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => goToPage(index)}
-                      className={cn(
-                        'h-1 flex-1 transition-all rounded',
-                        index === currentPage
-                          ? 'bg-[#003399]' // Primary blue color
-                          : 'bg-gray-300' // Grey for inactive
-                      )}
-                      style={{
-                        transitionDuration: prefersReducedMotion
-                          ? '0ms'
-                          : '300ms',
-                      }}
-                      aria-label={`Go to slide ${index + 1}`}
-                      type="button"
-                    />
-                  ))}
+                <div className="relative h-1 bg-gray-100 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-[#003399] transition-all"
+                    style={{
+                      width: `${((currentIndex + 1) / totalNavigablePositions) * 100}%`,
+                      transitionDuration: prefersReducedMotion
+                        ? '0ms'
+                        : '300ms',
+                    }}
+                    role="progressbar"
+                    aria-valuenow={currentIndex + 1}
+                    aria-valuemin={1}
+                    aria-valuemax={totalNavigablePositions}
+                  />
                 </div>
               </div>
-              <div className="flex space-x-2 flex-shrink-0">
+              <div className="flex gap-1.5 sm:gap-2 flex-shrink-0">
                 <button
                   onClick={goToPrev}
                   disabled={!canScrollPrev}
                   className={cn(
-                    'flex items-center justify-center rounded-full p-2 transition-colors border',
+                    'flex items-center justify-center rounded-full p-1.5 sm:p-2 transition-colors border',
                     !canScrollPrev
                       ? 'cursor-not-allowed border-gray-400 text-gray-400'
-                      : 'border-black text-gray-800 hover:text-black'
+                      : 'border-black text-gray-800 hover:text-black cursor-pointer'
                   )}
                   aria-label="Previous Slide"
                   type="button"
                 >
-                  <ChevronLeft className="h-6 w-6" />
+                  <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6" />
                 </button>
                 <button
                   onClick={goToNext}
                   disabled={!canScrollNext}
                   className={cn(
-                    'flex items-center justify-center rounded-full bg-background p-2 transition-colors border border-black text-gray-800 hover:text-black',
-                    !canScrollNext && 'cursor-not-allowed opacity-50'
+                    'flex items-center justify-center rounded-full bg-background p-1.5 sm:p-2 transition-colors border',
+                    !canScrollNext
+                      ? 'cursor-not-allowed border-gray-400 text-gray-400 opacity-50'
+                      : 'border-black text-gray-800 hover:text-black cursor-pointer'
                   )}
                   aria-label="Next Slide"
                   type="button"
                 >
-                  <ChevronRight className="h-6 w-6" />
+                  <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 md:h-6 md:w-6" />
                 </button>
               </div>
             </div>

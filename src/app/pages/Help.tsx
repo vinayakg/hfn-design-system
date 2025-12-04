@@ -1,5 +1,6 @@
 import React from 'react';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
+import { HFNFAQ } from '@/index';
 
 function Help() {
   const breadCrumbItems: Array<BreadcrumbItem> = [
@@ -15,15 +16,31 @@ function Help() {
       title: 'Help',
     },
   ];
+  const accordionData = [
+    {
+      content: 'You can return within 30 days.',
+      header: 'What is your return policy?',
+      id: 'q1',
+    },
+    {
+      content: 'Yes, we ship to most countries.',
+      header: 'Do you ship internationally?',
+      id: 'q2',
+    },
+    {
+      content: 'Delivery takes 3–5 business days.',
+      header: 'How long does delivery take?',
+      id: 'q3',
+    },
+  ];
+
   return (
     <>
       <Breadcrumb className="mb-6" items={breadCrumbItems} />
       <div className="mb-8">
-        <h3 className="hfn-h3">Help</h3>
-        <p className="hfn-text-normal hfn-display-3-sm border-b py-4 mb-12">
-          Basic building blocks of the interface, such as buttons, inputs, and
-          icons, used to construct UI components.
-        </p>
+        <h3 className="hfn-h3 hfn-mb-3">Help</h3>
+
+        <HFNFAQ defaultValue={['q1']} items={accordionData} />
       </div>
     </>
   );

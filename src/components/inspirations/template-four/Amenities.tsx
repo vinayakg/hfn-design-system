@@ -309,19 +309,19 @@ function Amenities() {
         </div>
         <div className="flex w-full flex-col md:w-3/4 md:px-3">
           <a
-            className={`text-md font-publicsan font-semibold text-[#003399] ${hotelData?.HotelURL === '#' && 'pointer-events-none'}`}
+            className={`text-md font-publicsan hfn-p-1 font-semibold text-[#003399] ${hotelData?.HotelURL === '#' && 'pointer-events-none'}`}
             href={hotelData?.HotelURL}
             target="_blank"
           >
             {hotelData?.name}
           </a>
-          <p className="font-publicsan text-sm text-[#4c4748]">
+          <p className="font-publicsan hfn-p-1 hfn-mb-2 text-sm text-[#4c4748]">
             {hotelData?.description}
           </p>
           <HFNButton
             variant="outline"
             label={hotelData?.BtnName}
-            className="hfn-my-1"
+            className="hfn-m-1"
             iconName="globe"
           />
         </div>

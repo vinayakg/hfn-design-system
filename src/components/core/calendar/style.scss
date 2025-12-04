@@ -52,3 +52,11 @@ span.has-focus\:border-ring.border-input.shadow-xs.has-focus\:ring-ring\/50.has-
 .calendar-wrapper {
   width: auto;
 }
+
+.rdp-months_dropdown option,
+.rdp-years_dropdown option {
+  padding: 6px 8px;
+  font-size: 12px;
+  height: 60px;
+  overflow: scroll;
+}

@@ -1,4 +1,4 @@
-// src/stories/Spacing.stories.tsx
+import { HFNIcon } from '@/components/core/icon';
 import React from 'react';
 
 export default {
@@ -31,78 +31,98 @@ const SIZES = Object.keys(spacing)
   .map(Number)
   .sort((a, b) => a - b);
 
-// 2) DEMO-BOX WITH LABEL
-interface DemoBoxProps extends React.HTMLAttributes<HTMLDivElement> {
-  step: number;
+// 2) DEMO-ROW
+interface DemoRowProps {
+  className: string;
+  value: string;
+  onCopy: () => void;
 }
 
-const DemoBox: React.FC<DemoBoxProps> = ({ className = '', ...rest }) => {
-  console.log(rest);
-  return (
-    <div
-      className="grid-col-4 grid-col-md-3 grid-col-lg-3 hfn-bg-blue-P50 hfn-p-2 text-center"
-      {...rest}
-    >
-      <span>
-        {className} ({rest?.step * 4}px)
+const DemoRow: React.FC<DemoRowProps> = ({ className, value, onCopy }) => (
+  <tr>
+    <td className="px-4 py-3">{className}</td>
+    <td className="px-4 py-3">{value}</td>
+    <td className="px-4 py-3 text-center">
+      <span
+        className="cursor-pointer inline-flex"
+        onClick={onCopy}
+        title="Copy to clipboard"
+      >
+        <HFNIcon name="copy" color="#6f6f6f" size={14} />
       </span>
-    </div>
-  );
+    </td>
+  </tr>
+);
+
+// 3) COPY HELPER
+const copyClassName = (className: string) => {
+  navigator.clipboard.writeText(className);
+  return true;
 };
+
+// 4) SPACING TABLE
+interface SpacingTableProps {
+  title: string;
+  prefix: string;
+}
+
+const SpacingTable: React.FC<SpacingTableProps> = ({ title, prefix }) => (
+  <>
+    <h3 className="grid-col-12 hfn-h4 hfn-mt-10">{title}</h3>
+    <hr className="grid-col-12" />
+    <div className="grid-col-6 rounded-t-lg border-collapse border border-[#D1D1D1] text-sm">
+      <table className="min-w-full table-auto ">
+        <thead>
+          <tr className="bg-[#e8e8e9]">
+            <th className="px-4 py-3 text-left border-b border-[#D1D1D1]">
+              <span className="font-semibold text-[#454950]">Class Name</span>
+            </th>
+            <th className="px-4 py-3 text-left border-b border-[#D1D1D1]">
+              <span className="font-semibold text-[#454950]">Value</span>
+            </th>
+            <th className="px-4 py-3 text-center border-b border-[#D1D1D1]">
+              <span className="font-semibold text-[#454950]">Copy</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-[#D1D1D1]">
+          {SIZES.map((s) => {
+            const className = `hfn-${prefix}-${s}`;
+            const value = spacing[s];
+            return (
+              <DemoRow
+                key={className}
+                className={className}
+                value={value}
+                onCopy={() => copyClassName(className)}
+              />
+            );
+          })}
+          {prefix.startsWith('m') && (
+            <DemoRow
+              key={`hfn-${prefix}-auto`}
+              className={`hfn-${prefix}-auto`}
+              value="auto"
+              onCopy={() => copyClassName(`hfn-${prefix}-auto`)}
+            />
+          )}
+        </tbody>
+      </table>
+    </div>
+  </>
+);
 
 // 5) MARGIN STORY
 export const Margins: React.FC = () => (
   <div className="hfn-container-grid">
     <div className="hfn-row">
-      {/* all sides */}
-      <h3 className="grid-col-12 hfn-h4">Margin Classes (all sides)</h3>
-      <hr className="grid-col-12" />
-      {SIZES.map((s) => (
-        <DemoBox key={`m-${s}`} step={s} className={`hfn-m-${s}`} />
-      ))}
-
-      {/* x axis */}
-      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">
-        Margin-X Classes (left + right)
-      </h3>
-      <hr className="grid-col-12" />
-      {SIZES.map((s) => (
-        <DemoBox key={`mx-${s}`} step={s} className={`hfn-mx-${s}`} />
-      ))}
-
-      {/* y axis */}
-      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">
-        Margin-Y Classes (top + bottom)
-      </h3>
-      <hr className="grid-col-12" />
-      {SIZES.map((s) => (
-        <DemoBox key={`my-${s}`} step={s} className={`hfn-my-${s}`} />
-      ))}
-
-      {/* single sides */}
-      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Margin-Top Classes</h3>
-      <hr className="grid-col-12" />
-      {SIZES.map((s) => (
-        <DemoBox key={`mt-${s}`} step={s} className={`hfn-mt-${s}`} />
-      ))}
-
-      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Margin-Right Classes</h3>
-      <hr className="grid-col-12" />
-      {SIZES.map((s) => (
-        <DemoBox key={`mr-${s}`} step={s} className={`hfn-mr-${s}`} />
-      ))}
-
-      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Margin-Bottom Classes</h3>
-      <hr className="grid-col-12" />
-      {SIZES.map((s) => (
-        <DemoBox key={`mb-${s}`} step={s} className={`hfn-mb-${s}`} />
-      ))}
-
-      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Margin-Left Classes</h3>
-      <hr className="grid-col-12" />
-      {SIZES.map((s) => (
-        <DemoBox key={`ml-${s}`} step={s} className={`hfn-ml-${s}`} />
-      ))}
+      <SpacingTable title="Margin Classes (all sides)" prefix="m" />
+      <SpacingTable title="Margin-X Classes (left & right)" prefix="mx" />
+      <SpacingTable title="Margin-Y Classes (top & bottom)" prefix="my" />
+      <SpacingTable title="Margin-Top Classes" prefix="mt" />
+      <SpacingTable title="Margin-Right Classes" prefix="mr" />
+      <SpacingTable title="Margin-Bottom Classes" prefix="mb" />
+      <SpacingTable title="Margin-Left Classes" prefix="ml" />
     </div>
   </div>
 );
@@ -111,55 +131,13 @@ export const Margins: React.FC = () => (
 export const Paddings: React.FC = () => (
   <div className="hfn-container-grid">
     <div className="hfn-row">
-      {/* all sides */}
-      <h3 className="grid-col-12 hfn-h4">Padding Classes (all sides)</h3>
-      <hr className="grid-col-12" />
-      {SIZES.map((s) => (
-        <DemoBox key={`p-${s}`} step={s} className={`hfn-p-${s}`} />
-      ))}
-
-      {/* x axis */}
-      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">
-        Padding-X Classes (left + right)
-      </h3>
-      <hr className="grid-col-12" />
-      {SIZES.map((s) => (
-        <DemoBox key={`px-${s}`} step={s} className={`hfn-px-${s}`} />
-      ))}
-
-      {/* y axis */}
-      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">
-        Padding-Y Classes (top + bottom)
-      </h3>
-      <hr className="grid-col-12" />
-      {SIZES.map((s) => (
-        <DemoBox key={`py-${s}`} step={s} className={`hfn-py-${s}`} />
-      ))}
-
-      {/* single sides */}
-      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Padding-Top Classes</h3>
-      <hr className="grid-col-12" />
-      {SIZES.map((s) => (
-        <DemoBox key={`pt-${s}`} step={s} className={`hfn-pt-${s}`} />
-      ))}
-
-      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Padding-Right Classes</h3>
-      <hr className="grid-col-12" />
-      {SIZES.map((s) => (
-        <DemoBox key={`pr-${s}`} step={s} className={`hfn-pr-${s}`} />
-      ))}
-
-      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Padding-Bottom Classes</h3>
-      <hr className="grid-col-12" />
-      {SIZES.map((s) => (
-        <DemoBox key={`pb-${s}`} step={s} className={`hfn-pb-${s}`} />
-      ))}
-
-      <h3 className="grid-col-12 hfn-h4 hfn-mt-10">Padding-Left Classes</h3>
-      <hr className="grid-col-12" />
-      {SIZES.map((s) => (
-        <DemoBox key={`pl-${s}`} step={s} className={`hfn-pl-${s}`} />
-      ))}
+      <SpacingTable title="Padding Classes (all sides)" prefix="p" />
+      <SpacingTable title="Padding-X Classes (left & right)" prefix="px" />
+      <SpacingTable title="Padding-Y Classes (top & bottom)" prefix="py" />
+      <SpacingTable title="Padding-Top Classes" prefix="pt" />
+      <SpacingTable title="Padding-Right Classes" prefix="pr" />
+      <SpacingTable title="Padding-Bottom Classes" prefix="pb" />
+      <SpacingTable title="Padding-Left Classes" prefix="pl" />
     </div>
   </div>
 );
