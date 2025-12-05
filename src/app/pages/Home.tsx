@@ -148,7 +148,7 @@ function Home() {
                         <h2 className="text-xl sm:text-base font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
                           {section.title}
                         </h2>
-                        <p className="text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+                        <p className="text-sm sm:text-base hfn-text-normal leading-relaxed">
                           {section.description}
                         </p>
                       </div>
@@ -163,13 +163,11 @@ function Home() {
               <h2 className="text-lg sm:text-base font-bold sm:mb-3 text-gray-900 dark:text-gray-100">
                 Version Details
               </h2>
-              <ul className="pt-2">
-                <li className="text-gray-500 mb-2">Latest version: v1.0.0</li>
-                <li className="text-gray-500 mb-2">
-                  Released on: Dec 10, 2025
-                </li>
+              <ul className="pt-2 hfn-text-normal">
+                <li className="mb-2">Latest version: v1.0.0</li>
+                <li className="mb-2">Released on: Dec 10, 2025</li>
               </ul>
-              <p className="text-gray-500">
+              <p className="hfn-text-normal">
                 For details on previous release versions refer to this{' '}
                 <a href="/releases" className="text-blue-500">
                   page
@@ -179,17 +177,17 @@ function Home() {
               <h2 className="text-lg sm:text-base font-bold sm:mb-3 text-gray-900 dark:text-gray-100 mt-7">
                 Change logs
               </h2>
-              <p className="text-gray-500">
+              <p className="hfn-text-normal">
                 <ul className="pt-2">
-                  <li className="text-gray-500 mb-2">
+                  <li className="mb-2">
                     - It has survived not only five centuries, but also the leap
                     into electronic typesetting.
                   </li>
-                  <li className="text-gray-500 mb-2">
+                  <li className="mb-2">
                     - It has survived not only five centuries, but also the leap
                     into electronic typesetting.
                   </li>
-                  <li className="text-gray-500 mb-2">
+                  <li className="mb-2">
                     - It has survived not only five centuries, but also the leap
                     into electronic typesetting.
                   </li>

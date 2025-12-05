@@ -25,7 +25,7 @@ function Tokens() {
         <h3 className="hfn-h3">Tokens</h3>
         <p className="hfn-text-normal hfn-display-4-sm border-b py-4 mb-12">
           Design tokens are name and value pairings that represent small,
-          repeatable design decisions. A token can be a color, font style etc.
+          repeatable design decisions.
         </p>
       </div>
 

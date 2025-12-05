@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 import { HFNIcon } from '@/components/core/icon';
-import { Link } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 
 function Inspiration() {
   const breadCrumbItems: Array<BreadcrumbItem> = [
@@ -17,6 +17,18 @@ function Inspiration() {
       title: 'Vscode Extension',
     },
   ];
+
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const element = document.getElementById(location.hash.substring(1));
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }, [location]);
+
   return (
     <>
       <Breadcrumb className="mb-6" items={breadCrumbItems} />
@@ -33,18 +45,18 @@ function Inspiration() {
             <b>Quick Links</b>
             <ul className="hfn-mt-3">
               <li className="hfn-mb-2">
-                <Link to="#">
+                <Link to="#download">
                   Download Extension{' '}
                   <HFNIcon color="#666" name="link" size={14} />
                 </Link>
               </li>
               <li className="hfn-mb-2">
-                <Link to="#">
+                <Link to="#installation">
                   Installation <HFNIcon color="#666" name="link" size={14} />
                 </Link>
               </li>
               <li className="hfn-mb-2">
-                <Link to="#">
+                <Link to="#features">
                   Extension Features{' '}
                   <HFNIcon color="#666" name="link" size={14} />
                 </Link>
@@ -52,7 +64,7 @@ function Inspiration() {
             </ul>
           </p>
         </div>
-        <div className="hfn-mb-10">
+        <div className="hfn-mb-10" id="download">
           <b>Download Extension</b>
           <p className="hfn-text-normal hfn-display-3-sm hfn-pt-3 mb-6">
             Click the following link for downloading the HFN design system
@@ -63,7 +75,7 @@ function Inspiration() {
             </Link>
           </p>
         </div>
-        <div className="hfn-mb-10">
+        <div className="hfn-mb-10" id="installation">
           <b>Installation</b>
           <ul className="hfn-text-normal hfn-display-3-sm hfn-pt-3 mb-6">
             <li className="hfn-mb-2">
@@ -82,10 +94,17 @@ function Inspiration() {
             <li className="hfn-mb-2">
               6) Refer to the below screen shots for reference.
             </li>
+            <p className="hfn-my-8">
+              <img
+                className="w-[100%] md:w-[70%]"
+                src="/dashboard/vscode-install.png"
+                alt="VScode Installation Step 1"
+              />
+            </p>
           </ul>
         </div>
 
-        <div className="">
+        <div className="" id="features">
           <b className="">Features</b>
           <p className="my-6">Add this .npmrc file in project root:</p>
         </div>

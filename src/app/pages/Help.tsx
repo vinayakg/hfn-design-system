@@ -1,6 +1,7 @@
 import React from 'react';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 import { HFNFAQ } from '@/index';
+import { HFNIcon } from '@/components/core/icon';
 
 function Help() {
   const breadCrumbItems: Array<BreadcrumbItem> = [
@@ -62,6 +63,7 @@ function Help() {
           support ticket at{' '}
           <a className="custom" href="mailto:it.help@heartfulness.org ">
             it.help@heartfulness.org{' '}
+            <HFNIcon color="#0058c2" name="external-link" size={14} />
           </a>{' '}
           with subject line "HFN Design System - Support Request".
         </p>
