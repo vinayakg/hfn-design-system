@@ -1,7 +1,6 @@
 import React from 'react';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
 import { HFNButton } from '../../button';
 
 export interface UserProfileDropdownProps {
@@ -67,23 +66,21 @@ export default function UserProfile({
         {/* Actions */}
         <div className="flex flex-col gap-2 pt-3">
           <DropdownMenu.Item>
-            <Button
-              variant="outline"
-              className="h-9 w-full rounded-lg border-gray-200 bg-white text-sm font-medium text-[#2E4049] hover:bg-gray-50"
+            <HFNButton
+              label="My Account"
+              variant="solid"
+              className="w-full"
               onClick={() => {}}
-            >
-              My Account
-            </Button>
+            />
           </DropdownMenu.Item>
 
           <DropdownMenu.Item>
-            <Button
+            <HFNButton
+              label="Sign Out"
               variant="outline"
-              className="h-9 w-full rounded-lg border-gray-200 bg-white text-sm font-medium text-[#2E4049] hover:bg-gray-50"
+              className="w-full hfn-mt-2"
               onClick={onSignOut}
-            >
-              Sign Out
-            </Button>
+            />
           </DropdownMenu.Item>
         </div>
       </DropdownMenu.Content>
