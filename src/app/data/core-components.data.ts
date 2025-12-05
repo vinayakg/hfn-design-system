@@ -22,7 +22,7 @@ export const coreData = [
     title: 'Avatar',
     description:
       'A compact component used to represent users with an image, initials..',
-    imageSrc: '/dashboard/Alert-Modal.png',
+    imageSrc: '/dashboard/avatar.png',
     imageAlt: 'Avatar',
     route: 'play/?path=/docs/components-avatar--docs',
   },
@@ -67,7 +67,7 @@ export const coreData = [
     title: 'Carousel',
     description:
       'Versatile slider component like hero banners, card galleries, testimonials etc.',
-    imageSrc: '/dashboard/Card.png',
+    imageSrc: '/dashboard/carosule.png',
     imageAlt: 'Carousel',
     route: 'play/?path=/docs/components-carousel--docs',
   },
@@ -84,7 +84,7 @@ export const coreData = [
     title: 'DataTable',
     description:
       'A flexible table component for rendering and managing tabular data.',
-    imageSrc: '/dashboard/confirm-dialog.png',
+    imageSrc: '/dashboard/datatable.png',
     imageAlt: 'DataTable',
     route: 'play/?path=/docs/components-datatable--docs',
   },
@@ -129,7 +129,7 @@ export const coreData = [
     title: 'Slider',
     description:
       'A horizontal or vertical control that lets users select a value or range.',
-    imageSrc: '/dashboard/Modal.png',
+    imageSrc: '/dashboard/slider.png',
     imageAlt: 'Slider',
     route: 'play/?path=/docs/components-slider--docs',
   },
