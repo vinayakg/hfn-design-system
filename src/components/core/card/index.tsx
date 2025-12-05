@@ -162,11 +162,10 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
                 key={i}
                 onClick={onClick}
                 className={clsx(
-                  'absolute p-2 cursor-pointer transition hover:brightness-200',
+                  'absolute px-2 py-1 cursor-pointer transition hover:brightness-150',
                   cornerMap[position],
                   bgClassName ?? 'bg-white bg-white/90',
                   shapeClassName ?? 'rounded-full',
-                  'hover:bg-[#fff] hover:opacity-90', // ← put hover classes last
                   className
                 )}
               >
@@ -228,13 +227,20 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
                     size={16}
                     className="inline-block text-yellow-500"
                   />
-                  <span>{rating.toFixed(1)}</span>
+                  <span className="text-xs">{rating.toFixed(1)}</span>
                 </div>
               )}
             </div>
           )}
 
           {imageSrc && imagePosition === 'middle' && renderImageBlock()}
+
+          {/* 4) DESCRIPTION */}
+          {description && (
+            <div className="text-gray-600 dark:text-gray-400 text-sm font-normal flex-1 min-h-0">
+              {description}
+            </div>
+          )}
 
           {/* 3) ACTION ICONS */}
           {actions.length > 0 && (
@@ -253,13 +259,6 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
                   </div>
                 )
               )}
-            </div>
-          )}
-
-          {/* 4) DESCRIPTION */}
-          {description && (
-            <div className="text-gray-600 dark:text-gray-400 text-sm font-normal flex-1 min-h-0">
-              {description}
             </div>
           )}
 

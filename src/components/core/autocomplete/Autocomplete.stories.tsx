@@ -3,14 +3,14 @@ import React, { useState } from 'react';
 import { Meta, StoryObj } from '@storybook/react';
 import { Autocomplete, AutocompleteProps, SelectOption } from './index';
 import DocsPage from './Autocomplete.stories.mdx';
+import { SAMPLE_PRODUCT_URL } from '@/constants/apiUrls';
 
 //  We assume your useFetchOptions accepts a fetchFn returning a Promise<SelectOption[]>.
 const mockFetchProps = {
-  baseUrl:
-    'https://profile.srcm.net/uep/events/?page=1&page_size=10&reporting_only=true',
-  queryParam: 'search',
-  dataPath: 'results',
-  optionLabelKey: 'name',
+  baseUrl: SAMPLE_PRODUCT_URL,
+  queryParam: 'title',
+  dataPath: '',
+  optionLabelKey: 'title',
   optionValueKey: 'id',
   headers: {
     Authorization: 'Bearer abc...',
@@ -46,7 +46,7 @@ export const Single: Story = {
   },
   args: {
     fetchProps: mockFetchProps,
-    placeholder: 'Select a fruit…',
+    placeholder: 'Select a product…',
     allowClear: true,
   },
 };
@@ -68,7 +68,7 @@ export const Multiple: Story = {
   args: {
     fetchProps: mockFetchProps,
     multiple: true,
-    placeholder: 'Select one or more fruits…',
+    placeholder: 'Select one or more product…',
     allowClear: true,
   },
 };

@@ -140,7 +140,7 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, InputCalendarProps>(
         >
           <div
             className={[
-              'relative flex items-center justify-between p-2 rounded bg-white w-full',
+              'relative flex items-center text-[#333] text-sm justify-between p-2 rounded bg-white w-full',
               error ? 'border border-red-500' : 'border',
               disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
             ].join(' ')}

@@ -274,6 +274,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
             checked={!!value}
             onCheckedChange={(val) => handleChange(sectionKey, fieldName, val)}
             error={hasError}
+            variant="auto"
             {...additionProps}
           />
         );
@@ -342,7 +343,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
             className={`px-4 pb-10 space-y-4${!isLast ? ' border-b' : ''}`}
           >
             {section.sectionTitle && (
-              <h3 className="hfn-h3 border-b pb-2">{section.sectionTitle}</h3>
+              <h3 className="hfn-h4 border-b pb-2">{section.sectionTitle}</h3>
             )}
             {section.sectionDesc && (
               <p className="text-sm text-gray-500">{section.sectionDesc}</p>

@@ -54,7 +54,7 @@ export const Demo: Story = {
     color: 'primary',
     variant: 'solid',
     size: 'md',
-    startDecorator: <HFNIcon name="plus" size={16} />,
+    startDecorator: <HFNIcon name="plus" color="currentColor" size={16} />,
     endDecorator: '',
     children: 'Label',
     iconOnly: false,
