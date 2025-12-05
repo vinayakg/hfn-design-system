@@ -190,7 +190,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({ config, isOpen }) => {
       <div className="max-h-[95vh] w-full max-w-4xl overflow-y-auto rounded-lg bg-white shadow-xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-gray-200 p-4 sm:p-6">
-          <h2 className="text-lg font-semibold text-gray-900 sm:text-xl">
+          <h2 className="text-lg font-semibold text-[#212529] sm:text-xl">
             {config.title || 'Filter'}
           </h2>
           <button

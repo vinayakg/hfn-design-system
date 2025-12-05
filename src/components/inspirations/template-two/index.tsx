@@ -45,8 +45,7 @@ export interface Book {
   badge?: BookBadge;
   ratings?: BookRating[];
   actions?: BookAction[];
-  knowMoreUrl?: string;
-  knowMoreLabel?: string;
+  knowMoreButton?: BookAction;
   hasAudio?: boolean;
   audioUrl?: string;
 }
@@ -344,8 +343,7 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
                         }
                       : undefined
                   }
-                  knowMoreUrl={book.knowMoreUrl}
-                  knowMoreLabel={book.knowMoreLabel}
+                  knowMoreButton={book.knowMoreButton}
                 />
               ))}
             </div>

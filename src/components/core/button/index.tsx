@@ -211,12 +211,14 @@ const HFNButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <span
         className={cn(
           'inline-flex items-center justify-center',
-          label ? (iconPosition === 'left' ? 'mr-2' : 'ml-2') : ''
+          iconPosition === 'left' ? 'mr-2' : 'ml-2'
         )}
       >
         <HFNIcon name={iconName} size={18} color={textColorClass} />
       </span>
     ) : null;
+
+    console.log(icon);
 
     return (
       <button

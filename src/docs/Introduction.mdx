@@ -2,17 +2,69 @@ import { Meta, Source } from '@storybook/blocks';
  
 <Meta title="Installation" />
 
-# HFN UiCore - Design system for heartfulness
+# Installation
+
+Set up your environment and learn how to install and use the `@hfn-core/core` private package from AWS CodeArtifact.
 
 ---
 
-## Installation
+### Installing `@hfn-core/core` (Private Package from AWS CodeArtifact)
 
-Execute the following command to install the package
+This document explains how to install the package **@hfn-core/core** from **AWS CodeArtifact**.
 
-<Source
-  language="bash"
-  dark
-  format={false}
-  code={`npm install @hfn/uicore`}
-/>
+
+### Prerequisites
+
+1. **Node.js** (v18+ recommended)  
+2. **npm**  
+3. **AWS CLI installed**  
+   - Installation guide: https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html  
+4. **AWS credentials configured** (`aws configure` or SSO)
+
+
+Login to AWS CLI with below command, It will asks for Access key, Secret key, Region & Output format (json):
+
+```bash
+aws configure
+```
+
+### One-Time Setup (Local Machine): Per Project .npmrc
+
+Add this .npmrc file in project root:
+
+```bash
+  @hfn-core:registry=https://{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/
+//{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/:always-auth=true
+//{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/:_authToken=${CODEARTIFACT_AUTH_TOKEN}
+```
+
+This ensures:
+
+1. Only the @hfn-core/* scope uses AWS
+2. All other packages continue using https://registry.npmjs.org/
+
+### Get Token
+
+The below command gets token from aws and stores in "CODEARTIFACT_AUTH_TOKEN" variable. It will be accessed by .npmrc file
+
+For macOS/Linux:
+
+```bash
+
+ export CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token --domain {{domain}} --domain-owner {{domainOwner}}
+  --region ap-south-1 --query authorizationToken --output text)
+```
+
+For Windows PowerShell:
+
+```bash
+
+$env:CODEARTIFACT_AUTH_TOKEN = (aws codeartifact get-authorization-token --domain {{domain}} --domain-owner {{domainOwner}}
+  --region ap-south-1 --query authorizationToken --output text)
+```
+
+Finally run install command:
+
+```bash
+npm install @hfn-core/core
+```
