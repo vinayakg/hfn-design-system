@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
+import { HFNIcon } from '@/components/core/icon';
 
 function GettingStarted() {
   const location = useLocation();
@@ -51,12 +52,9 @@ function GettingStarted() {
                 and all modern build setups.
               </p>
               <p className="hfn-text-normal text-sm sm:text-base leading-relaxed hfn-my-6">
-                <b>
-                  <i>HFN design system</i>
-                </b>{' '}
-                is the core system that powers all heartfulness web user
-                interfaces. Its implemented with React & Typescript, And
-                compatiable with ReactJS and NextJS projects.
+                <b>HFN design system</b> is the core system that powers all
+                heartfulness web user interfaces. Its implemented with React &
+                Typescript, And compatiable with ReactJS and NextJS projects.
               </p>
               <ul className="hfn-my-6 hfn-text-normal">
                 <li className="hfn-mb-3">
@@ -84,9 +82,9 @@ function GettingStarted() {
                 Development team spends less time in reinventing UI components
                 and more time building features. All applications stays
                 consistent, maintainable, and future-proof. Get start with the{' '}
-                <a href="/installation" className="custom">
-                  Installation
-                </a>
+                <Link to="/installation" className="custom">
+                  Installation <HFNIcon color="#0058c2" name="link" size={14} />
+                </Link>
               </p>
             </div>
           </div>
@@ -133,7 +131,8 @@ function GettingStarted() {
                   target="_blank"
                   className="custom"
                 >
-                  Figma for HFN design system
+                  Figma for HFN design system{' '}
+                  <HFNIcon color="#0058c2" name="external-link" size={14} />
                 </a>
               </p>
             </div>
@@ -171,7 +170,8 @@ function GettingStarted() {
                   target="_blank"
                   className="custom"
                 >
-                  Figma for content placements
+                  Figma for content placements{' '}
+                  <HFNIcon color="#0058c2" name="external-link" size={14} />
                 </a>
               </p>
             </div>

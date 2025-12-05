@@ -1,6 +1,7 @@
 import React from 'react';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 import CodeSnippet from '../components/CodeSnippet';
+import { HFNIcon } from '@/components/core/icon';
 
 function Install() {
   const breadCrumbItems: Array<BreadcrumbItem> = [
@@ -62,7 +63,8 @@ $env:CODEARTIFACT_AUTH_TOKEN = (aws codeartifact get-authorization-token --domai
                 href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html"
                 target="_blank"
               >
-                https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
+                https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html{' '}
+                <HFNIcon color="#0058c2" name="external-link" size={14} />
               </a>
             </li>
             <li className="hfn-mb-1">
@@ -90,7 +92,15 @@ $env:CODEARTIFACT_AUTH_TOKEN = (aws codeartifact get-authorization-token --domai
           <ul className="hfn-text-normal hfn-display-3-sm mb-6">
             <li className="hfn-mb-1">1) Only the @hfn-core/* scope uses AWS</li>
             <li className="hfn-mb-1">
-              2) All other packages continue using https://registry.npmjs.org/
+              2) All other packages continue using{' '}
+              <a
+                className="custom"
+                href="https://registry.npmjs.org/"
+                target="_blank"
+              >
+                https://registry.npmjs.org/{' '}
+                <HFNIcon color="#0058c2" name="external-link" size={14} />
+              </a>
             </li>
           </ul>
         </div>

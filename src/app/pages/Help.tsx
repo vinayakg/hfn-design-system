@@ -18,29 +18,53 @@ function Help() {
   ];
   const accordionData = [
     {
-      content: 'You can return within 30 days.',
-      header: 'What is your return policy?',
+      content:
+        'HFN design system is a ReactJs based component library with reusable components, blocks and elements. All the components are developed with HFN design guidelines.',
+      header: 'What is HFN design system?',
       id: 'q1',
     },
     {
-      content: 'Yes, we ship to most countries.',
-      header: 'Do you ship internationally?',
+      content:
+        'Yes, HFN design system supports all reactjs frameworks like NextJs, Astro etc.',
+      header: 'Does it supports all react frameworks?',
       id: 'q2',
     },
     {
-      content: 'Delivery takes 3–5 business days.',
-      header: 'How long does delivery take?',
+      content:
+        'Blocks are a combination of multiple components put together to form a specific section of a web page, like a header, footer, or a card section.',
+      header: 'What is blocks?',
       id: 'q3',
+    },
+    {
+      content:
+        'Dynamic forms are block components that allow you to create and manage forms with fields that can be added, removed, or modified at runtime based on a JSON structure.',
+      header: 'What is Dynamic form?',
+      id: 'q4',
     },
   ];
 
   return (
     <>
       <Breadcrumb className="mb-6" items={breadCrumbItems} />
-      <div className="mb-8">
+      <div className="">
         <h3 className="hfn-h3 hfn-mb-3">Help</h3>
-
+      </div>
+      <div className="hfn-text-normal">
+        <p className="hfn-display-3-sm py-2 mb-6">
+          Frequently asked questions and contact details for reporting any
+          issues or enhancements.
+        </p>
         <HFNFAQ defaultValue={['q1']} items={accordionData} />
+
+        <p className="hfn-display-3-sm py-4 mb-6 hfn-my-6">
+          <span className="block hfn-mb-3">Support:</span>
+          For any further assistance or to report any issues, please raise an IT
+          support ticket at{' '}
+          <a className="custom" href="mailto:it.help@heartfulness.org ">
+            it.help@heartfulness.org{' '}
+          </a>{' '}
+          with subject line "HFN Design System - Support Request".
+        </p>
       </div>
     </>
   );
