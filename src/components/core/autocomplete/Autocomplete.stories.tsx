@@ -3,10 +3,11 @@ import React, { useState } from 'react';
 import { Meta, StoryObj } from '@storybook/react';
 import { Autocomplete, AutocompleteProps, SelectOption } from './index';
 import DocsPage from './Autocomplete.stories.mdx';
+import { SAMPLE_PRODUCT_URL } from '@/constants/apiUrls';
 
 //  We assume your useFetchOptions accepts a fetchFn returning a Promise<SelectOption[]>.
 const mockFetchProps = {
-  baseUrl: 'https://api.escuelajs.co/api/v1/products/',
+  baseUrl: SAMPLE_PRODUCT_URL,
   queryParam: 'title',
   dataPath: '',
   optionLabelKey: 'title',
