@@ -35,6 +35,10 @@ function GettingStarted() {
 
       <div className="mb-8">
         <h3 className="hfn-h3">Get Started</h3>
+        <p className="hfn-text-normal hfn-display-3-sm border-b py-4 mb-12">
+          General information for developers, designers & content creators about
+          HFN design system.
+        </p>
       </div>
 
       <div className="space-y-6 hfn-text-normal">
