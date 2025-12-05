@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/sidebar';
 import './sidebar.css';
 import { HFNIcon } from '../icon';
+import { usePath } from '@/app/context/PathContext';
 
 export interface SubItem {
   title: string;
@@ -38,6 +39,7 @@ export interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
 }
 
 export function AppSidebar({ menuData, ...sidebarProps }: AppSidebarProps) {
+  const currentPath = usePath();
   return (
     <Sidebar
       {...sidebarProps}
@@ -45,12 +47,13 @@ export function AppSidebar({ menuData, ...sidebarProps }: AppSidebarProps) {
     >
       <SidebarContent className="gap-0">
         {menuData.map((group) => {
+          const menuIsActive = group.url === currentPath;
           // plain link if no submenu
           if (group.url && !(group.items && group.items.length)) {
             return (
               <SidebarMenu key={group.title}>
                 <SidebarMenuItem>
-                  <SidebarMenuButton asChild isActive={group.isActive}>
+                  <SidebarMenuButton asChild isActive={menuIsActive}>
                     <Link to={group.url}>{group.title}</Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -74,7 +77,7 @@ export function AppSidebar({ menuData, ...sidebarProps }: AppSidebarProps) {
                   <CollapsibleTrigger asChild>
                     {group.url ? (
                       <Link to={group.url} className="flex items-center w-full">
-                        {group.title}
+                        {/* {group.title} */}
                         <span className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90">
                           <HFNIcon name="chevron-right" />
                         </span>
@@ -93,13 +96,19 @@ export function AppSidebar({ menuData, ...sidebarProps }: AppSidebarProps) {
                 <CollapsibleContent>
                   <SidebarGroupContent>
                     <SidebarMenu>
-                      {group.items?.map((item) => (
-                        <SidebarMenuItem key={item.title}>
-                          <SidebarMenuButton asChild isActive={item.isActive}>
-                            <Link to={item.url}>{item.title}</Link>
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
-                      ))}
+                      {group.items?.map((item) => {
+                        const submenuIsActive = item.url === currentPath;
+                        return (
+                          <SidebarMenuItem key={item.title}>
+                            <SidebarMenuButton
+                              asChild
+                              isActive={submenuIsActive}
+                            >
+                              <Link to={item.url}>{item.title}</Link>
+                            </SidebarMenuButton>
+                          </SidebarMenuItem>
+                        );
+                      })}
                     </SidebarMenu>
                   </SidebarGroupContent>
                 </CollapsibleContent>

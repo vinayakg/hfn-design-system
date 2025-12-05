@@ -5,7 +5,7 @@ export const elementsData = [
     description:
       'Text input that suggests options as the user types, helping them find items.',
     imageSrc: '/dashboard/dropdown-min.png',
-    route: 'play/?path=/docs/elements-checkbox--docs',
+    route: 'play/?path=/docs/elements-autocomplete--docs',
     imageAlt: 'AutoComplete',
   },
   {
@@ -23,7 +23,7 @@ export const elementsData = [
     description:
       'Small input element allowing users to select one or multiple options from a set.',
     imageSrc: '/dashboard/Checkbox.png',
-    route: 'play/?path=/docs/blocks-checkbox--docs',
+    route: 'play/?path=/docs/elements-checkbox--docs',
     imageAlt: 'Checkbox',
   },
   {
