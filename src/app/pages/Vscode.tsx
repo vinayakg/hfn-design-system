@@ -1,5 +1,7 @@
 import React from 'react';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
+import { HFNIcon } from '@/components/core/icon';
+import { Link } from 'react-router-dom';
 
 function Inspiration() {
   const breadCrumbItems: Array<BreadcrumbItem> = [
@@ -19,11 +21,74 @@ function Inspiration() {
     <>
       <Breadcrumb className="mb-6" items={breadCrumbItems} />
       <div className="mb-8">
-        <h3 className="hfn-h3">Vscode Extension</h3>
-        <p className="hfn-text-normal hfn-display-3-sm border-b py-4 mb-12">
-          Basic building blocks of the interface, such as buttons, inputs, and
-          icons, used to construct UI components.
+        <h3 className="hfn-h3">VScode Extension</h3>
+        <p className="hfn-text-normal hfn-display-3-sm border-b py-4 mb-6">
+          Download the HFN design system VScode extension (VSIX) to access all
+          components within your IDE.
         </p>
+      </div>
+      <div className="hfn-text-normal">
+        <div className="hfn-mb-10">
+          <p className="hfn-text-normal hfn-display-3-sm hfn-pt-3 mb-6">
+            <b>Quick Links</b>
+            <ul className="hfn-mt-3">
+              <li className="hfn-mb-2">
+                <Link to="#">
+                  Download Extension{' '}
+                  <HFNIcon color="#666" name="link" size={14} />
+                </Link>
+              </li>
+              <li className="hfn-mb-2">
+                <Link to="#">
+                  Installation <HFNIcon color="#666" name="link" size={14} />
+                </Link>
+              </li>
+              <li className="hfn-mb-2">
+                <Link to="#">
+                  Extension Features{' '}
+                  <HFNIcon color="#666" name="link" size={14} />
+                </Link>
+              </li>
+            </ul>
+          </p>
+        </div>
+        <div className="hfn-mb-10">
+          <b>Download Extension</b>
+          <p className="hfn-text-normal hfn-display-3-sm hfn-pt-3 mb-6">
+            Click the following link for downloading the HFN design system
+            VScode extension:{' '}
+            <Link className="custom" to="#">
+              Download VSIX file{' '}
+              <HFNIcon color="#0058c2" name="link" size={14} />
+            </Link>
+          </p>
+        </div>
+        <div className="hfn-mb-10">
+          <b>Installation</b>
+          <ul className="hfn-text-normal hfn-display-3-sm hfn-pt-3 mb-6">
+            <li className="hfn-mb-2">
+              1) In VScode extension, navigate to Extension menu from sidebar.
+            </li>
+            <li className="hfn-mb-2">
+              2) On top right corner of the panel, Click on the three dots icon.
+            </li>
+            <li className="hfn-mb-2">3) Choose install from VISX.</li>
+            <li className="hfn-mb-2">
+              4) Select the downloaded file and install.
+            </li>
+            <li className="hfn-mb-2">
+              5) Once installed, we wil see the HFN icon in the left side bar.
+            </li>
+            <li className="hfn-mb-2">
+              6) Refer to the below screen shots for reference.
+            </li>
+          </ul>
+        </div>
+
+        <div className="">
+          <b className="">Features</b>
+          <p className="my-6">Add this .npmrc file in project root:</p>
+        </div>
       </div>
     </>
   );
