@@ -58,7 +58,7 @@ export const elementsData = [
     title: 'Radio Group',
     description:
       'Set of options where users can select only one choice from the group.',
-    imageSrc: '/dashboard/Checkbox.png',
+    imageSrc: '/dashboard/radio-min.png',
     route: 'play/?path=/docs/elements-radio-group--docs',
     imageAlt: 'Radio Group',
   },
@@ -76,7 +76,7 @@ export const elementsData = [
     title: 'Textarea',
     description:
       'Multi-line input field that allows users to enter longer blocks of text.',
-    imageSrc: '/dashboard/input-checkbox.png',
+    imageSrc: '/dashboard/card-min.png',
     route: 'play/?path=/docs/elements-textarea--docs',
     imageAlt: 'Textarea',
   },
@@ -85,7 +85,7 @@ export const elementsData = [
     title: 'Toggle',
     description:
       'A switch control for enable or disable a setting with a single tap or click.',
-    imageSrc: '/dashboard/Checkbox.png',
+    imageSrc: '/dashboard/toggle-min.png',
     route: 'play/?path=/docs/elements-toggle--docs',
     imageAlt: 'Toggle',
   },
