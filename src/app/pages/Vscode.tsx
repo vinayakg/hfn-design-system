@@ -104,10 +104,56 @@ function Inspiration() {
           </ul>
         </div>
 
-        <div className="" id="features">
-          <b className="">Features</b>
-          <p className="my-6">Add this .npmrc file in project root:</p>
+        <div className="" id="whyvscode">
+          <b className="">Why VScode Extension:</b>
+          <ul className="hfn-mb-12 hfn-mt-3">
+            <li className="hfn-mb-2">
+              <span className="inline-block hfn-pb-1 border-b">
+                Snippets insertion:
+              </span>{' '}
+              Instantly insert snippets into the code without searching document
+              or copy pasting.
+            </li>
+            <li className="hfn-mb-2">
+              <span className="inline-block hfn-pb-1 border-b">
+                Accelerate Onboarding:
+              </span>{' '}
+              New team members can discover HFN components from the IDE.
+            </li>
+            <li className="hfn-mb-2">
+              <span className="inline-block hfn-pb-1 border-b">
+                Streamline Workflow:
+              </span>{' '}
+              No need to switch between browser and editor, everything is
+              available within VScode
+            </li>
+          </ul>
         </div>
+
+        <div className="" id="features">
+          <b className="">Features:</b>
+          <ul className="hfn-mb-8 hfn-mt-3">
+            <li className="hfn-mb-2">Sidebar explorer for components</li>
+            <li className="hfn-mb-2">Search components in ease</li>
+            <li className="hfn-mb-2">
+              Easy navigation to docs for any components
+            </li>
+            <li className="hfn-mb-2">
+              Smart snippet insertion which adds component in cursor point and
+              relevant import statement
+            </li>
+            <li className="hfn-mb-2">
+              Smart autocomplete of attributes and values for HFN components
+            </li>
+          </ul>
+        </div>
+        <p className="hfn-my-10">
+          <img
+            className="w-[100%] md:w-[auto]"
+            src="/dashboard/vscode-ext.png"
+            alt="VScode HFN Extension"
+          />
+        </p>
       </div>
     </>
   );

@@ -156,7 +156,7 @@ export const coreData = [
     title: 'Tooltip',
     description:
       'A small, contextual message that appears on hover or focus to provide helpful information.',
-    imageSrc: '/dashboard/Tab.png',
+    imageSrc: '/dashboard/tooltip-min.png',
     imageAlt: 'Tab',
     route: 'play/?path=/docs/components-tooltip--docs',
   },
