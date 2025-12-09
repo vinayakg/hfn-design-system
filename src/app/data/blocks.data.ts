@@ -4,7 +4,7 @@ export const blocksData = [
     title: 'Card',
     description:
       'A flexible UI container for displaying details with headers, media, and actions.',
-    imageSrc: '../../src/assets/dashboard/FAQ.png',
+    imageSrc: '../../src/assets/dashboard/card-min.png',
     route: 'play/?path=/story/blocks-card--variant',
     imageAlt: 'Card',
   },
