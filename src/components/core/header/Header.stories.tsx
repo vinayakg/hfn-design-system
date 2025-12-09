@@ -60,7 +60,7 @@ const locales: HeaderProps['locales'] = [
 export const Demo: Story = {
   args: {
     logo: {
-      url: './images/hfn-logo.svg',
+      url: '.../../src/assets/images/hfn-logo.svg',
       alt: 'Demo Logo',
       width: 140,
       height: 40,
@@ -81,7 +81,7 @@ export const LoggedIn: Story = {
     user: {
       name: 'Jane Doe',
       email: 'jane@example.com',
-      photo_url: './images/user.jpg',
+      photo_url: '.../../src/assets/images/user.jpg',
     },
   },
 };

@@ -1,3 +1,4 @@
+import { HFNIcon } from '@/components/core/icon';
 import React from 'react';
 
 export default {
@@ -36,28 +37,55 @@ const boxStyle: React.CSSProperties = {
   marginBottom: '1.5rem',
 };
 
+const copyClassName = (className: string) => {
+  navigator.clipboard.writeText(className);
+  return true;
+};
+
+const renderCopyIcon = (className: string) => {
+  return (
+    <span
+      className="hfn-ml-2 cursor-pointer inline-flex items-center"
+      onClick={() => {
+        copyClassName(className);
+      }}
+      title="Copy to clipboard"
+    >
+      <HFNIcon name="copy" color="#6f6f6f" size={14} />
+    </span>
+  );
+};
+
 export const Variants: React.FC = () => (
   <div>
     <h1 className="hfn-h4">Container Classes</h1>
     <hr />
     <div className="hfn-container-sm" style={boxStyle}>
       <h4>hfn-container-sm</h4>
-      <p>max-width: 640px</p>
+      <p className="flex justify-start items-center">
+        max-width: 640px {renderCopyIcon('hfn-container-sm')}
+      </p>
     </div>
 
     <div className="hfn-container-md" style={boxStyle}>
       <h4>hfn-container-md</h4>
-      <p>max-width: 768px</p>
+      <p className="flex justify-start items-center">
+        max-width: 768px {renderCopyIcon('hfn-container-md')}
+      </p>
     </div>
 
     <div className="hfn-container-lg" style={boxStyle}>
       <h4>hfn-container-lg</h4>
-      <p>max-width: 1024px</p>
+      <p className="flex justify-start items-center">
+        max-width: 1024px {renderCopyIcon('hfn-container-lg')}
+      </p>
     </div>
 
     <div className="hfn-container-xl" style={boxStyle}>
       <h4>hfn-container-xl</h4>
-      <p>max-width: 1280px</p>
+      <p className="flex justify-start items-center">
+        max-width: 1280px {renderCopyIcon('hfn-container-xl')}
+      </p>
     </div>
   </div>
 );

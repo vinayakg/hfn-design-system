@@ -23,7 +23,7 @@ function Inspirations() {
       <div className="mb-8">
         <h3 className="hfn-h3">Inspiration</h3>
         <p className="hfn-text-normal hfn-display-3-sm border-b py-4 mb-12">
-          Explore templates developed by consuming HFN design system components,
+          Explore templates developed using HFN design system components,
           blocks, layouts and css framework.
         </p>
       </div>

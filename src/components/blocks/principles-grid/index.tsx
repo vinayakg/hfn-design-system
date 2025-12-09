@@ -97,10 +97,10 @@ export function PrinciplesGrid({
   // Principles layout (default)
   return (
     <section
-      className={`sm:hfn-pb-8 md:hfn-pb-12 hfn-py-8 md:hfn-py-12 hfn-px-5 rounded hfn-bg-background-muted ${className}`}
+      className={`sm:hfn-pb-8 md:hfn-pb-12 hfn-py-8 md:hfn-py-12 hfn-px-5 rounded bg-[#F9FCFE] ${className}`}
     >
       <div className="hfn-container-xl mx-auto">
-        <p className="sm:text-[32px] text-[24px] font-[700] hfn-mb-4 sm:hfn-mt-4 font-pfDisplay text-center">
+        <p className="sm:text-[32px] text-[24px] font-[700] hfn-mb-4 hfn-mt-8 text-center">
           {sectionTitle}
         </p>
         {sectionDescription && (
@@ -120,29 +120,29 @@ export function PrinciplesGrid({
               return (
                 <div
                   key={item.id}
-                  className={`grid-col-12 grid-col-sm-6 grid-col-md-3 bg-white flex flex-col items-center box-border m-0 hfn-py-6 hfn-px-4 ${
+                  className={`grid-col-12 grid-col-sm-6 grid-col-md-3 bg-white flex flex-col items-left box-border m-0 hfn-py-6 hfn-px-4 ${
                     currentRow === 0 ? '' : 'border-t hfn-border-stroke-subtle'
                   } ${isLastInRow ? '' : 'border-r hfn-border-stroke-subtle'} ${
                     isInLastRow ? '' : 'border-b hfn-border-stroke-subtle'
                   } ${isFirstInRow ? '' : 'border-l hfn-border-stroke-subtle'}`}
                 >
-                  <div className="flex items-center justify-center hfn-mb-4">
+                  <div className="flex items-left hfn-p-2 justify-start hfn-mb-4">
                     <img
                       alt={item.title || ''}
                       loading="lazy"
-                      width="48"
-                      height="48"
+                      width="30"
+                      height="30"
                       className="opacity-70 hover:opacity-100 transition-opacity"
                       src={item.icon}
                     />
                   </div>
                   {item.title && (
-                    <h3 className="font-publicSans hfn-grey-300 font-bold text-sm uppercase hfn-mb-3 text-center">
+                    <h3 className="font-publicSans hfn-grey-300 font-bold text-sm uppercase hfn-mb-3">
                       {item.title}
                     </h3>
                   )}
                   {item.description && (
-                    <p className="text-sm hfn-grey-300 leading-[22px] text-center">
+                    <p className="text-sm hfn-grey-300 leading-[22px]">
                       {item.description}
                     </p>
                   )}

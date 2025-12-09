@@ -42,6 +42,15 @@ const meta: Meta<HFNTabProps> = {
       control: 'text',
       description: 'initially selected tab value',
     },
+    header: {
+      control: 'text',
+      description: 'Optional header/title for the entire Tabs component',
+    },
+    onViewAll: {
+      action: 'onViewAll',
+      description:
+        'Callback fired when the "View All" button is clicked (Optional)',
+    },
     onValueChange: {
       action: 'valueChanged',
       description: 'fired when you switch tabs',

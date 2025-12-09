@@ -109,17 +109,20 @@ function TemplateOnePage() {
         'Like drops in an ocean, your daily kindness builds a sea of hope and change with Heartfulness.',
       image:
         'https://primary-assets.staging.heartfulness.org/donation-assets/tiny_drop_might_ocean_feaatured_banner_948a853e3a.png',
+      imageHeight: 'w-[200px]',
       buttons: [
         {
           label: 'Know More',
           variant: 'outline',
           color: 'auto',
+          size: 'lg',
         },
         {
           label: 'Donate Now',
           variant: 'solid',
           color: 'primary',
           iconName: 'arrow-right',
+          size: 'lg',
         },
       ],
       statistics: [
@@ -136,17 +139,20 @@ function TemplateOnePage() {
         'Support the renovation of Yogashram for its Golden Jubilee in 2026.',
       image:
         'https://primary-assets.staging.heartfulness.org/donation-assets/Rectangle_34624761_b459810874.png',
+      imageHeight: 'w-[200px]',
       buttons: [
         {
           label: 'Know More',
           variant: 'outline',
           color: 'auto',
+          size: 'lg',
         },
         {
           label: 'Donate Now',
           variant: 'solid',
           color: 'primary',
           iconName: 'arrow-right',
+          size: 'lg',
         },
       ],
       statistics: [
@@ -163,17 +169,20 @@ function TemplateOnePage() {
         'Support Bhandara at Kanha, a gathering of thousands for peace, unity, and spiritual upliftment.',
       image:
         'https://primary-assets.staging.heartfulness.org/donation-assets/20240213_ADV_7276_4_994ec1cbc4.png',
+      imageHeight: 'w-[200px]',
       buttons: [
         {
           label: 'Know More',
           variant: 'outline',
           color: 'auto',
+          size: 'lg',
         },
         {
           label: 'Donate Now',
           variant: 'solid',
           color: 'primary',
           iconName: 'arrow-right',
+          size: 'lg',
         },
       ],
       statistics: [
@@ -189,19 +198,19 @@ function TemplateOnePage() {
       id: 1,
       name: 'Aisha Khan',
       location: 'Bhopal',
-      avatar: '/images/Male.png',
+      avatar: '../../src/assets/images/Male.png',
     },
     {
       id: 2,
       name: 'Harshal Shewale',
       location: 'Bangalore',
-      avatar: '/images/Male.png',
+      avatar: '../../src/assets/images/Male.png',
     },
     {
       id: 3,
       name: 'Vaishali More',
       location: 'Delhi',
-      avatar: '/images/Male.png',
+      avatar: '../../src/assets/images/Male.png',
     },
   ];
 
@@ -214,6 +223,7 @@ function TemplateOnePage() {
         'Like drops in an ocean, your daily kindness builds a sea of hope and change with Heartfulness.',
       image:
         'https://primary-assets.staging.heartfulness.org/donation-assets/tiny_drop_might_ocean_thumbnail_17083de233.png',
+      imageHeight: '200px',
       readMoreUrl: '/in-en/tiny-drop-mighty-ocean',
       readMoreLabel: 'Know More',
       statData: {
@@ -241,7 +251,8 @@ function TemplateOnePage() {
       description:
         'Support the renovation of Yogashram for its Golden Jubilee in 2026.',
       image:
-        'https://primary-assets.staging.heartfulness.org/donation-assets/Mask_group_20fc82f7c2.png',
+        'https://primary-assets.staging.heartfulness.org/donation-assets/Donation_Kanha_building_4_2_9692ee2cf1.png',
+      imageHeight: '200px',
       readMoreUrl: '/in-en/general-donation-shahjahanpur',
       readMoreLabel: 'Know More',
       statData: {
@@ -269,6 +280,7 @@ function TemplateOnePage() {
         'Support Bhandara at Kanha, a gathering of thousands for peace, unity, and spiritual upliftment.',
       image:
         'https://primary-assets.staging.heartfulness.org/donation-assets/20240213_ADV_7276_2_5a3ae7c44a.png',
+      imageHeight: '200px',
       readMoreUrl: '/in-en/donations-for-bhandara',
       readMoreLabel: 'Know More',
       statData: {
@@ -532,7 +544,7 @@ function TemplateOnePage() {
       {
         code: 'IND',
         label: 'IND',
-        icon: '/images/india.png',
+        icon: '../../src/assets/images/india.png',
         link: '#',
       },
     ],
@@ -562,16 +574,15 @@ function TemplateOnePage() {
   return (
     <div className="relative">
       {/* Back Button */}
-      <div className="fixed z-[9999] top-17 right-6">
+      <div className="fixed z-[9999] top-30 right-6">
         <HFNButton
           onClick={() => navigate('/inspiration')}
           variant="solid"
           color="primary"
-          size="sm"
+          size="md"
           iconName="arrow-left"
           iconPosition="left"
           label="Back"
-          className="hfn-gap-2 hfn-pl-2 hfn-pr-2 hfn-py-2"
         />
       </div>
       <TemplateOne {...templateOneProps} />

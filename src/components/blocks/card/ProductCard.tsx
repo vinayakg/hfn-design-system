@@ -1,6 +1,7 @@
 import React, { memo, FC } from 'react';
 import { HFNCard, HFNButton, HFNIcon, IconProps } from '@/index';
 import { SmartLink } from '@/components/shared/SmartLink';
+import { IconName } from '@/components/core/icon';
 
 export interface ProductRating {
   platform: string;
@@ -35,7 +36,7 @@ export interface ProductAction {
     | 'success'
     | 'error'
     | 'auto';
-  iconName?: IconProps['name'];
+  iconName?: IconName;
   iconPosition?: 'left' | 'right';
   onClick?: () => void;
 }
@@ -155,8 +156,7 @@ export interface ProductCardProps {
   audioLink?: AudioLink;
 
   // Know more link
-  knowMoreUrl?: string;
-  knowMoreLabel?: string;
+  knowMoreButton?: ProductAction;
 
   // Styling
   className?: string;
@@ -186,10 +186,9 @@ export const ProductCard: FC<ProductCardProps> = memo(
     ratings = [],
     ratingStarSize = 12,
     actions = [],
-    actionsGridCols = 2,
+    actionsGridCols = actions.length || 0,
     audioLink,
-    knowMoreUrl,
-    knowMoreLabel = 'Know More',
+    knowMoreButton,
     className = '',
     cardClassName = '',
     cardContentClassName = '',
@@ -209,6 +208,22 @@ export const ProductCard: FC<ProductCardProps> = memo(
     const defaultImageStyles =
       '[&_.card-image]:relative [&_.card-image]:flex [&_.card-image]:justify-center [&_.card-image]:items-center [&_.card-image]:bg-[#F9F9F9] [&_.card-image]:!border-0 [&_.card-image]:!border-none [&_.card-image]:!px-12 [&_.card-image]:!pt-10 [&_.card-image]:!pb-6 [&_.card-image]:overflow-visible [&_.card-image_img]:!h-[270px] [&_.card-image_img]:!w-[180px] [&_.card-image_img]:!rounded-lg [&_.card-image_img]:!object-contain [&_.card-image_img]:shadow-lg [&_.card-image_img]:relative [&_.card-content]:!border-0 [&_.card-content]:!border-none [&_.card-content]:!border-t-0 [&_.card-content]:!border-b-0 [&_.card-content]:!border-l-0 [&_.card-content]:!border-r-0';
 
+    const renderButton = (index: number, buttonProps: ProductAction) => {
+      return (
+        <HFNButton
+          key={index}
+          variant={buttonProps.variant || 'outline'}
+          color={buttonProps.color || 'auto'}
+          size="sm"
+          iconName={buttonProps.iconName}
+          iconPosition={buttonProps.iconPosition}
+          onClick={buttonProps.onClick}
+          className="h-8 md:h-10 w-full rounded-[8px] border border-[#919EAB52] shadow text-xs md:text-sm whitespace-nowrap overflow-hidden"
+        >
+          <span className="truncate">{buttonProps.label}</span>
+        </HFNButton>
+      );
+    };
     return (
       <div className={`${defaultCardStyles} ${className}`}>
         <HFNCard
@@ -218,7 +233,7 @@ export const ProductCard: FC<ProductCardProps> = memo(
           imageAlt={imageAlt || title}
           style={{ border: 'none', boxShadow: 'none' }}
           className={`!border-0 !border-none !shadow-none [&]:!border-0 [&]:!border-none [&]:!shadow-none ${defaultImageStyles} ${cardClassName} ${imageClassName}`}
-          cardContentClassName={`flex h-full flex-col justify-between hfn-p-3 sm:hfn-p-4 md:hfn-p-5 overflow-hidden !border-0 !border-none !border-t-0 !border-b-0 ${cardContentClassName}`}
+          cardContentClassName={`flex h-full flex-col justify-between hfn-p-5 sm:hfn-p-4 md:hfn-p-5 overflow-hidden !border-0 !border-none !border-t-0 !border-b-0 ${cardContentClassName}`}
           overlays={
             badge
               ? [
@@ -229,6 +244,8 @@ export const ProductCard: FC<ProductCardProps> = memo(
                         style={{
                           backgroundColor: badge.bgColor || undefined,
                           color: badge.textColor || '#8A001E',
+                          margin: '12px',
+                          fontSize: '14px',
                           fontWeight: badge.fontWeight || 500,
                           letterSpacing: badge.letterSpacing || '0.5px',
                           border:
@@ -256,7 +273,7 @@ export const ProductCard: FC<ProductCardProps> = memo(
               : []
           }
           title={
-            <div className="hfn-mb-3 flex items-start justify-between w-full gap-2">
+            <div className="hfn-mb-4 flex items-start justify-between w-full gap-2">
               <div className="flex-1 min-w-0">
                 <h3
                   className={`hfn-mb-1.5 text-[14px] md:text-[16px] lg:text-[18px] font-[700] leading-[22px] md:leading-[26px] text-[#090C0F] line-clamp-2 overflow-hidden ${titleClassName}`}
@@ -292,14 +309,14 @@ export const ProductCard: FC<ProductCardProps> = memo(
             <div className="flex h-full flex-col">
               {description && (
                 <div
-                  className={`hfn-mb-4 text-[12px] md:text-[14px] font-[400] leading-5 text-[#63676C] line-clamp-3 overflow-hidden ${descriptionClassName}`}
+                  className={`hfn-mb-6 text-[12px] md:text-[14px] font-[400] leading-5 text-[#63676C] line-clamp-3 overflow-hidden ${descriptionClassName}`}
                 >
                   {description}
                 </div>
               )}
 
               {ratings.length > 0 && (
-                <div className="hfn-mb-3">
+                <div className="hfn-mt-2 hfn-mb-6">
                   <div className="flex flex-col hfn-gap-2 rounded-[8px] border border-[#EAEAEA] hfn-p-2 md:hfn-p-3 text-[12px] md:text-[14px]">
                     {ratings.map((rating, idx) => (
                       <div
@@ -332,88 +349,22 @@ export const ProductCard: FC<ProductCardProps> = memo(
               )}
 
               {actions.length > 0 && (
-                <div className="flex flex-col hfn-gap-2 md:hfn-gap-3">
+                <div className="flex flex-col hfn-my-3 hfn-gap-2 md:hfn-gap-3">
                   <div
                     className={`grid grid-cols-1 ${
                       actionsGridCols === 2 ? 'sm:grid-cols-2' : ''
                     } hfn-gap-2 md:hfn-gap-3`}
                   >
                     {actions.map((action, idx) => {
-                      if (action.url) {
-                        return (
-                          <SmartLink
-                            key={idx}
-                            href={action.url}
-                            className={`justify-center hfn-gap-1 md:hfn-gap-2 whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow hover:bg-primary/90 h-8 md:h-9 flex w-full items-center rounded-[8px] hfn-px-2 md:hfn-px-3 hfn-py-2 text-center text-xs md:text-sm font-bold text-white transition-colors hover:scale-105 hover:shadow-lg overflow-hidden ${
-                              action.variant === 'outline'
-                                ? 'bg-white text-[#212B36] border border-[#919EAB52] hover:bg-white'
-                                : 'bg-[#003399]'
-                            }`}
-                          >
-                            <span className="truncate flex-1 min-w-0">
-                              {action.label}
-                            </span>
-                            {action.iconName && (
-                              <HFNIcon
-                                name={action.iconName}
-                                size={10}
-                                className="md:w-3 md:h-3 w-2.5 h-2.5 flex-shrink-0"
-                              />
-                            )}
-                          </SmartLink>
-                        );
-                      }
-                      return (
-                        <HFNButton
-                          key={idx}
-                          variant={action.variant || 'outline'}
-                          color={action.color || 'auto'}
-                          size="sm"
-                          iconName={action.iconName}
-                          iconPosition={action.iconPosition}
-                          onClick={action.onClick}
-                          className="h-8 md:h-10 w-full rounded-[8px] border border-[#919EAB52] shadow text-xs md:text-sm whitespace-nowrap overflow-hidden"
-                        >
-                          <span className="truncate">{action.label}</span>
-                        </HFNButton>
-                      );
+                      return renderButton(idx, action);
                     })}
                   </div>
-                  {knowMoreUrl && (
-                    <SmartLink
-                      href={knowMoreUrl}
-                      className="inline-flex items-center justify-center hfn-gap-2 whitespace-nowrap text-xs md:text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent h-8 md:h-9 hfn-mt-2 md:hfn-mt-3 w-full rounded-xl border border-[#919EAB52] hfn-px-2 md:hfn-px-3 hfn-py-2 md:hfn-py-3 text-gray-600 transition-colors hover:text-gray-900 hover:scale-105 hover:shadow-lg capitalize overflow-hidden"
-                    >
-                      <span className="truncate flex-1 text-center">
-                        {knowMoreLabel}
-                      </span>
-                      {knowMoreUrl.startsWith('http') && (
-                        <HFNIcon
-                          name="external-link"
-                          size={10}
-                          className="md:w-3 md:h-3 w-2.5 h-2.5 flex-shrink-0"
-                        />
-                      )}
-                    </SmartLink>
+                  {knowMoreButton && (
+                    <div className="hfn-mt-3">
+                      {renderButton(1, knowMoreButton)}
+                    </div>
                   )}
                 </div>
-              )}
-              {!actions.length && knowMoreUrl && (
-                <SmartLink
-                  href={knowMoreUrl}
-                  className="inline-flex items-center justify-center hfn-gap-2 whitespace-nowrap text-xs md:text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 hover:bg-accent h-8 md:h-9 hfn-mt-2 md:hfn-mt-3 w-full rounded-xl border border-[#919EAB52] hfn-px-2 md:hfn-px-3 hfn-py-2 md:hfn-py-3 text-gray-600 transition-colors hover:text-gray-900 hover:scale-105 hover:shadow-lg capitalize overflow-hidden"
-                >
-                  <span className="truncate flex-1 text-center">
-                    {knowMoreLabel}
-                  </span>
-                  {knowMoreUrl.startsWith('http') && (
-                    <HFNIcon
-                      name="external-link"
-                      size={10}
-                      className="md:w-3 md:h-3 w-2.5 h-2.5 flex-shrink-0"
-                    />
-                  )}
-                </SmartLink>
               )}
             </div>
           }

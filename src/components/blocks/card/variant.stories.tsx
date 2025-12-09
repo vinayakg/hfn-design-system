@@ -13,7 +13,7 @@ const meta: Meta<typeof DonationCard> = {
 export default meta;
 
 export const Variant = () => {
-  const donationCode = `import { HFNDonationCard } from 'fs-coreui';
+  const donationCode = `import { HFNDonationCard } from '@hfn-uicore/core';
   
 <HFNDonationCard title={<p className="font-bold">Tiny Drops Make a Mighty Ocean</p>}
   subtitle={<p>How Fifty Rupees a Day Can Change Hundreds of Lives.</p>}
@@ -50,7 +50,7 @@ export const Variant = () => {
   readMoreUrl="/test"
 />`.trim();
 
-  const profileCardCode = `import { HFNProfileCard } from 'fs-coreui';
+  const profileCardCode = `import { HFNProfileCard } from '@hfn-uicore/core';
   
 <HFNProfileCard imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
   title={
@@ -75,7 +75,7 @@ export const Variant = () => {
   cardContentClassName="hfn-p-4 hfn-mb-4"
   />`.trim();
 
-  const newsCardCode = `import { HFNNewsCard } from 'fs-coreui';
+  const newsCardCode = `import { HFNNewsCard } from '@hfn-uicore/core';
   
 <HFNNewsCard imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
   title={<p className="font-bold">Gym Facilities for practitioners</p>}
@@ -93,7 +93,7 @@ export const Variant = () => {
   cardContentClassName="hfn-p-4 hfn-mb-4"
 />`.trim();
 
-  const productCardCode = `import { HFNProductCard } from 'fs-coreui';
+  const productCardCode = `import { HFNProductCard } from '@hfn-uicore/core';
   
 <HFNProductCard
   title="The Heartfulness Way"
@@ -117,11 +117,10 @@ export const Variant = () => {
   actions={[
     {
       label: "Buy Now",
-      url: "https://example.com/buy",
       variant: "solid",
       color: "primary",
       iconName: "shopping-cart",
-      iconPosition: "right"
+      iconPosition: "left"
     },
     {
       label: "Add to Wishlist",
@@ -136,8 +135,13 @@ export const Variant = () => {
     label: "Listen Now",
     iconName: "headphones"
   }}
-  knowMoreUrl="https://example.com/know-more"
-  knowMoreLabel="Know More"
+  knowMoreButton={{
+    label: 'Know More',
+    variant: 'outline',
+    onClick: () => {},
+    iconName: 'heart',
+    iconPosition: 'left',
+  }}
 />`.trim();
 
   return (
@@ -277,11 +281,11 @@ export const Variant = () => {
               actions={[
                 {
                   label: 'Buy Now',
-                  url: 'https://example.com/buy',
                   variant: 'solid',
+                  onClick: () => {},
                   color: 'primary',
                   iconName: 'shopping-cart',
-                  iconPosition: 'right',
+                  iconPosition: 'left',
                 },
                 {
                   label: 'Add to Wishlist',
@@ -296,8 +300,13 @@ export const Variant = () => {
                 label: 'Listen Now',
                 iconName: 'headphones',
               }}
-              knowMoreUrl="https://example.com/know-more"
-              knowMoreLabel="Know More"
+              knowMoreButton={{
+                label: 'Know More',
+                variant: 'outline',
+                onClick: () => {},
+                iconName: 'heart',
+                iconPosition: 'left',
+              }}
             />
           </div>
           <div>

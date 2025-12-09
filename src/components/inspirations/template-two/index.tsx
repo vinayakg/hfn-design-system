@@ -45,8 +45,7 @@ export interface Book {
   badge?: BookBadge;
   ratings?: BookRating[];
   actions?: BookAction[];
-  knowMoreUrl?: string;
-  knowMoreLabel?: string;
+  knowMoreButton?: BookAction;
   hasAudio?: boolean;
   audioUrl?: string;
 }
@@ -180,6 +179,7 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
             locales={locales}
             selectedLocale={selectedLocale}
             onSignIn={onSignIn}
+            containerSize="xl"
           />
         )}
 
@@ -213,7 +213,7 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
           {/* Hero Content */}
           <div className="absolute inset-0">
             <div className="hfn-container-xl relative z-10 mx-auto flex flex-col justify-center hfn-px-4 sm:hfn-px-6 md:hfn-px-8 hfn-py-6 md:hfn-py-8">
-              <div className="w-full max-w-full sm:max-w-lg md:max-w-md rounded bg-black/10 md:bg-black/20 hfn-p-4 sm:hfn-p-5 md:hfn-p-6 lg:hfn-p-8 text-white md:hfn-ml-0 lg:hfn-ml-8">
+              <div className="w-full max-w-full sm:max-w-lg md:max-w-md rounded bg-black/5 md:bg-black/10 hfn-p-8 sm:hfn-p-5 md:hfn-p-6 lg:hfn-p-8 text-white md:hfn-ml-0 lg:hfn-ml-8">
                 {heroSection.title && (
                   <h1 className="hfn-mb-3 md:hfn-mb-4 font-pfDisplay text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-bold text-white leading-tight md:leading-[64px]">
                     {heroSection.title}
@@ -228,23 +228,23 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
                   (heroSection.buttonUrl ? (
                     <SmartLink
                       href={heroSection.buttonUrl}
-                      className="inline-flex cursor-pointer items-center rounded-xl bg-[#003399] hfn-px-4 sm:hfn-px-5 md:hfn-px-6 hfn-py-2 sm:hfn-py-2.5 md:hfn-py-3 text-xs sm:text-sm font-medium text-white transition-colors hover:scale-105 hover:bg-[#002277] hover:shadow-lg active:bg-[#001155]"
+                      className="inline-flex cursor-pointer items-center rounded-xl bg-[#003399] hfn-px-6 sm:hfn-px-8 md:hfn-px-8 hfn-py-3 sm:hfn-py-2.5 md:hfn-py-3 text-xs sm:text-sm font-medium text-white transition-colors hover:scale-105 hover:bg-[#002277] hover:shadow-lg active:bg-[#001155]"
                     >
-                      {heroSection.buttonLabel || 'Know More'}
+                      <span className="hfn-mr-1">
+                        {heroSection.buttonLabel || 'Know More'}
+                      </span>
                       <HFNIcon
                         name="arrow-right-circle"
                         size={18}
-                        className="md:w-5 md:h-5 w-4 h-4 hfn-ml-2"
+                        color="#fff"
                       />
                     </SmartLink>
                   ) : (
                     <HFNButton
                       variant="solid"
-                      color="primary"
                       onClick={heroSection.buttonOnClick}
                       iconName="arrow-right-circle"
                       iconPosition="right"
-                      className="rounded-xl bg-[#003399] hfn-px-4 sm:hfn-px-5 md:hfn-px-6 hfn-py-2 sm:hfn-py-2.5 md:hfn-py-3 text-xs sm:text-sm font-medium text-white hover:bg-[#002277] hover:shadow-lg active:bg-[#001155]"
                     >
                       {heroSection.buttonLabel || 'Know More'}
                     </HFNButton>
@@ -257,10 +257,10 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
 
       {/* About the Author Section */}
       {aboutAuthor && (
-        <section className="hfn-px-4 sm:hfn-px-6 md:hfn-px-8 lg:hfn-px-10 hfn-pt-8 md:hfn-pt-10 hfn-pb-8 md:hfn-pb-10">
+        <section className="hfn-px-4 sm:hfn-px-6 md:hfn-px-8 lg:hfn-px-10 hfn-pt-8 md:hfn-pt-10 hfn-pb-3 md:hfn-pb-4">
           {aboutAuthor.title && (
-            <div className="hfn-mb-6 md:hfn-mb-8 lg:hfn-mb-10 flex justify-center">
-              <h2 className="font-pfDisplay text-xl sm:text-2xl md:text-3xl lg:text-4xl font-[400] leading-[100%] tracking-tight text-gray-900 text-center px-4">
+            <div className="hfn-mb-8 md:hfn-mb-8 lg:hfn-pb-6 flex justify-center">
+              <h2 className="font-pfDisplay text-xl sm:text-2xl md:text-3xl lg:text-4xl font-[400] leading-[100%] tracking-tight hfn-text-normal text-center px-4">
                 {aboutAuthor.title}
               </h2>
             </div>
@@ -281,7 +281,7 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
                   />
                 </div>
               </div>
-              <div className="relative flex flex-col hfn-p-4 md:hfn-p-6 lg:hfn-p-4 hfn-gap-3 md:hfn-gap-4 hfn-px-4 md:hfn-px-6 lg:hfn-px-4 lg:hfn-pt-4 lg:hfn-pb-4 justify-start h-full">
+              <div className="relative flex flex-col hfn-gap-3 md:hfn-gap-4 hfn-p-6 justify-start h-full">
                 <div className="flex flex-col items-start justify-start w-full">
                   <h2 className="hfn-mt-0 font-pfDisplay text-xl sm:text-2xl md:text-2xl lg:text-3xl font-bold text-[#333333] mb-2">
                     {aboutAuthor.author.name}
@@ -310,14 +310,14 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
       {/* Popular Books Section */}
       {booksSection && booksSection.books && booksSection.books.length > 0 && (
         <section
-          className="hfn-px-4 sm:hfn-px-6 md:hfn-px-8 lg:hfn-px-12 xl:hfn-px-16 hfn-py-8 md:hfn-py-10 lg:hfn-py-12"
+          className="hfn-px-4 hfn-mb-10 sm:hfn-px-6 md:hfn-px-8 lg:hfn-px-12 xl:hfn-px-16 hfn-py-8 md:hfn-py-10 lg:hfn-py-12"
           style={{ backgroundColor: 'transparent' }}
           id="BookGrid"
         >
           <div className="hfn-container-xl mx-auto">
             {booksSection.title && (
-              <div className="hfn-mb-6 md:hfn-mb-8 lg:hfn-mb-10 flex justify-center px-4">
-                <h2 className="font-pfDisplay text-xl sm:text-2xl md:text-3xl lg:text-4xl font-[400] leading-[100%] tracking-tight text-gray-900 text-center">
+              <div className="hfn-mb-10 flex justify-center px-4">
+                <h2 className="font-pfDisplay text-xl sm:text-2xl md:text-3xl lg:text-4xl font-[400] leading-[100%] tracking-tight hfn-text-normal text-center">
                   {booksSection.title}
                 </h2>
               </div>
@@ -343,8 +343,7 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
                         }
                       : undefined
                   }
-                  knowMoreUrl={book.knowMoreUrl}
-                  knowMoreLabel={book.knowMoreLabel}
+                  knowMoreButton={book.knowMoreButton}
                 />
               ))}
             </div>
@@ -353,7 +352,7 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
       )}
 
       {/* Footer */}
-      {footerData && <Footer data={footerData} />}
+      {footerData && <Footer data={footerData} containerSize="xl" />}
     </div>
   );
 };

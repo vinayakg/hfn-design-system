@@ -1,28 +1,33 @@
-@import 'tailwindcss';
-
 /* -------------------------------------------------------
    BASE RESET & INPUT NORMALIZATION
 -------------------------------------------------------- */
-@layer base {
-  * {
-    border-style: solid;
-    border-color: var(--color-border);
-  }
+/* Base reset */
+* {
+  border-style: solid;
+  border-color: var(--color-border);
+}
 
-  input,
-  textarea,
-  select,
-  .trigger-wrapper {
-    @apply border border-gray-100 rounded-md px-3 py-2;
-    border-color: var(--color-border);
-    /* Remove ALL focus styles */
-    &:focus {
-      @apply outline-none ring-0 shadow-none;
-      --tw-ring-color: transparent;
-      --tw-ring-shadow: none;
-      box-shadow: none !important;
-    }
-  }
+/* Input, textarea, select, trigger wrapper */
+input,
+textarea,
+select,
+.trigger-wrapper {
+  border-color: var(--color-border);
+}
+
+/* Remove ALL focus styles */
+input:focus,
+textarea:focus,
+select:focus,
+.trigger-wrapper:focus {
+  outline: none;
+  box-shadow: none !important;
+}
+
+.trigger-wrapper {
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
 }
 
 /* -------------------------------------------------------

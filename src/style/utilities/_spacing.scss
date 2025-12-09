@@ -57,6 +57,30 @@
   }
 }
 
+.hfn-m-auto {
+  margin: auto;
+}
+.hfn-mt-auto {
+  margin-top: auto;
+}
+.hfn-mr-auto {
+  margin-right: auto;
+}
+.hfn-mb-auto {
+  margin-bottom: auto;
+}
+.hfn-ml-auto {
+  margin-left: auto;
+}
+.hfn-mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.hfn-my-auto {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
 // Mixin for media queries
 @mixin respond-to($breakpoint) {
   @if map.has-key($breakpoints, $breakpoint) {

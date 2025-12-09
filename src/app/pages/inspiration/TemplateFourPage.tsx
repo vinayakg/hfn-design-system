@@ -2,8 +2,11 @@ import React from 'react';
 import { TemplateFour } from '@/components/inspirations/template-four';
 import type { SplitShowcaseSlide } from '@/components/core/carousel';
 import { HFNIcon } from '@/components/core/icon';
+import { HFNButton } from '@/components/core/button';
+import { useNavigate } from 'react-router-dom';
 
 function TemplateFourPage() {
+  const navigate = useNavigate();
   const defaultHeaderMenuItems = [
     {
       id: 1,
@@ -524,7 +527,7 @@ function TemplateFourPage() {
       {
         code: 'IND',
         label: 'IND',
-        icon: '/images/india.png',
+        icon: '../../src/assets/images/india.png',
         link: '#',
       },
     ],
@@ -546,18 +549,17 @@ function TemplateFourPage() {
   return (
     <div className="relative">
       {/* Back Button */}
-      {/* <div className="fixed z-[9999] top-17 right-6">
+      <div className="fixed z-[9999] top-30 right-6">
         <HFNButton
           onClick={() => navigate('/inspiration')}
           variant="solid"
           color="primary"
-          size="sm"
+          size="md"
           iconName="arrow-left"
           iconPosition="left"
           label="Back"
-          className="hfn-gap-2 hfn-pl-2 hfn-pr-2 hfn-py-2"
         />
-      </div> */}
+      </div>
       <TemplateFour {...TemplateFourProps} />
     </div>
   );

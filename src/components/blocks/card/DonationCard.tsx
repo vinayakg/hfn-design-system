@@ -5,7 +5,6 @@ import {
   HFNCard,
   HFNCardProps,
   HFNIcon,
-  IconProps,
 } from '../../../index';
 import clsx from 'clsx';
 import { SmartLink } from '@/components/shared/SmartLink';
@@ -72,7 +71,7 @@ const CardDescription: FC<CardDescriptionProps> = memo(
 
         {description && (
           <>
-            <hr className="border-gray-200 my-4 flex-shrink-0" />
+            <hr className="border-gray-200 my-1 flex-shrink-0" />
             <div className="mb-2 overflow-hidden flex-1 min-h-0">
               {description}
             </div>
@@ -108,7 +107,7 @@ const CardMoreContent: FC<CardMoreProps> = memo(({ statData, buttonProps }) => {
     <div className="flex flex-col flex-shrink-0">
       {statData && (
         <div className="p-6 flex-shrink-0">
-          <div className="flex items-center justify-start gap-2.5">
+          <div className="flex items-center justify-center gap-2.5">
             {statData.icon?.name ? (
               <HFNIcon
                 name={statData.icon.name}
@@ -195,6 +194,7 @@ export const DonationCard: FC<DonationCardProps> = memo(
     return (
       <HFNCard
         {...cardProps}
+        imageHeight={cardProps?.imageHeight || ''}
         description={descriptionNode}
         moreContent={moreContentNode}
       />

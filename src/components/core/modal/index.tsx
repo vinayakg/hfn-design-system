@@ -80,7 +80,7 @@ export const Modal: React.FC<ModalProps> = ({
                   <RadixDialog.Close asChild>
                     <button
                       aria-label="Close"
-                      className="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-200 focus:outline-none"
+                      className="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-200 focus:outline-none cursor-pointer"
                     >
                       <HFNIcon name="x" size={16} color="currentColor" />
                     </button>

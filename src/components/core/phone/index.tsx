@@ -142,24 +142,24 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
             <PopoverTrigger asChild disabled={disabled || readOnly}>
               <button
                 className={cn(
-                  'countryCode font-base-size h-[40px] min-w-[80px] rounded-[8px] border border-[#D1D1D1] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer',
+                  'countryCode text-[#333] text-sm h-[40px] min-w-[80px] rounded-[8px] border border-[#D1D1D1] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer',
                   disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
                 )}
               >
-                <span className="flex items-center gap-2 !text-[16px]">
+                <span className="flex items-center gap-2 text-[#333] text-sm">
                   <ReactCountryFlag
                     countryCode={selectedCountry}
                     svg
                     className="h-4 w-6 rounded-sm object-contain"
                   />
-                  <span className="!text-[16px] text-[#2E4049]">
+                  <span className="text-[#333] text-sm">
                     +{getCountryCallingCode(selectedCountry)}
                   </span>
                 </span>
               </button>
             </PopoverTrigger>
             <PopoverContent
-              className="popover-size relative z-10 overflow-y-auto rounded-t-none bg-white p-0 !text-base"
+              className="popover-size relative z-10 overflow-y-auto rounded-t-none bg-white p-0 text-[#333] text-sm"
               align="start"
               side="bottom"
             >
@@ -202,7 +202,7 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
             value={phoneNumber}
             onChange={handlePhoneNumberChange}
             className={cn(
-              'h-[40px] rounded-[8px] bg-white px-3 py-2 !text-base text-[#0A0A0B] placeholder:text-gray-400',
+              'h-[40px] rounded-[8px] bg-white px-3 py-2 text-[#333] text-sm text-[#0A0A0B] placeholder:text-gray-400',
               `${error ? 'error-field border border-red-500' : 'border border-[#D1D1D1]'}`,
               !isValid && phoneNumber && 'border-red-500'
             )}

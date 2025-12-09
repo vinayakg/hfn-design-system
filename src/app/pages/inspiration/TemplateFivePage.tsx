@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { TemplateFive } from '@/components/inspirations/template-five';
 import { HFNButton } from '@/components/core/button';
 import type { BannerHeroSlide, CardSlide } from '@/components/core/carousel';
-import GalleryImage from '../../../../public/images/image.jpg';
+import GalleryImage from '../../../../src/assets/images/image.jpg';
 import { HFNIcon } from '@/components/core/icon';
 
 function TemplateOnePage() {
@@ -473,7 +473,7 @@ function TemplateOnePage() {
       {
         code: 'IND',
         label: 'IND',
-        icon: '/images/india.png',
+        icon: '../../src/assets/images/india.png',
         link: '#',
       },
     ],
@@ -496,16 +496,15 @@ function TemplateOnePage() {
   return (
     <div className="relative">
       {/* Back Button */}
-      <div className="fixed z-[9999] top-17 right-6">
+      <div className="fixed z-[9999] top-30 right-6">
         <HFNButton
           onClick={() => navigate('/inspiration')}
           variant="solid"
           color="primary"
-          size="sm"
+          size="md"
           iconName="arrow-left"
           iconPosition="left"
           label="Back"
-          className="hfn-gap-2 hfn-pl-2 hfn-pr-2 hfn-py-2"
         />
       </div>
       <TemplateFive {...templateOneProps} />

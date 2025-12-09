@@ -138,7 +138,7 @@ export const Autocomplete: FC<AutocompleteProps> = ({
               {multiValue.map((opt) => (
                 <span
                   key={opt.value}
-                  className="flex items-center text-sm bg-gray-100 rounded px-2 py-0.5"
+                  className="flex items-center text-sm bg-[#efefef] rounded px-2 py-0.5"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {opt.label}

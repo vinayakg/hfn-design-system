@@ -9,10 +9,10 @@ const meta: Meta<typeof Breadcrumb> = {
   tags: ['autodocs'],
   args: {
     items: [
-      { title: 'Home', href: '', icon: 'home', iconSize: 18 },
-      { title: 'Products', href: '', icon: 'tool', iconSize: 18 },
-      { title: 'Electronics', href: '', icon: 'user-check', iconSize: 18 },
-      { title: 'Smartphones', active: true, icon: 'upload', iconSize: 18 },
+      { title: 'Home', href: '', icon: 'home', iconSize: 16 },
+      { title: 'Products', href: '', icon: 'tool', iconSize: 16 },
+      { title: 'Electronics', href: '', icon: 'user-check', iconSize: 16 },
+      { title: 'Smartphones', active: true, icon: 'upload', iconSize: 16 },
     ],
   },
   parameters: {

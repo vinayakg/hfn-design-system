@@ -39,6 +39,7 @@ export interface OverlayIcon {
 export interface CardProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   imageSrc?: string;
+  imageHeight?: string;
   imageAlt?: string;
   imageWrapperClass?: string;
   overlays?: OverlayConfig[];
@@ -62,6 +63,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       contentPosition = 'bottom',
       className,
       imageSrc = '',
+      imageHeight = '',
       imageAlt = '',
       imagePosition = 'top',
       imageWrapperClass = '',
@@ -78,10 +80,11 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     },
     ref
   ) => {
+    const widthClass = imageHeight ? `h-[${imageHeight}]` : 'h-full';
     // map corners to Tailwind absolute positions
     const cornerMap: Record<CornerPosition, string> = {
-      'top-left': 'top-2 left-2',
-      'top-right': 'top-2 right-2',
+      'top-left': 'top-4 left-2',
+      'top-right': 'top-4 right-2',
       'bottom-left': 'bottom-2 left-2',
       'bottom-right': 'bottom-2 right-2',
     };
@@ -106,12 +109,14 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         <div
           className={`card-image relative flex-shrink-0 ${imageWrapperClass}`}
         >
-          <img
-            src={imageSrc}
-            alt={imageAlt}
-            className="w-full cursor-pointer object-cover rounded-t-[8px]"
-            loading="lazy"
-          />
+          <div className={`relative w-full flex justify-center items-center`}>
+            <img
+              src={imageSrc}
+              alt={imageAlt}
+              className={`rounded-t-[8px] object-cover ${widthClass} w-full`}
+              loading="lazy"
+            />
+          </div>
 
           {/* dynamic overlays */}
           {overlays.map((ovl, i) => {
@@ -157,7 +162,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
                 key={i}
                 onClick={onClick}
                 className={clsx(
-                  'absolute p-2',
+                  'absolute px-2 py-1 cursor-pointer transition hover:brightness-150',
                   cornerMap[position],
                   bgClassName ?? 'bg-white bg-white/90',
                   shapeClassName ?? 'rounded-full',
@@ -222,13 +227,20 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
                     size={16}
                     className="inline-block text-yellow-500"
                   />
-                  <span>{rating.toFixed(1)}</span>
+                  <span className="text-xs">{rating.toFixed(1)}</span>
                 </div>
               )}
             </div>
           )}
 
           {imageSrc && imagePosition === 'middle' && renderImageBlock()}
+
+          {/* 4) DESCRIPTION */}
+          {description && (
+            <div className="text-gray-600 dark:text-gray-400 text-sm font-normal flex-1 min-h-0">
+              {description}
+            </div>
+          )}
 
           {/* 3) ACTION ICONS */}
           {actions.length > 0 && (
@@ -247,13 +259,6 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
                   </div>
                 )
               )}
-            </div>
-          )}
-
-          {/* 4) DESCRIPTION */}
-          {description && (
-            <div className="text-gray-600 dark:text-gray-400 text-sm font-normal flex-1 min-h-0">
-              {description}
             </div>
           )}
 

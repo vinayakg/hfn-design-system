@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
+import { HFNIcon } from '@/components/core/icon';
 
 function GettingStarted() {
   const location = useLocation();
@@ -34,6 +35,10 @@ function GettingStarted() {
 
       <div className="mb-8">
         <h3 className="hfn-h3">Get Started</h3>
+        <p className="hfn-text-normal hfn-display-3-sm border-b py-4 mb-12">
+          General information for developers, designers & content creators about
+          HFN design system.
+        </p>
       </div>
 
       <div className="space-y-6 hfn-text-normal">
@@ -41,16 +46,20 @@ function GettingStarted() {
           <div className="mb-14">
             {/* Content Section */}
             <div className="" id="developers">
-              <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
+              <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">
                 For Developers
               </h2>
-              <p className="hfn-text-normal text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+              <p className="hfn-text-normal text-sm sm:text-base leading-relaxed">
                 Build faster with a consistent, scalable, and fully-typed
-                component library. Our design system provides production-ready
+                component library. HFN design system provides production-ready
                 React components that work seamlessly with all React frameworks,
                 and all modern build setups.
               </p>
-              <p></p>
+              <p className="hfn-text-normal text-sm sm:text-base leading-relaxed hfn-my-6">
+                <b>HFN design system</b> is the core system that powers all
+                heartfulness web user interfaces. Its implemented with React &
+                Typescript, And compatiable with ReactJS and NextJS projects.
+              </p>
               <ul className="hfn-my-6 hfn-text-normal">
                 <li className="hfn-mb-3">
                   <b>Reusable React Components</b> — UI components built with
@@ -74,14 +83,12 @@ function GettingStarted() {
                 </li>
               </ul>
               <p>
-                Spend less time reinventing UI and more time building features.
-                Your app stays consistent, maintainable, and future-proof.
-              </p>
-              <p className="hfn-mt-2">
-                Get start with the{' '}
-                <a href="/installation" className="custom">
-                  Installation
-                </a>
+                Development team spends less time in reinventing UI components
+                and more time building features. All applications stays
+                consistent, maintainable, and future-proof. Get start with the{' '}
+                <Link to="/installation" className="custom">
+                  Installation <HFNIcon color="#0058c2" name="link" size={14} />
+                </Link>
               </p>
             </div>
           </div>
@@ -89,7 +96,7 @@ function GettingStarted() {
           <div className="mb-14" id="designers">
             {/* Content Section */}
             <div className="">
-              <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
+              <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">
                 For Designers
               </h2>
               <p className="text-sm sm:text-base leading-relaxed">
@@ -122,13 +129,14 @@ function GettingStarted() {
                 implement.
               </p>
               <p className="hfn-mt-2">
-                Check the{' '}
+                Check{' '}
                 <a
                   href="https://www.figma.com/design/4Sqpr8flwzWW8pSUsw72S9/HFN-Design-System?node-id=91-13805&t=5kMVOEn0KTk34pUo-0"
                   target="_blank"
                   className="custom"
                 >
-                  Figma design system
+                  Figma for HFN design system{' '}
+                  <HFNIcon color="#0058c2" name="external-link" size={14} />
                 </a>
               </p>
             </div>
@@ -137,7 +145,7 @@ function GettingStarted() {
           <div className="mb-14" id="content-writer">
             {/* Content Section */}
             <div className="">
-              <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
+              <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">
                 For Content Creators
               </h2>
               <p className="text-sm sm:text-base leading-relaxed">
@@ -166,7 +174,8 @@ function GettingStarted() {
                   target="_blank"
                   className="custom"
                 >
-                  Figma for content placements
+                  Figma for content placements{' '}
+                  <HFNIcon color="#0058c2" name="external-link" size={14} />
                 </a>
               </p>
             </div>

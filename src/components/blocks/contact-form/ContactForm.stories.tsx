@@ -18,10 +18,10 @@ const meta: Meta<typeof ContactForm> = {
 export default meta;
 type Story = StoryObj<typeof ContactForm>;
 
-export const Default: Story = {
+export const Demo: Story = {
   args: {
     // eslint-disable-line no-console
-    onSubmit: (data) => console.log('Contact Form Submitted:', data),
+    onSubmit: () => {},
     sectionTitle: 'Connect with us',
     sectionDescription: '',
     buttonFullWidth: false,

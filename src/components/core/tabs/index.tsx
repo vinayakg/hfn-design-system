@@ -3,6 +3,7 @@ import React, { forwardRef } from 'react';
 import * as RadixTabs from '@radix-ui/react-tabs';
 import clsx from 'clsx';
 import { HFNIcon, IconName } from '../icon';
+import { HFNButton } from '../button';
 
 type RootProps = React.ComponentProps<typeof RadixTabs.Root>;
 type ListProps = React.ComponentProps<typeof RadixTabs.List>;
@@ -43,6 +44,8 @@ export interface HFNTabProps extends Omit<RootProps, 'children'> {
   colors?: TabColors;
   triggerMinWidth?: string | number;
   listAlignment?: 'left' | 'center' | 'right';
+  /** Callback for View All button click; if provided, button is shown */
+  onViewAll?: () => void;
 }
 
 const DEFAULT_COLORS: Required<TabColors> = {
@@ -67,6 +70,7 @@ export const Tabs = forwardRef<
     triggerMinWidth,
     listAlignment = 'left',
     header,
+    onViewAll,
     className: rootClass,
     ...rootProps
   },
@@ -94,7 +98,7 @@ export const Tabs = forwardRef<
     isVertical ? 'flex flex-col' : 'flex flex-nowrap overflow-x-auto', // removed flex-wrap
     'items-center',
     'scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[var(--tab-thumb)]',
-    'border-[var(tab-borderDefault)]'
+    'border-[var(--tab-borderDefault)]'
   );
 
   const sizeClasses: Record<TabSize, string> = {
@@ -105,7 +109,7 @@ export const Tabs = forwardRef<
 
   const triggerBase = clsx(
     sizeClasses[size],
-    'not-italic font-medium justify-center inline-flex items-center cursor-pointer text-center',
+    'not-italic font-medium justify-center inline-flex items-center space-x-2 cursor-pointer text-center',
     'disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none'
   );
 
@@ -182,7 +186,7 @@ export const Tabs = forwardRef<
                 )}
               >
                 {item.icon && (
-                  <span className="m-1">
+                  <span className="inline-flex items-center justify-center">
                     <HFNIcon
                       name={item.icon}
                       size={item?.iconWidth || 18}
@@ -196,6 +200,17 @@ export const Tabs = forwardRef<
           })}
         </RadixTabs.List>
       </div>
+      {onViewAll && (
+        <div className="text-right hfn-mb-4">
+          <HFNButton
+            variant="text"
+            color="primary"
+            label="View All"
+            className="font-bold"
+            onClick={onViewAll}
+          />
+        </div>
+      )}
       {items.map((item) => (
         <RadixTabs.Content
           key={item.id}

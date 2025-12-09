@@ -15,7 +15,7 @@ import { HFNButton } from './index';
     children: 'Click me',
     variant: 'solid',
     color: 'auto',
-    size: 'm',
+    size: 'md',
     iconName: '',
     iconPosition: 'left',
     disabled: false
@@ -31,7 +31,7 @@ import { HFNButton } from './index';
     },
     size: {
       control: { type: 'select' },
-      options: ['l', 'm', 's', 'icon']
+      options: ["sm" | "md" | "lg"]
     },
     iconName: {
       control: { type: 'text' },
@@ -71,7 +71,7 @@ A flexible button component with variants, colors, sizes, and optional icons.
 
 To use the `HFNButton` in your application, import it like this:
 
- `import { HFNButton } from 'fs-coreui';`
+ `import { HFNButton } from '@hfn-uicore/core';`
 
 ---
 

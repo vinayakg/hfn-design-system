@@ -4,7 +4,7 @@ export const tokensData = [
     title: 'Colors',
     description:
       'A unified color palette to ensure visual harmony and accessibility.',
-    imageSrc: '/dashboard/colors.png',
+    imageSrc: '../../src/assets/dashboard/colors.png',
     route: 'play/?path=/story/tokens-colors--all-colors',
     imageAlt: 'Colors',
   },
@@ -13,7 +13,7 @@ export const tokensData = [
     title: 'Shadows',
     description:
       'Depth and hierarchy made simple with predefined shadow styles.',
-    imageSrc: '/dashboard/shadows.png',
+    imageSrc: '../../src/assets/dashboard/shadows.png',
     imageAlt: 'Shadows',
     route: 'play/?path=/story/tokens-shadows--all-shadows',
   },
@@ -22,7 +22,7 @@ export const tokensData = [
     title: 'Typography',
     description:
       'Consistent text styling for clear, readable, and elegant interfaces.',
-    imageSrc: '/dashboard/typography.png',
+    imageSrc: '../../src/assets/dashboard/typography.png',
     imageAlt: 'Typography',
     route: 'play/?path=/story/tokens-typography--headings',
   },

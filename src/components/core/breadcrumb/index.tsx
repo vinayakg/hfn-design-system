@@ -38,7 +38,7 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
 
     return (
       <nav ref={ref} aria-label="Breadcrumb" className={className} {...rest}>
-        <ol className="flex items-center text-sm">
+        <ol className="flex items-center text-l">
           {items.map((item, idx) => {
             const isLast = idx === items.length - 1;
             const isCurrent = item.active ?? isLast;
@@ -46,10 +46,12 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
 
             return (
               <li key={key} className="flex items-center">
-                {idx > 0 && <span className="px-2">{sep}</span>}
+                {idx > 0 && (
+                  <span className="px-2 flex items-center">{sep}</span>
+                )}
                 <div className="flex items-center">
                   {item?.icon && (
-                    <span className="hfn-mr-1">
+                    <span className="hfn-mr-1 flex items-center">
                       <HFNIcon
                         name={item.icon}
                         size={item?.iconSize || 16}

@@ -162,11 +162,7 @@ export function TemplateThree({
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <Header
-        logo={logo}
-        menuItems={headerMenuItems}
-        className="border-b-2 border-secondary-light"
-      >
+      <Header logo={logo} menuItems={headerMenuItems} containerSize="xl">
         <div className="hidden lg:block">
           <HFNButton
             variant="solid"
@@ -206,7 +202,7 @@ export function TemplateThree({
         {facilities.length > 0 && (
           <section className="hfn-py-4 hfn-px-4">
             <div className="hfn-container-xl mx-auto">
-              <p className="sm:text-[32px] hfn-grey-400 text-[24px] font-[700] hfn-mb-4 sm:hfn-mt-8 font-pfDisplay text-center">
+              <p className="sm:text-[32px] hfn-grey-400 text-[24px] font-[700] hfn-mb-4 hfn-mt-8 font-pfDisplay text-center">
                 Explore Our Sports Facilities
               </p>
               <p className="text-center text-gray-600 hfn-mb-8 font-publicSans">
@@ -306,7 +302,7 @@ export function TemplateThree({
                               }
                               width="100%"
                               className="h-full rounded-xl hover:shadow-md transition-transform duration-300 border hfn-border-stroke-subtle"
-                              cardContentClassName="hfn-p-4"
+                              cardContentClassName="hfn-py-4 hfn-px-2"
                             />
                           </SmartLink>
                         </div>
@@ -322,7 +318,7 @@ export function TemplateThree({
         {/* HISA Info Section */}
         {hisaInfo && (
           <section className="hfn-py-4">
-            <div className="mx-auto max-w-[1280px] hfn-px-0">
+            <div className="mx-auto max-w-[1280px] hfn-py-4">
               <p className="sm:text-[32px] hfn-grey-400 text-[24px] font-[700] hfn-mb-4 sm:hfn-mt-8 font-pfDisplay text-center">
                 {hisaInfo.title}
               </p>
@@ -343,7 +339,7 @@ export function TemplateThree({
               )}
               <div>
                 <div className="hfn-container-grid mx-auto hfn-px-0">
-                  <div className="hfn-row hfn-gap-5 justify-center hfn-mb-16 lg:hfn-mb-10 hfn-shadow-sm rounded md:hfn-p-6 hfn-p-1 hfn-bg-background-muted border hfn-border-stroke-subtle">
+                  <div className="hfn-row hfn-gap-5 justify-center hfn-mb-8 lg:hfn-mb-10 hfn-shadow-sm rounded md:hfn-p-6 hfn-p-1 bg-[#F9FCFE] border hfn-border-stroke-subtle">
                     <div className="flex justify-center grid-col-12 grid-col-md-5 hfn-p-2 self-start md:order-1">
                       <img
                         alt={hisaInfo.title}
@@ -367,7 +363,7 @@ export function TemplateThree({
                     </div>
                     {hisaInfo.facilities && hisaInfo.facilities.length > 0 && (
                       <div className="grid-col-12 text-center order-last">
-                        <div className="border-t divide-x divide-y hfn-py-5">
+                        <div className="border-t border-[#e5e7eb] hfn-m-4 divide-x divide-y hfn-py-5">
                           <b className="text-bold">
                             World-Class Facilities Spanning 54,680 sq. ft., the
                             HISA offers top-tier infrastructure
@@ -388,7 +384,7 @@ export function TemplateThree({
                                   src={facility.icon}
                                 />
                               </div>
-                              <div className="font-bold text-[10px] text-sm text-gray-700 leading-tight uppercase">
+                              <div className="font-bold hfn-p-2 text-sm text-gray-700 leading-tight uppercase border-l border-[#e5e7eb]">
                                 <p>{facility.title}</p>
                               </div>
                             </div>
@@ -406,16 +402,18 @@ export function TemplateThree({
         {/* Events Section */}
         {events.length > 0 && (
           <section className="hfn-py-5 hfn-px-4 bg-white">
-            <div className="hfn-container-lg mx-auto">
+            <div className="hfn-container-xl hfn-px-10">
               <p className="sm:text-[32px] hfn-grey-400 text-[24px] font-[700] hfn-mb-4 sm:hfn-mt-5 font-pfDisplay text-center">
                 Top Upcoming Events
               </p>
-              <p className="hfn-caption sm:text-[16px] text-gray-600 hfn-mb-8 text-center font-publicSans">
+              <p className="text-gray-600 hfn-mb-6 text-center">
                 Discover Events and Programs - Join Our Upcoming Events!
               </p>
               <HFNTab
                 defaultValue="domestic"
                 variant="solid-rounded"
+                listAlignment="center"
+                onViewAll={undefined}
                 items={[
                   {
                     id: 'domestic',
@@ -437,15 +435,15 @@ export function TemplateThree({
                                 </div>
                               </div>
                               <div className="flex-1 flex flex-col justify-center min-w-0">
-                                <h3 className="font-medium hfn-grey-400 text-sm sm:text-base hfn-mb-3 leading-relaxed">
+                                <h3 className="text-sm hfn-grey-400 hfn-mb-3 leading-relaxed">
                                   {event.title}
                                 </h3>
-                                <div className="flex flex-wrap hfn-gap-2 sm:hfn-gap-4 text-xs sm:text-sm text-gray-600 hfn-p-2 sm:hfn-p-3 rounded hfn-bg-background-elevated border hfn-border-stroke-subtle">
-                                  <div className="flex items-center gap-2">
+                                <div className="flex flex-wrap hfn-gap-2 sm:hfn-gap-4 text-sm text-gray-600 hfn-p-2 sm:hfn-p-3 rounded hfn-bg-background-elevated border hfn-border-stroke-subtle">
+                                  <div className="flex items-center gap-2 hfn-mr-4">
                                     <House className="w-4 h-4 hfn-grey-300 flex-shrink-0" />
                                     <span>BAI</span>
                                   </div>
-                                  <div className="flex items-center gap-2">
+                                  <div className="flex items-center gap-2 hfn-mr-4">
                                     <Calendar className="w-4 h-4 hfn-grey-300 flex-shrink-0" />
                                     <span>{event.dateFull}</span>
                                   </div>
@@ -513,7 +511,9 @@ export function TemplateThree({
                   },
                 ]}
                 listProps={{
-                  className: 'justify-center hfn-mb-4',
+                  'aria-label': 'Demo Tabs',
+                  className:
+                    'flex overflow-x-auto whitespace-nowrap gap-2 border border-[#e5e7eafc] hfn-p-1 hfn-my-4 rounded-xl sm:flex-nowrap sm:justify-end',
                 }}
               />
             </div>
@@ -580,12 +580,12 @@ export function TemplateThree({
 
         {/* News Section */}
         {news.length > 0 && (
-          <section className="sm:hfn-pb-8 md:hfn-pb-12 hfn-px-4 bg-gray-50 hfn-py-5">
-            <div className="hfn-container-xl mx-auto">
+          <section className="sm:hfn-pb-8 md:hfn-pb-12 hfn-px-4 bg-[#f9fafb] hfn-py-5">
+            <div className="hfn-container-xl mx-auto hfn-mb-12">
               <p className="sm:text-[32px] text-[24px] font-[700] font-pfDisplay text-center hfn-pt-12 hfn-mb-2">
                 Latest News & Updates
               </p>
-              <p className="text-center text-gray-600 hfn-mb-8 font-publicSans">
+              <p className="text-center text-gray-600 hfn-mb-12">
                 Stay Updated on Inspiring News, Information, and Transformative
               </p>
               <div className="hfn-container-grid">
@@ -679,6 +679,7 @@ export function TemplateThree({
                 }
               : undefined,
           }}
+          containerSize="xl"
         />
       )}
     </div>
