@@ -27,7 +27,7 @@
     "build:css": "node -e \"require('os').platform() === 'win32' ? require('child_process').execSync('npm run build:css:windows', { stdio: 'inherit' }) : require('child_process').execSync('npm run build:css:unix', { stdio: 'inherit' })\"",
     "lint": "eslint .",
     "preview": "vite preview",
-    "prepare": "husky install",
+    "prepare": "if [ \"$CI\" != \"true\" ]; then husky install; fi",
     "lint-staged": "lint-staged",
     "storybook": "storybook dev -p 6006 --config-dir .storybook",
     "build-storybook": "storybook build --config-dir .storybook",
