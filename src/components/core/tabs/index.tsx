@@ -98,7 +98,7 @@ export const Tabs = forwardRef<
     isVertical ? 'flex flex-col' : 'flex flex-nowrap overflow-x-auto', // removed flex-wrap
     'items-center',
     'scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[var(--tab-thumb)]',
-    'border-[var(tab-borderDefault)]'
+    'border-[var(--tab-borderDefault)]'
   );
 
   const sizeClasses: Record<TabSize, string> = {

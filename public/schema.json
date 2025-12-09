@@ -1718,53 +1718,1930 @@
   "deprecated": false,
   "props": [
     {
-      "name": "title",
-      "type": "STRING",
-      "description": "Main title of the donation card.",
-      "value": ""
-    },
-    {
-      "name": "subtitle",
-      "type": "STRING",
-      "description": "Secondary title displayed below the main title.",
-      "value": ""
-    },
-    {
-      "name": "description",
-      "type": "STRING|NODE",
-      "description": "Detailed description text/content for the card.",
-      "value": ""
-    },
-    {
-      "name": "readMoreUrl",
-      "type": "STRING",
-      "description": "URL to redirect when clicking read-more link.",
-      "value": ""
-    },
-    {
-      "name": "readMoreNewTab",
-      "type": "BOOLEAN",
-      "description": "Opens the read-more link in a new browser tab.",
-      "value": "true|false"
-    },
-    {
-      "name": "readMoreLabel",
-      "type": "STRING",
-      "description": "Label text for the read-more link.",
-      "value": ""
-    },
-    {
-      "name": "statData",
-      "type": "STRING",
-      "description": "Stat block showing icon, title, and value.",
-      "value": ""
-    },
-    {
-      "name": "buttonProps",
-      "type": "STRING",
-      "description": "Props passed to the Donate button.",
-      "value": ""
-      
+        "coreComponent": [
+            {
+                "label": "Breadcrumb",
+                "importText": "import { HFNBreadcrumb } from 'hfn-core-components';",
+                "codeSnippet": "<HFNBreadcrumb menuItems={[{'label': 'Categories'},{'label': 'Sports'},{'label': 'Football'},{'label': 'Countries'},{'label': 'Spain'},{'label': 'F.C. Barcelona'},{'label': 'Squad'}]} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-breadcrumb--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "menuItems",
+                        "type": "CUSTOM",
+                        "description": "An array of menu items to be displayed in the breadcrumb.",
+                        "value": "red|blue|green"
+                    }
+                ]
+            },
+            {
+                "label": "Card",
+                "importText": "import { HFNCard } from 'hfn-core-components';",
+                "codeSnippet": "<HFNCard title={'Demo Card'} subTitle={'description for title'} children={<div>write the body content here</div>} className='className' />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-card--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "title",
+                        "type": "STRING",
+                        "description": "Lorem ipsum is a dummy text.",
+                        "value": ""
+                    },
+                    {
+                        "name": "subTitle",
+                        "type": "STRING",
+                        "description": "Lorem ipsum is a dummy text.",
+                        "value": ""
+                    },
+                    {
+                        "name": "children",
+                        "type": "STRING",
+                        "description": "Lorem ipsum is a dummy text.",
+                        "value": ""
+                    },
+                    {
+                        "name": "className",
+                        "type": "STRING",
+                        "description": "Lorem ipsum is a dummy text.",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "Accordion",
+                "importText": "import { Accordion as HFNAccordion } from 'hfn-core-components';",
+                "codeSnippet": "<HFNAccordion type='single' defaultValue='item-1' items={[{ id: 'item-1', header: 'Section 1', content: 'Content for section 1' }, { id: 'item-2', header: 'Section 2', content: 'Content for section 2' }]} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-accordion--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "type",
+                        "type": "CUSTOM",
+                        "description": "Mode of the accordion. Use 'single' for one open item at a time, or 'multiple' to allow multiple sections to stay open.",
+                        "value": "single|multiple"
+                    },
+                    {
+                        "name": "defaultValue",
+                        "type": "STRING",
+                        "description": "Default open item(s). A string for 'single' mode or string[] for 'multiple' mode.",
+                        "value": ""
+                    },
+                    {
+                        "name": "collapsible",
+                        "type": "BOOLEAN",
+                        "description": "Whether a section in 'single' mode can be collapsed when open.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "variant",
+                        "type": "CUSTOM",
+                        "description": "Visual style of the accordion.",
+                        "value": "card|list"
+                    },
+                    {
+                        "name": "items",
+                        "type": "STRING",
+                        "description": "Array of accordion items containing id, header, content, icon, and disabled.",
+                        "value": ""
+                    },
+                    {
+                        "name": "className",
+                        "type": "STRING",
+                        "description": "Additional class names for the accordion container.",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "Alert Modal",
+                "importText": "import { AlertModal as HFNAlertModal } from 'hfn-core-components';",
+                "codeSnippet": "<HFNAlertModal title=\"Delete item\" icon=\"warning\" defaultOpen={false}>Are you sure you want to delete this item?</HFNAlertModal>",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-alert-modal--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "trigger",
+                        "type": "STRING",
+                        "description": "Element that triggers the modal when clicked.",
+                        "value": ""
+                    },
+                    {
+                        "name": "title",
+                        "type": "STRING",
+                        "description": "Modal title displayed in the header.",
+                        "value": ""
+                    },
+                    {
+                        "name": "icon",
+                        "type": "STRING",
+                        "description": "Optional icon displayed next to the title.",
+                        "value": ""
+                    },
+                    {
+                        "name": "children",
+                        "type": "STRING",
+                        "description": "Modal body content.",
+                        "value": ""
+                    },
+                    {
+                        "name": "defaultHeader",
+                        "type": "BOOLEAN",
+                        "description": "Whether to show the default header layout.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "defaultFooter",
+                        "type": "BOOLEAN",
+                        "description": "Whether to show the default footer with cancel button.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "open",
+                        "type": "BOOLEAN",
+                        "description": "Controls modal open/close in controlled mode.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "defaultOpen",
+                        "type": "BOOLEAN",
+                        "description": "Sets the initial open state in uncontrolled mode.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "onOpenChange",
+                        "type": "STRING",
+                        "description": "Callback fired when modal open state changes.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onCancel",
+                        "type": "STRING",
+                        "description": "Callback fired when default Cancel button is clicked.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onClose",
+                        "type": "STRING",
+                        "description": "Callback fired when modal closes via any method.",
+                        "value": ""
+                    },
+                    {
+                        "name": "cancelButtonProps",
+                        "type": "STRING",
+                        "description": "Props applied to the Cancel button in the footer.",
+                        "value": ""
+                    },
+                    {
+                        "name": "showCloseButton",
+                        "type": "BOOLEAN",
+                        "description": "Whether to show the close (X) icon in the header.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "footerVariant",
+                        "type": "STRING",
+                        "description": "Layout style for the footer buttons.",
+                        "value": ""
+                    },
+                    {
+                        "name": "align",
+                        "type": "STRING",
+                        "description": "Alignment for header and content.",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "Avatar",
+                "importText": "import { HFNAvatar } from 'hfn-core-components';",
+                "codeSnippet": "<HFNAvatar variant=\"default\" src=\"../src/assets/images/user.jpg\" alt=\"John Doe\" size=\"md\" status=\"online\" />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-avatar--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "variant",
+                        "type": "CUSTOM",
+                        "description": "Determines the avatar type: default, group, or withLabel.",
+                        "value": "default|group|withLabel"
+                    },
+                    {
+                        "name": "src",
+                        "type": "STRING",
+                        "description": "Image URL for the avatar (default and withLabel variants only).",
+                        "value": ""
+                    },
+                    {
+                        "name": "alt",
+                        "type": "STRING",
+                        "description": "Alt text for the avatar image. Used to generate fallback initials.",
+                        "value": ""
+                    },
+                    {
+                        "name": "fallbackText",
+                        "type": "STRING",
+                        "description": "Custom fallback text shown when image fails or unavailable.",
+                        "value": ""
+                    },
+                    {
+                        "name": "size",
+                        "type": "CUSTOM",
+                        "description": "Avatar size variant.",
+                        "value": "sm|md|lg|xl"
+                    },
+                    {
+                        "name": "status",
+                        "type": "CUSTOM",
+                        "description": "User status dot shown on bottom-right.",
+                        "value": "online|offline|away"
+                    },
+                    {
+                        "name": "placeholder",
+                        "type": "STRING",
+                        "description": "Shows a placeholder icon instead of an image or initials.",
+                        "value": ""
+                    },
+                    {
+                        "name": "className",
+                        "type": "STRING",
+                        "description": "Additional classes applied to the avatar root.",
+                        "value": ""
+                    },
+                    {
+                        "name": "children",
+                        "type": "STRING",
+                        "description": "Used only in group variant: array of Avatar children.",
+                        "value": ""
+                    },
+                    {
+                        "name": "max",
+                        "type": "NUMBER",
+                        "description": "Maximum visible avatars in group variant.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onAdd",
+                        "type": "STRING",
+                        "description": "Callback triggered when add button is clicked (group variant).",
+                        "value": ""
+                    },
+                    {
+                        "name": "name",
+                        "type": "STRING",
+                        "description": "Name label shown in withLabel variant.",
+                        "value": ""
+                    },
+                    {
+                        "name": "email",
+                        "type": "STRING",
+                        "description": "Email label shown under the name (withLabel variant).",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "Badge",
+                "importText": "import { HFNBadge } from 'hfn-core-components';",
+                "codeSnippet": "<HFNBadge color=\"primary\" variant=\"solid\">New</HFNBadge>",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-badge--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "color",
+                        "type": "CUSTOM",
+                        "description": "Color theme for the badge.",
+                        "value": "auto|gray|primary|red|green|yellow"
+                    },
+                    {
+                        "name": "variant",
+                        "type": "CUSTOM",
+                        "description": "Style variant of the badge.",
+                        "value": "solid|subtle|outline"
+                    },
+                    {
+                        "name": "size",
+                        "type": "CUSTOM",
+                        "description": "One of three sizes: small, medium, large.",
+                        "value": "sm|md|lg"
+                    },
+                    {
+                        "name": "startDecorator",
+                        "type": "STRING",
+                        "description": "Element rendered before the text.",
+                        "value": ""
+                    },
+                    {
+                        "name": "endDecorator",
+                        "type": "STRING",
+                        "description": "Element rendered after the text.",
+                        "value": ""
+                    },
+                    {
+                        "name": "children",
+                        "type": "STRING",
+                        "description": "Optional text or React node inside the badge.",
+                        "value": ""
+                    },
+                    {
+                        "name": "iconOnly",
+                        "type": "BOOLEAN",
+                        "description": "Displays badge as a circular icon-only badge.",
+                        "value": "true|false"
+                    }
+                ]
+            },
+            {
+                "label": "Button",
+                "importText": "import { HFNButton } from 'hfn-core-components';",
+                "codeSnippet": "<HFNButton label=\"Click Me\" variant=\"solid\" color=\"primary\" />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-button--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "variant",
+                        "type": "CUSTOM",
+                        "description": "Defines the visual style of the button.",
+                        "value": "solid|outline|text"
+                    },
+                    {
+                        "name": "color",
+                        "type": "CUSTOM",
+                        "description": "Color theme of the button.",
+                        "value": "auto|primary|secondary|warning|success|error|default"
+                    },
+                    {
+                        "name": "size",
+                        "type": "CUSTOM",
+                        "description": "Size of the button.",
+                        "value": "sm|md|lg"
+                    },
+                    {
+                        "name": "label",
+                        "type": "STRING",
+                        "description": "Text label displayed inside the button.",
+                        "value": ""
+                    },
+                    {
+                        "name": "iconName",
+                        "type": "CUSTOM",
+                        "description": "Optional icon name from the icon library.",
+                        "value": ""
+                    },
+                    {
+                        "name": "iconPosition",
+                        "type": "CUSTOM",
+                        "description": "Position of the icon relative to the text.",
+                        "value": "left|right"
+                    },
+                    {
+                        "name": "children",
+                        "type": "STRING",
+                        "description": "Custom React children. Overrides label if provided.",
+                        "value": ""
+                    },
+                    {
+                        "name": "disabled",
+                        "type": "BOOLEAN",
+                        "description": "Disables the button interaction.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "onClick",
+                        "type": "STRING",
+                        "description": "Callback executed when the button is clicked.",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "DataTable",
+                "importText": "import { HFNDataTable } from 'hfn-core-components';",
+                "codeSnippet": "<HFNDataTable options={{ url: '/api/users', columns: [{ field: 'name', header: 'Name' }] }} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-datatable--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "options",
+                        "type": "STRING",
+                        "description": "Configuration object that controls DataTable behavior such as columns, pagination, sorting, filtering, layout, cards view, actions, and API details.",
+                        "value": ""
+                    },
+                    {
+                        "name": "payload",
+                        "type": "STRING",
+                        "description": "Additional payload sent with API requests.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onLoad",
+                        "type": "STRING",
+                        "description": "Callback triggered after table data is loaded from API or static source. Receives (data, success).",
+                        "value": ""
+                    },
+                    {
+                        "name": "onSelection",
+                        "type": "STRING",
+                        "description": "Callback triggered when row selection changes.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onFilterApply",
+                        "type": "STRING",
+                        "description": "Callback triggered when filters are applied from toolbar modal.",
+                        "value": ""
+                    },
+                    {
+                        "name": "hideToolbar",
+                        "type": "BOOLEAN",
+                        "description": "If true, hides the toolbar above the data table.",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "className",
+                        "type": "STRING",
+                        "description": "Custom CSS class name for styling the root container.",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "Footer",
+                "importText": "import { HFNFooter } from 'hfn-core-components';",
+                "codeSnippet": "<HFNFooter data={{\n  playStoreUrl: '',\n  appStoreUrl: '',\n  copyRightText: '© 2025 Heartfulness',\n  termsLink: '/terms',\n  privacyLink: '/privacy',\n  footerLogo: { url: '/logo.svg', width: 120, height: 40 },\n  playStoreLogo: { url: '/playstore.svg', width: 120, height: 40 },\n  appStoreLogo: { url: '/appstore.svg', width: 120, height: 40 },\n  footerMenus: [\n    {\n      title: 'About',\n      menuItem: [\n        { text: 'Mission', url: '/mission', newTab: false },\n        { text: 'Team', url: '/team', newTab: false }\n      ]\n    }\n  ],\n  socialMenu: {\n    title: 'Follow Us',\n    menuItem: [\n      {\n        text: 'Facebook',\n        url: '#',\n        newTab: true,\n        icon: { url: '/fb.svg' }\n      }\n    ]\n  }\n}} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-footer--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "data",
+                        "type": "STRING",
+                        "description": "Footer content including logos, menus, links, and social items.",
+                        "value": ""
+                    },
+                    {
+                        "name": "containerSize",
+                        "type": "CUSTOM",
+                        "description": "Sets the width of the container.",
+                        "value": "sm|md|lg|xl|full"
+                    }
+                ]
+            },
+            {
+                "label": "Header",
+                "importText": "import { HFNHeader } from 'hfn-core-components';",
+                "codeSnippet": "<HFNHeader\n  logo={{ url: '/logo.svg', alt: 'Logo', width: 120, height: 40 }}\n  menuItems={[\n    {\n      id: 1,\n      text: 'About',\n      url: '/about',\n      subItems: [\n        { id: 11, text: 'Mission', url: '/about/mission' },\n        { id: 12, text: 'Team', url: '/about/team' }\n      ]\n    },\n    { id: 2, text: 'Events', url: '/events' }\n  ]}\n  locales={[\n    { code: 'en', label: 'English' },\n    { code: 'hi', label: 'Hindi' }\n  ]}\n  selectedLocale=\"en\"\n  onLocaleChange={(code) => console.log(code)}\n  onSignIn={() => console.log('Sign In')}\n  onSignOut={() => console.log('Sign Out')}\n  user={null}\n/>",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-header--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "logo",
+                        "type": "STRING",
+                        "description": "Logo displayed on the left side of the header.",
+                        "value": ""
+                    },
+                    {
+                        "name": "menuItems",
+                        "type": "STRING",
+                        "description": "Navigation menu items with support for nested submenus.",
+                        "value": ""
+                    },
+                    {
+                        "name": "locales",
+                        "type": "STRING",
+                        "description": "List of available locales for the language selector.",
+                        "value": ""
+                    },
+                    {
+                        "name": "selectedLocale",
+                        "type": "CUSTOM",
+                        "description": "Currently active locale code.",
+                        "value": "en|hi|fr|other"
+                    },
+                    {
+                        "name": "onLocaleChange",
+                        "type": "STRING",
+                        "description": "Callback fired when the locale is changed.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onSignIn",
+                        "type": "STRING",
+                        "description": "Callback executed when the user clicks the Sign In button.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onSignOut",
+                        "type": "STRING",
+                        "description": "Callback executed when the user signs out.",
+                        "value": ""
+                    },
+                    {
+                        "name": "user",
+                        "type": "STRING",
+                        "description": "Authenticated user details. If null, Sign In button is shown.",
+                        "value": ""
+                    },
+                    {
+                        "name": "LinkComponent",
+                        "type": "STRING",
+                        "description": "Custom link renderer for overriding default <SmartLink> behavior.",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "Icon",
+                "importText": "import { HFNIcon } from 'hfn-core-components';",
+                "codeSnippet": "<HFNIcon name=\"heart\" size={24} color=\"red\" />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-icon--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "name",
+                        "type": "STRING",
+                        "description": "Name of the icon. Must match one of the keys from the ICONS map.",
+                        "value": ""
+                    },
+                    {
+                        "name": "size",
+                        "type": "STRING",
+                        "description": "Pixel size of the icon. Controls width and height.",
+                        "value": ""
+                    },
+                    {
+                        "name": "color",
+                        "type": "STRING",
+                        "description": "CSS color used for the icon stroke.",
+                        "value": ""
+                    },
+                    {
+                        "name": "fill",
+                        "type": "STRING",
+                        "description": "SVG fill color for the icon.",
+                        "value": ""
+                    },
+                    {
+                        "name": "className",
+                        "type": "STRING",
+                        "description": "Optional class applied to the icon wrapper.",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "Modal",
+                "importText": "import { HFNModal } from 'hfn-core-components';",
+                "codeSnippet": "<HFNModal title=\"Sample Modal\" icon=\"info\" trigger={<button>Open Modal</button>}>\n  <p>This is modal content.</p>\n</HFNModal>",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-alert-modal--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "trigger",
+                        "type": "STRING",
+                        "description": "Custom trigger element that opens the modal.",
+                        "value": ""
+                    },
+                    {
+                        "name": "title",
+                        "type": "STRING",
+                        "description": "The title text or ReactNode displayed in the modal header.",
+                        "value": ""
+                    },
+                    {
+                        "name": "icon",
+                        "type": "STRING",
+                        "description": "Optional icon name to display beside the title.",
+                        "value": ""
+                    },
+                    {
+                        "name": "children",
+                        "type": "STRING",
+                        "description": "Content to display inside the modal.",
+                        "value": ""
+                    },
+                    {
+                        "name": "defaultHeader",
+                        "type": "BOOLEAN",
+                        "description": "Whether to use the default modal header layout.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "open",
+                        "type": "BOOLEAN",
+                        "description": "Controls the modal visibility (controlled mode).",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "defaultOpen",
+                        "type": "BOOLEAN",
+                        "description": "Initial open state (uncontrolled mode).",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "onOpenChange",
+                        "type": "STRING",
+                        "description": "Callback fired when open state changes.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onClose",
+                        "type": "STRING",
+                        "description": "Callback executed only when modal closes.",
+                        "value": ""
+                    },
+                    {
+                        "name": "closeOnInteractOutside",
+                        "type": "BOOLEAN",
+                        "description": "Prevents closing when clicking outside if set to false.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "closeOnEscapeKeyDown",
+                        "type": "BOOLEAN",
+                        "description": "Prevents closing when pressing Escape key if set to false.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "showCloseButton",
+                        "type": "BOOLEAN",
+                        "description": "Whether to show the close button in the header.",
+                        "value": "true|false"
+                    }
+                ]
+            },
+            {
+                "label": "Slider",
+                "importText": "import { HFNSlider } from 'hfn-core-components';",
+                "codeSnippet": "<HFNSlider value={50} onChange={(v) => console.log(v)} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-slider--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "value",
+                        "type": "CUSTOM",
+                        "description": "If range = false, value is a single number. If range = true, value is a tuple [minVal, maxVal].",
+                        "value": ""
+                    },
+                    {
+                        "name": "onChange",
+                        "type": "STRING",
+                        "description": "Callback fired when the slider value changes. Returns a single number or a tuple depending on range mode.",
+                        "value": ""
+                    },
+                    {
+                        "name": "min",
+                        "type": "NUMBER",
+                        "description": "Minimum allowed slider value.",
+                        "value": "0"
+                    },
+                    {
+                        "name": "max",
+                        "type": "NUMBER",
+                        "description": "Maximum allowed slider value.",
+                        "value": "100"
+                    },
+                    {
+                        "name": "step",
+                        "type": "NUMBER",
+                        "description": "Increment step value.",
+                        "value": "1"
+                    },
+                    {
+                        "name": "trackColor",
+                        "type": "STRING",
+                        "description": "Background color of the track.",
+                        "value": "CSS class or Tailwind class"
+                    },
+                    {
+                        "name": "rangeColor",
+                        "type": "STRING",
+                        "description": "Color of the filled active range.",
+                        "value": "CSS class or Tailwind class"
+                    },
+                    {
+                        "name": "thumbColor",
+                        "type": "STRING",
+                        "description": "Styling applied to the slider thumb.",
+                        "value": "CSS class or Tailwind class"
+                    },
+                    {
+                        "name": "showValueLabel",
+                        "type": "BOOLEAN",
+                        "description": "Shows value label above/below the thumb when tooltip is disabled.",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "labelPosition",
+                        "type": "CUSTOM",
+                        "description": "Determines whether the label is displayed above or below the thumb.",
+                        "value": "top | bottom"
+                    },
+                    {
+                        "name": "valueLabelClassName",
+                        "type": "STRING",
+                        "description": "Custom class for styling the value label.",
+                        "value": ""
+                    },
+                    {
+                        "name": "tooltip",
+                        "type": "BOOLEAN",
+                        "description": "Shows tooltip-style value bubble on the thumb.",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "tooltipClassName",
+                        "type": "STRING",
+                        "description": "Styling applied to the tooltip bubble.",
+                        "value": ""
+                    },
+                    {
+                        "name": "range",
+                        "type": "BOOLEAN",
+                        "description": "Enables range mode, letting you choose two values (min and max).",
+                        "value": "true | false"
+                    }
+                ]
+            },
+            {
+                "label": "Tabs",
+                "importText": "import { HFNTab } from 'hfn-core-components';",
+                "codeSnippet": "<HFNTab items={[{ id: 'tab1', label: 'Tab 1', content: <div>Content 1</div> }]} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-tab--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "items",
+                        "type": "STRING",
+                        "description": "List of tab items to render. Each item contains id, label, content, and optional icon and props.",
+                        "value": ""
+                    },
+                    {
+                        "name": "variant",
+                        "type": "CUSTOM",
+                        "description": "Visual variant of the tab component.",
+                        "value": "line|enclosed|solid-rounded"
+                    },
+                    {
+                        "name": "size",
+                        "type": "CUSTOM",
+                        "description": "Controls tab size and spacing.",
+                        "value": "sm|md|lg"
+                    },
+                    {
+                        "name": "colors",
+                        "type": "STRING",
+                        "description": "Custom color configuration for tab states including border, activeBg, hoverBg, text etc.",
+                        "value": ""
+                    },
+                    {
+                        "name": "listProps",
+                        "type": "STRING",
+                        "description": "Props passed directly to RadixTabs.List.",
+                        "value": ""
+                    },
+                    {
+                        "name": "triggerMinWidth",
+                        "type": "STRING",
+                        "description": "Minimum width for all triggers.",
+                        "value": ""
+                    },
+                    {
+                        "name": "orientation",
+                        "type": "STRING",
+                        "description": "Orientation of the tabs.",
+                        "value": "horizontal|vertical"
+                    },
+                    {
+                        "name": "defaultValue",
+                        "type": "STRING",
+                        "description": "Default active tab ID.",
+                        "value": ""
+                    }
+                ],
+                "itemSchema": {
+                    "id": "STRING",
+                    "label": "STRING",
+                    "content": "STRING",
+                    "title": "STRING",
+                    "icon": "STRING",
+                    "iconWidth": "NUMBER",
+                    "disabled": "BOOLEAN",
+                    "triggerProps": "STRING",
+                    "contentProps": "STRING"
+                }
+            },
+            {
+                "label": "Toaster",
+                "importText": "import { HFNToaster, toaster } from 'hfn-core-components';",
+                "codeSnippet": "<HFNToaster position=\"top\" />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-toaster--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "severity",
+                        "type": "CUSTOM",
+                        "description": "The toast severity variant that triggers a declarative toast.",
+                        "value": "default|success|error|warning|info"
+                    },
+                    {
+                        "name": "summary",
+                        "type": "STRING",
+                        "description": "Title text for the toast when triggered declaratively.",
+                        "value": ""
+                    },
+                    {
+                        "name": "detail",
+                        "type": "STRING",
+                        "description": "Description text for the toast when triggered declaratively.",
+                        "value": ""
+                    },
+                    {
+                        "name": "display",
+                        "type": "BOOLEAN",
+                        "description": "Triggers the toast when set to true along with severity + summary.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "bordered",
+                        "type": "BOOLEAN",
+                        "description": "Displays a border for the toast when enabled.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "position",
+                        "type": "CUSTOM",
+                        "description": "Determines where the toast appears on the screen.",
+                        "value": "top|bottom"
+                    },
+                    {
+                        "name": "onClose",
+                        "type": "STRING",
+                        "description": "Callback fired when a toast is closed.",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "Toggle",
+                "importText": "import { HFNToggle } from 'hfn-core-components';",
+                "codeSnippet": "<HFNToggle label=\"Enable Feature\" onCheckedChange={(v) => console.log(v)} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-toggle--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "label",
+                        "type": "STRING",
+                        "description": "Optional label text or React node displayed beside the toggle.",
+                        "value": ""
+                    },
+                    {
+                        "name": "labelPosition",
+                        "type": "CUSTOM",
+                        "description": "Defines where the label is placed relative to the toggle.",
+                        "value": "left|right"
+                    },
+                    {
+                        "name": "labelProps",
+                        "type": "OBJECT",
+                        "description": "Additional props passed to the label element.",
+                        "value": ""
+                    },
+                    {
+                        "name": "size",
+                        "type": "CUSTOM",
+                        "description": "Controls the size of the toggle switch.",
+                        "value": "md|lg"
+                    },
+                    {
+                        "name": "variant",
+                        "type": "CUSTOM",
+                        "description": "Controls toggle color style variant.",
+                        "value": "default|auto"
+                    },
+                    {
+                        "name": "onCheckedChange",
+                        "type": "STRING",
+                        "description": "Callback fired when toggle checked state changes.",
+                        "value": ""
+                    },
+                    {
+                        "name": "disabled",
+                        "type": "BOOLEAN",
+                        "description": "Disables the toggle interaction.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "readonly",
+                        "type": "BOOLEAN",
+                        "description": "Makes the toggle visually active but prevents state changes.",
+                        "value": "true|false"
+                    }
+                ]
+            },
+            {
+                "label": "Tooltip",
+                "importText": "import { HFNTooltip } from 'hfn-core-components';",
+                "codeSnippet": "<HFNTooltip content=\"Tooltip text\" supportText=\"Additional info\"><button>Hover me</button></HFNTooltip>",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-tooltip--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "children",
+                        "type": "STRING",
+                        "description": "The element that triggers the tooltip.",
+                        "value": ""
+                    },
+                    {
+                        "name": "content",
+                        "type": "STRING",
+                        "description": "Main tooltip text displayed at the top.",
+                        "value": ""
+                    },
+                    {
+                        "name": "supportText",
+                        "type": "STRING",
+                        "description": "Optional smaller descriptive text below the main content.",
+                        "value": ""
+                    },
+                    {
+                        "name": "variant",
+                        "type": "CUSTOM",
+                        "description": "Defines tooltip color theme.",
+                        "value": "default|black|white"
+                    },
+                    {
+                        "name": "side",
+                        "type": "CUSTOM",
+                        "description": "Direction where the tooltip appears relative to the trigger.",
+                        "value": "top|right|bottom|left"
+                    },
+                    {
+                        "name": "sideOffset",
+                        "type": "NUMBER",
+                        "description": "Distance (in px) between the trigger element and the tooltip.",
+                        "value": ""
+                    }
+                ]
+            }
+        ],
+        "blockComponent": [
+            {
+                "label": "DonationCard",
+                "importText": "import { HFNDonationCard } from 'hfn-core-components';",
+                "codeSnippet": "<HFNDonationCard title=\"Plant a Tree\" subtitle=\"Help Nature\" description={<p>Support our environment initiatives</p>} readMoreUrl=\"/donate\" statData={{ title: 'Trees Donated', value: 120, icon: { name: 'sapling' } }} buttonProps={{ label: 'Donate', color: 'primary' }} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/story/blocks-card--variant",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "title",
+                        "type": "STRING",
+                        "description": ""
+                    },
+                    {
+                        "name": "subtitle",
+                        "type": "STRING",
+                        "description": ""
+                    },
+                    {
+                        "name": "description",
+                        "type": "STRING",
+                        "description": ""
+                    },
+                    {
+                        "name": "readMoreUrl",
+                        "type": "STRING",
+                        "description": ""
+                    },
+                    {
+                        "name": "readMoreNewTab",
+                        "type": "STRING",
+                        "description": ""
+                    },
+                    {
+                        "name": "readMoreLabel",
+                        "type": "STRING",
+                        "description": ""
+                    },
+                    {
+                        "name": "statData",
+                        "type": "STRING",
+                        "description": "Stat block showing icon, title, and value.",
+                        "value": ""
+                    },
+                    {
+                        "name": "buttonProps",
+                        "type": "STRING",
+                        "description": "Props passed to the Donate button.",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "NewsCard",
+                "importText": "import { NewsCard } from 'hfn-core-components';",
+                "codeSnippet": "<NewsCard title={<h3>HFN Event Highlights</h3>} subtitle={<p>Spiritual gatherings</p>} description={<p>Read insights from recent Heartfulness events.</p>} date={new Date()} readMoreUrl=\"/news/1\" readMoreNewTab={false} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/story/blocks-card--variant",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "title",
+                        "type": "STRING",
+                        "description": "Main title displayed at the top of the news card, below the date.",
+                        "value": ""
+                    },
+                    {
+                        "name": "subtitle",
+                        "type": "STRING",
+                        "description": "Optional subtitle displayed before the description."
+                    },
+                    {
+                        "name": "description",
+                        "type": "STRING",
+                        "description": "Main description content of the news card."
+                    },
+                    {
+                        "name": "date",
+                        "type": "STRING|DATE",
+                        "description": "Date displayed with a calendar icon. Accepts string or Date object."
+                    },
+                    {
+                        "name": "readMoreUrl",
+                        "type": "STRING",
+                        "description": "URL opened when clicking the Read More link."
+                    },
+                    {
+                        "name": "readMoreNewTab",
+                        "type": "BOOLEAN",
+                        "description": "Opens the Read More link in a new tab if true."
+                    },
+                    {
+                        "name": "readMoreLabel",
+                        "type": "STRING",
+                        "description": "Label text for the Read More link."
+                    },
+                    {
+                        "name": "HFNCard inherited props",
+                        "type": "STRING",
+                        "description": "All HFNCardProps except title, description, and actions (they are overridden)."
+                    }
+                ]
+            },
+            {
+                "label": "ProfileCard",
+                "importText": "import { ProfileCard } from 'hfn-core-components';",
+                "codeSnippet": "<ProfileCard title={<h3>John Doe</h3>} subtitle={<p>Trainer</p>} description={<p>Certified Heartfulness trainer with 10+ years of experience.</p>} readMoreUrl=\"/profile/john\" readMoreNewTab={false} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/story/blocks-card--variant",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "title",
+                        "type": "STRING",
+                        "description": "Primary title displayed at the top of the profile card."
+                    },
+                    {
+                        "name": "subtitle",
+                        "type": "STRING",
+                        "description": "Optional subtitle displayed above the description."
+                    },
+                    {
+                        "name": "description",
+                        "type": "STRING",
+                        "description": "Main text content describing the profile."
+                    },
+                    {
+                        "name": "readMoreUrl",
+                        "type": "STRING",
+                        "description": "URL that the 'Read More' link should navigate to."
+                    },
+                    {
+                        "name": "readMoreNewTab",
+                        "type": "BOOLEAN",
+                        "description": "Opens the Read More link in a new browser tab when true."
+                    },
+                    {
+                        "name": "readMoreLabel",
+                        "type": "STRING",
+                        "description": "Label for the 'Read More' action link."
+                    },
+                    {
+                        "name": "showProfileIcon",
+                        "type": "BOOLEAN",
+                        "description": "Inherited HFNCard prop — displays the profile icon inside the card."
+                    },
+                    {
+                        "name": "HFNCard inherited props",
+                        "type": "STRING",
+                        "description": "All additional props from HFNCard except 'title', 'description', and 'actions'."
+                    }
+                ]
+            },
+            {
+                "label": "DynamicForm",
+                "importText": "import { DynamicForm } from 'hfn-core-components';",
+                "codeSnippet": "<DynamicForm formSchema={formSchema} initialValues={{}} onSubmit={(values) => console.log(values)} columns={2} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/blocks-dynamicform--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "formSchema",
+                        "type": "STRING",
+                        "description": "Defines the complete form structure including sections, fields, labels, validations, types and additional props.",
+                        "value": ""
+                    },
+                    {
+                        "name": "initialValues",
+                        "type": "STRING",
+                        "description": "Initial field values for the form, grouped by section.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onSubmit",
+                        "type": "STRING",
+                        "description": "Callback fired when form validation succeeds.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onReset",
+                        "type": "STRING",
+                        "description": "Callback fired when the form reset button is clicked."
+                    },
+                    {
+                        "name": "submitButton",
+                        "type": "STRING",
+                        "description": "Custom component for the submit button. Defaults to HFNButton."
+                    },
+                    {
+                        "name": "resetButton",
+                        "type": "STRING",
+                        "description": "Custom component for the reset button. Defaults to HFNButton."
+                    },
+                    {
+                        "name": "columns",
+                        "type": "CUSTOM",
+                        "description": "Controls how many columns the form uses responsively (1, 2, or 3).",
+                        "value": "1|2|3"
+                    }
+                ],
+                "fieldProperties": [
+                    {
+                        "name": "type",
+                        "type": "CUSTOM",
+                        "description": "Type of field to render in the form.",
+                        "value": "text|email|textarea|number|date|city|country|toggle|checkbox|radio|autocomplete|phone|select"
+                    },
+                    {
+                        "name": "label",
+                        "type": "STRING",
+                        "description": "Display name for the field."
+                    },
+                    {
+                        "name": "placeholder",
+                        "type": "STRING",
+                        "description": "Input placeholder text.",
+                        "value": ""
+                    },
+                    {
+                        "name": "hint",
+                        "type": "STRING",
+                        "description": "Hint text shown when the field has no error.",
+                        "value": ""
+                    },
+                    {
+                        "name": "additionProps",
+                        "type": "OBJECT",
+                        "description": "Extra props passed to the underlying HFN components.",
+                        "value": "Any valid input component props"
+                    },
+                    {
+                        "name": "validations",
+                        "type": "CUSTOM",
+                        "description": "List of validation rules for the field.",
+                        "value": "required|email|numeric|integer|url|custom"
+                    }
+                ]
+            },
+            {
+                "label": "FAQ",
+                "importText": "import { FAQ } from 'hfn-core-components';",
+                "codeSnippet": "<FAQ items={[{ value: 'q1', trigger: 'What is Heartfulness?', content: 'Heartfulness is...' }]} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/story/blocks-faq--demo",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "items",
+                        "type": "STRING",
+                        "description": "Array of accordion items used to render the FAQ list.",
+                        "value": ""
+                    },
+                    {
+                        "name": "className",
+                        "type": "STRING",
+                        "description": "Optional CSS class for outer wrapper."
+                    },
+                    {
+                        "name": "defaultValue",
+                        "type": "STRING",
+                        "description": "Default expanded accordion item key(s).",
+                        "value": ""
+                    },
+                    {
+                        "name": "emptyMessage",
+                        "type": "STRING",
+                        "description": "Message displayed when items array is empty.",
+                        "value": ""
+                    }
+                ],
+                "accordionItemSchema": [
+                    {
+                        "name": "value",
+                        "type": "STRING",
+                        "description": "Unique identifier for the accordion item."
+                    },
+                    {
+                        "name": "trigger",
+                        "type": "STRING",
+                        "description": "The question or title displayed for the FAQ item."
+                    },
+                    {
+                        "name": "content",
+                        "type": "STRING",
+                        "description": "The answer or description displayed inside the accordion."
+                    }
+                ]
+            },
+            {
+                "label": "PressRelease",
+                "importText": "import { PressRelease } from 'hfn-core-components';",
+                "codeSnippet": "<PressRelease title=\"Press Release\" items={[{ id: 1, logo: { src: '/logo.png', alt: 'Logo' }, headline: 'Sample Headline', readMoreUrl: 'https://example.com' }]} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-pressrelease--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "title",
+                        "type": "STRING",
+                        "description": "Section title displayed above the slider.",
+                        "value": ""
+                    },
+                    {
+                        "name": "items",
+                        "type": "STRING",
+                        "description": "Array of press release items displayed inside the carousel.",
+                        "value": ""
+                    },
+                    {
+                        "name": "className",
+                        "type": "STRING",
+                        "description": "Custom wrapper className for styling.",
+                        "value": ""
+                    },
+                    {
+                        "name": "backgroundColor",
+                        "type": "STRING",
+                        "description": "Background color for the component wrapper.",
+                        "value": ""
+                    }
+                ]
+            }
+        ],
+        "elements": [
+            {
+                "label": "Autocomplete",
+                "importText": "import { HFNAutocomplete } from 'hfn-core-components';",
+                "codeSnippet": "<HFNAutocomplete selected={null} onChange={(v) => console.log(v)} fetchProps={{ url: '/api/options' }} placeholder=\"Search...\" multiple={true} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-autocomplete--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "selected",
+                        "type": "CUSTOM",
+                        "description": "Controlled selected value. Can be a single option, multiple options, or null.",
+                        "value": " | null"
+                    },
+                    {
+                        "name": "onChange",
+                        "type": "STRING",
+                        "description": "Callback fired when user selects or clears a value.",
+                        "value": ""
+                    },
+                    {
+                        "name": "fetchProps",
+                        "type": "STRING",
+                        "description": "Props passed to the useFetchOptions hook for fetching remote data.",
+                        "value": ""
+                    },
+                    {
+                        "name": "placeholder",
+                        "type": "STRING",
+                        "description": "Placeholder text displayed when no value is selected.",
+                        "value": ""
+                    },
+                    {
+                        "name": "allowClear",
+                        "type": "BOOLEAN",
+                        "description": "Enables X icon to clear the selected value.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "disabled",
+                        "type": "BOOLEAN",
+                        "description": "Disables input interactions.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "readonly",
+                        "type": "BOOLEAN",
+                        "description": "Prevents editing while keeping the component focusable.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "multiple",
+                        "type": "BOOLEAN",
+                        "description": "Enables multi-select mode.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "invalid",
+                        "type": "BOOLEAN",
+                        "description": "Displays validation error border state.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "className",
+                        "type": "STRING",
+                        "description": "Custom CSS class names applied to the wrapper.",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "InputCalendar",
+                "importText": "import { InputCalendar } from 'hfn-core-components';",
+                "codeSnippet": "<InputCalendar mode=\"single\" placeholder=\"Select date\" onChange={(v) => console.log(v)} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-input-calendar--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "value",
+                        "type": "STRING",
+                        "description": "Controlled value. Either a single ISO date string or a tuple of two ISO strings for range selection.",
+                        "value": ""
+                    },
+                    {
+                        "name": "defaultValue",
+                        "type": "STRING",
+                        "description": "Default uncontrolled date value. Can be a single Date or a range of two Dates.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onChange",
+                        "type": "STRING",
+                        "description": "Callback fired when the user selects a date or date range. Returns ISO string(s).",
+                        "value": ""
+                    },
+                    {
+                        "name": "placeholder",
+                        "type": "STRING",
+                        "description": "Text shown when no date is selected.",
+                        "value": ""
+                    },
+                    {
+                        "name": "disabled",
+                        "type": "BOOLEAN",
+                        "description": "Disables the input field and prevents opening the calendar.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "readonly",
+                        "type": "BOOLEAN",
+                        "description": "Prevents selection while still allowing date visibility.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "minDate",
+                        "type": "STRING",
+                        "description": "Minimum selectable date.",
+                        "value": ""
+                    },
+                    {
+                        "name": "maxDate",
+                        "type": "STRING",
+                        "description": "Maximum selectable date.",
+                        "value": ""
+                    },
+                    {
+                        "name": "formatStr",
+                        "type": "CUSTOM",
+                        "description": "Date formatting pattern used for display.",
+                        "value": "MM/dd/yyyy | dd/MM/yyyy | custom format"
+                    },
+                    {
+                        "name": "error",
+                        "type": "BOOLEAN",
+                        "description": "Shows error styling around the input box.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "mode",
+                        "type": "CUSTOM",
+                        "description": "Determines whether the component selects a single date or a date range.",
+                        "value": "single | range"
+                    }
+                ]
+            },
+            {
+                "label": "Checkbox",
+                "importText": "import { HFNCheckbox } from 'hfn-core-components';",
+                "codeSnippet": "<HFNCheckbox label=\"Accept Terms\" size=\"md\" color=\"auto\" checked={true} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-checkbox--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "label",
+                        "type": "STRING",
+                        "description": "Label displayed next to the checkbox.",
+                        "value": ""
+                    },
+                    {
+                        "name": "checked",
+                        "type": "BOOLEAN",
+                        "description": "Controls the checked state of the checkbox.",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "defaultChecked",
+                        "type": "BOOLEAN",
+                        "description": "Sets the initial checked state.",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "disabled",
+                        "type": "BOOLEAN",
+                        "description": "Disables the checkbox interaction.",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "readonly",
+                        "type": "BOOLEAN",
+                        "description": "Makes the checkbox read-only (non-interactive but not disabled).",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "size",
+                        "type": "CUSTOM",
+                        "description": "Controls the checkbox size.",
+                        "value": "sm | md | lg"
+                    },
+                    {
+                        "name": "color",
+                        "type": "CUSTOM",
+                        "description": "Controls the checkbox color variant.",
+                        "value": "auto | default"
+                    },
+                    {
+                        "name": "onChange",
+                        "type": "STRING",
+                        "description": "Callback fired on state change.",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "City Autocomplete",
+                "importText": "import { HFNCityAutocomplete } from 'hfn-core-components';",
+                "codeSnippet": "<HFNCityAutocomplete dataFetchUrl=\"/api\" defaultCountry=\"IN\" allowClear={true} onChange={(city) => console.log(city)} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-city-autocomplete--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "className",
+                        "type": "STRING",
+                        "description": "Additional CSS classes for wrapper.",
+                        "value": ""
+                    },
+                    {
+                        "name": "defaultCountry",
+                        "type": "CUSTOM",
+                        "description": "Country prefix to load city list from correct folder.",
+                        "value": "IN | US | UK | etc."
+                    },
+                    {
+                        "name": "defaultValue",
+                        "type": "STRING",
+                        "description": "Initial selected city object.",
+                        "value": ""
+                    },
+                    {
+                        "name": "value",
+                        "type": "STRING",
+                        "description": "Controlled selected city.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onChange",
+                        "type": "STRING",
+                        "description": "Triggered when a city is selected or cleared.",
+                        "value": ""
+                    },
+                    {
+                        "name": "dataFetchUrl",
+                        "type": "STRING",
+                        "description": "Base URL for fetching city data.",
+                        "value": ""
+                    },
+                    {
+                        "name": "allowClear",
+                        "type": "BOOLEAN",
+                        "description": "Allows clearing the selected city.",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "error",
+                        "type": "BOOLEAN",
+                        "description": "Adds error state UI styling.",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "disabled",
+                        "type": "BOOLEAN",
+                        "description": "Disables the autocomplete interaction.",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "readonly",
+                        "type": "BOOLEAN",
+                        "description": "Makes the autocomplete read-only without disabling styles.",
+                        "value": "true | false"
+                    }
+                ]
+            },
+            {
+                "label": "InputText",
+                "importText": "import { HFNInputText } from 'hfn-core-components';",
+                "codeSnippet": "<HFNInputText name=\"fullName\" required onChange={(v) => console.log(v)} placeholder=\"Enter your name\" />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-input-text--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "name",
+                        "type": "STRING",
+                        "description": "Unique name for the input field.",
+                        "value": ""
+                    },
+                    {
+                        "name": "required",
+                        "type": "BOOLEAN",
+                        "description": "Marks the input as mandatory.",
+                        "value": "true | false (default: false)"
+                    },
+                    {
+                        "name": "error",
+                        "type": "BOOLEAN | STRING",
+                        "description": "Shows the error state or displays an error message.",
+                        "value": "true | false | 'Error message'"
+                    },
+                    {
+                        "name": "onChange",
+                        "type": "CUSTOM",
+                        "description": "Triggered when the value changes. Returns the updated string value.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onBlur",
+                        "type": "CUSTOM",
+                        "description": "Triggered on blur. Returns the trimmed string value.",
+                        "value": ""
+                    },
+                    {
+                        "name": "inputType",
+                        "type": "STRING",
+                        "description": "Input type for this component.",
+                        "value": "text | number | tel (default: text)"
+                    },
+                    {
+                        "name": "min",
+                        "type": "NUMBER",
+                        "description": "Minimum value allowed for number input.",
+                        "value": "number"
+                    },
+                    {
+                        "name": "max",
+                        "type": "NUMBER",
+                        "description": "Maximum value allowed for number input.",
+                        "value": "number"
+                    },
+                    {
+                        "name": "uppercase",
+                        "type": "BOOLEAN",
+                        "description": "Converts input text to uppercase automatically.",
+                        "value": "true | false (default: false)"
+                    },
+                    {
+                        "name": "leading",
+                        "type": "CUSTOM",
+                        "description": "A ReactNode displayed at the left side inside the input.",
+                        "value": ""
+                    },
+                    {
+                        "name": "trailing",
+                        "type": "CUSTOM",
+                        "description": "A ReactNode displayed at the right side inside the input.",
+                        "value": ""
+                    },
+                    {
+                        "name": "readonly",
+                        "type": "BOOLEAN",
+                        "description": "Sets the input to read-only mode.",
+                        "value": "true | false (default: false)"
+                    },
+                    {
+                        "name": "disabled",
+                        "type": "BOOLEAN",
+                        "description": "Disables the input field.",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "placeholder",
+                        "type": "STRING",
+                        "description": "Placeholder text for the input field.",
+                        "value": ""
+                    },
+                    {
+                        "name": "className",
+                        "type": "STRING",
+                        "description": "Custom class applied to the wrapper container.",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "PhoneInput",
+                "importText": "import { HFNPhoneInput } from 'hfn-core-components';",
+                "codeSnippet": "<HFNPhoneInput name=\"mobile\" country=\"IN\" onChange={(val) => console.log(val)} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-phone-input--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "name",
+                        "type": "CUSTOM",
+                        "description": "Name attribute for the input element.",
+                        "value": "mobile|contactNumber"
+                    },
+                    {
+                        "name": "required",
+                        "type": "BOOLEAN",
+                        "description": "Marks the field as required.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "error",
+                        "type": "STRING",
+                        "description": "Displays an error message below the input.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onChange",
+                        "type": "STRING",
+                        "description": "Callback fired when value or country changes",
+                        "value": ""
+                    },
+                    {
+                        "name": "setError",
+                        "type": "STRING",
+                        "description": "Callback function to manually set an error message.",
+                        "value": ""
+                    },
+                    {
+                        "name": "country",
+                        "type": "STRING",
+                        "description": "Default country ISO code in two-letter format.",
+                        "value": ""
+                    },
+                    {
+                        "name": "value",
+                        "type": "STRING",
+                        "description": "Initial phone number value (digits only).",
+                        "value": ""
+                    },
+                    {
+                        "name": "disabled",
+                        "type": "BOOLEAN",
+                        "description": "Disables the entire phone input.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "readOnly",
+                        "type": "BOOLEAN",
+                        "description": "Makes the input read-only.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "className",
+                        "type": "STRING",
+                        "description": "Custom CSS classes for outer container.",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "RadioGroup",
+                "importText": "import { HFNRadioGroup } from 'hfn-core-components';",
+                "codeSnippet": "<HFNRadioGroup\n  value=\"option1\"\n  onValueChange={(val) => console.log(val)}\n  options=[\n    { value: 'option1', label: 'Option 1' },\n    { value: 'option2', label: 'Option 2' }\n  ]\n/>",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-radio-group--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "orientation",
+                        "type": "CUSTOM",
+                        "description": "Layout direction of the radio group.",
+                        "value": "horizontal|vertical"
+                    },
+                    {
+                        "name": "value",
+                        "type": "STRING",
+                        "description": "Current selected value (controlled).",
+                        "value": ""
+                    },
+                    {
+                        "name": "defaultValue",
+                        "type": "STRING",
+                        "description": "Initial selected value (uncontrolled).",
+                        "value": ""
+                    },
+                    {
+                        "name": "onValueChange",
+                        "type": "STRING",
+                        "description": "Callback fired when a radio button is selected.",
+                        "value": ""
+                    },
+                    {
+                        "name": "disabled",
+                        "type": "BOOLEAN",
+                        "description": "Disables the entire radio group.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "readonly",
+                        "type": "BOOLEAN",
+                        "description": "Prevents user interaction while keeping UI enabled.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "className",
+                        "type": "STRING",
+                        "description": "Custom CSS classes for the radio group container.",
+                        "value": ""
+                    },
+                    {
+                        "name": "options",
+                        "type": "STRING",
+                        "description": "Array of radio options to render.",
+                        "value": ""
+                    }
+                ]
+            },
+            {
+                "label": "Select",
+                "importText": "import { HFNSelect } from 'hfn-core-components';",
+                "codeSnippet": "<HFNSelect placeholder=\"Select option\" options={[{ value: '1', label: 'Option 1' }]} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-input-select--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "options",
+                        "type": "STRING",
+                        "description": "Static list of options to show in the dropdown.",
+                        "value": ""
+                    },
+                    {
+                        "name": "fetchProps",
+                        "type": "STRING",
+                        "description": "Dynamic fetch configuration used to fetch options from an API. Should not be used together with `options`.",
+                        "value": ""
+                    },
+                    {
+                        "name": "selected",
+                        "type": "STRING",
+                        "description": "Controlled selected value(s). Supports single or multiple options.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onChange",
+                        "type": "STRING",
+                        "description": "Callback fired when selection changes.",
+                        "value": ""
+                    },
+                    {
+                        "name": "defaultValue",
+                        "type": "STRING",
+                        "description": "Uncontrolled default value(s).",
+                        "value": ""
+                    },
+                    {
+                        "name": "multiple",
+                        "type": "BOOLEAN",
+                        "description": "Allows selecting multiple values.",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "placeholder",
+                        "type": "STRING",
+                        "description": "Placeholder text when no value is selected.",
+                        "value": ""
+                    },
+                    {
+                        "name": "loading",
+                        "type": "BOOLEAN",
+                        "description": "Show loading state for static dropdown options.",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "disabled",
+                        "type": "BOOLEAN",
+                        "description": "Disables user interaction.",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "readonly",
+                        "type": "BOOLEAN",
+                        "description": "Makes the select readonly (cannot change).",
+                        "value": "true | false"
+                    },
+                    {
+                        "name": "className",
+                        "type": "STRING",
+                        "description": "Custom class name for styling wrapper.",
+                        "value": ""
+                    },
+                    {
+                        "name": "error",
+                        "type": "BOOLEAN",
+                        "description": "Shows error border on the select.",
+                        "value": "true | false"
+                    }
+                ]
+            },
+            {
+                "label": "Textarea",
+                "importText": "import { HFNTextarea } from 'hfn-core-components';",
+                "codeSnippet": "<HFNTextarea placeholder=\"Enter your text\" />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-textarea--docs",
+                "deprecated": false,
+                "props": [
+                    {
+                        "name": "wrapperClassName",
+                        "type": "STRING",
+                        "description": "Custom class applied to the wrapper div around the textarea.",
+                        "value": ""
+                    },
+                    {
+                        "name": "error",
+                        "type": "BOOLEAN",
+                        "description": "Toggles error styling for the textarea.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "readonly",
+                        "type": "BOOLEAN",
+                        "description": "Makes the textarea read-only.",
+                        "value": "true|false"
+                    },
+                    {
+                        "name": "className",
+                        "type": "STRING",
+                        "description": "Additional classes applied to the textarea component.",
+                        "value": ""
+                    },
+                    {
+                        "name": "onChange",
+                        "type": "STRING",
+                        "description": "Callback fired when the textarea value changes.",
+                        "value": ""
+                    },
+                    {
+                        "name": "value",
+                        "type": "STRING",
+                        "description": "Controlled value of the textarea.",
+                        "value": ""
+                    },
+                    {
+                        "name": "defaultValue",
+                        "type": "STRING",
+                        "description": "Initial uncontrolled value.",
+                        "value": ""
+                    },
+                    {
+                        "name": "placeholder",
+                        "type": "STRING",
+                        "description": "Placeholder text displayed inside the textarea.",
+                        "value": ""
+                    },
+                    {
+                        "name": "disabled",
+                        "type": "BOOLEAN",
+                        "description": "Disables the textarea.",
+                        "value": "true|false"
+                    }
+                ]
+            }
+        ]
     }
   ]
 }, {

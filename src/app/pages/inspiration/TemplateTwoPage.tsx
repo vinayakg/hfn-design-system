@@ -528,7 +528,7 @@ function TemplateTwoPage() {
       {
         code: 'IND',
         label: 'IND',
-        icon: '/images/india.png',
+        icon: '../../src/assets/images/india.png',
         link: '#',
       },
     ],

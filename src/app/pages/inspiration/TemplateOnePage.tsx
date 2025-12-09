@@ -198,19 +198,19 @@ function TemplateOnePage() {
       id: 1,
       name: 'Aisha Khan',
       location: 'Bhopal',
-      avatar: '/images/Male.png',
+      avatar: '../../src/assets/images/Male.png',
     },
     {
       id: 2,
       name: 'Harshal Shewale',
       location: 'Bangalore',
-      avatar: '/images/Male.png',
+      avatar: '../../src/assets/images/Male.png',
     },
     {
       id: 3,
       name: 'Vaishali More',
       location: 'Delhi',
-      avatar: '/images/Male.png',
+      avatar: '../../src/assets/images/Male.png',
     },
   ];
 
@@ -544,7 +544,7 @@ function TemplateOnePage() {
       {
         code: 'IND',
         label: 'IND',
-        icon: '/images/india.png',
+        icon: '../../src/assets/images/india.png',
         link: '#',
       },
     ],

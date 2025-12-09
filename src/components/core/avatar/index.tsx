@@ -109,7 +109,7 @@ export const Avatar: React.FC<AvatarProps> = (props) => {
           <Avatar
             variant="default"
             size={size}
-            src="./images/avatar-add.svg"
+            src=".../../src/assets/images/avatar-add.svg"
             className="ring-2 ring-white cursor-pointer"
             onClick={onAdd}
           />

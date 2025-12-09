@@ -4,7 +4,7 @@ export const blocksData = [
     title: 'Card',
     description:
       'A flexible UI container for displaying details with headers, media, and actions.',
-    imageSrc: '/dashboard/card-min.png',
+    imageSrc: '../../src/assets/dashboard/FAQ.png',
     route: 'play/?path=/story/blocks-card--variant',
     imageAlt: 'Card',
   },
@@ -13,7 +13,7 @@ export const blocksData = [
     title: 'Contact Form',
     description:
       'A structured form component for capturing user details such as name, email, phone etc.',
-    imageSrc: '/dashboard/contact-form.png',
+    imageSrc: '../../src/assets/dashboard/contact-form.png',
     route: 'play/?path=/docs/blocks-contact-form--docs',
     imageAlt: 'Contact Form',
   },
@@ -22,7 +22,7 @@ export const blocksData = [
     title: 'Dynamic Form',
     description:
       'A structured form component for capturing user details such as name, email, phone etc.',
-    imageSrc: '/dashboard/contact-form.png',
+    imageSrc: '../../src/assets/dashboard/contact-form.png',
     route: 'play/?path=/docs/blocks-dynamic-form--docs',
     imageAlt: 'Dynamic Form',
   },
@@ -31,7 +31,7 @@ export const blocksData = [
     title: 'FAQ',
     description:
       'Collapsible list of common questions and answers to help users quickly find information',
-    imageSrc: '/dashboard/FAQ.png',
+    imageSrc: '../../src/assets/dashboard/FAQ.png',
     route: 'play/?path=/docs/blocks-faq--docs',
     imageAlt: 'FAQ',
   },
@@ -40,7 +40,7 @@ export const blocksData = [
     title: 'Press Release',
     description:
       'Rotating content slider that showcases press releases with headlines, summaries and dates',
-    imageSrc: '/dashboard/carosule.png',
+    imageSrc: '../../src/assets/dashboard/carosule.png',
     route: 'play/?path=/docs/blocks-pressrelease--docs',
     imageAlt: 'Press Realease',
   },
@@ -49,7 +49,7 @@ export const blocksData = [
     title: 'Principle Grid',
     description:
       'Structured grid that displays key details with an icon, title, and description',
-    imageSrc: '/dashboard/datatable.png',
+    imageSrc: '../../src/assets/dashboard/datatable.png',
     route: 'play/?path=/docs/blocks-pressrelease--docs',
     imageAlt: 'Press Realease',
   },

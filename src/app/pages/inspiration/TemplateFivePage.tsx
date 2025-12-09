@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { TemplateFive } from '@/components/inspirations/template-five';
 import { HFNButton } from '@/components/core/button';
 import type { BannerHeroSlide, CardSlide } from '@/components/core/carousel';
-import GalleryImage from '../../../../public/images/image.jpg';
+import GalleryImage from '../../../../src/assets/images/image.jpg';
 import { HFNIcon } from '@/components/core/icon';
 
 function TemplateOnePage() {
@@ -473,7 +473,7 @@ function TemplateOnePage() {
       {
         code: 'IND',
         label: 'IND',
-        icon: '/images/india.png',
+        icon: '../../src/assets/images/india.png',
         link: '#',
       },
     ],
