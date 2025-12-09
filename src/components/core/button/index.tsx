@@ -218,8 +218,6 @@ const HFNButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
       </span>
     ) : null;
 
-    console.log(icon);
-
     return (
       <button
         className={combinedClassName}
