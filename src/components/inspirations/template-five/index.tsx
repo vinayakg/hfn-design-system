@@ -5,8 +5,8 @@ import {
   CardSlide,
   HFNCarousel,
 } from '@/components/core/carousel';
-import BannerImage from '../../../../public/images/banner-inspiration-5.jpg';
-import DonationIcon from '../../../../public/images/donation-icon.svg';
+import BannerImage from '../../../../src/assets/images/banner-inspiration-5.jpg';
+import DonationIcon from '../../../../src/assets/images/donation-icon.svg';
 import { Footer } from '@/components/core/footer';
 import { HFNIcon, IconName } from '@/components/core/icon';
 import { HFNButton } from '@/components/core/button';

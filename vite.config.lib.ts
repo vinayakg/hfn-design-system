@@ -15,16 +15,21 @@ export default defineConfig({
     }),
   ],
   resolve: {
-    alias: { '@': path.resolve(__dirname, './src') },
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
   },
+
   build: {
     lib: {
       entry: path.resolve(__dirname, 'src/index.ts'),
       name: 'DesignSystem',
+      formats: ['es', 'umd'],
       fileName: (format) => `hfn-coreui.${format}.js`,
     },
+
     rollupOptions: {
-      external: ['react', 'react-dom'],
+      external: ['react', 'react-dom', 'react/jsx-runtime'],
       output: {
         globals: {
           react: 'React',
@@ -32,7 +37,8 @@ export default defineConfig({
         },
       },
     },
-    outDir: 'dist', // separate folder so it doesn’t overwrite app
+
+    outDir: 'dist',
     emptyOutDir: true,
   },
 });
