@@ -191,8 +191,8 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
         <PopoverTrigger
           disabled={disabled || readonly}
           className={cn(
-            'w-full trigger-wrapper text-[#333] text-sm',
-            error && 'border border-red-500',
+            'w-full trigger-wrapper text-[#333] text-sm h-[40px] min-w-[80px] rounded-[8px] border border-[var(--color-border)] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer',
+            error ? 'border-red-500' : 'border-[var(--color-border)]',
             disabled && 'opacity-50 cursor-not-allowed'
           )}
         >
@@ -236,6 +236,7 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
             p-0
             text-[#333] text-sm
             w-full
+            border-[var(--color-border)]
             max-w-none
           "
           style={{ minWidth: 'var(--radix-popover-trigger-width)' }}

@@ -105,7 +105,8 @@ export interface TemplateFourProps {
     }>;
   }>;
   logo?: {
-    url: string;
+    imageSrc: string;
+    url?: string;
     alt?: string;
     width?: number;
     height?: number;

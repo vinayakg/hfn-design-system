@@ -146,8 +146,8 @@ export const InputSelect: React.FC<InputSelectProps> = ({
         <PopoverTrigger
           disabled={disabled || readonly}
           className={cn(
-            'w-full trigger-wrapper',
-            error && 'border border-red-500',
+            'w-full trigger-wrapper text-[#333] text-sm h-[40px] min-w-[80px] rounded-[8px] border border-[var(--color-border)] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer',
+            error ? 'border-red-500' : 'border-[var(--color-border)]',
             className
           )}
         >
@@ -218,7 +218,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
         <PopoverContent
           align="start"
           side="bottom"
-          className="w-full max-w-none p-0 !text-base bg-white rounded-b-md overflow-hidden shadow-lg"
+          className="w-full max-w-none p-0 !text-base bg-white rounded-b-md overflow-hidden shadow-lg border-[var(--color-border)]"
           style={{ minWidth: 'var(--radix-popover-trigger-width)' }}
         >
           <Command>

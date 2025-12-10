@@ -520,7 +520,8 @@ function TemplateTwoPage() {
   const templateTwoProps: TemplateTwoProps = {
     headerMenuItems: defaultHeaderMenuItems,
     logo: {
-      url: 'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
+      imageSrc:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
       alt: 'Logo',
       width: 150,
       height: 46.5,

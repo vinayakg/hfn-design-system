@@ -76,7 +76,7 @@ const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
             min={inputType === 'number' ? min : undefined}
             max={inputType === 'number' ? max : undefined}
             className={cn(
-              'h-[40px] w-full rounded-[8px] bg-white text-[#333] placeholder:text-gray-400',
+              'h-[40px] w-full rounded-[8px] border-[var(--color-border)] bg-white text-[#333] placeholder:text-gray-400',
               leading && 'pl-10',
               (trailing || showHelpAtTrailing) && 'pr-10',
               error && 'border border-red-500',

@@ -879,7 +879,8 @@ function TemplateThreePage() {
   const templateThreeProps = {
     headerMenuItems: defaultHeaderMenuItems,
     logo: {
-      url: 'https://cdn-prod.heartfulness.org/ancillary-assets/HGBA_2_d0ba532909_2_0e877f6428.webp',
+      imageSrc:
+        'https://cdn-prod.heartfulness.org/ancillary-assets/HGBA_2_d0ba532909_2_0e877f6428.webp',
       alt: 'HGBA HISA Logo',
       width: 71,
       height: 23,

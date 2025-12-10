@@ -325,8 +325,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
-      {formSchema.map((section, idx) => {
-        const isLast = idx === formSchema.length - 1;
+      {formSchema.map((section) => {
         const gridClasses = [
           'grid',
           'grid-cols-1',
@@ -338,12 +337,11 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
           .join(' ');
 
         return (
-          <div
-            key={section.sectionKey}
-            className={`px-4 pb-10 space-y-4${!isLast ? ' border-b' : ''}`}
-          >
+          <div key={section.sectionKey} className={`px-4 hfn-pb-6 space-y-4 `}>
             {section.sectionTitle && (
-              <h3 className="hfn-h4 border-b pb-2">{section.sectionTitle}</h3>
+              <h3 className="hfn-h4 border-b border-[var(--color-border)] pb-2">
+                {section.sectionTitle}
+              </h3>
             )}
             {section.sectionDesc && (
               <p className="text-sm text-gray-500">{section.sectionDesc}</p>

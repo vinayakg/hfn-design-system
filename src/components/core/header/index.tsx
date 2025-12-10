@@ -38,10 +38,11 @@ export type LinkComponentProps = {
 
 export type HeaderProps = {
   logo?: {
-    url: string;
+    url?: string;
     alt?: string;
     width?: number;
     height?: number;
+    imageSrc: string;
   };
   menuItems?: MenuItem[];
   locales?: Locale[];
@@ -174,15 +175,21 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
           <div className="flex h-16 items-center justify-between">
             {/* Logo */}
             {logo && (
-              <div className="cursor-pointer">
-                <img
-                  src={logo.url}
-                  alt={logo.alt || 'Logo'}
-                  width={logo.width || 120}
-                  height={logo.height || 40}
-                  className="hfn-logo"
-                />
-              </div>
+              <SmartLink
+                href={logo.url || '/'}
+                className="block px-3 py-2 text-sm font-medium"
+                LinkComponent={LinkComponent}
+              >
+                <div className="cursor-pointer">
+                  <img
+                    src={logo.imageSrc}
+                    alt={logo.alt || 'Logo'}
+                    width={logo.width || 120}
+                    height={logo.height || 40}
+                    className="hfn-logo"
+                  />
+                </div>
+              </SmartLink>
             )}
 
             {/* Desktop nav */}
