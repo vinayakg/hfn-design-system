@@ -9,10 +9,14 @@ export function Header() {
       <SidebarTrigger className="-ml-1 cursor-pointer opacity-40" />
       <Separator orientation="vertical" className="mr-2 h-4" />
       <a href="/">
-        <img src="/hfn-logo.svg" alt="heartfulness" className="w-40 h-auto" />
+        <img
+          src="/hfn-logo.svg"
+          alt="heartfulness"
+          className="w-[120px] sm:w-[160px] h-auto"
+        />
       </a>
       {currentPath !== '' && currentPath !== '/' && (
-        <h4 className="font-semibold ml-4 hfn-h4 border-l hfn-pl-3">
+        <h4 className="font-semibold ml-4 text-[14px] sm:text-[20px] border-l hfn-pl-3">
           HFN UiCore
         </h4>
       )}

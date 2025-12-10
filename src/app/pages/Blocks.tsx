@@ -33,7 +33,7 @@ function Blocks() {
           {blocksData?.map((block) => (
             <div
               key={block?.id}
-              className="grid-col-12 grid-col-md-3 grid-col-sm-12"
+              className="grid-col-12 grid-col-md-3 grid-col-sm-12 hfn-mx-2"
             >
               <a target="_blank" href={block?.route}>
                 <HFNCard
@@ -43,7 +43,6 @@ function Blocks() {
                   imageAlt={block?.imageAlt}
                   imageSrc={block?.imageSrc}
                   title={block?.title}
-                  width="230px"
                   cardContentClassName="hfn-px-4 hfn-pb-10"
                 />
               </a>

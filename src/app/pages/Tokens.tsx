@@ -41,7 +41,6 @@ function Tokens() {
                   imageAlt={token?.imageAlt}
                   imageSrc={token?.imageSrc}
                   title={token?.title}
-                  width="300px"
                   cardContentClassName="hfn-px-4 hfn-pb-10 hfn-text-normal"
                 />
               </a>

@@ -32,7 +32,10 @@ function Elements() {
       <div className="hfn-container-grid">
         <div className="hfn-row">
           {elementsData.map((element) => (
-            <div key={element?.id} className="grid-col-12 grid-col-md-3">
+            <div
+              key={element?.id}
+              className="grid-col-12 grid-col-md-3 hfn-mx-2"
+            >
               <a target="_blank" href={element?.route}>
                 <HFNCard
                   className="shadow hover:!shadow-lg mb-6"
@@ -41,7 +44,6 @@ function Elements() {
                   imageAlt={element?.imageAlt}
                   imageSrc={element?.imageSrc}
                   title={element?.title}
-                  width="230px"
                   cardContentClassName="hfn-px-4 hfn-pb-10"
                 />
               </a>
