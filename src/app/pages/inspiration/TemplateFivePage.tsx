@@ -4,6 +4,7 @@ import { TemplateFive } from '@/components/inspirations/template-five';
 import { HFNButton } from '@/components/core/button';
 import type { BannerHeroSlide, CardSlide } from '@/components/core/carousel';
 import GalleryImage from '../../../../src/assets/images/image.jpg';
+import countryIndiaIcon from '../../../../src/assets/images/india.png';
 import { HFNIcon } from '@/components/core/icon';
 
 function TemplateOnePage() {
@@ -473,7 +474,7 @@ function TemplateOnePage() {
       {
         code: 'IND',
         label: 'IND',
-        icon: '../../src/assets/images/india.png',
+        icon: countryIndiaIcon,
         link: '#',
       },
     ],

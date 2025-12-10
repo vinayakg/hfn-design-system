@@ -7,6 +7,7 @@ import type {
   BannerHeroSlide,
 } from '@/components/core/carousel';
 import type { PressReleaseItem } from '@/components/blocks/press-release';
+import countryIndiaIcon from '../../../../src/assets/images/india.png';
 
 function TemplateOnePage() {
   const navigate = useNavigate();
@@ -198,19 +199,19 @@ function TemplateOnePage() {
       id: 1,
       name: 'Aisha Khan',
       location: 'Bhopal',
-      avatar: '../../src/assets/images/Male.png',
+      avatar: '../../../src/assets/images/Male.png',
     },
     {
       id: 2,
       name: 'Harshal Shewale',
       location: 'Bangalore',
-      avatar: '../../src/assets/images/Male.png',
+      avatar: '../../../src/assets/images/Male.png',
     },
     {
       id: 3,
       name: 'Vaishali More',
       location: 'Delhi',
-      avatar: '../../src/assets/images/Male.png',
+      avatar: '../../../src/assets/images/Male.png',
     },
   ];
 
@@ -544,7 +545,7 @@ function TemplateOnePage() {
       {
         code: 'IND',
         label: 'IND',
-        icon: '../../src/assets/images/india.png',
+        icon: countryIndiaIcon,
         link: '#',
       },
     ],
