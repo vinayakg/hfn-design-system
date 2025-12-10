@@ -125,7 +125,7 @@ function Home() {
       <div className="max-w-6xl">
         <div className="grid grid-row-1 lg:grid-cols-2 gap-4">
           <div className="px-4">
-            <div className="space-y-6 mx-auto px-6 mb-16">
+            <div className="space-y-6 mx-auto mb-16">
               {gettingStartedData.map((section) => (
                 <div
                   key={section.id}

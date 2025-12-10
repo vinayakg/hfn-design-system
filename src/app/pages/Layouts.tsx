@@ -40,7 +40,6 @@ function Layouts() {
                   imageAlt={layout?.imageAlt}
                   imageSrc={layout?.imageSrc}
                   title={layout?.title}
-                  width="300px"
                   cardContentClassName="hfn-px-4 hfn-pb-10"
                 />
               </a>
