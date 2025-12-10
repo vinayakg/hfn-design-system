@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 import { HFNIcon } from '@/components/core/icon';
 import { useLocation, Link } from 'react-router-dom';
+import vscodeInstallImg from '../../../src/assets/dashboard/vscode-install.png';
+import vscodeExtImg from '../../../src/assets/dashboard/vscode-ext.png';
 
 function Inspiration() {
   const breadCrumbItems: Array<BreadcrumbItem> = [
@@ -97,7 +99,7 @@ function Inspiration() {
             <p className="hfn-my-8">
               <img
                 className="w-[100%] md:w-[70%]"
-                src="/dashboard/vscode-install.png"
+                src={vscodeInstallImg}
                 alt="VScode Installation Step 1"
               />
             </p>
@@ -150,7 +152,7 @@ function Inspiration() {
         <p className="hfn-my-10">
           <img
             className="w-[100%] md:w-[auto]"
-            src="/dashboard/vscode-ext.png"
+            src={vscodeExtImg}
             alt="VScode HFN Extension"
           />
         </p>
