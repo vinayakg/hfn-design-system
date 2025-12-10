@@ -4,6 +4,7 @@ import type { SplitShowcaseSlide } from '@/components/core/carousel';
 import { HFNIcon } from '@/components/core/icon';
 import { HFNButton } from '@/components/core/button';
 import { useNavigate } from 'react-router-dom';
+import countryIndiaIcon from '../../../../src/assets/images/india.png';
 
 function TemplateFourPage() {
   const navigate = useNavigate();
@@ -527,7 +528,7 @@ function TemplateFourPage() {
       {
         code: 'IND',
         label: 'IND',
-        icon: '../../src/assets/images/india.png',
+        icon: countryIndiaIcon,
         link: '#',
       },
     ],

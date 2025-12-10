@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { TemplateTwo } from '@/components/inspirations/template-two';
 import { HFNButton } from '@/components/core/button';
 import type { TemplateTwoProps } from '@/components/inspirations/template-two';
+import countryIndiaIcon from '../../../../src/assets/images/india.png';
 
 function TemplateTwoPage() {
   const navigate = useNavigate();
@@ -528,7 +529,7 @@ function TemplateTwoPage() {
       {
         code: 'IND',
         label: 'IND',
-        icon: '../../src/assets/images/india.png',
+        icon: countryIndiaIcon,
         link: '#',
       },
     ],

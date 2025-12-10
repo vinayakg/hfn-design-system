@@ -1,10 +1,14 @@
+import developersImg from '../../../src/assets/images/developers.png';
+import designersImg from '../../../src/assets/images/designers.jpg';
+import contentWritersImg from '../../../src/assets/images/content-writers.png';
+
 export const gettingStartedData = [
   {
     id: 'developers',
     title: 'For Developers',
     description:
       'Build faster with a consistent, scalable, and fully-typed component library.',
-    imageSrc: '../../src/assets/images/developers.png',
+    imageSrc: developersImg,
     route: '/getting-started#developers',
     imageAlt: 'Developers',
   },
@@ -13,7 +17,7 @@ export const gettingStartedData = [
     title: 'For Designers',
     description:
       'Create interfaces that look great and stay consistent across all platforms.',
-    imageSrc: '../../src/assets/images/designers.jpg',
+    imageSrc: designersImg,
     route: '/getting-started#designers',
     imageAlt: 'Designers',
   },
@@ -22,7 +26,7 @@ export const gettingStartedData = [
     title: 'For Content Creators',
     description:
       'Craft clear, on-brand, and accessible content using standardized language and tone guidelines.',
-    imageSrc: '../../src/assets/images/content-writers.png',
+    imageSrc: contentWritersImg,
     route: '/getting-started#content-writer',
     imageAlt: 'Content Writer',
   },

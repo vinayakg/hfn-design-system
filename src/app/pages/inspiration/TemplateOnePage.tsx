@@ -7,6 +7,7 @@ import type {
   BannerHeroSlide,
 } from '@/components/core/carousel';
 import type { PressReleaseItem } from '@/components/blocks/press-release';
+import countryIndiaIcon from '../../../../src/assets/images/india.png';
 
 function TemplateOnePage() {
   const navigate = useNavigate();
@@ -544,7 +545,7 @@ function TemplateOnePage() {
       {
         code: 'IND',
         label: 'IND',
-        icon: '../../src/assets/images/india.png',
+        icon: countryIndiaIcon,
         link: '#',
       },
     ],

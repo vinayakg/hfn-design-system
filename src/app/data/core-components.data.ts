@@ -1,10 +1,28 @@
+import accordionImage from '../../../src/assets/dashboard/Accordion.png';
+import alertImage from '../../../src/assets/dashboard/Alert-Modal.png';
+import avatarImage from '../../../src/assets/dashboard/avatar.png';
+import badgeImage from '../../../src/assets/dashboard/Badge.png';
+import breadcrumbImage from '../../../src/assets/dashboard/Breadcrumb.png';
+import buttonImage from '../../../src/assets/dashboard/Button.png';
+import cardImage from '../../../src/assets/dashboard/Card.png';
+import carosuleImage from '../../../src/assets/dashboard/carosule.png';
+import confirmImage from '../../../src/assets/dashboard/confirm-dialog.png';
+import datatableImage from '../../../src/assets/dashboard/datatable.png';
+import footerImage from '../../../src/assets/dashboard/Footer.png';
+import headerImage from '../../../src/assets/dashboard/Header.png';
+import iconImage from '../../../src/assets/dashboard/Icon.png';
+import modalImage from '../../../src/assets/dashboard/Modal.png';
+import sliderImage from '../../../src/assets/dashboard/slider.png';
+import tabImage from '../../../src/assets/dashboard/Tab.png';
+import toasterImage from '../../../src/assets/dashboard/Toaster.png';
+
 export const coreData = [
   {
     id: 'accordion',
     title: 'Accordion',
     description:
       'Expandable and collapsible sections used to show or hide related content.',
-    imageSrc: '../../src/assets/dashboard/Accordion.png',
+    imageSrc: accordionImage,
     route: 'play/?path=/docs/components-accordion--docs',
     imageAlt: 'Accordion',
   },
@@ -13,7 +31,7 @@ export const coreData = [
     title: 'Alert Modal',
     description:
       'Pop-up dialog displaying warning or critical information that requires user attention.',
-    imageSrc: '../../src/assets/dashboard/Alert-Modal.png',
+    imageSrc: alertImage,
     imageAlt: 'Alert Modal',
     route: 'play/?path=/docs/components-alert-modal--docs',
   },
@@ -22,7 +40,7 @@ export const coreData = [
     title: 'Avatar',
     description:
       'A compact component used to represent users with an image, initials..',
-    imageSrc: '../../src/assets/dashboard/avatar.png',
+    imageSrc: avatarImage,
     imageAlt: 'Avatar',
     route: 'play/?path=/docs/components-avatar--docs',
   },
@@ -31,7 +49,7 @@ export const coreData = [
     title: 'Badge',
     description:
       'Small visual indicator showing counts, statuses, or notifications.',
-    imageSrc: '../../src/assets/dashboard/Badge.png',
+    imageSrc: badgeImage,
     imageAlt: 'Badge',
     route: 'play/?path=/docs/components-badge--docs',
   },
@@ -40,7 +58,7 @@ export const coreData = [
     title: 'Breadcrumb',
     description:
       'Navigation trail that shows the user’s current location within a site hierarchy.',
-    imageSrc: '../../src/assets/dashboard/Breadcrumb.png',
+    imageSrc: breadcrumbImage,
     imageAlt: 'Breadcrumb',
     route: 'play/?path=/docs/components-breadcrumb--docs',
   },
@@ -49,7 +67,7 @@ export const coreData = [
     title: 'Button',
     description:
       'An interactive element that triggers actions when clicked or tapped.',
-    imageSrc: '../../src/assets/dashboard/Button.png',
+    imageSrc: buttonImage,
     imageAlt: 'Button',
     route: 'play/?path=/docs/components-button--docs',
   },
@@ -58,7 +76,7 @@ export const coreData = [
     title: 'Card',
     description:
       'Structured container used to display grouped content like text, images, or actions.',
-    imageSrc: '../../src/assets/dashboard/Card.png',
+    imageSrc: cardImage,
     imageAlt: 'Card',
     route: 'play/?path=/docs/components-card--docs',
   },
@@ -67,7 +85,7 @@ export const coreData = [
     title: 'Carousel',
     description:
       'Versatile slider component like hero banners, card galleries, testimonials etc.',
-    imageSrc: '../../src/assets/dashboard/carosule.png',
+    imageSrc: carosuleImage,
     imageAlt: 'Carousel',
     route: 'play/?path=/docs/components-carousel--docs',
   },
@@ -75,7 +93,7 @@ export const coreData = [
     id: 'confirmDialog',
     title: 'Confirm Dialog',
     description: 'Prompt asking users to confirm or cancel an action.',
-    imageSrc: '../../src/assets/dashboard/confirm-dialog.png',
+    imageSrc: confirmImage,
     imageAlt: 'Confirm Dialog',
     route: 'play/?path=/docs/components-confirm-dialog--docs',
   },
@@ -84,7 +102,7 @@ export const coreData = [
     title: 'DataTable',
     description:
       'A flexible table component for rendering and managing tabular data.',
-    imageSrc: '../../src/assets/dashboard/datatable.png',
+    imageSrc: datatableImage,
     imageAlt: 'DataTable',
     route: 'play/?path=/docs/components-datatable--docs',
   },
@@ -93,7 +111,7 @@ export const coreData = [
     title: 'Footer',
     description:
       'The bottom section of a page containing links, copyright info, or site details.',
-    imageSrc: '../../src/assets/dashboard/Footer.png',
+    imageSrc: footerImage,
     imageAlt: 'Footer',
     route: 'play/?path=/docs/components-footer--docs',
   },
@@ -102,7 +120,7 @@ export const coreData = [
     title: 'Header',
     description:
       'The top section of a page containing navigation, logo, or key actions.',
-    imageSrc: '../../src/assets/dashboard/Header.png',
+    imageSrc: headerImage,
     imageAlt: 'Header',
     route: 'play/?path=/docs/components-header--docs',
   },
@@ -111,7 +129,7 @@ export const coreData = [
     title: 'Icon',
     description:
       'Small graphic symbol representing actions, objects, or concepts.',
-    imageSrc: '../../src/assets/dashboard/Icon.png',
+    imageSrc: iconImage,
     imageAlt: 'Icon',
     route: 'play/?path=/docs/components-icon--docs',
   },
@@ -120,7 +138,7 @@ export const coreData = [
     title: 'Modal',
     description:
       'An overlay window that focuses user attention for specific tasks or content.',
-    imageSrc: '../../src/assets/dashboard/Modal.png',
+    imageSrc: modalImage,
     imageAlt: 'Modal',
     route: 'play/?path=/docs/components-modal--docs',
   },
@@ -129,7 +147,7 @@ export const coreData = [
     title: 'Slider',
     description:
       'A horizontal or vertical control that lets users select a value or range.',
-    imageSrc: '../../src/assets/dashboard/slider.png',
+    imageSrc: sliderImage,
     imageAlt: 'Slider',
     route: 'play/?path=/docs/components-slider--docs',
   },
@@ -138,7 +156,7 @@ export const coreData = [
     title: 'Tab',
     description:
       'Navigation element allowing users to switch between content sections.',
-    imageSrc: '../../src/assets/dashboard/Tab.png',
+    imageSrc: tabImage,
     imageAlt: 'Tab',
     route: 'play/?path=/docs/components-tab--docs',
   },
@@ -147,7 +165,7 @@ export const coreData = [
     title: 'Toaster',
     description:
       'Small temporary notification displaying success, error, or warning messages.',
-    imageSrc: '../../src/assets/dashboard/Toaster.png',
+    imageSrc: toasterImage,
     imageAlt: 'Toaster',
     route: 'play/?path=/docs/components-toaster--docs',
   },
@@ -156,7 +174,7 @@ export const coreData = [
     title: 'Tooltip',
     description:
       'A small, contextual message that appears on hover or focus to provide helpful information.',
-    imageSrc: '../../src/assets/dashboard/Tab.png',
+    imageSrc: tabImage,
     imageAlt: 'Tab',
     route: 'play/?path=/docs/components-tooltip--docs',
   },
