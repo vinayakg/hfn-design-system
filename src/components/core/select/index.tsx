@@ -71,7 +71,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
     }
 
     return selected ? [selected as SelectOption] : [];
-  }, [selected, multiple, onChange]);
+  }, [selected, multiple]);
 
   // helper to fire onChange / update internal
   const triggerChange = React.useCallback(
