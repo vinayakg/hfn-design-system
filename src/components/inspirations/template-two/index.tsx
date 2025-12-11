@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Header } from '@/components/core/header';
 import { Footer } from '@/components/core/footer';
 import { HFNButton } from '@/components/core/button';
-import { HFNIcon, IconProps } from '@/components/core/icon';
+import { HFNIcon, IconName, IconProps } from '@/components/core/icon';
 import { SmartLink } from '@/components/shared/SmartLink';
 import ProductCard from '@/components/blocks/card/ProductCard';
+import { SelectOption } from '@/components/core/select';
 
 export interface BookRating {
   platform: 'amazon' | 'goodreads';
@@ -79,12 +80,12 @@ export interface TemplateTwoProps {
     height?: number;
   };
   locales?: Array<{
-    code: string;
+    value: string;
     label: string;
-    icon?: string;
+    icon?: IconName;
     link?: string;
   }>;
-  selectedLocale?: string;
+  selectedLocale?: SelectOption;
   heroSection?: {
     mobileImage?: string;
     desktopImage?: string;
@@ -167,6 +168,7 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
   onSignIn,
   className,
 }) => {
+  const [defaultLocale, setDefaultLocale] = useState(selectedLocale);
   return (
     <div className={`min-h-screen bg-white ${className || ''}`}>
       {/* Header */}
@@ -178,7 +180,10 @@ export const TemplateTwo: React.FC<TemplateTwoProps> = ({
             logo={logo}
             menuItems={headerMenuItems}
             locales={locales}
-            selectedLocale={selectedLocale}
+            selectedLocale={defaultLocale}
+            onLocaleChange={(data: SelectOption) => {
+              setDefaultLocale(data);
+            }}
             onSignIn={onSignIn}
             containerSize="xl"
           />

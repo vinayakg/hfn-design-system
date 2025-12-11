@@ -59,7 +59,7 @@ $env:CODEARTIFACT_AUTH_TOKEN = (aws codeartifact get-authorization-token --domai
             <li className="hfn-mb-1">
               3) AWS CLI installed (For installation, refer to this link{' '}
               <a
-                className="custom"
+                className="custom break-words"
                 href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html"
                 target="_blank"
               >

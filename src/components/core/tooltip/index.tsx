@@ -52,11 +52,13 @@ export const Tooltip: React.FC<TooltipProps> = ({
                 rounded-lg hfn-p-3 text-s max-w-xs
                 shadow-lg flex flex-col items-start
                 animate-in fade-in-0 zoom-in-0 leading-none
-                text-sx
+                text-sm
                 `}
           >
             <div className="font-semibold">{content}</div>
-            {supportText && <div className="hfn-mt-2">{supportText}</div>}
+            {supportText && (
+              <div className="hfn-mt-2 text-sm">{supportText}</div>
+            )}
             <RadixTooltip.Arrow className={arrowStyles[variant]} />
           </RadixTooltip.Content>
         </RadixTooltip.Portal>

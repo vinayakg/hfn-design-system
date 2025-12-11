@@ -27,13 +27,21 @@ export interface TemplateThreeProps {
       newTab?: boolean;
     }>;
   }>;
-  logo?: {
-    imageSrc: string;
-    url?: string;
-    alt?: string;
-    width?: number;
-    height?: number;
-  };
+  logo?:
+    | {
+        imageSrc: string;
+        url?: string;
+        alt?: string;
+        width?: number;
+        height?: number;
+      }
+    | Array<{
+        imageSrc: string;
+        url?: string;
+        alt?: string;
+        width?: number;
+        height?: number;
+      }>;
   enquireButtonLabel?: string;
   heroSlides?: SplitHeroSlide[];
   statistics?: Array<{
@@ -163,7 +171,17 @@ export function TemplateThree({
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <Header logo={logo} menuItems={headerMenuItems} containerSize="xl">
+      <Header
+        logo={logo}
+        menuItems={headerMenuItems}
+        containerSize="xl"
+        // headerButton={{
+        //     label: 'Enquire Now',
+        //     variant: 'solid',
+        //     color: 'auto',
+        //     onClick: ()=>{}
+        //   }}
+      >
         <div className="hidden lg:block">
           <HFNButton
             variant="solid"

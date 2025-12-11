@@ -296,4 +296,6 @@ export const ICON_CLASSES: Array<IconName> = [
   'group-4',
   'group-7',
   'opening-double-quotes',
+  'donation',
+  'flag-in',
 ];

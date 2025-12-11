@@ -878,13 +878,24 @@ function TemplateThreePage() {
 
   const templateThreeProps = {
     headerMenuItems: defaultHeaderMenuItems,
-    logo: {
-      imageSrc:
-        'https://cdn-prod.heartfulness.org/ancillary-assets/HGBA_2_d0ba532909_2_0e877f6428.webp',
-      alt: 'HGBA HISA Logo',
-      width: 71,
-      height: 23,
-    },
+    logo: [
+      {
+        imageSrc:
+          'https://cdn-prod.heartfulness.org/ancillary-assets/HGBA_2_d0ba532909_2_0e877f6428.webp',
+        newTab: true,
+        alt: 'HGBA HISA Logo',
+        width: 71,
+        height: 23,
+      },
+      {
+        imageSrc:
+          'https://cdn-prod.heartfulness.org/ancillary-assets/HISA_3_84d31a0bd3_275b077b05.webp',
+        alt: 'HGBA HISA Logo',
+        newTab: true,
+        width: 71,
+        height: 23,
+      },
+    ],
     enquireButtonLabel: 'Enquire Now',
     heroSlides: defaultHeroSlides,
     statistics: defaultStatistics,

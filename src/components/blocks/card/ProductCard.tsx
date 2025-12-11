@@ -218,7 +218,7 @@ export const ProductCard: FC<ProductCardProps> = memo(
           iconName={buttonProps.iconName}
           iconPosition={buttonProps.iconPosition}
           onClick={buttonProps.onClick}
-          className="h-8 md:h-10 w-full rounded-[8px] border border-[#919EAB52] shadow text-xs md:text-sm whitespace-nowrap overflow-hidden"
+          className="h-8 md:h-10 w-full rounded-[8px]"
         >
           <span className="truncate">{buttonProps.label}</span>
         </HFNButton>
@@ -309,7 +309,7 @@ export const ProductCard: FC<ProductCardProps> = memo(
             <div className="flex h-full flex-col">
               {description && (
                 <div
-                  className={`hfn-mb-6 text-[12px] md:text-[14px] font-[400] leading-5 text-[#63676C] line-clamp-3 overflow-hidden ${descriptionClassName}`}
+                  className={`hfn-mb-6 text-[12px] md:text-[14px] font-[400] leading-5 text-[#63676C] line-clamp-3 overflow-hidden min-h-[60px] ${descriptionClassName}`}
                 >
                   {description}
                 </div>

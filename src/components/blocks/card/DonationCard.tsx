@@ -82,7 +82,7 @@ const CardDescription: FC<CardDescriptionProps> = memo(
           <SmartLink
             href={readMoreUrl}
             newTab={readMoreNewTab}
-            className="text-sm font-bold text-primary hover:underline flex-shrink-0 mt-auto"
+            className="text-sm font-bold text-[var(--color-primary-300)] hover:underline flex-shrink-0 mt-auto"
             data-testid="know-more"
           >
             {readMoreLabel}
@@ -129,7 +129,7 @@ const CardMoreContent: FC<CardMoreProps> = memo(({ statData, buttonProps }) => {
               <span className="font-poppins text-sm font-semibold leading-8 text-black">
                 {statData.title}
               </span>
-              <span className="font-poppins text-3xl font-semibold leading-8 text-primary">
+              <span className="font-poppins text-3xl text-[var(--color-primary-300)] font-semibold leading-8 text-primary">
                 {statData.value}
               </span>
             </div>

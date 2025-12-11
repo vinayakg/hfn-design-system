@@ -780,7 +780,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           aria-label="Player testimonials carousel"
           tabIndex={0}
         >
-          <section className="relative mt-5 md:mt-0 py-8 md:py-16 overflow-hidden bg-white">
+          <section className="relative mt-5 md:mt-0 pt-8 md:pt-16 overflow-hidden bg-white">
             <div className="relative w-full min-h-[600px]">
               {/* Left Side - Background Image (Full Height, Faded) - Absolute positioned */}
               {backgroundImage && (
@@ -1053,7 +1053,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                     <button
                       onClick={goToPrev}
                       className={cn(
-                        'bg-white/90 hover:bg-white shadow-lg rounded-full p-2 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed border border-gray-200 pointer-events-auto',
+                        'bg-white/90 hover:bg-white shadow-lg rounded-full p-2 cursor-pointer transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed border border-gray-200 pointer-events-auto',
                         !loop &&
                           !canScrollPrev &&
                           'opacity-50 cursor-not-allowed'
@@ -1067,7 +1067,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                     <button
                       onClick={goToNext}
                       className={cn(
-                        'bg-white/90 hover:bg-white shadow-lg rounded-full p-2 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed border border-gray-200 pointer-events-auto',
+                        'bg-white/90 hover:bg-white shadow-lg rounded-full p-2 transition-all duration-300 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed border border-gray-200 pointer-events-auto',
                         !loop &&
                           !canScrollNext &&
                           'opacity-50 cursor-not-allowed'
@@ -1396,7 +1396,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               <div className="flex gap-2 flex-shrink-0">
                 <button
                   onClick={goToPrev}
-                  className="rounded-full flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
+                  className="rounded-full flex items-center cursor-pointer justify-center transition-all focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
                   style={{
                     width: '36px',
                     height: '36px',
@@ -1417,7 +1417,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                 </button>
                 <button
                   onClick={goToNext}
-                  className="rounded-full flex items-center justify-center transition-all focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
+                  className="rounded-full flex items-center cursor-pointer justify-center transition-all focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
                   style={{
                     width: '36px',
                     height: '36px',
@@ -1479,7 +1479,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                         <button
                           onClick={goToPrev}
                           className={cn(
-                            'bg-white/90 hover:bg-white shadow-lg',
+                            'bg-white/90 hover:bg-white shadow-lg cursor-pointer',
                             'rounded-full p-1.5 transition-all duration-300',
                             'disabled:opacity-50 disabled:cursor-not-allowed',
                             'border border-gray-200'
@@ -1493,7 +1493,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                         <button
                           onClick={goToNext}
                           className={cn(
-                            'bg-white/90 hover:bg-white shadow-lg',
+                            'bg-white/90 hover:bg-white shadow-lg cursor-pointer',
                             'rounded-full p-1.5 transition-all duration-300',
                             'disabled:opacity-50 disabled:cursor-not-allowed',
                             'border border-gray-200'
@@ -1535,7 +1535,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               <button
                 onClick={goToPrev}
                 className={cn(
-                  'bg-white/90 hover:bg-white shadow-lg',
+                  'bg-white/90 hover:bg-white shadow-lg cursor-pointer',
                   'rounded-full p-1.5 transition-all duration-300',
                   'disabled:opacity-50 disabled:cursor-not-allowed',
                   'border border-gray-200'
@@ -1548,7 +1548,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               <button
                 onClick={goToNext}
                 className={cn(
-                  'bg-white/90 hover:bg-white shadow-lg',
+                  'bg-white/90 hover:bg-white shadow-lg cursor-pointer',
                   'rounded-full p-1.5 transition-all duration-300',
                   'disabled:opacity-50 disabled:cursor-not-allowed',
                   'border border-gray-200'
@@ -1566,7 +1566,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
             <button
               onClick={goToPrev}
               className={cn(
-                'pointer-events-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/90 text-gray-900 shadow transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-black/40 focus:ring-offset-2',
+                'pointer-events-auto cursor-pointer inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/90 text-gray-900 shadow transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-black/40 focus:ring-offset-2',
                 !loop && !canScrollPrev && 'opacity-40 cursor-not-allowed'
               )}
               disabled={!loop && !canScrollPrev}
@@ -1578,7 +1578,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
             <button
               onClick={goToNext}
               className={cn(
-                'pointer-events-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/90 text-gray-900 shadow transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-black/40 focus:ring-offset-2',
+                'pointer-events-auto cursor-pointer inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-white/90 text-gray-900 shadow transition-transform duration-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-black/40 focus:ring-offset-2',
                 !loop && !canScrollNext && 'opacity-40 cursor-not-allowed'
               )}
               disabled={!loop && !canScrollNext}
@@ -1620,7 +1620,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                 <button
                   onClick={goToPrev}
                   className={cn(
-                    'rounded-full flex items-center justify-center transition-all duration-300',
+                    'rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer',
                     'h-11 w-11 md:h-12 md:w-12 border bg-white',
                     !loop && !canScrollPrev
                       ? 'border-gray-400 text-gray-400 cursor-not-allowed opacity-40'
@@ -1635,7 +1635,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                 <button
                   onClick={goToNext}
                   className={cn(
-                    'rounded-full flex items-center justify-center transition-all duration-300',
+                    'rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer',
                     'h-11 w-11 md:h-12 md:w-12 border bg-white',
                     !loop && !canScrollNext
                       ? 'border-gray-400 text-gray-400 cursor-not-allowed opacity-40'

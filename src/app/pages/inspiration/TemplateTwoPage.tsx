@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { TemplateTwo } from '@/components/inspirations/template-two';
 import { HFNButton } from '@/components/core/button';
 import type { TemplateTwoProps } from '@/components/inspirations/template-two';
-import countryIndiaIcon from '../../../../src/assets/images/india.png';
 
 function TemplateTwoPage() {
   const navigate = useNavigate();
@@ -165,10 +164,8 @@ function TemplateTwoPage() {
         ],
         knowMoreButton: {
           label: 'Know More',
-          variant: 'solid',
-          color: 'primary',
-          iconName: 'external-link',
-          iconPosition: 'right',
+          variant: 'outline',
+          color: 'auto',
         },
       },
       {
@@ -207,10 +204,8 @@ function TemplateTwoPage() {
         ],
         knowMoreButton: {
           label: 'Know More',
-          variant: 'solid',
-          color: 'primary',
-          iconName: 'external-link',
-          iconPosition: 'right',
+          variant: 'outline',
+          color: 'auto',
         },
       },
       {
@@ -249,10 +244,8 @@ function TemplateTwoPage() {
         ],
         knowMoreButton: {
           label: 'Know More',
-          variant: 'solid',
-          color: 'primary',
-          iconName: 'external-link',
-          iconPosition: 'right',
+          variant: 'outline',
+          color: 'auto',
         },
       },
       {
@@ -294,10 +287,8 @@ function TemplateTwoPage() {
         ],
         knowMoreButton: {
           label: 'Know More',
-          variant: 'solid',
-          color: 'primary',
-          iconName: 'external-link',
-          iconPosition: 'right',
+          variant: 'outline',
+          color: 'auto',
         },
       },
       {
@@ -339,10 +330,8 @@ function TemplateTwoPage() {
         ],
         knowMoreButton: {
           label: 'Know More',
-          variant: 'solid',
-          color: 'primary',
-          iconName: 'external-link',
-          iconPosition: 'right',
+          variant: 'outline',
+          color: 'auto',
         },
       },
       {
@@ -384,10 +373,8 @@ function TemplateTwoPage() {
         ],
         knowMoreButton: {
           label: 'Know More',
-          variant: 'solid',
-          color: 'primary',
-          iconName: 'external-link',
-          iconPosition: 'right',
+          variant: 'outline',
+          color: 'auto',
         },
       },
     ],
@@ -467,6 +454,7 @@ function TemplateTwoPage() {
     ],
     socialMenu: {
       title: 'Social',
+      // menuPosition: "left",
       menuItem: [
         {
           icon: {
@@ -528,13 +516,17 @@ function TemplateTwoPage() {
     },
     locales: [
       {
-        code: 'IND',
+        value: 'IND',
         label: 'IND',
-        icon: countryIndiaIcon,
+        icon: 'flag-in' as const,
         link: '#',
       },
     ],
-    selectedLocale: 'IND',
+    selectedLocale: {
+      value: 'IND',
+      label: 'IND',
+      icon: 'flag-in' as const,
+    },
     heroSection: defaultHeroSection,
     aboutAuthor: {
       title: 'About the Author',

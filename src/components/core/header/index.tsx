@@ -1,11 +1,14 @@
 // src/components/core/header/index.tsx
-import React, { ComponentType, forwardRef, ReactNode, useState } from 'react';
+import React, { ComponentType, forwardRef, useState } from 'react';
 import { ChevronDown, Menu } from 'lucide-react';
 import UserProfile from './UserProfile';
 import { SmartLink } from '@/components/shared/SmartLink';
 import './style.scss';
 import { ContainerProps } from '@/components/shared/Container';
 import { Container } from '@/components/shared/Container';
+import { ButtonProps, HFNButton, HFNSelect } from '@/index';
+import { IconName } from '../icon';
+import { SelectOption } from '../select';
 
 type MenuItem = {
   id: number;
@@ -13,14 +16,6 @@ type MenuItem = {
   url: string;
   newTab?: boolean;
   subItems?: MenuItem[];
-};
-
-type Locale = {
-  code: string;
-  label: string;
-  icon?: ReactNode | string;
-  link?: string;
-  newTab?: boolean;
 };
 
 export interface User {
@@ -36,22 +31,31 @@ export type LinkComponentProps = {
   className?: string;
 } & React.AnchorHTMLAttributes<HTMLAnchorElement>;
 
+type logoProps = {
+  url?: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+  imageSrc: string;
+};
+
 export type HeaderProps = {
-  logo?: {
-    url?: string;
-    alt?: string;
-    width?: number;
-    height?: number;
-    imageSrc: string;
-  };
+  logo?: logoProps | Array<logoProps>;
   menuItems?: MenuItem[];
-  locales?: Locale[];
-  selectedLocale?: string;
-  onLocaleChange?: (code: string) => void;
+  locales?: Array<{
+    value: string;
+    label: string;
+    icon?: IconName;
+    link?: string;
+  }>;
+  selectedLocale?: SelectOption;
+  onLocaleChange?: (code: SelectOption) => void;
   onSignIn?: () => void;
   onSignOut?: () => void;
   user?: User | null;
   containerSize?: ContainerProps['size'];
+  singInAvailable?: boolean;
+  headerButton?: ButtonProps | null;
   /** Optional override for link rendering */
   LinkComponent?: ComponentType<LinkComponentProps>;
 } & React.HTMLAttributes<HTMLElement>;
@@ -152,6 +156,8 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
       user,
       LinkComponent,
       containerSize = 'lg',
+      singInAvailable = true,
+      headerButton = null,
       ...props
     },
     ref
@@ -174,23 +180,27 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
         <Container size={containerSize}>
           <div className="flex h-16 items-center justify-between">
             {/* Logo */}
-            {logo && (
-              <SmartLink
-                href={logo.url || '/'}
-                className="block px-3 py-2 text-sm font-medium"
-                LinkComponent={LinkComponent}
-              >
-                <div className="cursor-pointer">
-                  <img
-                    src={logo.imageSrc}
-                    alt={logo.alt || 'Logo'}
-                    width={logo.width || 120}
-                    height={logo.height || 40}
-                    className="hfn-logo"
-                  />
-                </div>
-              </SmartLink>
-            )}
+            <div className="flex">
+              {logo &&
+                (Array.isArray(logo) ? logo : [logo]).map((l, idx) => (
+                  <SmartLink
+                    key={idx}
+                    href={l.url || '/'}
+                    className={`block px-3 py-2 text-sm font-medium ${idx > 0 ? 'border-l border-gray-300' : ''}`}
+                    LinkComponent={LinkComponent}
+                  >
+                    <div className="cursor-pointer">
+                      <img
+                        src={l.imageSrc}
+                        alt={l.alt || 'Logo'}
+                        width={l.width || 120}
+                        height={l.height || 40}
+                        className="hfn-logo"
+                      />
+                    </div>
+                  </SmartLink>
+                ))}
+            </div>
 
             {/* Desktop nav */}
             <nav className="hidden md:flex items-center gap-2">
@@ -201,45 +211,36 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
             <div className="flex items-center gap-3">
               {/* Locale selector */}
               {locales.length > 0 && (
-                <select
-                  className="border rounded hfn-p-1 hfn-mx-1 text-sm uppercase"
-                  value={selectedLocale}
-                  onChange={(e) => {
-                    const code = e.target.value;
-                    const locale = locales.find((l) => l.code === code);
-                    if (locale?.link) {
-                      if (locale.newTab) {
-                        window.open(locale.link, '_blank');
-                      } else {
-                        window.location.href = locale.link;
-                      }
-                    } else {
-                      onLocaleChange?.(code);
-                    }
+                <HFNSelect
+                  onChange={(e: SelectOption) => {
+                    onLocaleChange(e);
                   }}
-                >
-                  {locales.map((locale) => (
-                    <option key={locale.code} value={locale.code}>
-                      {locale.code}
-                    </option>
-                  ))}
-                </select>
+                  selected={selectedLocale}
+                  multiple={false}
+                  options={locales}
+                  placeholder="Locale"
+                />
               )}
 
               {/* User / Auth */}
-              {!user ? (
-                <button
-                  className="px-3 py-2 cursor-pointer text-sm font-medium hover:bg-[#c0daee]"
-                  onClick={onSignIn}
-                >
-                  Sign In
-                </button>
-              ) : (
-                <UserProfile
-                  user={user}
-                  onSignOut={() => onSignOut?.()}
-                  onMyAccount={() => {}}
-                />
+              {singInAvailable &&
+                !headerButton &&
+                (!user ? (
+                  <button
+                    className="px-3 py-2 cursor-pointer text-sm font-medium hover:bg-[#c0daee] w-full"
+                    onClick={onSignIn}
+                  >
+                    Sign In
+                  </button>
+                ) : (
+                  <UserProfile
+                    user={user}
+                    onSignOut={() => onSignOut?.()}
+                    onMyAccount={() => {}}
+                  />
+                ))}
+              {headerButton && !singInAvailable && (
+                <HFNButton {...headerButton} />
               )}
 
               {/* Mobile toggle */}

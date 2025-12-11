@@ -46,6 +46,7 @@ export interface InputSelectProps {
   readonly?: boolean;
   className?: string;
   error?: boolean;
+  searchIsAvailable?: boolean;
 }
 
 export const InputSelect: React.FC<InputSelectProps> = ({
@@ -60,6 +61,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
   readonly = false,
   className,
   error = false,
+  searchIsAvailable = false,
 }) => {
   const valueArr: SelectOption[] = React.useMemo(() => {
     if (!onChange) return [];
@@ -69,7 +71,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
     }
 
     return selected ? [selected as SelectOption] : [];
-  }, [selected, multiple]);
+  }, [selected, multiple, onChange]);
 
   // helper to fire onChange / update internal
   const triggerChange = React.useCallback(
@@ -222,12 +224,14 @@ export const InputSelect: React.FC<InputSelectProps> = ({
           style={{ minWidth: 'var(--radix-popover-trigger-width)' }}
         >
           <Command>
-            <CommandInput
-              placeholder="Search..."
-              value={searchValue}
-              onValueChange={setSearchValue}
-              className="border-0 px-3 py-2"
-            />
+            {searchIsAvailable && (
+              <CommandInput
+                placeholder="Search..."
+                value={searchValue}
+                onValueChange={setSearchValue}
+                className="border-0 px-3 py-2"
+              />
+            )}
             <CommandList>
               {filteredOptions.length === 0 && !finalLoading && (
                 <CommandEmpty>
@@ -248,7 +252,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
                       {opt.icon && (
                         <HFNIcon
                           name={opt.icon}
-                          size={16}
+                          size={24}
                           color="currentColor"
                           className="mr-2"
                         />

@@ -4,7 +4,7 @@
 /* Base reset */
 * {
   border-style: solid;
-  border-color: var(--color-border);
+  /* border-color: var(--color-border); */
 }
 
 /* Input, textarea, select, trigger wrapper */
@@ -44,6 +44,5 @@ select:focus,
 a.custom {
   border-bottom: solid 1px;
   padding: 0 0 1px 0;
-  display: inline-block;
   color: #0058c2;
 }
