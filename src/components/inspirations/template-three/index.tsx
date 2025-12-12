@@ -555,7 +555,11 @@ export function TemplateThree({
                   {accreditations.map((accreditation, index) => (
                     <div
                       key={accreditation.id}
-                      className={`grid-col-6 grid-col-md-4 grid-col-lg-2 flex flex-col items-center justify-between text-center relative hfn-my-5 lg:hfn-my-0 ${index < accreditations.length - 1 ? 'border-r hfn-border-stroke-subtle' : ''}`}
+                      className={`grid-col-6 grid-col-md-4 grid-col-lg-2 flex flex-col items-center justify-between 
+                        text-center relative hfn-my-5 lg:hfn-my-0 
+                        ${index < accreditations.length - 1 ? 'sm:border-r hfn-border-stroke-subtle' : ''}
+                        ${index % 2 === 0 ? 'border-r sm:border-r-1' : ''}
+                        `}
                     >
                       <img
                         alt={accreditation.name}

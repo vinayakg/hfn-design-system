@@ -211,10 +211,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
               <div className="content">
                 <div className="prose max-w-none">
                   {(heroTitle || heroSubtitle) && (
-                    <h1
-                      className="hfn-mb-3 sm:hfn-mb-4 md:hfn-mb-6 hfn-px-2 sm:hfn-px-0"
-                      style={{ fontSize: '2.75rem' }}
-                    >
+                    <h1 className="hfn-mb-3 sm:hfn-mb-4 md:hfn-mb-6 hfn-px-2 sm:hfn-px-0 text-[1.75rem] sm:text-[2.5rem]">
                       <b>{heroTitle}</b>{' '}
                       {heroSubtitle && (
                         <span className="font-normal italic">
