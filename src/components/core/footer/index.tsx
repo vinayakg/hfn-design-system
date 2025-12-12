@@ -21,6 +21,7 @@ export type footerMenu = {
 export type socialMenu = {
   title: string;
   menuItem: menuItem[];
+  menuPosition?: 'right' | 'left' | null;
 };
 
 export interface FooterProps {
@@ -119,31 +120,28 @@ export const Footer = forwardRef<HTMLDivElement, FooterProps>(
                 </div>
 
                 {/* Social Menu */}
-                {!!socialMenu && (
+                {!!socialMenu && socialMenu?.menuPosition === 'left' && (
                   <div>
                     <h3 className="font-bold mb-4">{socialMenu.title}</h3>
                     <div className="flex gap-3">
                       {socialMenu.menuItem.map((item, index) => (
-                        <div
-                          key={index}
-                          className="flex flex-col gap-2 justify-center items-center"
-                        >
+                        <div key={index}>
                           <SmartLink
                             href={item.url || '#'}
                             newTab={!!item.newTab}
-                            className="h-6 w-6"
+                            className="items-center gap-2"
                           >
                             {item.icon?.url && (
                               <img
                                 src={item.icon.url}
                                 alt={item.icon.alternativeText || 'social icon'}
-                                className="w-6 h-6"
+                                className="w-6 h-6 hfn-mx-auto"
                               />
                             )}
+                            <span className="text-white text-[12px]">
+                              {item.text}
+                            </span>
                           </SmartLink>
-                          <span className="text-white text-[12px]">
-                            {item.text}
-                          </span>
                         </div>
                       ))}
                     </div>
@@ -171,6 +169,34 @@ export const Footer = forwardRef<HTMLDivElement, FooterProps>(
                     </ul>
                   </div>
                 ))}
+                {(!!socialMenu && socialMenu?.menuPosition === 'right') ||
+                  (!socialMenu?.menuPosition && (
+                    <div className="hfn-p-2">
+                      <h3 className="font-medium mb-4">{socialMenu.title}</h3>
+                      <ul className="space-y-2 text-sm text-[#d1d5db]">
+                        {socialMenu.menuItem.map((item, index) => (
+                          <li key={index} className="flex items-center">
+                            <SmartLink
+                              href={item.url || '#'}
+                              newTab={!!item.newTab}
+                              className="h-6 w-6 flex items-center"
+                            >
+                              {item.icon?.url && (
+                                <img
+                                  src={item.icon.url}
+                                  alt={
+                                    item.icon.alternativeText || 'social icon'
+                                  }
+                                  className="w-6 h-6"
+                                />
+                              )}
+                              <span className="hfn-ml-3">{item.text}</span>
+                            </SmartLink>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
               </div>
             </div>
           </Container>

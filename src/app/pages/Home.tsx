@@ -85,7 +85,7 @@ function Home() {
             Design system for Heartfulness
           </p>
           <p className="text-lg md:text-xl lg:text-xl text-gray-600 font-medium leading-6 pt-8">
-            <i>"The foundation for consistent experiences."</i>
+            The foundation for consistent experiences.
           </p>
         </div>
 

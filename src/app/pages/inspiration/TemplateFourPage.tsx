@@ -4,7 +4,6 @@ import type { SplitShowcaseSlide } from '@/components/core/carousel';
 import { HFNIcon } from '@/components/core/icon';
 import { HFNButton } from '@/components/core/button';
 import { useNavigate } from 'react-router-dom';
-import countryIndiaIcon from '../../../../src/assets/images/india.png';
 
 function TemplateFourPage() {
   const navigate = useNavigate();
@@ -112,6 +111,21 @@ function TemplateFourPage() {
           label: 'Batch 2',
           dateRange: '01-03 February 2026',
         },
+        {
+          id: 'batch3',
+          label: 'Batch 3',
+          dateRange: '20-22 February 2026',
+        },
+        {
+          id: 'batch4',
+          label: 'Batch 4',
+          dateRange: '24-26 February 2026',
+        },
+        {
+          id: 'batch5',
+          label: 'Batch 5',
+          dateRange: '28 February - 02 March 2026',
+        },
       ],
       venue: {
         name: 'Kanha Shanti Vanam',
@@ -208,7 +222,7 @@ function TemplateFourPage() {
       id: 1,
       title: (
         <div className="hfn-m-6">
-          <h3 className="text-3xl font-semibold hfn-pb-3">
+          <h3 className="text-[26px] font-semibold hfn-pb-3">
             Basant Bhandara Celebration 2026
           </h3>
           <p className="text-muted-foreground color-[#454950]">
@@ -289,7 +303,9 @@ function TemplateFourPage() {
         </div>
       ),
       joinUsButton: {
-        label: 'Know More',
+        label: 'Join Us',
+        iconName: 'arrow-up-right' as const,
+        iconPosition: 'right' as const,
         variant: 'solid' as const,
         className: 'w-full hfn-m-2',
       },
@@ -298,7 +314,7 @@ function TemplateFourPage() {
       id: 2,
       title: (
         <div className="hfn-m-6">
-          <h3 className="text-3xl font-semibold hfn-pb-3">
+          <h3 className="text-[26px] font-semibold hfn-pb-3">
             50 Years of Shahjahanpur Ashram
           </h3>
           <p className="text-muted-foreground color-[#454950]">
@@ -404,7 +420,9 @@ function TemplateFourPage() {
         </div>
       ),
       joinUsButton: {
-        label: 'Know More',
+        label: 'Join Us',
+        iconName: 'arrow-up-right' as const,
+        iconPosition: 'right' as const,
         variant: 'solid' as const,
         className: 'w-full hfn-m-2',
       },
@@ -519,20 +537,26 @@ function TemplateFourPage() {
   const TemplateFourProps = {
     headerMenuItems: defaultHeaderMenuItems,
     logo: {
-      url: 'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
+      imageSrc:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
       alt: 'Logo',
       width: 150,
       height: 46.5,
     },
     locales: [
       {
-        code: 'IND',
+        value: 'IND',
         label: 'IND',
-        icon: countryIndiaIcon,
+        icon: 'flag-in' as const,
         link: '#',
       },
     ],
-    selectedLocale: 'IND',
+    selectedLocale: {
+      value: 'IND',
+      label: 'IND',
+      icon: 'flag-in' as const,
+      link: '#',
+    },
     heroTitle: 'Join the',
     heroSubtitle: (
       <span>

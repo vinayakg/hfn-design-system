@@ -28,7 +28,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           'min-h-[120px] w-full rounded-md px-3 py-2 font-sans text-base leading-relaxed',
           error
             ? 'border border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-            : 'border focus:outline-none focus:ring-0 ',
+            : 'border border-[var(--color-border)] focus:outline-none focus:ring-0 ',
           className
         )}
         {...props}

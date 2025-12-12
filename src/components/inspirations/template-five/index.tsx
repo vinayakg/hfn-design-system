@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Header } from '@/components/core/header';
 import {
   BannerHeroSlide,
@@ -10,6 +10,7 @@ import DonationIcon from '../../../../src/assets/images/donation-icon.svg';
 import { Footer } from '@/components/core/footer';
 import { HFNIcon, IconName } from '@/components/core/icon';
 import { HFNButton } from '@/components/core/button';
+import { SelectOption } from '@/components/core/select';
 
 export interface TemplateFiveProps {
   headerMenuItems?: Array<{
@@ -25,18 +26,19 @@ export interface TemplateFiveProps {
     }>;
   }>;
   logo?: {
-    url: string;
+    imageSrc: string;
+    url?: string;
     alt?: string;
     width?: number;
     height?: number;
   };
   locales?: Array<{
-    code: string;
+    value: string;
     label: string;
-    icon?: string;
+    icon?: IconName;
     link?: string;
   }>;
-  selectedLocale?: string;
+  selectedLocale?: SelectOption;
   heroTitle?: string;
   heroSubtitle?: string;
   heroDescription?: string;
@@ -227,6 +229,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
   onSignIn,
   className,
 }) => {
+  const [defaultLocale, setDefaultLocale] = useState(selectedLocale);
   return (
     <div className={`min-h-screen bg-white ${className || ''}`}>
       {/* Header */}
@@ -238,7 +241,10 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
             logo={logo}
             menuItems={headerMenuItems}
             locales={locales}
-            selectedLocale={selectedLocale}
+            selectedLocale={defaultLocale}
+            onLocaleChange={(data: SelectOption) => {
+              setDefaultLocale(data);
+            }}
             onSignIn={onSignIn}
             containerSize="xl"
           />
@@ -480,7 +486,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
             <HFNCarousel
               slides={galleryItems}
               cardsPerView={{ desktop: 3, tablet: 2, mobile: 1 }}
-              wrapperClass="h-auto min-h-[320px] sm:min-h-[380px] md:min-h-[420px] lg:min-h-[480px] hfn-mb-3"
+              wrapperClass="h-[420px] hfn-mb-3"
               variant="impactCard"
               loop={false}
             />

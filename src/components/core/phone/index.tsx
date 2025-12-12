@@ -142,7 +142,7 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
             <PopoverTrigger asChild disabled={disabled || readOnly}>
               <button
                 className={cn(
-                  'countryCode text-[#333] text-sm h-[40px] min-w-[80px] rounded-[8px] border border-[#D1D1D1] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer',
+                  'countryCode text-[#333] text-sm h-[40px] min-w-[80px] rounded-[8px] border border-[var(--color-border)] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer',
                   disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
                 )}
               >
@@ -203,7 +203,7 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
             onChange={handlePhoneNumberChange}
             className={cn(
               'h-[40px] rounded-[8px] bg-white px-3 py-2 text-[#333] text-sm text-[#0A0A0B] placeholder:text-gray-400',
-              `${error ? 'error-field border border-red-500' : 'border border-[#D1D1D1]'}`,
+              `${error ? 'error-field border border-red-500' : 'border border-[var(--color-border)]'}`,
               !isValid && phoneNumber && 'border-red-500'
             )}
             placeholder="98765xxxxx"

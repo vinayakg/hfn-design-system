@@ -46,6 +46,7 @@ export interface InputSelectProps {
   readonly?: boolean;
   className?: string;
   error?: boolean;
+  searchIsAvailable?: boolean;
 }
 
 export const InputSelect: React.FC<InputSelectProps> = ({
@@ -60,6 +61,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
   readonly = false,
   className,
   error = false,
+  searchIsAvailable = false,
 }) => {
   const valueArr: SelectOption[] = React.useMemo(() => {
     if (!onChange) return [];
@@ -146,8 +148,8 @@ export const InputSelect: React.FC<InputSelectProps> = ({
         <PopoverTrigger
           disabled={disabled || readonly}
           className={cn(
-            'w-full trigger-wrapper',
-            error && 'border border-red-500',
+            'w-full trigger-wrapper text-[#333] text-sm h-[40px] min-w-[80px] rounded-[8px] border border-[var(--color-border)] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer',
+            error ? 'border-red-500' : 'border-[var(--color-border)]',
             className
           )}
         >
@@ -218,16 +220,18 @@ export const InputSelect: React.FC<InputSelectProps> = ({
         <PopoverContent
           align="start"
           side="bottom"
-          className="w-full max-w-none p-0 !text-base bg-white rounded-b-md overflow-hidden shadow-lg"
+          className="w-full max-w-none p-0 !text-base bg-white rounded-b-md overflow-hidden shadow-lg border-[var(--color-border)]"
           style={{ minWidth: 'var(--radix-popover-trigger-width)' }}
         >
           <Command>
-            <CommandInput
-              placeholder="Search..."
-              value={searchValue}
-              onValueChange={setSearchValue}
-              className="border-0 px-3 py-2"
-            />
+            {searchIsAvailable && (
+              <CommandInput
+                placeholder="Search..."
+                value={searchValue}
+                onValueChange={setSearchValue}
+                className="border-0 px-3 py-2"
+              />
+            )}
             <CommandList>
               {filteredOptions.length === 0 && !finalLoading && (
                 <CommandEmpty>
@@ -248,7 +252,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
                       {opt.icon && (
                         <HFNIcon
                           name={opt.icon}
-                          size={16}
+                          size={24}
                           color="currentColor"
                           className="mr-2"
                         />

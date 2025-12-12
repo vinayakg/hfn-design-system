@@ -10,8 +10,9 @@ A site header with logo, navigation, locale selector and user actions.
 ## Props
 
 - **logo?** (object)  
-  ‣ url: string – image source  
+  ‣ imageSrc: string – image source  
   ‣ alt?: string – alt text  
+  ‣ url?: string – valid path  
   ‣ width?: number – image width in px  
   ‣ height?: number – image height in px  
 
@@ -67,7 +68,8 @@ import Link from "next/link";
   logo={{
     alt: 'Demo Logo',
     height: 40,
-    url: '.../../src/assets/images/hfn-logo.svg',
+    imageSrc: '.../../src/assets/images/hfn-logo.svg',
+    url: "/",
     width: 140
   }}
   menuItems={[

@@ -98,10 +98,10 @@ const ImpactCardSlideComponent: React.FC<ImpactCardSlideComponentProps> = ({
       </div>
 
       {/* Desktop Version - Full-featured image card */}
-      <div className="hidden md:block text-card-foreground shadow-md hover:shadow-lg transition-shadow overflow-hidden rounded-[16px] border border-gray-200 bg-white w-full h-[250px]">
+      <div className="hidden md:block text-card-foreground shadow-md hover:shadow-lg transition-shadow overflow-hidden rounded-[16px] border border-gray-200 bg-white w-full min-h-[250px]">
         <div className="flex h-full flex-col p-0">
           {slide?.image && (
-            <div className="relative w-full flex-shrink-0 h-[180px]">
+            <div className="relative w-full flex-shrink-0 min-h-[180px]">
               <img
                 src={slide.image}
                 alt={slide.imageAlt || slide.title || 'Impact card image'}
