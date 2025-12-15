@@ -2,6 +2,11 @@
 
 @import 'tailwindcss';
 
+* {
+  border-style: solid;
+  border-color: var(--color-border);
+}
+
 body {
   font-family: 'Poppins', sans-serif;
 }

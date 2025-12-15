@@ -4,7 +4,7 @@
 /* Base reset */
 * {
   border-style: solid;
-  border-color: var(--color-border);
+  /* border-color: var(--color-border); */
 }
 
 /* Input, textarea, select, trigger wrapper */

@@ -45,12 +45,12 @@ export function PrinciplesGrid({
         className={`z-10 relative hfn-container-xl mx-auto hfn-mt-0 lg:hfn-mt-10 hfn-px-[5%] ${className}`}
       >
         <div className="border hfn-border-stroke-subtle text-card-foreground bg-white rounded-none lg:rounded-[8px] hfn-shadow-lg">
-          <div className="hfn-p-4">
-            <div className="flex flex-nowrap justify-between items-start relative">
+          <div className="hfn-p-4 hfn-container-flex">
+            <div className="hfn-row justify-between items-start relative">
               {items.map((item, index) => (
                 <div
                   key={item.id}
-                  className={`relative flex flex-col items-center justify-center text-center hfn-px-4 hfn-pt-4 flex-1 min-w-0 ${
+                  className={`${items?.length - 1 === index && items?.length % 2 === 1 ? `col-12 col-md-2` : `col-6 col-md-2`} hfn-my-2 items-center justify-center text-center hfn-px-4 hfn-pt-4 ${
                     index > 0 ? 'border-l hfn-border-stroke-subtle' : ''
                   }`}
                 >

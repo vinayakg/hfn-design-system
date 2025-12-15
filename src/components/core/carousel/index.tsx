@@ -800,15 +800,17 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               )}
 
               {/* Content - Centered on Page */}
+
+              {/* Title */}
+              <div className="hfn-container-xl">
+                {sectionTitleText && (
+                  <h2 className="text-[24px] sm:text-[32px] font-[700] font-pfDisplay text-center mb-8">
+                    {sectionTitleText}
+                  </h2>
+                )}
+              </div>
               <div className="relative z-10 w-full flex flex-col items-center justify-center py-8 lg:py-12">
                 <div className="w-full max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-                  {/* Title */}
-                  {sectionTitleText && (
-                    <h2 className="text-[24px] sm:text-[32px] font-[700] font-pfDisplay text-center mb-8">
-                      {sectionTitleText}
-                    </h2>
-                  )}
-
                   <div className="relative flex flex-col items-center justify-center">
                     {/* Testimonial Text Row - Only show active testimonial */}
                     <div
@@ -900,7 +902,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                                 'relative rounded-full overflow-hidden',
                                 imageSize,
                                 isActive &&
-                                  'ring-4 ring-blue-500 ring-offset-2 shadow-lg'
+                                  'ring-1 ring-blue-500 ring-offset-2 shadow-lg'
                               )}
                             >
                               <img

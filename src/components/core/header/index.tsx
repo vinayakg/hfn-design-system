@@ -186,14 +186,14 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
                   <SmartLink
                     key={idx}
                     href={l.url || '/'}
-                    className={`block px-3 py-2 text-sm font-medium ${idx > 0 ? 'border-l border-gray-300' : ''}`}
+                    className={`block px-1 py-2 text-sm font-medium ${idx > 0 ? 'border-l border-gray-300' : ''}`}
                     LinkComponent={LinkComponent}
                   >
                     <div className="cursor-pointer">
                       <img
                         src={l.imageSrc}
                         alt={l.alt || 'Logo'}
-                        width={l.width || 120}
+                        width={l.width || 140}
                         height={l.height || 40}
                         className="hfn-logo"
                       />
@@ -227,7 +227,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
                 !headerButton &&
                 (!user ? (
                   <button
-                    className="px-3 py-2 cursor-pointer text-sm font-medium hover:bg-[#c0daee] w-full"
+                    className="px-1 py-2 min-w-[60px] cursor-pointer text-sm font-medium hover:bg-[#c0daee] w-full"
                     onClick={onSignIn}
                   >
                     Sign In

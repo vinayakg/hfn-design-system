@@ -34,7 +34,9 @@ function GettingStarted() {
       <Breadcrumb className="mb-6" items={breadCrumbItems} />
 
       <div className="mb-8">
-        <h3 className="hfn-h3">Get Started</h3>
+        <h3 className="hfn-h3" id="developers">
+          Get Started
+        </h3>
         <p className="hfn-text-normal hfn-display-3-sm border-b py-4 mb-12">
           General information for developers, designers & content creators about
           HFN design system.
@@ -45,7 +47,7 @@ function GettingStarted() {
         <div className="scroll-mt-24 transition-all duration-300">
           <div className="mb-14">
             {/* Content Section */}
-            <div className="" id="developers">
+            <div className="">
               <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">
                 For Developers
               </h2>
@@ -82,7 +84,7 @@ function GettingStarted() {
                   autocompletion, and error safety.
                 </li>
               </ul>
-              <p>
+              <p id="designers">
                 Development team spends less time in reinventing UI components
                 and more time building features. All applications stays
                 consistent, maintainable, and future-proof. Get start with the{' '}
@@ -93,7 +95,7 @@ function GettingStarted() {
             </div>
           </div>
 
-          <div className="mb-14" id="designers">
+          <div className="mb-14">
             {/* Content Section */}
             <div className="">
               <h2 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3">
