@@ -52,9 +52,9 @@ const menuItems: HeaderProps['menuItems'] = [
 ];
 
 const locales: HeaderProps['locales'] = [
-  { code: 'en', label: 'English', link: '/en', newTab: false },
-  { code: 'fr', label: 'Français', link: '/fr', newTab: false },
-  { code: 'de', label: 'Deutsch', link: '/dt', newTab: false },
+  { value: 'en', label: 'English' },
+  { value: 'fr', label: 'Français' },
+  { value: 'de', label: 'Deutsch' },
 ];
 
 export const Demo: Story = {
@@ -67,7 +67,10 @@ export const Demo: Story = {
     },
     menuItems,
     locales,
-    selectedLocale: 'en',
+    selectedLocale: {
+      value: 'en',
+      label: '',
+    },
     onLocaleChange: (code) => alert(`Locale changed to: ${code}`),
     onSignIn: () => alert('Sign In clicked'),
     onSignOut: () => alert('Sign Out clicked'),

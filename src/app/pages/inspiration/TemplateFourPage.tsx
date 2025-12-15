@@ -553,7 +553,7 @@ function TemplateFourPage() {
     ],
     selectedLocale: {
       value: 'IND',
-      label: 'IND',
+      label: '',
       icon: 'flag-in' as const,
       link: '#',
     },
