@@ -330,8 +330,7 @@ function TemplateOnePage() {
     },
     {
       id: 2,
-      description:
-        'Babuji and Chariji with volunteers at the construction site',
+      description: 'Babuji overlooking the construction',
       image: GalleryImage,
       imageHeightClass: 'h-[400px]',
     },
@@ -343,8 +342,7 @@ function TemplateOnePage() {
     },
     {
       id: 4,
-      description:
-        'Babuji and Chariji with volunteers at the construction site',
+      description: 'Babuji overlooking the construction',
       image: GalleryImage,
       imageHeightClass: 'h-[400px]',
     },
@@ -464,20 +462,26 @@ function TemplateOnePage() {
   const templateOneProps = {
     headerMenuItems: defaultHeaderMenuItems,
     logo: {
-      url: 'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
+      imageSrc:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
       alt: 'Logo',
       width: 150,
       height: 46.5,
     },
     locales: [
       {
-        code: 'IND',
+        value: 'IND',
         label: 'IND',
-        icon: '../../src/assets/images/india.png',
+        icon: 'flag-in' as const,
         link: '#',
       },
     ],
-    selectedLocale: 'IND',
+    selectedLocale: {
+      value: 'IND',
+      label: '',
+      icon: 'flag-in' as const,
+      link: '#',
+    },
     heroTitle: 'Empower the World',
     heroSubtitle: 'with the Generosity of Your Heart',
     heroDescription:

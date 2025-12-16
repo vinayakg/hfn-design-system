@@ -10,6 +10,11 @@ function TemplateFourPage() {
   const defaultHeaderMenuItems = [
     {
       id: 1,
+      text: 'Home',
+      url: '/',
+    },
+    {
+      id: 2,
       text: 'About',
       url: '#',
       subItems: [
@@ -28,7 +33,7 @@ function TemplateFourPage() {
       ],
     },
     {
-      id: 2,
+      id: 3,
       text: 'Explore',
       url: '#',
       subItems: [
@@ -59,7 +64,7 @@ function TemplateFourPage() {
       ],
     },
     {
-      id: 3,
+      id: 4,
       text: 'Insights',
       url: '#',
       subItems: [
@@ -84,15 +89,10 @@ function TemplateFourPage() {
       ],
     },
     {
-      id: 4,
+      id: 5,
       text: 'Events',
       url: 'https://heartfulness.org/in-en/events',
       newTab: true,
-    },
-    {
-      id: 5,
-      text: 'My Donation History',
-      url: 'https://contributions.staging.heartfulness.org/in-en/donation-history',
     },
   ];
 
@@ -110,6 +110,21 @@ function TemplateFourPage() {
           id: 'batch2',
           label: 'Batch 2',
           dateRange: '01-03 February 2026',
+        },
+        {
+          id: 'batch3',
+          label: 'Batch 3',
+          dateRange: '20-22 February 2026',
+        },
+        {
+          id: 'batch4',
+          label: 'Batch 4',
+          dateRange: '24-26 February 2026',
+        },
+        {
+          id: 'batch5',
+          label: 'Batch 5',
+          dateRange: '28 February - 02 March 2026',
         },
       ],
       venue: {
@@ -207,7 +222,7 @@ function TemplateFourPage() {
       id: 1,
       title: (
         <div className="hfn-m-6">
-          <h3 className="text-3xl font-semibold hfn-pb-3">
+          <h3 className="text-[26px] font-semibold hfn-pb-3">
             Basant Bhandara Celebration 2026
           </h3>
           <p className="text-muted-foreground color-[#454950]">
@@ -288,7 +303,9 @@ function TemplateFourPage() {
         </div>
       ),
       joinUsButton: {
-        label: 'Know More',
+        label: 'Join Us',
+        iconName: 'arrow-up-right' as const,
+        iconPosition: 'right' as const,
         variant: 'solid' as const,
         className: 'w-full hfn-m-2',
       },
@@ -297,7 +314,7 @@ function TemplateFourPage() {
       id: 2,
       title: (
         <div className="hfn-m-6">
-          <h3 className="text-3xl font-semibold hfn-pb-3">
+          <h3 className="text-[26px] font-semibold hfn-pb-3">
             50 Years of Shahjahanpur Ashram
           </h3>
           <p className="text-muted-foreground color-[#454950]">
@@ -403,7 +420,9 @@ function TemplateFourPage() {
         </div>
       ),
       joinUsButton: {
-        label: 'Know More',
+        label: 'Join Us',
+        iconName: 'arrow-up-right' as const,
+        iconPosition: 'right' as const,
         variant: 'solid' as const,
         className: 'w-full hfn-m-2',
       },
@@ -518,20 +537,26 @@ function TemplateFourPage() {
   const TemplateFourProps = {
     headerMenuItems: defaultHeaderMenuItems,
     logo: {
-      url: 'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
+      imageSrc:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
       alt: 'Logo',
       width: 150,
       height: 46.5,
     },
     locales: [
       {
-        code: 'IND',
+        value: 'IND',
         label: 'IND',
-        icon: '../../src/assets/images/india.png',
+        icon: 'flag-in' as const,
         link: '#',
       },
     ],
-    selectedLocale: 'IND',
+    selectedLocale: {
+      value: 'IND',
+      label: '',
+      icon: 'flag-in' as const,
+      link: '#',
+    },
     heroTitle: 'Join the',
     heroSubtitle: (
       <span>

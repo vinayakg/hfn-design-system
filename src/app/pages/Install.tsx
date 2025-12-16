@@ -59,7 +59,7 @@ $env:CODEARTIFACT_AUTH_TOKEN = (aws codeartifact get-authorization-token --domai
             <li className="hfn-mb-1">
               3) AWS CLI installed (For installation, refer to this link{' '}
               <a
-                className="custom"
+                className="custom break-words"
                 href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html"
                 target="_blank"
               >
@@ -92,15 +92,16 @@ $env:CODEARTIFACT_AUTH_TOKEN = (aws codeartifact get-authorization-token --domai
           <ul className="hfn-text-normal hfn-display-3-sm mb-6">
             <li className="hfn-mb-1">1) Only the @hfn-core/* scope uses AWS</li>
             <li className="hfn-mb-1">
-              2) All other packages continue using{' '}
+              2) All other packages will continue to use registry.npmjs.org (
               <a
                 className="custom"
-                href="https://registry.npmjs.org/"
+                href="https://www.npmjs.com/"
                 target="_blank"
               >
-                https://registry.npmjs.org/{' '}
+                https://www.npmjs.com/{' '}
                 <HFNIcon color="#0058c2" name="external-link" size={14} />
               </a>
+              )
             </li>
           </ul>
         </div>

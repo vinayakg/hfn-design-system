@@ -164,10 +164,8 @@ function TemplateTwoPage() {
         ],
         knowMoreButton: {
           label: 'Know More',
-          variant: 'solid',
-          color: 'primary',
-          iconName: 'external-link',
-          iconPosition: 'right',
+          variant: 'outline',
+          color: 'auto',
         },
       },
       {
@@ -206,10 +204,8 @@ function TemplateTwoPage() {
         ],
         knowMoreButton: {
           label: 'Know More',
-          variant: 'solid',
-          color: 'primary',
-          iconName: 'external-link',
-          iconPosition: 'right',
+          variant: 'outline',
+          color: 'auto',
         },
       },
       {
@@ -248,10 +244,8 @@ function TemplateTwoPage() {
         ],
         knowMoreButton: {
           label: 'Know More',
-          variant: 'solid',
-          color: 'primary',
-          iconName: 'external-link',
-          iconPosition: 'right',
+          variant: 'outline',
+          color: 'auto',
         },
       },
       {
@@ -293,10 +287,8 @@ function TemplateTwoPage() {
         ],
         knowMoreButton: {
           label: 'Know More',
-          variant: 'solid',
-          color: 'primary',
-          iconName: 'external-link',
-          iconPosition: 'right',
+          variant: 'outline',
+          color: 'auto',
         },
       },
       {
@@ -338,10 +330,8 @@ function TemplateTwoPage() {
         ],
         knowMoreButton: {
           label: 'Know More',
-          variant: 'solid',
-          color: 'primary',
-          iconName: 'external-link',
-          iconPosition: 'right',
+          variant: 'outline',
+          color: 'auto',
         },
       },
       {
@@ -383,10 +373,8 @@ function TemplateTwoPage() {
         ],
         knowMoreButton: {
           label: 'Know More',
-          variant: 'solid',
-          color: 'primary',
-          iconName: 'external-link',
-          iconPosition: 'right',
+          variant: 'outline',
+          color: 'auto',
         },
       },
     ],
@@ -466,6 +454,7 @@ function TemplateTwoPage() {
     ],
     socialMenu: {
       title: 'Social',
+      // menuPosition: "left",
       menuItem: [
         {
           icon: {
@@ -519,20 +508,25 @@ function TemplateTwoPage() {
   const templateTwoProps: TemplateTwoProps = {
     headerMenuItems: defaultHeaderMenuItems,
     logo: {
-      url: 'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
+      imageSrc:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
       alt: 'Logo',
       width: 150,
       height: 46.5,
     },
     locales: [
       {
-        code: 'IND',
+        value: 'IND',
         label: 'IND',
-        icon: '../../src/assets/images/india.png',
+        icon: 'flag-in' as const,
         link: '#',
       },
     ],
-    selectedLocale: 'IND',
+    selectedLocale: {
+      value: 'IND',
+      label: '',
+      icon: 'flag-in' as const,
+    },
     heroSection: defaultHeroSection,
     aboutAuthor: {
       title: 'About the Author',

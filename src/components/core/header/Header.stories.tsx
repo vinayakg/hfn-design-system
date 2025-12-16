@@ -52,23 +52,29 @@ const menuItems: HeaderProps['menuItems'] = [
 ];
 
 const locales: HeaderProps['locales'] = [
-  { code: 'en', label: 'English', link: '/en', newTab: false },
-  { code: 'fr', label: 'Français', link: '/fr', newTab: false },
-  { code: 'de', label: 'Deutsch', link: '/dt', newTab: false },
+  { value: 'en', label: 'English' },
+  { value: 'fr', label: 'Français' },
+  { value: 'de', label: 'Deutsch' },
 ];
 
 export const Demo: Story = {
   args: {
     logo: {
-      url: '.../../src/assets/images/hfn-logo.svg',
+      imageSrc: '.../../src/assets/images/hfn-logo.svg',
       alt: 'Demo Logo',
       width: 140,
       height: 40,
     },
+    isAdmin: true,
+    headerText: 'COMMUNICATION MANAGEMENT',
     menuItems,
     locales,
-    selectedLocale: 'en',
-    onLocaleChange: (code) => alert(`Locale changed to: ${code}`),
+    selectedLocale: {
+      value: 'en',
+      label: 'En',
+    },
+    containerSize: 'xl',
+    onLocaleChange: () => {},
     onSignIn: () => alert('Sign In clicked'),
     onSignOut: () => alert('Sign Out clicked'),
     user: null,

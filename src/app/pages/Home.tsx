@@ -81,11 +81,11 @@ function Home() {
           <h1 className="font-black text-3xl md:text-4xl lg:text-5xl text-[#000] mb-4">
             HFN UiCORE
           </h1>
-          <p className="text-lg md:text-2xl lg:text-2xl text-gray-600 font-bold leading-8">
+          <p className="hfn-h4 md:text-2xl lg:text-2xl text-gray-600 font-bold leading-8">
             Design system for Heartfulness
           </p>
-          <p className="text-lg md:text-xl lg:text-xl text-gray-600 font-medium leading-6 pt-8">
-            <i>"The foundation for consistent experiences."</i>
+          <p className="hfn-h4 md:text-xl lg:text-xl text-gray-600 font-medium leading-6 pt-8">
+            The foundation for consistent experiences.
           </p>
         </div>
 
@@ -116,8 +116,8 @@ function Home() {
 
       {/* Getting Started Cards Section */}
       <div className="mt-16 mb-8 px-6">
-        <h3 className="hfn-h3">Get Started</h3>
-        <p className="hfn-display-3-sm border-b py-4 mb-16 text-gray-400">
+        <h3 className="hfn-h4">Get Started</h3>
+        <p className="hfn-display-3-sm text-normal border-b py-4 mb-16 text-gray-400">
           Start designing and developing beautiful interfaces with Heartfulness
           Design System foundations, components, and standards.
         </p>
@@ -125,7 +125,7 @@ function Home() {
       <div className="max-w-6xl">
         <div className="grid grid-row-1 lg:grid-cols-2 gap-4">
           <div className="px-4">
-            <div className="space-y-6 mx-auto px-6 mb-16">
+            <div className="space-y-6 mx-auto mb-16">
               {gettingStartedData.map((section) => (
                 <div
                   key={section.id}
@@ -145,10 +145,10 @@ function Home() {
 
                       {/* Content Section */}
                       <div className="p-5 sm:p-6 md:p-8 flex-1 flex flex-col justify-center">
-                        <h2 className="text-xl sm:text-base font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
+                        <h2 className="hfn-h4 font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
                           {section.title}
                         </h2>
-                        <p className="text-sm sm:text-base hfn-text-normal leading-relaxed">
+                        <p className="text-normal hfn-text-normal leading-relaxed">
                           {section.description}
                         </p>
                       </div>
@@ -160,7 +160,7 @@ function Home() {
           </div>
           <div className="px-4">
             <div className="rounded-xl overflow-hidden bg-[#e9f3ff] border border-[#fff] hover:border-[#698bb4] p-8 mt-0">
-              <h2 className="text-lg sm:text-base font-bold sm:mb-3 text-gray-900 dark:text-gray-100">
+              <h2 className="hfn-h4 font-bold sm:mb-3 text-gray-900 dark:text-gray-100">
                 Version Details
               </h2>
               <ul className="pt-2 hfn-text-normal">
@@ -174,7 +174,7 @@ function Home() {
                 </a>
                 .
               </p>
-              <h2 className="text-lg sm:text-base font-bold sm:mb-3 text-gray-900 dark:text-gray-100 mt-7">
+              <h2 className="hfn-h4 font-bold sm:mb-3 text-gray-900 dark:text-gray-100 mt-7">
                 Change logs
               </h2>
               <p className="hfn-text-normal">

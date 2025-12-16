@@ -27,12 +27,21 @@ export interface TemplateThreeProps {
       newTab?: boolean;
     }>;
   }>;
-  logo?: {
-    url: string;
-    alt?: string;
-    width?: number;
-    height?: number;
-  };
+  logo?:
+    | {
+        imageSrc: string;
+        url?: string;
+        alt?: string;
+        width?: number;
+        height?: number;
+      }
+    | Array<{
+        imageSrc: string;
+        url?: string;
+        alt?: string;
+        width?: number;
+        height?: number;
+      }>;
   enquireButtonLabel?: string;
   heroSlides?: SplitHeroSlide[];
   statistics?: Array<{
@@ -146,7 +155,6 @@ export interface TemplateThreeProps {
 export function TemplateThree({
   headerMenuItems = [],
   logo,
-  enquireButtonLabel = 'Enquire Now',
   heroSlides = [],
   statistics = [],
   facilities = [],
@@ -162,17 +170,18 @@ export function TemplateThree({
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <Header logo={logo} menuItems={headerMenuItems} containerSize="xl">
-        <div className="hidden lg:block">
-          <HFNButton
-            variant="solid"
-            color="primary"
-            size="sm"
-            label={enquireButtonLabel}
-            className="h-10 hfn-py-2 hfn-px-6 rounded-[8px] font-bold"
-          />
-        </div>
-      </Header>
+      <Header
+        logo={logo}
+        menuItems={headerMenuItems}
+        singInAvailable={false}
+        containerSize="xl"
+        headerButton={{
+          label: 'Enquire Now',
+          variant: 'solid',
+          color: 'auto',
+          onClick: () => {},
+        }}
+      ></Header>
 
       <main className="min-h-screen">
         {/* Hero Carousel Section */}
@@ -536,7 +545,11 @@ export function TemplateThree({
                   {accreditations.map((accreditation, index) => (
                     <div
                       key={accreditation.id}
-                      className={`grid-col-6 grid-col-md-4 grid-col-lg-2 flex flex-col items-center justify-between text-center relative hfn-my-5 lg:hfn-my-0 ${index < accreditations.length - 1 ? 'border-r hfn-border-stroke-subtle' : ''}`}
+                      className={`grid-col-6 grid-col-md-4 grid-col-lg-2 flex flex-col items-center justify-between 
+                        text-center relative hfn-my-5 lg:hfn-my-0 
+                        ${index < accreditations.length - 1 ? 'sm:border-r hfn-border-stroke-subtle' : ''}
+                        ${index % 2 === 0 ? 'border-r sm:border-r-1' : ''}
+                        `}
                     >
                       <img
                         alt={accreditation.name}

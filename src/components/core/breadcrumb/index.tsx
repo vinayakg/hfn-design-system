@@ -1,5 +1,7 @@
-import React, { forwardRef, ReactNode } from 'react';
+import React, { ComponentType, forwardRef, ReactNode } from 'react';
 import { HFNIcon, IconName } from '../icon';
+import { LinkComponentProps } from '../header';
+import { SmartLink } from '@/components/shared/SmartLink';
 
 export type SeparatorType = 'arrow' | 'slash' | 'dash';
 
@@ -15,6 +17,7 @@ export interface BreadcrumbProps {
   items: BreadcrumbItem[];
   separatorType?: SeparatorType;
   className?: string;
+  LinkComponent?: ComponentType<LinkComponentProps>;
 }
 
 const defaultSep = (
@@ -33,7 +36,10 @@ function getSep(type: SeparatorType) {
 }
 
 export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
-  ({ items, separatorType = 'arrow', className, ...rest }, ref) => {
+  (
+    { items, separatorType = 'arrow', LinkComponent, className, ...rest },
+    ref
+  ) => {
     const sep = getSep(separatorType);
 
     return (
@@ -60,12 +66,13 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(
                     </span>
                   )}
                   {item.href && !isCurrent ? (
-                    <a
+                    <SmartLink
                       href={item.href}
                       className="focus:outline-none rounded px-1"
+                      LinkComponent={LinkComponent}
                     >
                       {item.title}
-                    </a>
+                    </SmartLink>
                   ) : (
                     <span aria-current={isCurrent ? 'page' : undefined}>
                       {item.title}

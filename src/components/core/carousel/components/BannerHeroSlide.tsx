@@ -61,6 +61,23 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
     slide.backgroundColor || 'rgba(255, 255, 255, 0.65)'
   );
 
+  const [isMobile, setIsMobile] = React.useState<boolean>(false);
+
+  React.useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 767);
+    };
+
+    // Set initial width
+    handleResize();
+
+    // Add listener
+    window.addEventListener('resize', handleResize);
+
+    // Cleanup
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   React.useEffect(() => {
     if (!slide.backgroundColor && slide.image) {
       extractDominantColor(slide.image).then((color) => {
@@ -187,7 +204,7 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
                             variant={buttonVariant}
                             color={button.color || 'auto'}
                             iconName={button.iconName}
-                            size={button.size || 'md'}
+                            size={isMobile ? 'sm' : button.size || 'md'}
                             iconPosition="right"
                             onClick={button.onClick}
                           />
@@ -221,7 +238,7 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
                       variant={buttonVariant}
                       color={button.color || 'auto'}
                       iconName={button.iconName}
-                      size={button.size || 'md'}
+                      size={isMobile ? 'sm' : button.size || 'md'}
                       iconPosition="right"
                       onClick={button.onClick}
                     />
@@ -233,7 +250,7 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
         </div>
 
         {statsCount > 0 && (
-          <div className="relative z-10 mt-[1 rem] flex w-full justify-center md:mt-[-75px]">
+          <div className="relative z-10 mt-[1rem] flex w-full justify-center md:mt-[-75px]">
             <div
               className={cn(
                 'grid w-[90%] grid-cols-1 divide-y divide-gray-50 rounded-[14px] border border-gray-50 shadow-md bg-white px-4 py-3 text-center  md:grid-cols-3 md:px-6 md:py-5',

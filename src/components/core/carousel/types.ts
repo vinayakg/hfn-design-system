@@ -224,6 +224,7 @@ export interface ImpactCardSlide {
   description?: string;
   image?: string;
   imageHeightClass?: string;
+  wrapperHeightClass?: string;
   imageBlock?: React.ReactNode;
   imageAlt?: string;
   content?: React.ReactNode;

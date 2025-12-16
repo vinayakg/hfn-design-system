@@ -32,7 +32,7 @@ function CoreComponents() {
           {coreData?.map((data) => (
             <div
               key={data?.id}
-              className="grid-col-12 grid-col-md-3 grid-col-sm-12"
+              className="grid-col-12 grid-col-md-3 grid-col-sm-12 hfn-mx-2"
             >
               <a target="_blank" href={data?.route}>
                 <HFNCard
@@ -42,7 +42,6 @@ function CoreComponents() {
                   imageAlt={data?.imageAlt}
                   imageSrc={data?.imageSrc}
                   title={data?.title}
-                  width="230px"
                   cardContentClassName="hfn-px-4 hfn-pb-10"
                 />
               </a>

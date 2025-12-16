@@ -1,11 +1,13 @@
-// src/components/core/header/index.tsx
-import React, { ComponentType, forwardRef, ReactNode, useState } from 'react';
+import React, { ComponentType, forwardRef, useState } from 'react';
 import { ChevronDown, Menu } from 'lucide-react';
 import UserProfile from './UserProfile';
 import { SmartLink } from '@/components/shared/SmartLink';
 import './style.scss';
 import { ContainerProps } from '@/components/shared/Container';
 import { Container } from '@/components/shared/Container';
+import { ButtonProps, HFNButton, HFNSelect } from '@/index';
+import { IconName } from '../icon';
+import { SelectOption } from '../select';
 
 type MenuItem = {
   id: number;
@@ -13,14 +15,6 @@ type MenuItem = {
   url: string;
   newTab?: boolean;
   subItems?: MenuItem[];
-};
-
-type Locale = {
-  code: string;
-  label: string;
-  icon?: ReactNode | string;
-  link?: string;
-  newTab?: boolean;
 };
 
 export interface User {
@@ -36,26 +30,37 @@ export type LinkComponentProps = {
   className?: string;
 } & React.AnchorHTMLAttributes<HTMLAnchorElement>;
 
+type logoProps = {
+  url?: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+  imageSrc: string;
+};
+
 export type HeaderProps = {
-  logo?: {
-    url: string;
-    alt?: string;
-    width?: number;
-    height?: number;
-  };
+  logo?: logoProps | Array<logoProps>;
   menuItems?: MenuItem[];
-  locales?: Locale[];
-  selectedLocale?: string;
-  onLocaleChange?: (code: string) => void;
+  locales?: Array<{
+    value: string;
+    label: string;
+    icon?: IconName;
+    link?: string;
+  }>;
+  selectedLocale?: SelectOption;
+  onLocaleChange?: (code: SelectOption) => void;
   onSignIn?: () => void;
   onSignOut?: () => void;
   user?: User | null;
   containerSize?: ContainerProps['size'];
+  singInAvailable?: boolean;
+  headerButton?: ButtonProps | null;
+  isAdmin?: boolean;
+  headerText?: React.ReactNode;
   /** Optional override for link rendering */
   LinkComponent?: ComponentType<LinkComponentProps>;
 } & React.HTMLAttributes<HTMLElement>;
 
-// Recursive renderer for desktop menus
 const DesktopMenu: React.FC<{
   items: MenuItem[];
   LinkComponent?: ComponentType<LinkComponentProps>;
@@ -87,7 +92,6 @@ const DesktopMenu: React.FC<{
   </>
 );
 
-// Recursive renderer for mobile menus
 const MobileMenu: React.FC<{
   items: MenuItem[];
   openSubMenus: string[];
@@ -151,6 +155,10 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
       user,
       LinkComponent,
       containerSize = 'lg',
+      singInAvailable = true,
+      headerButton = null,
+      isAdmin = false,
+      headerText = null,
       ...props
     },
     ref
@@ -172,83 +180,95 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
       >
         <Container size={containerSize}>
           <div className="flex h-16 items-center justify-between">
-            {/* Logo */}
-            {logo && (
-              <div className="cursor-pointer">
-                <img
-                  src={logo.url}
-                  alt={logo.alt || 'Logo'}
-                  width={logo.width || 120}
-                  height={logo.height || 40}
-                  className="hfn-logo"
-                />
-              </div>
-            )}
+            {/* Logo + headerText */}
+            <div className="flex items-center">
+              {logo &&
+                (Array.isArray(logo) ? logo : [logo]).map((l, idx) => (
+                  <SmartLink
+                    key={idx}
+                    href={l.url || '/'}
+                    className={`block px-1 py-2 text-sm font-medium ${
+                      idx > 0 ? 'border-l border-gray-300' : ''
+                    }`}
+                    LinkComponent={LinkComponent}
+                  >
+                    <div className="cursor-pointer">
+                      <img
+                        src={l.imageSrc}
+                        alt={l.alt || 'Logo'}
+                        width={l.width || 140}
+                        height={l.height || 40}
+                        className="hfn-logo"
+                      />
+                    </div>
+                  </SmartLink>
+                ))}
+              {headerText && (
+                <div className="hidden md:block hfn-ml-2 hfn-pl-2 border-l border-gray-300 text-xs md:text-lg">
+                  {headerText}
+                </div>
+              )}
+            </div>
 
             {/* Desktop nav */}
-            <nav className="hidden md:flex items-center gap-2">
-              <DesktopMenu items={menuItems} LinkComponent={LinkComponent} />
-            </nav>
+            {!isAdmin && (
+              <nav className="hidden md:flex items-center gap-2">
+                <DesktopMenu items={menuItems} LinkComponent={LinkComponent} />
+              </nav>
+            )}
 
             {/* Right section */}
             <div className="flex items-center gap-3">
               {/* Locale selector */}
               {locales.length > 0 && (
-                <select
-                  className="border rounded hfn-p-1 hfn-mx-1 text-sm uppercase"
-                  value={selectedLocale}
-                  onChange={(e) => {
-                    const code = e.target.value;
-                    const locale = locales.find((l) => l.code === code);
-                    if (locale?.link) {
-                      if (locale.newTab) {
-                        window.open(locale.link, '_blank');
-                      } else {
-                        window.location.href = locale.link;
-                      }
-                    } else {
-                      onLocaleChange?.(code);
-                    }
+                <HFNSelect
+                  onChange={(e: SelectOption) => {
+                    onLocaleChange?.(e);
                   }}
-                >
-                  {locales.map((locale) => (
-                    <option key={locale.code} value={locale.code}>
-                      {locale.code}
-                    </option>
-                  ))}
-                </select>
-              )}
-
-              {/* User / Auth */}
-              {!user ? (
-                <button
-                  className="px-3 py-2 cursor-pointer text-sm font-medium hover:bg-[#c0daee]"
-                  onClick={onSignIn}
-                >
-                  Sign In
-                </button>
-              ) : (
-                <UserProfile
-                  user={user}
-                  onSignOut={() => onSignOut?.()}
-                  onMyAccount={() => {}}
+                  selected={selectedLocale}
+                  multiple={false}
+                  options={locales}
+                  placeholder="Locale"
                 />
               )}
 
+              {/* User / Auth */}
+              {singInAvailable &&
+                !headerButton &&
+                (!user ? (
+                  <button
+                    className="px-1 py-2 min-w-[60px] cursor-pointer text-sm font-medium hover:bg-[#c0daee] w-full"
+                    onClick={onSignIn}
+                  >
+                    Sign In
+                  </button>
+                ) : (
+                  <UserProfile
+                    user={user}
+                    onSignOut={() => onSignOut?.()}
+                    onMyAccount={() => {}}
+                  />
+                ))}
+              {headerButton && !singInAvailable && (
+                <HFNButton {...headerButton} />
+              )}
+
               {/* Mobile toggle */}
-              <button
-                type="button"
-                className="md:hidden p-2 hover:bg-[#c0daee] rounded"
-                onClick={() => setIsMenuOpen((prev) => !prev)}
-              >
-                <Menu className="h-6 w-6" />
-              </button>
+              {!isAdmin && (
+                <button
+                  type="button"
+                  className="md:hidden p-2 hover:bg-[#c0daee] rounded"
+                  onClick={() => setIsMenuOpen((prev) => !prev)}
+                >
+                  <Menu className="h-6 w-6" />
+                </button>
+              )}
             </div>
           </div>
         </Container>
 
         {/* Mobile nav */}
-        {isMenuOpen && (
+        {!isAdmin && isMenuOpen && (
           <div className="md:hidden border-t border-[var(--color-border-primary)] bg-white">
             <MobileMenu
               items={menuItems}

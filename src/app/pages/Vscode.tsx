@@ -2,6 +2,11 @@ import React, { useEffect } from 'react';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 import { HFNIcon } from '@/components/core/icon';
 import { useLocation, Link } from 'react-router-dom';
+import vscodeInstallImg from '../../../src/assets/dashboard/vscode-install.png';
+import vscodeExtImg from '../../../src/assets/dashboard/vscode-ext.png';
+
+const VSCODE_EXT_FILE =
+  'https://cdn-prod.heartfulness.org/vscode/hfn-1.0.0.vsix';
 
 function Inspiration() {
   const breadCrumbItems: Array<BreadcrumbItem> = [
@@ -69,7 +74,7 @@ function Inspiration() {
           <p className="hfn-text-normal hfn-display-3-sm hfn-pt-3 mb-6">
             Click the following link for downloading the HFN design system
             VScode extension:{' '}
-            <Link className="custom" to="#">
+            <Link className="custom" to={VSCODE_EXT_FILE}>
               Download VSIX file{' '}
               <HFNIcon color="#0058c2" name="link" size={14} />
             </Link>
@@ -97,7 +102,7 @@ function Inspiration() {
             <p className="hfn-my-8">
               <img
                 className="w-[100%] md:w-[70%]"
-                src="/dashboard/vscode-install.png"
+                src={vscodeInstallImg}
                 alt="VScode Installation Step 1"
               />
             </p>
@@ -150,7 +155,7 @@ function Inspiration() {
         <p className="hfn-my-10">
           <img
             className="w-[100%] md:w-[auto]"
-            src="/dashboard/vscode-ext.png"
+            src={vscodeExtImg}
             alt="VScode HFN Extension"
           />
         </p>

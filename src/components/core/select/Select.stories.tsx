@@ -64,6 +64,9 @@ export const SingleSelect: StoryObj<typeof InputSelect> = {
     multiple: false,
     placeholder: 'Select a fruit',
   },
+  argTypes: {
+    multiple: { control: false }, // Disable the switch in UI
+  },
   render: (args) => <HFNSelect {...args} />,
 };
 
@@ -81,5 +84,8 @@ export const MultiSelect: StoryObj<typeof InputSelect> = {
       headers: {},
     },
   },
-  render: (args) => <MultiSelectStory {...args} />,
+  argTypes: {
+    multiple: { control: false }, // Disable the switch in UI
+  },
+  render: (args) => <MultiSelectStory {...args} multiple={true} />,
 };

@@ -239,7 +239,7 @@ function TemplateOnePage() {
         label: 'DONATE NOW',
         variant: 'solid' as const,
         color: 'primary' as const,
-        iconName: 'arrow-right' as const,
+        iconName: 'donation' as const,
         iconPosition: 'right' as const,
       },
     },
@@ -268,7 +268,7 @@ function TemplateOnePage() {
         label: 'DONATE NOW',
         variant: 'solid' as const,
         color: 'primary' as const,
-        iconName: 'arrow-right' as const,
+        iconName: 'donation' as const,
         iconPosition: 'right' as const,
       },
     },
@@ -296,7 +296,7 @@ function TemplateOnePage() {
         label: 'DONATE NOW',
         variant: 'solid' as const,
         color: 'primary' as const,
-        iconName: 'arrow-right' as const,
+        iconName: 'donation' as const,
         iconPosition: 'right' as const,
       },
     },
@@ -309,7 +309,7 @@ function TemplateOnePage() {
         'Supporting Heartfulness has been one of the most rewarding experiences. Knowing my contributions help educate children and restore our planet fills me with joy.',
       authorName: 'Yatra',
       authorImage:
-        'https://primary-assets.staging.heartfulness.org/donation-assets/user1_5fb21020de.png',
+        'https://contributions.staging.heartfulness.org/images/user.png',
       authorImageAlt: 'Yatra',
     },
     {
@@ -318,7 +318,7 @@ function TemplateOnePage() {
         "I've seen the positive effects of meditation on my students and my own family. This campaign is a fantastic opportunity to extend these benefits to more people. Your donation will help provide access to meditation resources and workshops, making a real difference in many lives.",
       authorName: 'Dhilipan Gruz',
       authorImage:
-        'https://primary-assets.staging.heartfulness.org/donation-assets/user1_5fb21020de.png',
+        'https://contributions.staging.heartfulness.org/images/user.png',
       authorImageAlt: 'Dhilipan Gruz',
     },
     {
@@ -327,7 +327,7 @@ function TemplateOnePage() {
         "Meditation has been a source of creativity and inspiration in my life. By donating to this campaign, you're helping others discover this powerful tool for unlocking their own potential. It's a beautiful way to support the growth and expression of individuals everywhere",
       authorName: 'Manikandan',
       authorImage:
-        'https://primary-assets.staging.heartfulness.org/donation-assets/user1_5fb21020de.png',
+        'https://contributions.staging.heartfulness.org/images/user.png',
       authorImageAlt: 'Manikandan',
     },
     {
@@ -336,7 +336,7 @@ function TemplateOnePage() {
         "Donating to this campaign was one of the best decisions I've made. This helps individuals find inner peace but also fosters a sense of community. I've seen firsthand how meditation can transform lives, and it's incredible to support a cause that makes such a positive impact.",
       authorName: 'Jayabalan',
       authorImage:
-        'https://primary-assets.staging.heartfulness.org/donation-assets/user1_5fb21020de.png',
+        'https://contributions.staging.heartfulness.org/images/user.png',
       authorImageAlt: 'Jayabalan',
     },
   ];
@@ -457,19 +457,34 @@ function TemplateOnePage() {
         title: 'Useful Links',
         menuItem: [
           {
-            text: 'About',
-            url: 'https://heartfulness.org/in-en/about-heartfulness',
+            text: 'Daaji',
+            url: 'https://www.daaji.org/',
             newTab: true,
           },
           {
-            text: 'Events',
-            url: 'https://heartfulness.org/in-en/events',
+            text: 'Kanha',
+            url: 'https://heartfulness.org/kanha/',
+            newTab: true,
+          },
+          {
+            text: 'Trainer',
+            url: 'https://heartspots.heartfulness.org/',
+            newTab: true,
+          },
+          {
+            text: 'Daily Thought',
+            url: 'https://heartfulness.org/in-en/subscribe-to-one-beautiful-thought/',
             newTab: true,
           },
           {
             text: 'Donate',
-            url: '/donate',
-            newTab: false,
+            url: 'https://contributions.heartfulness.org/',
+            newTab: true,
+          },
+          {
+            text: 'My Donation History',
+            url: 'https://contributions.staging.heartfulness.org/in-en/donation-history',
+            newTab: true,
           },
         ],
       },
@@ -492,6 +507,15 @@ function TemplateOnePage() {
     socialMenu: {
       title: 'Follow Us',
       menuItem: [
+        {
+          icon: {
+            url: 'https://contributions.staging.heartfulness.org/images/facebook.svg',
+            alternativeText: 'Facebook',
+          },
+          text: 'Facebook',
+          url: 'https://www.facebook.com/practiceheartfulness/',
+          newTab: true,
+        },
         {
           icon: {
             url: 'https://cdn-prod.heartfulness.org/ancillary-assets/what_774cf212af_e32840064a.png',
@@ -535,20 +559,26 @@ function TemplateOnePage() {
   const templateOneProps = {
     headerMenuItems: defaultHeaderMenuItems,
     logo: {
-      url: 'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
+      imageSrc:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
       alt: 'Logo',
       width: 150,
       height: 46.5,
     },
     locales: [
       {
-        code: 'IND',
+        value: 'IND',
         label: 'IND',
-        icon: '../../src/assets/images/india.png',
+        icon: 'flag-in' as const,
         link: '#',
       },
     ],
-    selectedLocale: 'IND',
+    selectedLocale: {
+      value: 'IND',
+      label: '',
+      icon: 'flag-in' as const,
+      link: '#',
+    },
     heroTitle: 'Empower the World',
     heroSubtitle: 'with the Generosity of Your Heart',
     heroDescription:

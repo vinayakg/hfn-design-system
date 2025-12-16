@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Header } from '@/components/core/header';
 import {
   HFNCarousel,
@@ -13,6 +13,7 @@ import {
 import { Footer } from '@/components/core/footer';
 import { SmartLink } from '@/components/shared/SmartLink';
 import { IconName } from '@/components/core/icon';
+import { SelectOption } from '@/components/core/select';
 
 export interface TemplateOneProps {
   headerMenuItems?: Array<{
@@ -28,18 +29,19 @@ export interface TemplateOneProps {
     }>;
   }>;
   logo?: {
-    url: string;
+    imageSrc: string;
+    url?: string;
     alt?: string;
     width?: number;
     height?: number;
   };
   locales?: Array<{
-    code: string;
+    value: string;
     label: string;
-    icon?: string;
+    icon?: IconName;
     link?: string;
   }>;
-  selectedLocale?: string;
+  selectedLocale?: SelectOption;
   heroTitle?: string;
   heroSubtitle?: string;
   heroDescription?: string;
@@ -178,6 +180,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
   onSignIn,
   className,
 }) => {
+  const [defaultLocale, setDefaultLocale] = useState(selectedLocale);
   return (
     <div className={`min-h-screen bg-white ${className || ''}`}>
       {/* Header */}
@@ -189,7 +192,10 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
             logo={logo}
             menuItems={headerMenuItems}
             locales={locales}
-            selectedLocale={selectedLocale}
+            selectedLocale={defaultLocale}
+            onLocaleChange={(data: SelectOption) => {
+              setDefaultLocale(data);
+            }}
             onSignIn={onSignIn}
             containerSize="xl"
           />
@@ -205,10 +211,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
               <div className="content">
                 <div className="prose max-w-none">
                   {(heroTitle || heroSubtitle) && (
-                    <h1
-                      className="hfn-mb-3 sm:hfn-mb-4 md:hfn-mb-6 hfn-px-2 sm:hfn-px-0"
-                      style={{ fontSize: '2.75rem' }}
-                    >
+                    <h1 className="hfn-mb-3 sm:hfn-mb-4 md:hfn-mb-6 hfn-px-2 sm:hfn-px-0 text-[1.75rem] sm:text-[2.5rem]">
                       <b>{heroTitle}</b>{' '}
                       {heroSubtitle && (
                         <span className="font-normal italic">
@@ -258,8 +261,8 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
               <div className="hfn-container-grid">
                 <div className="hfn-row">
                   {recentContributorsTitle && (
-                    <div className="grid-col-12 grid-col-md-3">
-                      <h2 className="text-center font-playfair text-[26px] md:text-[32px] font-medium leading-none tracking-tight text-[#2E4049] md:max-w-[10rem] md:text-start">
+                    <div className="grid-col-12 grid-col-md-3 hfn-mb-4">
+                      <h2 className="text-start font-playfair text-[26px] md:text-[32px] font-medium leading-none tracking-tight text-[#2E4049] md:max-w-[10rem] md:text-start">
                         {recentContributorsTitle}
                       </h2>
                     </div>
@@ -269,7 +272,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                       key={contributor.id}
                       className="grid-col-12 grid-col-md-3"
                     >
-                      <div className="flex flex-col items-center hfn-gap-2">
+                      <div className="flex justify-start items-center hfn-gap-2">
                         <div className="relative flex-shrink-0">
                           <div className="h-10 w-10 h-11 w-11 h-11 w-11 rounded-full bg-[#F5F5F5] border-2 border-dotted border-gray-300 flex items-center justify-center">
                             <div className="h-8 w-8 h-8 w-8 h-9 w-9 rounded-full bg-[#D4A574] flex items-center justify-center">
@@ -293,11 +296,11 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                             </div>
                           </div>
                         </div>
-                        <div className="flex flex-col items-center hfn-gap-0 text-center">
-                          <span className="hfn-title-md whitespace-nowrap">
+                        <div className="flex flex-col justify-center h-full hfn-ml-4 leading-8">
+                          <span className="text-lg whitespace-nowrap">
                             {contributor.name}
                           </span>
-                          <span className="hfn-caption whitespace-nowrap">
+                          <span className="text-sm whitespace-nowrap">
                             {contributor.location}
                           </span>
                         </div>
@@ -355,7 +358,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                           title={
                             <SmartLink
                               href={card.readMoreUrl}
-                              className="hfn-mb-2 cursor-pointer hfn-title-lg text-black hover:text-primary line-clamp-2"
+                              className="hfn-mb-2 cursor-pointer font-bold text-lg text-black hover:text-primary line-clamp-2"
                             >
                               {card.title}
                             </SmartLink>

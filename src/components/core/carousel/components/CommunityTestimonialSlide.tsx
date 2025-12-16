@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import type { CommunityTestimonialSlide } from '../types';
+import { HFNIcon } from '../../icon';
 
 interface CommunityTestimonialSlideComponentProps {
   slide: CommunityTestimonialSlide;
@@ -25,9 +26,12 @@ const CommunityTestimonialSlideComponent: React.FC<
               decoding="async"
             />
           ) : (
-            <div className="text-7xl text-gray-300 font-serif leading-none">
-              "
-            </div>
+            <HFNIcon
+              name="opening-double-quotes"
+              size={60}
+              color="#d6d6d6"
+              fill="#d6d6d6"
+            />
           )}
         </div>
 
@@ -38,13 +42,13 @@ const CommunityTestimonialSlideComponent: React.FC<
 
         {/* Avatar */}
         <div className="flex flex-col items-center gap-3 pt-4">
-          <div className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center overflow-hidden">
+          <div className="w-24 h-24 rounded-full flex items-center justify-center overflow-hidden">
             {slide.authorImage ? (
               <img
                 src={slide.authorImage}
                 alt={slide.authorImageAlt || slide.authorName || 'Author'}
-                width={64}
-                height={64}
+                width={110}
+                height={110}
                 className="rounded-full object-cover w-full h-full"
                 loading="lazy"
                 decoding="async"

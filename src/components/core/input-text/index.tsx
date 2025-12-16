@@ -17,8 +17,7 @@ export interface InputTextProps extends NativeInputProps {
   onBlur?: (value: string) => void;
 
   inputType?: 'text' | 'number' | 'tel';
-  min?: number;
-  max?: number;
+
   uppercase?: boolean;
   leading?: React.ReactNode;
   trailing?: React.ReactNode;
@@ -34,8 +33,6 @@ const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
       onChange,
       onBlur,
       inputType = 'text',
-      min,
-      max,
       uppercase = false,
       leading,
       trailing,
@@ -73,10 +70,8 @@ const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
             required={required}
             onChange={handleChange}
             onBlur={handleBlur}
-            min={inputType === 'number' ? min : undefined}
-            max={inputType === 'number' ? max : undefined}
             className={cn(
-              'h-[40px] w-full rounded-[8px] bg-white text-[#333] placeholder:text-gray-400',
+              'h-[40px] w-full rounded-[8px] border-[var(--color-border)] bg-white text-[#333] placeholder:text-gray-400',
               leading && 'pl-10',
               (trailing || showHelpAtTrailing) && 'pr-10',
               error && 'border border-red-500',

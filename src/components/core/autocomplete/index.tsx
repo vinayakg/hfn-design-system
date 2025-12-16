@@ -125,8 +125,8 @@ export const Autocomplete: FC<AutocompleteProps> = ({
         <PopoverTrigger
           disabled={disabled || readonly}
           className={cn(
-            'w-full flex flex-wrap items-center gap-1 border rounded-md px-2 py-1 bg-white min-h-[2.5rem]',
-            invalid && 'border-red-500',
+            'w-full flex flex-wrap items-center gap-1 border border-[var(--color-border)] rounded-md px-2 py-1 bg-white min-h-[2.5rem]',
+            invalid ? 'border-red-500' : 'border border-[var(--color-border)]',
             disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
           )}
         >
@@ -182,7 +182,7 @@ export const Autocomplete: FC<AutocompleteProps> = ({
         <PopoverContent
           align="start"
           side="bottom"
-          className="w-full max-w-none p-0 bg-white rounded-md shadow-md"
+          className="w-full max-w-none p-0 bg-white rounded-md shadow-md border-[var(--color-border)]"
           style={{ minWidth: 'var(--radix-popover-trigger-width)' }}
         >
           <Command>

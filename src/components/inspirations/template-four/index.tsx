@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Header } from '@/components/core/header';
 import { Footer } from '@/components/core/footer';
-import { IconName, IconProps } from '@/components/core/icon';
+import { IconName } from '@/components/core/icon';
 import { HFNCarousel, SplitShowcaseSlide } from '@/components/core/carousel';
 import { HFNButton, HFNCard } from '@/index';
 import Amenities from './Amenities';
 import Venue from './Venue';
 import DiscoverPurpose from './DiscoverPurpose';
+import { SelectOption } from '@/components/core/select';
 
 export interface BookRating {
   platform: 'amazon' | 'goodreads';
@@ -32,7 +33,7 @@ export interface BookAction {
     | 'success'
     | 'error'
     | 'auto';
-  iconName?: IconProps['name'];
+  iconName?: IconName;
   iconPosition?: 'left' | 'right';
   onClick?: () => void;
 }
@@ -105,18 +106,19 @@ export interface TemplateFourProps {
     }>;
   }>;
   logo?: {
-    url: string;
+    imageSrc: string;
+    url?: string;
     alt?: string;
     width?: number;
     height?: number;
   };
   locales?: Array<{
-    code: string;
+    value: string;
     label: string;
-    icon?: string;
+    icon?: IconName;
     link?: string;
   }>;
-  selectedLocale?: string;
+  selectedLocale?: SelectOption;
   heroTitle?: string;
   heroSubtitle?: React.ReactNode | string;
   heroDescription?: string;
@@ -245,6 +247,7 @@ export const TemplateFour: React.FC<TemplateFourProps> = ({
   onSignIn,
   className,
 }) => {
+  const [defaultLocale, setDefaultLocale] = useState(selectedLocale);
   return (
     <div className={`min-h-screen bg-white ${className || ''}`}>
       {/* Header */}
@@ -257,9 +260,13 @@ export const TemplateFour: React.FC<TemplateFourProps> = ({
               logo={logo}
               menuItems={headerMenuItems}
               locales={locales}
-              selectedLocale={selectedLocale}
+              selectedLocale={defaultLocale}
+              onLocaleChange={(data: SelectOption) => {
+                setDefaultLocale(data);
+              }}
               onSignIn={onSignIn}
               containerSize="xl"
+              singInAvailable={false}
             />
           </div>
         )}

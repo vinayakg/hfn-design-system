@@ -1,8 +1,6 @@
-import React from 'react';
 import { Meta, StoryObj } from '@storybook/react';
 import { InputText, InputTextProps } from './index';
 import InputTextTemplate from './TextInput.docs.mdx';
-import { HFNIcon } from '../icon';
 
 const meta: Meta<InputTextProps> = {
   title: 'Elements/Input Text',
@@ -23,10 +21,8 @@ const meta: Meta<InputTextProps> = {
       control: { type: 'inline-radio' },
       options: ['text', 'number'],
     },
-    leading: { table: { disable: true } },
-    trailing: { table: { disable: true } },
-    min: { control: 'number' },
-    max: { control: 'number' },
+    leading: { control: 'text' },
+    trailing: { control: 'text' },
     onChange: { action: 'changed' },
     onBlur: { action: 'blurred' },
   },
@@ -41,6 +37,5 @@ export const Demo: Story = {
     placeholder: 'Enter your Email',
     inputType: 'text',
     required: true,
-    leading: <HFNIcon name="mail" />,
   },
 };
