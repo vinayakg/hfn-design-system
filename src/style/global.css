@@ -4,14 +4,15 @@
 /* Base reset */
 * {
   border-style: solid;
-  /* border-color: var(--color-border); */
 }
 
 /* Input, textarea, select, trigger wrapper */
 input,
 textarea,
 select,
-.trigger-wrapper {
+.trigger-wrapper,
+p,
+span {
   border-color: var(--color-border);
 }
 
