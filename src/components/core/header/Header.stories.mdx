@@ -9,12 +9,19 @@ A site header with logo, navigation, locale selector and user actions.
 
 ## Props
 
-- **logo?** (object)  
+- **logo?** Accepts either a single logo configuration(object) or an array of logo configurations(object).   
+  When a single object is provided, one logo is rendered.   
+  When an array is provided, multiple logos are rendered in sequence.   
+
   ‣ imageSrc: string – image source  
   ‣ alt?: string – alt text  
   ‣ url?: string – valid path  
   ‣ width?: number – image width in px  
-  ‣ height?: number – image height in px  
+  ‣ height?: number – image height in px 
+
+  
+
+
 
 - **menuItems?** (MenuItem[])  
   ‣ id: number – unique identifier  
@@ -42,6 +49,9 @@ A site header with logo, navigation, locale selector and user actions.
   ‣ abhyas_stage?: string – custom user stage  
 
 -  **LinkComponent**   - Optional override for link rendering. Pass your own link component (e.g. React-Router `<Link>` or Next.js `<Link>`).
+
+- **isAdmin?** (boolean) – whether the user has admin privileges
+- **headerText?** (string) – custom header text to display
 
 ---
 
