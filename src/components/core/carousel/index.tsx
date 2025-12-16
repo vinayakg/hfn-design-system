@@ -367,14 +367,21 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           onSlideChange?.(Math.min(nextIndex, maxIndex));
         }
       } else {
-        const nextIndex =
-          currentIndex >= totalSlides - 1
-            ? loop
-              ? 0
-              : currentIndex
-            : currentIndex + 1;
-        setCurrentIndex(nextIndex);
-        onSlideChange?.(nextIndex);
+        // Standard single slide navigation (banner hero, card, event, content, testimonial, etc.)
+        if (currentIndex === totalSlides - 1) {
+          // At the last slide
+          if (loop) {
+            // Loop back to first slide (index 0)
+            setCurrentIndex(0);
+            onSlideChange?.(0);
+          }
+          // If loop is false, stay on last slide (no action needed)
+        } else {
+          // Move to next slide
+          const nextIndex = currentIndex + 1;
+          setCurrentIndex(nextIndex);
+          onSlideChange?.(nextIndex);
+        }
       }
     }, [
       currentIndex,
