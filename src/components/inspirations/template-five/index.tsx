@@ -323,7 +323,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
             {donationCard.map((item, index) => {
               return (
                 <div key={index} className={`${item.gridCol}`}>
-                  <div className="bg-card text-card-foreground shadow cursor-pointer rounded-xl border-2 p-2 md:p-4 shadow border-gray-50 h-[160px] md:h-[180px]">
+                  <div className="bg-card text-card-foreground shadow rounded-xl border-2 hfn-p-4 shadow border-gray-50 h-[160px] md:h-[180px]">
                     <div className="p-0">
                       <div className="flex flex-col items-start">
                         <div className="flex h-14 flex-row items-center gap-3">

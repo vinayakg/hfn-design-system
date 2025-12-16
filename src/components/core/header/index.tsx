@@ -1,4 +1,3 @@
-// src/components/core/header/index.tsx
 import React, { ComponentType, forwardRef, useState } from 'react';
 import { ChevronDown, Menu } from 'lucide-react';
 import UserProfile from './UserProfile';
@@ -56,11 +55,12 @@ export type HeaderProps = {
   containerSize?: ContainerProps['size'];
   singInAvailable?: boolean;
   headerButton?: ButtonProps | null;
+  isAdmin?: boolean;
+  headerText?: React.ReactNode;
   /** Optional override for link rendering */
   LinkComponent?: ComponentType<LinkComponentProps>;
 } & React.HTMLAttributes<HTMLElement>;
 
-// Recursive renderer for desktop menus
 const DesktopMenu: React.FC<{
   items: MenuItem[];
   LinkComponent?: ComponentType<LinkComponentProps>;
@@ -92,7 +92,6 @@ const DesktopMenu: React.FC<{
   </>
 );
 
-// Recursive renderer for mobile menus
 const MobileMenu: React.FC<{
   items: MenuItem[];
   openSubMenus: string[];
@@ -158,6 +157,8 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
       containerSize = 'lg',
       singInAvailable = true,
       headerButton = null,
+      isAdmin = false,
+      headerText = null,
       ...props
     },
     ref
@@ -179,14 +180,16 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
       >
         <Container size={containerSize}>
           <div className="flex h-16 items-center justify-between">
-            {/* Logo */}
-            <div className="flex">
+            {/* Logo + headerText */}
+            <div className="flex items-center">
               {logo &&
                 (Array.isArray(logo) ? logo : [logo]).map((l, idx) => (
                   <SmartLink
                     key={idx}
                     href={l.url || '/'}
-                    className={`block px-1 py-2 text-sm font-medium ${idx > 0 ? 'border-l border-gray-300' : ''}`}
+                    className={`block px-1 py-2 text-sm font-medium ${
+                      idx > 0 ? 'border-l border-gray-300' : ''
+                    }`}
                     LinkComponent={LinkComponent}
                   >
                     <div className="cursor-pointer">
@@ -200,12 +203,19 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
                     </div>
                   </SmartLink>
                 ))}
+              {headerText && (
+                <div className="hidden md:block hfn-ml-2 hfn-pl-2 border-l border-gray-300 text-xs md:text-lg">
+                  {headerText}
+                </div>
+              )}
             </div>
 
             {/* Desktop nav */}
-            <nav className="hidden md:flex items-center gap-2">
-              <DesktopMenu items={menuItems} LinkComponent={LinkComponent} />
-            </nav>
+            {!isAdmin && (
+              <nav className="hidden md:flex items-center gap-2">
+                <DesktopMenu items={menuItems} LinkComponent={LinkComponent} />
+              </nav>
+            )}
 
             {/* Right section */}
             <div className="flex items-center gap-3">
@@ -213,7 +223,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
               {locales.length > 0 && (
                 <HFNSelect
                   onChange={(e: SelectOption) => {
-                    onLocaleChange(e);
+                    onLocaleChange?.(e);
                   }}
                   selected={selectedLocale}
                   multiple={false}
@@ -244,19 +254,21 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
               )}
 
               {/* Mobile toggle */}
-              <button
-                type="button"
-                className="md:hidden p-2 hover:bg-[#c0daee] rounded"
-                onClick={() => setIsMenuOpen((prev) => !prev)}
-              >
-                <Menu className="h-6 w-6" />
-              </button>
+              {!isAdmin && (
+                <button
+                  type="button"
+                  className="md:hidden p-2 hover:bg-[#c0daee] rounded"
+                  onClick={() => setIsMenuOpen((prev) => !prev)}
+                >
+                  <Menu className="h-6 w-6" />
+                </button>
+              )}
             </div>
           </div>
         </Container>
 
         {/* Mobile nav */}
-        {isMenuOpen && (
+        {!isAdmin && isMenuOpen && (
           <div className="md:hidden border-t border-[var(--color-border-primary)] bg-white">
             <MobileMenu
               items={menuItems}

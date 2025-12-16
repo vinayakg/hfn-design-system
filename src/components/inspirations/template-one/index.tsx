@@ -261,8 +261,8 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
               <div className="hfn-container-grid">
                 <div className="hfn-row">
                   {recentContributorsTitle && (
-                    <div className="grid-col-12 grid-col-md-3">
-                      <h2 className="text-center font-playfair text-[26px] md:text-[32px] font-medium leading-none tracking-tight text-[#2E4049] md:max-w-[10rem] md:text-start">
+                    <div className="grid-col-12 grid-col-md-3 hfn-mb-4">
+                      <h2 className="text-start font-playfair text-[26px] md:text-[32px] font-medium leading-none tracking-tight text-[#2E4049] md:max-w-[10rem] md:text-start">
                         {recentContributorsTitle}
                       </h2>
                     </div>
@@ -272,7 +272,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                       key={contributor.id}
                       className="grid-col-12 grid-col-md-3"
                     >
-                      <div className="flex justify-center items-center hfn-gap-2">
+                      <div className="flex justify-start items-center hfn-gap-2">
                         <div className="relative flex-shrink-0">
                           <div className="h-10 w-10 h-11 w-11 h-11 w-11 rounded-full bg-[#F5F5F5] border-2 border-dotted border-gray-300 flex items-center justify-center">
                             <div className="h-8 w-8 h-8 w-8 h-9 w-9 rounded-full bg-[#D4A574] flex items-center justify-center">

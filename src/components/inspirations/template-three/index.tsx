@@ -155,7 +155,6 @@ export interface TemplateThreeProps {
 export function TemplateThree({
   headerMenuItems = [],
   logo,
-  enquireButtonLabel = 'Enquire Now',
   heroSlides = [],
   statistics = [],
   facilities = [],
@@ -174,24 +173,15 @@ export function TemplateThree({
       <Header
         logo={logo}
         menuItems={headerMenuItems}
+        singInAvailable={false}
         containerSize="xl"
-        // headerButton={{
-        //     label: 'Enquire Now',
-        //     variant: 'solid',
-        //     color: 'auto',
-        //     onClick: ()=>{}
-        //   }}
-      >
-        <div className="hidden lg:block">
-          <HFNButton
-            variant="solid"
-            color="primary"
-            size="sm"
-            label={enquireButtonLabel}
-            className="h-10 hfn-py-2 hfn-px-6 rounded-[8px] font-bold"
-          />
-        </div>
-      </Header>
+        headerButton={{
+          label: 'Enquire Now',
+          variant: 'solid',
+          color: 'auto',
+          onClick: () => {},
+        }}
+      ></Header>
 
       <main className="min-h-screen">
         {/* Hero Carousel Section */}

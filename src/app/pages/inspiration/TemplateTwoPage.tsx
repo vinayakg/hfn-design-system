@@ -524,7 +524,7 @@ function TemplateTwoPage() {
     ],
     selectedLocale: {
       value: 'IND',
-      label: 'IND',
+      label: '',
       icon: 'flag-in' as const,
     },
     heroSection: defaultHeroSection,

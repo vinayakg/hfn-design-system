@@ -884,7 +884,7 @@ function TemplateThreePage() {
           'https://cdn-prod.heartfulness.org/ancillary-assets/HGBA_2_d0ba532909_2_0e877f6428.webp',
         newTab: true,
         alt: 'HGBA HISA Logo',
-        width: 71,
+        width: 60,
         height: 23,
       },
       {
@@ -892,7 +892,7 @@ function TemplateThreePage() {
           'https://cdn-prod.heartfulness.org/ancillary-assets/HISA_3_84d31a0bd3_275b077b05.webp',
         alt: 'HGBA HISA Logo',
         newTab: true,
-        width: 71,
+        width: 60,
         height: 23,
       },
     ],

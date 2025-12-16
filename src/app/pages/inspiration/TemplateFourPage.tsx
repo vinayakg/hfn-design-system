@@ -10,6 +10,11 @@ function TemplateFourPage() {
   const defaultHeaderMenuItems = [
     {
       id: 1,
+      text: 'Home',
+      url: '/',
+    },
+    {
+      id: 2,
       text: 'About',
       url: '#',
       subItems: [
@@ -28,7 +33,7 @@ function TemplateFourPage() {
       ],
     },
     {
-      id: 2,
+      id: 3,
       text: 'Explore',
       url: '#',
       subItems: [
@@ -59,7 +64,7 @@ function TemplateFourPage() {
       ],
     },
     {
-      id: 3,
+      id: 4,
       text: 'Insights',
       url: '#',
       subItems: [
@@ -84,15 +89,10 @@ function TemplateFourPage() {
       ],
     },
     {
-      id: 4,
+      id: 5,
       text: 'Events',
       url: 'https://heartfulness.org/in-en/events',
       newTab: true,
-    },
-    {
-      id: 5,
-      text: 'My Donation History',
-      url: 'https://contributions.staging.heartfulness.org/in-en/donation-history',
     },
   ];
 
@@ -553,7 +553,7 @@ function TemplateFourPage() {
     ],
     selectedLocale: {
       value: 'IND',
-      label: 'IND',
+      label: '',
       icon: 'flag-in' as const,
       link: '#',
     },
