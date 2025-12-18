@@ -74,7 +74,6 @@ export const Footer = forwardRef<HTMLDivElement, FooterProps>(
       privacyLink,
       footerGridClass,
     } = data;
-    console.log(socialMenu);
     // Group menus (already flat, no .data needed)
     const groupedFooterItems = useMemo(() => {
       return footerMenus?.map((section) => ({
