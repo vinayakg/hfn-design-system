@@ -12,6 +12,7 @@ import Shadows from './app/pages/Shadows';
 import Spacing from './app/pages/Spacing';
 import Semantic from './app/pages/color/Semantic';
 import Tokens from './app/pages/Tokens';
+import Release from './app/pages/Release';
 import Layouts from './app/pages/Layouts';
 import CoreComponents from './app/pages/CoreComponents';
 import Blocks from './app/pages/Blocks';
@@ -65,6 +66,7 @@ export default function Page() {
               <Route path="/color/semantic" element={<Semantic />} />
               <Route path="/core/button" element={<Button />} />
               <Route path="/tokens" element={<Tokens />} />
+              <Route path="/releases" element={<Release />} />
               <Route path="/layouts" element={<Layouts />} />
               <Route path="/components" element={<CoreComponents />} />
               <Route path="/blocks" element={<Blocks />} />

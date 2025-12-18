@@ -693,9 +693,9 @@ function TemplateThreePage() {
     termsLink: '/terms',
     privacyLink: '/privacy',
     footerLogo: {
-      url: 'https://cdn-prod.heartfulness.org/ancillary-assets/hfn_logo_7af84d30df_d3e3e7409e.png',
+      url: 'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_b3f020fef3.svg',
       width: 180,
-      height: 56,
+      height: 50,
       alternativeText: 'Heartfulness Logo',
     },
     playStoreLogo: {

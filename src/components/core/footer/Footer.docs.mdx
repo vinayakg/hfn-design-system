@@ -25,6 +25,18 @@ The main data object passed to the `Footer`.
 - **appStoreLogo**: `{ url: string; width: number; height: number; alternativeText?: string }` → App Store badge image.  
 - **footerMenus**: `FooterMenu[]` → Array of grouped footer menu sections.  
 - **socialMenu?**: `SocialMenu` → Section for social media links.  
+- **footerGridClass?**: `{ leftSideGrid: string; rightSideGrid: string; }` → Custom CSS grid classes for the left side (logo & store) and right (menus) sections of the footer.  
+    `Default configuration (3 menu columns)`
+    `{
+      leftSideGrid: "grid-col-12 grid-col-md-4 mb-8 md:mb-0",`
+      `rightSideGrid: "col-span-12 md:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-12"
+    }`
+
+    `Configuration for more than 3 menu columns`
+    `{
+      leftSideGrid: "col-span-full md:col-span-3 mb-8 md:mb-0",`
+      `rightSideGrid: "col-span-full md:col-span-9 flex flex-wrap gap-3 sm:gap-6 sm:justify-center"
+    }`
 
 ---
 
