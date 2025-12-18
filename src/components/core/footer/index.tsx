@@ -50,6 +50,10 @@ export interface FooterProps {
       alternativeText?: string;
     };
     footerMenus: footerMenu[];
+    footerGridClass?: {
+      leftSideGrid: string;
+      rightSideGrid: string;
+    };
     socialMenu?: socialMenu;
   };
   containerSize?: ContainerProps['size'];
@@ -68,8 +72,9 @@ export const Footer = forwardRef<HTMLDivElement, FooterProps>(
       socialMenu,
       termsLink,
       privacyLink,
+      footerGridClass,
     } = data;
-
+    console.log(socialMenu);
     // Group menus (already flat, no .data needed)
     const groupedFooterItems = useMemo(() => {
       return footerMenus?.map((section) => ({
@@ -78,13 +83,19 @@ export const Footer = forwardRef<HTMLDivElement, FooterProps>(
       }));
     }, [footerMenus]);
 
+    const leftSideGridClass =
+      footerGridClass?.leftSideGrid || 'grid-col-12 grid-col-md-4 mb-8 md:mb-0';
+    const rightSideGridClass =
+      footerGridClass?.rightSideGrid ||
+      'col-span-12 md:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-12';
+
     return (
       <footer ref={ref}>
         <div className="bg-[#0F172A] text-white hfn-container-grid">
-          <Container size={containerSize} className="flex flex-col hfn-py-12">
-            <div className="hfn-row hfn-px-4">
+          <Container size={containerSize} className="hfn-py-12">
+            <div className="hfn-row">
               {/* ── Left Column ── */}
-              <div className="grid-col-12 grid-col-md-3 mb-8 md:mb-0">
+              <div className={leftSideGridClass}>
                 {footerLogo?.url && (
                   <img
                     src={footerLogo.url}
@@ -149,8 +160,8 @@ export const Footer = forwardRef<HTMLDivElement, FooterProps>(
                 )}
               </div>
 
-              {/* ── Center Columns ── */}
-              <div className="grid-col-12 grid-col-md-9 flex sm:gap-12 gap-3 flex-wrap sm:justify-center">
+              {/* ── Right Columns ── */}
+              <div className={rightSideGridClass}>
                 {groupedFooterItems.map((section, idx) => (
                   <div key={idx} className="hfn-p-2">
                     <h3 className="font-medium mb-4">{section.title}</h3>

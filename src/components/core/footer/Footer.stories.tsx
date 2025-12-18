@@ -28,6 +28,7 @@ const sampleData: FooterProps['data'] = {
     height: 40,
     alternativeText: 'AppStore Logo',
   },
+  footerGridClass: { leftSideGrid: '', rightSideGrid: '' },
   footerMenus: [
     {
       title: 'About Us',
@@ -105,6 +106,7 @@ const meta: Meta<typeof Footer> = {
   },
   argTypes: {
     // <--- Add containerSize here
+
     containerSize: {
       control: {
         type: 'inline-radio',

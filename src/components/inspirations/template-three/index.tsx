@@ -139,6 +139,7 @@ export interface TemplateThreeProps {
     }>;
     socialMenu?: {
       title: string;
+      menuPosition?: 'right' | 'left';
       menuItem: Array<{
         icon: {
           url: string;
@@ -683,6 +684,7 @@ export function TemplateThree({
             socialMenu: footerData.socialMenu
               ? {
                   title: footerData.socialMenu.title,
+                  menuPosition: 'left',
                   menuItem: footerData.socialMenu.menuItem.map((item) => ({
                     icon: item.icon,
                     text: item.text,
@@ -691,6 +693,11 @@ export function TemplateThree({
                   })),
                 }
               : undefined,
+            footerGridClass: {
+              leftSideGrid: 'col-span-full md:col-span-3 mb-8 md:mb-0',
+              rightSideGrid:
+                'col-span-full md:col-span-9 flex sm:gap-6 gap-3 flex-wrap sm:justify-center',
+            },
           }}
           containerSize="xl"
         />

@@ -222,7 +222,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                   )}
                   {heroDescription && (
                     <p
-                      className="hfn-display-1 max-w-5xl mx-auto hfn-px-2 sm:hfn-px-0 md:whitespace-nowrap"
+                      className="max-w-5xl mx-auto hfn-px-2 sm:hfn-px-0 md:whitespace-nowrap"
                       style={{ fontSize: '1.25rem' }}
                     >
                       {heroDescription}
@@ -443,7 +443,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
             <div className="hfn-container-xl">
               {statistics.heading && (
                 <h3
-                  className="hfn-pb-16 sm:hfn-mb-10 md:hfn-mb-12 text-center hfn-display-1 max-w-5xl mx-auto hfn-px-2 sm:hfn-px-0"
+                  className="hfn-pb-16 sm:hfn-mb-10 md:hfn-mb-12 text-center max-w-5xl mx-auto hfn-px-2 sm:hfn-px-0"
                   style={{ fontSize: '1.5rem' }}
                 >
                   {statistics.heading}

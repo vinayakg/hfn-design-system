@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { gettingStartedData } from '../data/gettingStartedData.data';
+import ReleaseNote from '../components/ReleaseNote';
+import { releaseData } from '@/data/releases';
 
 function Home() {
   const location = useLocation();
@@ -161,37 +163,16 @@ function Home() {
           <div className="px-4">
             <div className="rounded-xl overflow-hidden bg-[#e9f3ff] border border-[#fff] hover:border-[#698bb4] p-8 mt-0">
               <h2 className="hfn-h4 font-bold sm:mb-3 text-gray-900 dark:text-gray-100">
-                Version Details
+                Recent Version
               </h2>
-              <ul className="pt-2 hfn-text-normal">
-                <li className="mb-2">Latest version: v1.0.0</li>
-                <li className="mb-2">Released on: Dec 10, 2025</li>
-              </ul>
+
+              <ReleaseNote releaseData={releaseData[0]} />
               <p className="hfn-text-normal">
                 For details on previous release versions refer to this{' '}
                 <a href="/releases" className="text-blue-500">
                   page
                 </a>
                 .
-              </p>
-              <h2 className="hfn-h4 font-bold sm:mb-3 text-gray-900 dark:text-gray-100 mt-7">
-                Change logs
-              </h2>
-              <p className="hfn-text-normal">
-                <ul className="pt-2">
-                  <li className="mb-2">
-                    - It has survived not only five centuries, but also the leap
-                    into electronic typesetting.
-                  </li>
-                  <li className="mb-2">
-                    - It has survived not only five centuries, but also the leap
-                    into electronic typesetting.
-                  </li>
-                  <li className="mb-2">
-                    - It has survived not only five centuries, but also the leap
-                    into electronic typesetting.
-                  </li>
-                </ul>
               </p>
             </div>
           </div>

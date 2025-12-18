@@ -20,7 +20,9 @@ function Install() {
 
   const artifactLogin =
     `
-  @hfn-core:registry=https://{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/
+registry=https://registry.npmjs.org/
+
+@hfn-uicore:registry=https://{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/
 //{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/:always-auth=true
 //{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/:_authToken=` +
     '${CODEARTIFACT_AUTH_TOKEN}';
