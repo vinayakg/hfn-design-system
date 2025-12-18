@@ -27,7 +27,7 @@ const ReleaseNote = ({ releaseData, recentRelease }: ReleaseNoteProps) => {
               variant="subtle"
               className="hfn-ml-2"
             >
-              Recent
+              Recent Version
             </HFNBadge>
           )}
         </li>
