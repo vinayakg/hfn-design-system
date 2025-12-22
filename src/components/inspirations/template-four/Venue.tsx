@@ -43,7 +43,7 @@ const getKanhaContent = () => {
           <div className="my-5 justify-end md:my-0 md:flex md:w-2/4 md:items-center">
             <Button
               variant="outline"
-              className="duration-400 group gap-0 overflow-hidden rounded-[7px] border-none bg-[#039] px-[10px] py-[14px] text-sm font-bold leading-[24px] text-black text-white transition-transform hover:scale-[1.02] hover:bg-[#027] hover:text-white md:h-[30px] md:w-[70%] md:gap-2 md:py-[20px] md:text-base md:text-white"
+              className="duration-400 group gap-0 overflow-hidden rounded-[7px] border-none bg-[#039] px-[10px] py-[14px] text-sm font-bold leading-[24px] text-black text-white transition-transform hover:scale-[1.02] hover:bg-[#027] hover:text-white md:w-[70%] md:gap-2 md:py-[6px] md:text-base md:text-white"
               asChild
             >
               <a href="" target="_blank">
@@ -160,7 +160,7 @@ const getShahjahanpurContent = () => {
           <div className="my-5 justify-end md:my-0 md:flex md:w-2/4 md:items-center">
             <Button
               variant="outline"
-              className="duration-400 group inline-flex h-9 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-[7px] border border-none border-input bg-[#039] px-[10px] py-[14px] text-sm font-bold leading-[24px] text-white shadow-sm transition-transform hover:scale-[1.02] hover:bg-[#027] hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 md:h-[30px] md:w-[70%] md:py-[20px] md:text-base md:text-white [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
+              className="duration-400 group inline-flex h-9 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-[7px] border border-none border-input bg-[#039] px-[10px] py-[14px] text-sm font-bold leading-[24px] text-white shadow-sm transition-transform hover:scale-[1.02] hover:bg-[#027] hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 md:w-[70%] md:py-[6px] md:text-base md:text-white [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
               asChild
             >
               <a href="" target="_blank">
