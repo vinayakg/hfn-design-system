@@ -478,7 +478,7 @@ function TemplateOnePage() {
     ],
     selectedLocale: {
       value: 'IND',
-      label: '',
+      label: 'IND',
       icon: 'flag-in' as const,
       link: '#',
     },

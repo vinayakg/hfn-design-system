@@ -482,6 +482,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
               title={pressReleaseTitle || 'Press Release'}
               items={pressReleaseItems}
               backgroundColor="bg-[#f9fcfe]"
+              borderClass=""
             />
           </div>
         )}

@@ -322,6 +322,7 @@ function Amenities() {
             variant="outline"
             label={hotelData?.BtnName}
             className="hfn-m-1"
+            size="sm"
             iconName="globe"
           />
         </div>
@@ -461,7 +462,7 @@ function Amenities() {
               listProps={{
                 'aria-label': 'Demo Tabs',
                 className:
-                  'whitespace-nowrap gap-2 border border-[#e5e7eafc] hfn-p-1 sm:flex-nowrap sm:justify-end',
+                  'whitespace-nowrap gap-2 border border-[#e5e7eafc] rounded-xl hfn-p-1 sm:flex-nowrap sm:justify-end',
               }}
               listAlignment="center"
               onValueChange={(val) => {

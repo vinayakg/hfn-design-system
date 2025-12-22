@@ -426,28 +426,28 @@ function TemplateTwoPage() {
         menuItem: [
           {
             text: 'Daaji',
-            url: 'https://heartfulness.org/daaji',
+            url: 'https://www.daaji.org/',
             newTab: true,
           },
           {
             text: 'Kanha',
-            url: 'https://heartfulness.org/kanha',
+            url: 'https://heartfulness.org/kanha/',
             newTab: true,
           },
           {
             text: 'Trainers',
-            url: 'https://heartfulness.org/trainers',
+            url: 'https://heartfulness.org/in/heartspots',
             newTab: true,
           },
           {
             text: 'Daily Thought',
-            url: 'https://heartfulness.org/daily-thought',
+            url: 'https://heartfulness.org/in-en/subscribe-to-one-beautiful-thought',
             newTab: true,
           },
           {
             text: 'Donate',
-            url: '/donate',
-            newTab: false,
+            url: 'https://contributions.heartfulness.org/in-en',
+            newTab: true,
           },
         ],
       },
@@ -524,7 +524,7 @@ function TemplateTwoPage() {
     ],
     selectedLocale: {
       value: 'IND',
-      label: '',
+      label: 'IND',
       icon: 'flag-in' as const,
     },
     heroSection: defaultHeroSection,
