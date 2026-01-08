@@ -3,9 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import Install from './app/pages/Install';
 import Home from './app/pages/Home';
 import Heading from './app/pages/Heading';
-import Layout from './app/components/layout/Base';
 import Button from './app/pages/core/Button';
-import { SidebarLayout } from './app/components/layout/SidebarLayout';
 import Text from './app/pages/Text';
 import Icons from './app/pages/Icon';
 import Shadows from './app/pages/Shadows';
@@ -26,22 +24,12 @@ import TemplateTwoPage from './app/pages/inspiration/TemplateTwoPage';
 import TemplateThreePage from './app/pages/inspiration/TemplateThreePage';
 import TemplateFivePage from './app/pages/inspiration/TemplateFivePage';
 import TemplateFour from './app/pages/inspiration/TemplateFourPage';
-// import { ThemeProvider } from './context/ThemeContext';
-
-// Layout wrapper for routes that need sidebar
-function AppLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <SidebarLayout>
-      <Layout>{children}</Layout>
-    </SidebarLayout>
-  );
-}
+import { AppLayout } from './app/components/layout/AppLayout';
 
 export default function Page() {
   return (
-    // <ThemeProvider>
     <Routes>
-      {/* Template routes without app layout */}
+      {/* Routes WITHOUT layout */}
       <Route path="/inspiration/template-one" element={<TemplateOnePage />} />
       <Route path="/inspiration/template-two" element={<TemplateTwoPage />} />
       <Route
@@ -50,36 +38,29 @@ export default function Page() {
       />
       <Route path="/inspiration/template-five" element={<TemplateFivePage />} />
       <Route path="/inspiration/template-four" element={<TemplateFour />} />
-      {/* All other routes with app layout */}
-      <Route
-        path="/*"
-        element={
-          <AppLayout>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/installation" element={<Install />} />
-              <Route path="/heading" element={<Heading />} />
-              <Route path="/text" element={<Text />} />
-              <Route path="/icons" element={<Icons />} />
-              <Route path="/shadows" element={<Shadows />} />
-              <Route path="/spacing" element={<Spacing />} />
-              <Route path="/color/semantic" element={<Semantic />} />
-              <Route path="/core/button" element={<Button />} />
-              <Route path="/tokens" element={<Tokens />} />
-              <Route path="/releases" element={<Release />} />
-              <Route path="/layouts" element={<Layouts />} />
-              <Route path="/components" element={<CoreComponents />} />
-              <Route path="/blocks" element={<Blocks />} />
-              <Route path="/elements" element={<Elements />} />
-              <Route path="/vscode-extension" element={<Vscode />} />
-              <Route path="/help" element={<Help />} />
-              <Route path="/inspiration" element={<Inspirations />} />
-              <Route path="/getting-started" element={<GettingStarted />} />
-            </Routes>
-          </AppLayout>
-        }
-      />
+
+      {/* Routes WITH AppLayout */}
+      <Route element={<AppLayout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/installation" element={<Install />} />
+        <Route path="/heading" element={<Heading />} />
+        <Route path="/text" element={<Text />} />
+        <Route path="/icons" element={<Icons />} />
+        <Route path="/shadows" element={<Shadows />} />
+        <Route path="/spacing" element={<Spacing />} />
+        <Route path="/color/semantic" element={<Semantic />} />
+        <Route path="/core/button" element={<Button />} />
+        <Route path="/tokens" element={<Tokens />} />
+        <Route path="/releases" element={<Release />} />
+        <Route path="/layouts" element={<Layouts />} />
+        <Route path="/components" element={<CoreComponents />} />
+        <Route path="/blocks" element={<Blocks />} />
+        <Route path="/elements" element={<Elements />} />
+        <Route path="/vscode-extension" element={<Vscode />} />
+        <Route path="/help" element={<Help />} />
+        <Route path="/inspiration" element={<Inspirations />} />
+        <Route path="/getting-started" element={<GettingStarted />} />
+      </Route>
     </Routes>
-    // </ThemeProvider>
   );
 }
