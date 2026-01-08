@@ -2,29 +2,26 @@ import React from 'react';
 import { DynamicForm } from '../dynamic-form';
 import { HFNButton } from '@/components/core/button';
 
-export interface ContactFormValues {
-  contact: {
-    firstName: string;
-    lastName: string;
-    email: string;
-    phone: string;
-    address: string;
-    comments: string;
-  };
-}
-
 export type FormValues = Record<
   string,
   Record<string, string | number | boolean | object | null>
 >;
 
+export type ValidationRule = 'required' | 'whiteSpace';
+
+export interface FieldConfig {
+  type: string;
+  label: string;
+  validations?: ValidationRule[];
+}
+
 export interface ContactFormProps {
   /** Title for the form section */
-  sectionTitle?: string;
+  title?: string;
   /** Description for the form section */
-  sectionDescription?: string;
+  description?: string;
   initialValues?: FormValues;
-  onSubmit: (values: ContactFormValues) => void | Promise<void>;
+  onSubmit: (values: FormValues) => void | Promise<void>;
 
   /** Text to display on the submit button */
   buttonText?: string;
@@ -32,19 +29,21 @@ export interface ContactFormProps {
   buttonFullWidth?: boolean;
   /** Position of the submit button within its container */
   buttonPosition?: 'left' | 'center' | 'right';
-  /** Override labels for individual fields, keyed by fieldName */
-  labelOverrides?: Record<string, string>;
+  /** Number of columns for the form layout */
+  fieldSet: Array<FieldConfig>;
+  columns?: 1 | 2;
 }
 
-const ContactForm: React.FC<ContactFormProps> = ({
-  sectionTitle = 'Contact Us',
-  sectionDescription = 'Fill out the form and we will get back to you soon.',
+export const ContactForm: React.FC<ContactFormProps> = ({
+  title = 'Contact Us',
+  description = 'Fill out the form and we will get back to you soon.',
   initialValues = {},
   onSubmit,
   buttonText = 'Contact',
   buttonFullWidth = false,
   buttonPosition = 'center',
-  labelOverrides = {},
+  fieldSet,
+  columns = 1,
 }) => {
   const buttonClass = buttonFullWidth ? 'w-full' : '';
   // Map our position prop to CSS flex alignment
@@ -54,86 +53,53 @@ const ContactForm: React.FC<ContactFormProps> = ({
     right: 'justify-end',
   };
 
+  const generateFieldName = (label = '') =>
+    label
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, '') // remove special chars (/ , etc.)
+      .trim()
+      .split(/\s+/) // split by spaces
+      .map((word, index) =>
+        index === 0 ? word : word[0].toUpperCase() + word.slice(1)
+      )
+      .join('');
+
+  const transformedFields =
+    fieldSet?.map((field) => ({
+      fieldName: generateFieldName(field.label),
+      properties: field,
+    })) || [];
+
   const formSchema = [
     {
       sectionKey: 'contact',
-      sectionTitle: sectionTitle,
-      sectionDesc: sectionDescription,
-      sectionFields: [
-        {
-          fieldName: 'firstName',
-          properties: {
-            type: 'text',
-            label: labelOverrides.firstName || 'First Name',
-            validations: ['required', 'whiteSpace'],
-          },
-        },
-        {
-          fieldName: 'lastName',
-          properties: {
-            type: 'text',
-            label: labelOverrides.lastName || 'Last Name',
-            validations: ['required', 'whiteSpace'],
-          },
-        },
-        {
-          fieldName: 'email',
-          properties: {
-            type: 'email',
-            label: labelOverrides.email || 'Email',
-            validations: ['required'],
-          },
-        },
-        {
-          fieldName: 'phone',
-          properties: {
-            type: 'phone',
-            label: labelOverrides.phone || 'Phone Number',
-            validations: ['required'],
-          },
-        },
-        {
-          fieldName: 'address',
-          properties: {
-            type: 'textarea',
-            label: labelOverrides.address || 'Address',
-            validations: ['required'],
-          },
-        },
-        {
-          fieldName: 'comments',
-          properties: {
-            type: 'textarea',
-            label: labelOverrides.comments || 'Comments / Message',
-            validations: ['required'],
-          },
-        },
-      ],
+      sectionTitle: title,
+      sectionDesc: description,
+      sectionFields: transformedFields,
     },
   ];
 
-  const defaultValues: ContactFormValues = {
-    contact: {
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-      address: '',
-      comments: '',
-      ...(initialValues.contact || {}),
-    },
+  const sectionKey = 'contact';
+  const computedInitialValues: FormValues = {
+    [sectionKey]: transformedFields.reduce(
+      (acc, { fieldName }) => {
+        const sectionInit = initialValues?.[sectionKey] || {};
+        acc[fieldName] = sectionInit[fieldName] ?? '';
+        return acc;
+      },
+      {} as Record<string, string | number | boolean | object | null>
+    ),
   };
 
-  const handleSubmit = (values: Record<string, unknown>) => {
-    // Cast our loose record to the strict ContactFormValues
-    const typedValues = values as unknown as ContactFormValues;
-    onSubmit(typedValues);
+  const handleSubmit = (values: FormValues) => {
+    onSubmit(values);
   };
 
   return (
     <DynamicForm
       formSchema={formSchema}
-      initialValues={defaultValues as unknown as FormValues}
+      initialValues={computedInitialValues}
+      columns={columns}
       onSubmit={handleSubmit}
       buttonGroupProps={{
         className: `flex ${justifyMap[buttonPosition]}`,
@@ -152,5 +118,3 @@ const ContactForm: React.FC<ContactFormProps> = ({
     />
   );
 };
-
-export default ContactForm;

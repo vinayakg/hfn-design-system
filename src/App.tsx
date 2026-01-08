@@ -26,6 +26,7 @@ import TemplateTwoPage from './app/pages/inspiration/TemplateTwoPage';
 import TemplateThreePage from './app/pages/inspiration/TemplateThreePage';
 import TemplateFivePage from './app/pages/inspiration/TemplateFivePage';
 import TemplateFour from './app/pages/inspiration/TemplateFourPage';
+import QuickStart from './app/pages/QuickStart';
 // import { ThemeProvider } from './context/ThemeContext';
 
 // Layout wrapper for routes that need sidebar
@@ -71,6 +72,7 @@ export default function Page() {
               <Route path="/components" element={<CoreComponents />} />
               <Route path="/blocks" element={<Blocks />} />
               <Route path="/elements" element={<Elements />} />
+              <Route path="/quick-start" element={<QuickStart />} />
               <Route path="/vscode-extension" element={<Vscode />} />
               <Route path="/help" element={<Help />} />
               <Route path="/inspiration" element={<Inspirations />} />

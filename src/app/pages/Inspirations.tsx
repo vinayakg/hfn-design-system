@@ -1,5 +1,5 @@
 import React from 'react';
-import { HFNCard } from '@/index';
+import { HFNButton, HFNCard } from '@/index';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 import { inspirationsData } from '../data/inspirations.data';
 
@@ -35,22 +35,35 @@ function Inspirations() {
               key={inspiration?.id}
               className="grid-col-12 grid-col-md-6 grid-col-lg-4"
             >
-              <a
-                target="_blank"
-                href={inspiration?.route}
-                className="block w-full"
-              >
-                <HFNCard
-                  className="hfn-p-4 shadow hover:!shadow-lg mb-6"
-                  style={{ maxWidth: '100%' }}
-                  contentPosition="bottom"
-                  imageAlt={inspiration?.imageAlt}
-                  imageSrc={inspiration?.imageSrc}
-                  title={inspiration?.title}
-                  cardContentClassName="hfn-px-4 hfn-pb-1"
-                  width="6000px"
-                />
-              </a>
+              <HFNCard
+                className="hfn-p-4 shadow hover:!shadow-lg mb-6"
+                style={{ maxWidth: '100%' }}
+                contentPosition="bottom"
+                imageAlt={inspiration?.imageAlt}
+                imageSrc={inspiration?.imageSrc}
+                title={inspiration?.title}
+                description={
+                  <div className="flex gap-2 hfn-mt-4">
+                    <a
+                      target="_blank"
+                      href={inspiration?.route}
+                      className="flex-1"
+                    >
+                      <HFNButton label="Desktop" className="w-full" />
+                    </a>
+
+                    <a
+                      target="_blank"
+                      href={`${inspiration?.route}?view=mobile`}
+                      className="flex-1"
+                    >
+                      <HFNButton label="Mobile" className="w-full" />
+                    </a>
+                  </div>
+                }
+                cardContentClassName="hfn-px-4 hfn-pb-1"
+                width="6000px"
+              />
             </div>
           ))}
         </div>
