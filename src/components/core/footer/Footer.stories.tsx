@@ -7,7 +7,7 @@ const sampleData: FooterProps['data'] = {
   playStoreUrl:
     'https://play.google.com/store/apps/details?id=com.heartfulness',
   appStoreUrl: 'https://apps.apple.com/app/id123456789',
-  copyRightText: '© 2025 Heartfulness. All rights reserved.',
+  copyRightText: `© ${new Date().getFullYear()} Heartfulness. All rights reserved.`,
   termsLink: '/terms',
   privacyLink: '/privacy',
   footerLogo: {

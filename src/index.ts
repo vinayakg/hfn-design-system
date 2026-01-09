@@ -89,6 +89,11 @@ export {
 } from './components/blocks/card/ProductCard';
 
 export {
+  ContactForm as HFNContactForm,
+  type ContactFormProps as HFNContactFormProps,
+} from './components/blocks/contact-form';
+
+export {
   Tooltip as HFNTooltip,
   type TooltipProps as HFNTooltipProps,
 } from './components/core/tooltip';

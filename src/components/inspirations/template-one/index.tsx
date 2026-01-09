@@ -221,10 +221,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                     </h1>
                   )}
                   {heroDescription && (
-                    <p
-                      className="max-w-5xl mx-auto hfn-px-2 sm:hfn-px-0 md:whitespace-nowrap"
-                      style={{ fontSize: '1.25rem' }}
-                    >
+                    <p className="max-w-5xl mx-auto hfn-px-2 sm:hfn-px-0 text-[1rem] sm:text-[1.25rem]">
                       {heroDescription}
                     </p>
                   )}
@@ -262,7 +259,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                 <div className="hfn-row">
                   {recentContributorsTitle && (
                     <div className="grid-col-12 grid-col-md-3 hfn-mb-4">
-                      <h2 className="text-start font-playfair text-[26px] md:text-[32px] font-medium leading-none tracking-tight text-[#2E4049] md:max-w-[10rem] md:text-start">
+                      <h2 className="text-start font-playfair text-2xl sm:text-2xl md:text-[24px] lg:text-[28px] font-medium leading-none tracking-tight text-[#2E4049] md:max-w-[10rem] md:text-start">
                         {recentContributorsTitle}
                       </h2>
                     </div>
@@ -297,10 +294,8 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                           </div>
                         </div>
                         <div className="flex flex-col justify-center h-full hfn-ml-4 leading-8">
-                          <span className="text-lg whitespace-nowrap">
-                            {contributor.name}
-                          </span>
-                          <span className="text-sm whitespace-nowrap">
+                          <span className="text-lg">{contributor.name}</span>
+                          <span className="hfn-mt-2 text-sm whitespace-nowrap">
                             {contributor.location}
                           </span>
                         </div>
@@ -323,10 +318,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                 <div className="hfn-container-xl hfn-pt-8 sm:hfn-pt-10 md:hfn-pt-12">
                   <div className="hfn-mb-4 sm:hfn-mb-5 md:hfn-mb-6 text-center">
                     {campaignSectionTitle && (
-                      <h2
-                        className="hfn-mb-4 text-center font-playfair font-normal leading-normal text-black hfn-px-2 sm:hfn-px-0 md:text-[2.25rem]"
-                        style={{ letterSpacing: '-0.72px' }}
-                      >
+                      <h2 className="hfn-mb-4 text-center hfn-h3 leading-normal text-black hfn-px-2 sm:hfn-px-0 md:text-[2.25rem]">
                         {campaignSectionTitle}
                       </h2>
                     )}
@@ -409,10 +401,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
           <div className="w-full bg-white hfn-py-8 sm:hfn-py-10 md:hfn-py-12">
             <div className="hfn-container-xl">
               {communityTestimonial.title && (
-                <h2
-                  className="hfn-mb-8 sm:hfn-mb-10 text-center hfn-h2 hfn-px-2 sm:hfn-px-0 font-medium"
-                  style={{ fontSize: '36px', fontWeight: 500 }}
-                >
+                <h2 className="hfn-mb-8 sm:hfn-mb-10 text-center hfn-h3 hfn-px-2 sm:hfn-px-0 font-medium">
                   {communityTestimonial.title}
                 </h2>
               )}

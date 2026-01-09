@@ -190,31 +190,31 @@ const donationCard = [
     title: 'Babuji Vanam',
     amount: '10,000',
     description: 'Support the development of Babuji Vanam',
-    gridCol: 'col-12 col-md-3 hfn-p-3',
+    gridCol: 'col-12 col-md-6 col-lg-4 hfn-p-3',
   },
   {
     title: 'Babuji Vanam',
     amount: '10,000',
     description: 'Support the development of Babuji Vanam',
-    gridCol: 'col-12 col-md-3 hfn-p-3',
+    gridCol: 'col-12 col-md-6 col-lg-4 hfn-p-3',
   },
   {
     title: 'Babuji Vanam',
     amount: '10,000',
     description: 'Support the development of Babuji Vanam',
-    gridCol: 'col-12 col-md-6 hfn-p-3',
+    gridCol: 'col-12 col-md-6 col-lg-4 hfn-p-3',
   },
   {
     title: 'Babuji Vanam',
     amount: '10,000',
     description: 'Support the development of Babuji Vanam',
-    gridCol: 'col-12 col-md-3 hfn-p-3',
+    gridCol: 'col-12 col-md-6 col-lg-4 hfn-p-3',
   },
   {
     title: 'Babuji Vanam',
     amount: '10,000',
     description: 'Support the development of Babuji Vanam',
-    gridCol: 'col-12 col-md-3 hfn-p-3',
+    gridCol: 'col-12 col-md-6 col-lg-4 hfn-p-3',
   },
 ];
 
@@ -292,10 +292,10 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
           <div className="hfn-row">
             {features.map((item, index) => {
               return (
-                <div className="grid-col-12 grid-col-md-4">
+                <div className="grid-col-12 grid-col-lg-4 grid-col-md-6">
                   <div
                     key={index}
-                    className="rounded-2xl bg-[#F6F8FC] p-6 shadow-sm"
+                    className="rounded-2xl bg-[#F6F8FC] p-6 shadow-sm min-h-[220px]"
                   >
                     {/* Icon */}
                     <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100">
@@ -344,7 +344,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
                 </div>
               );
             })}
-            <div className="col-12 col-md-6 hfn-p-3">
+            <div className="col-12 col-md-6 col-lg-4 hfn-p-3">
               <HFNButton
                 variant="solid"
                 label="Donate Now"

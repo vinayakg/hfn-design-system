@@ -339,7 +339,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
         return (
           <div key={section.sectionKey} className={`px-4 hfn-pb-6 space-y-4 `}>
             {section.sectionTitle && (
-              <h3 className="hfn-h4 border-b border-[var(--color-border)] pb-2">
+              <h3 className="hfn-h4 border-b border-[var(--color-border)] pb-4">
                 {section.sectionTitle}
               </h3>
             )}

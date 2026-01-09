@@ -78,7 +78,7 @@ const SplitShowcaseSlideComponent: React.FC<
     >
       {/* Full-bleed background image or placeholder */}
       {imageError || !firstImage?.src ? (
-        <div className="sm:absolute sm:inset-0 bg-gray-200 flex items-center justify-center">
+        <div className="lg:absolute lg:inset-0 bg-gray-200 flex items-center justify-center">
           <svg
             className="w-24 h-24 text-gray-400"
             fill="none"
@@ -97,14 +97,14 @@ const SplitShowcaseSlideComponent: React.FC<
         <img
           src={firstImage.src}
           alt={firstImage.alt || slide.title}
-          className="sm:absolute sm:inset-0 w-full h-full object-cover"
+          className="lg:absolute lg:inset-0 w-full h-full object-cover"
           loading={firstImage.priority ? 'eager' : 'lazy'}
           onError={() => setImageError(true)}
         />
       )}
 
       {/* Overlay content */}
-      <div className="w-full sm:absolute sm:inset-0 left-0 flex flex-col justify-center p-6 md:p-8 lg:p-10 sm:w-1/2 bg-[rgba(255,255,255,0.4)] backdrop-blur-[5px]">
+      <div className="w-full lg:absolute lg:inset-0 left-0 flex flex-col justify-center p-6 md:p-8 lg:p-10 lg:w-1/2 bg-[rgba(255,255,255,0.4)] backdrop-blur-[5px]">
         <h2
           className="mb-6"
           style={{
@@ -295,7 +295,7 @@ const SplitShowcaseSlideComponent: React.FC<
 
       {/* Navigation arrows */}
       {showArrows && (
-        <div className="absolute bottom-4 right-8 md:right-12 z-30 hidden gap-2 md:flex">
+        <div className="absolute bottom-4 right-8 lg:right-12 z-30 hidden gap-2 lg:flex">
           <button
             onClick={goToPrev}
             className={cn(

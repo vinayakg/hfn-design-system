@@ -288,7 +288,6 @@ function Amenities() {
           }}
           orientation="horizontal"
           size="md"
-          triggerMinWidth="120px"
           variant="solid-rounded"
         />
       </div>
@@ -318,14 +317,14 @@ function Amenities() {
           <p className="font-publicsan hfn-p-1 hfn-mb-2 text-sm text-[#4c4748]">
             {hotelData?.description}
           </p>
-          <HFNButton
-            variant="outline"
-            label={hotelData?.BtnName}
-            className="hfn-m-1"
-            size="sm"
-            iconName="globe"
-          />
         </div>
+        <HFNButton
+          variant="outline"
+          label={hotelData?.BtnName}
+          className="hfn-m-1"
+          size="sm"
+          iconName="globe"
+        />
       </div>
     );
   };
@@ -470,7 +469,6 @@ function Amenities() {
               }}
               orientation="horizontal"
               size="md"
-              triggerMinWidth="120px"
               variant="solid-rounded"
             />
           </div>
@@ -515,7 +513,6 @@ function Amenities() {
               }}
               orientation="horizontal"
               size="md"
-              triggerMinWidth="120px"
               variant="solid-rounded"
             />
           </div>

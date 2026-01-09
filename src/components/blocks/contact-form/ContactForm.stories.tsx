@@ -2,7 +2,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
 import DocsPage from './ContactForm.docs.mdx';
-import ContactForm from '.';
+import { ContactForm } from '.';
 
 const meta: Meta<typeof ContactForm> = {
   title: 'Blocks/Contact Form',
@@ -20,19 +20,43 @@ type Story = StoryObj<typeof ContactForm>;
 
 export const Demo: Story = {
   args: {
-    // eslint-disable-line no-console
     onSubmit: () => {},
-    sectionTitle: 'Connect with us',
-    sectionDescription: '',
+    title: 'Connect with us',
+    description:
+      'Please fill out the form, and we will get back to you shortly.',
     buttonFullWidth: false,
     buttonPosition: 'right',
-    labelOverrides: {
-      firstName: 'Given Name',
-      lastName: 'Family Name',
-      email: 'Email Address',
-      phone: 'Contact Number',
-      address: 'Mailing / Street Address',
-      comments: 'Additional Details or Message',
-    },
+    fieldSet: [
+      {
+        type: 'text',
+        label: 'First Name',
+        validations: ['required', 'whiteSpace'],
+      },
+      {
+        type: 'text',
+        label: 'Last Name',
+        validations: ['required', 'whiteSpace'],
+      },
+      {
+        type: 'email',
+        label: 'Email',
+        validations: ['required'],
+      },
+      {
+        type: 'phone',
+        label: 'Phone Number',
+        validations: ['required'],
+      },
+      {
+        type: 'textarea',
+        label: 'Address',
+        validations: ['required'],
+      },
+      {
+        type: 'textarea',
+        label: 'Comments / Message',
+        validations: ['required'],
+      },
+    ],
   },
 };

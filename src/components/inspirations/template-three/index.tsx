@@ -210,7 +210,7 @@ export function TemplateThree({
 
         {/* Facilities Section */}
         {facilities.length > 0 && (
-          <section className="hfn-py-4 hfn-px-4">
+          <section className="hfn-py-4">
             <div className="hfn-container-xl mx-auto">
               <p className="sm:text-[32px] hfn-grey-400 text-[24px] font-[700] hfn-mb-4 hfn-mt-8 font-pfDisplay text-center">
                 Explore Our Sports Facilities
@@ -231,6 +231,7 @@ export function TemplateThree({
                         <HFNCard
                           imageSrc={facilities[0].image}
                           imageAlt={facilities[0].title}
+                          imageWrapperClass="h-[300px] lg:h-[auto]"
                           title={
                             <div className="flex items-center justify-between w-full">
                               <h3 className="text-sm font-bold text-gray-900 dark:text-gray-100 flex-1">
@@ -412,7 +413,7 @@ export function TemplateThree({
         {/* Events Section */}
         {events.length > 0 && (
           <section className="hfn-py-5 hfn-px-4 bg-white">
-            <div className="hfn-container-xl hfn-px-10">
+            <div className="hfn-container-xl">
               <p className="sm:text-[32px] hfn-grey-400 text-[24px] font-[700] hfn-mb-4 sm:hfn-mt-5 font-pfDisplay text-center">
                 Top Upcoming Events
               </p>
@@ -594,7 +595,7 @@ export function TemplateThree({
 
         {/* News Section */}
         {news.length > 0 && (
-          <section className="sm:hfn-pb-8 md:hfn-pb-12 hfn-px-4 bg-[#f9fafb] hfn-py-5">
+          <section className="sm:hfn-pb-8 md:hfn-pb-12 bg-[#f9fafb] hfn-py-5">
             <div className="hfn-container-xl mx-auto hfn-mb-12">
               <p className="sm:text-[32px] text-[24px] font-[700] font-pfDisplay text-center hfn-pt-12 hfn-mb-2">
                 Latest News & Updates
