@@ -4,13 +4,13 @@ import { Meta, Source } from '@storybook/blocks';
 
 # Installation
 
-Set up your environment and learn how to install and use the `@hfn-core/core` private package from AWS CodeArtifact.
+Set up your environment and learn how to install and use the `@hfn-uicore/core` private package from AWS CodeArtifact.
 
 ---
 
-### Installing `@hfn-core/core` (Private Package from AWS CodeArtifact)
+### Installing `@hfn-uicore/core` (Private Package from AWS CodeArtifact)
 
-This document explains how to install the package **@hfn-core/core** from **AWS CodeArtifact**.
+This document explains how to install the package **@hfn-uicore/core** from **AWS CodeArtifact**.
 
 
 ### Prerequisites
@@ -33,7 +33,8 @@ aws configure
 Add this .npmrc file in project root:
 
 ```bash
-  @hfn-core:registry=https://{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/
+registry=https://registry.npmjs.org/
+@hfn-core:registry=https://{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/
 //{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/:always-auth=true
 //{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/:_authToken=${CODEARTIFACT_AUTH_TOKEN}
 ```
@@ -66,5 +67,5 @@ $env:CODEARTIFACT_AUTH_TOKEN = (aws codeartifact get-authorization-token --domai
 Finally run install command:
 
 ```bash
-npm install @hfn-core/core
+npm install @hfn-uicore/core
 ```

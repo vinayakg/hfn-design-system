@@ -12,6 +12,7 @@ import Shadows from './app/pages/Shadows';
 import Spacing from './app/pages/Spacing';
 import Semantic from './app/pages/color/Semantic';
 import Tokens from './app/pages/Tokens';
+import Release from './app/pages/Release';
 import Layouts from './app/pages/Layouts';
 import CoreComponents from './app/pages/CoreComponents';
 import Blocks from './app/pages/Blocks';
@@ -25,6 +26,8 @@ import TemplateTwoPage from './app/pages/inspiration/TemplateTwoPage';
 import TemplateThreePage from './app/pages/inspiration/TemplateThreePage';
 import TemplateFivePage from './app/pages/inspiration/TemplateFivePage';
 import TemplateFour from './app/pages/inspiration/TemplateFourPage';
+import QuickStart from './app/pages/QuickStart';
+import MobilePreview from './app/pages/MobilePreview';
 // import { ThemeProvider } from './context/ThemeContext';
 
 // Layout wrapper for routes that need sidebar
@@ -65,14 +68,17 @@ export default function Page() {
               <Route path="/color/semantic" element={<Semantic />} />
               <Route path="/core/button" element={<Button />} />
               <Route path="/tokens" element={<Tokens />} />
+              <Route path="/releases" element={<Release />} />
               <Route path="/layouts" element={<Layouts />} />
               <Route path="/components" element={<CoreComponents />} />
               <Route path="/blocks" element={<Blocks />} />
               <Route path="/elements" element={<Elements />} />
+              <Route path="/quick-start" element={<QuickStart />} />
               <Route path="/vscode-extension" element={<Vscode />} />
               <Route path="/help" element={<Help />} />
               <Route path="/inspiration" element={<Inspirations />} />
               <Route path="/getting-started" element={<GettingStarted />} />
+              <Route path="/mobile-preview" element={<MobilePreview />} />
             </Routes>
           </AppLayout>
         }

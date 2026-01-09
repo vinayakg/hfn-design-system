@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { gettingStartedData } from '../data/gettingStartedData.data';
+import ReleaseNote from '../components/ReleaseNote';
+import { releaseData } from '@/data/releases';
 
 function Home() {
   const location = useLocation();
@@ -126,72 +128,50 @@ function Home() {
         <div className="grid grid-row-1 lg:grid-cols-2 gap-4">
           <div className="px-4">
             <div className="space-y-6 mx-auto mb-16">
-              {gettingStartedData.map((section) => (
-                <div
-                  key={section.id}
-                  id={section.id}
-                  className="scroll-mt-24 mb-10 rounded-xl overflow-hidden transition-all duration-300 bg-purple-50 dark:bg-purple-900/10 border border-[#fff] hover:border-purple-500"
-                >
-                  <a href={section.route}>
-                    <div className="flex flex-col sm:flex-row items-stretch">
-                      {/* Image Section */}
-                      <div className="w-full sm:w-44 md:w-48 flex-shrink-0">
-                        <img
-                          src={section.imageSrc}
-                          alt={section.imageAlt}
-                          className="w-full h-56 sm:h-full object-cover"
-                        />
-                      </div>
+              <div
+                key={gettingStartedData.id}
+                id={gettingStartedData.id}
+                className="scroll-mt-24 mb-10 rounded-xl overflow-hidden transition-all duration-300 bg-purple-50 dark:bg-purple-900/10 border border-[#fff]"
+              >
+                <div className="">
+                  <img
+                    src={gettingStartedData.imageSrc}
+                    alt={gettingStartedData.imageAlt}
+                    className="w-full h-[300px] object-cover"
+                  />
 
-                      {/* Content Section */}
-                      <div className="p-5 sm:p-6 md:p-8 flex-1 flex flex-col justify-center">
-                        <h2 className="hfn-h4 font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
-                          {section.title}
-                        </h2>
-                        <p className="text-normal hfn-text-normal leading-relaxed">
-                          {section.description}
-                        </p>
-                      </div>
-                    </div>
-                  </a>
+                  {/* Content Section */}
+                  <div className="p-5 sm:p-6 md:p-8 flex-1 flex flex-col justify-center">
+                    <h2 className="hfn-h4 font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
+                      {gettingStartedData.title}
+                    </h2>
+                    <p className="text-normal hfn-text-normal leading-relaxed">
+                      {gettingStartedData.description}
+                    </p>
+                    <a
+                      className="flex justify-end hfn-mt-4 text-blue-500"
+                      href={gettingStartedData.route}
+                    >
+                      View More
+                    </a>
+                  </div>
                 </div>
-              ))}
+              </div>
             </div>
           </div>
           <div className="px-4">
             <div className="rounded-xl overflow-hidden bg-[#e9f3ff] border border-[#fff] hover:border-[#698bb4] p-8 mt-0">
               <h2 className="hfn-h4 font-bold sm:mb-3 text-gray-900 dark:text-gray-100">
-                Version Details
+                Recent Version
               </h2>
-              <ul className="pt-2 hfn-text-normal">
-                <li className="mb-2">Latest version: v1.0.0</li>
-                <li className="mb-2">Released on: Dec 10, 2025</li>
-              </ul>
+
+              <ReleaseNote releaseData={releaseData[0]} />
               <p className="hfn-text-normal">
                 For details on previous release versions refer to this{' '}
                 <a href="/releases" className="text-blue-500">
                   page
                 </a>
                 .
-              </p>
-              <h2 className="hfn-h4 font-bold sm:mb-3 text-gray-900 dark:text-gray-100 mt-7">
-                Change logs
-              </h2>
-              <p className="hfn-text-normal">
-                <ul className="pt-2">
-                  <li className="mb-2">
-                    - It has survived not only five centuries, but also the leap
-                    into electronic typesetting.
-                  </li>
-                  <li className="mb-2">
-                    - It has survived not only five centuries, but also the leap
-                    into electronic typesetting.
-                  </li>
-                  <li className="mb-2">
-                    - It has survived not only five centuries, but also the leap
-                    into electronic typesetting.
-                  </li>
-                </ul>
               </p>
             </div>
           </div>

@@ -7,7 +7,7 @@ const sampleData: FooterProps['data'] = {
   playStoreUrl:
     'https://play.google.com/store/apps/details?id=com.heartfulness',
   appStoreUrl: 'https://apps.apple.com/app/id123456789',
-  copyRightText: '© 2025 Heartfulness. All rights reserved.',
+  copyRightText: `© ${new Date().getFullYear()} Heartfulness. All rights reserved.`,
   termsLink: '/terms',
   privacyLink: '/privacy',
   footerLogo: {
@@ -27,6 +27,11 @@ const sampleData: FooterProps['data'] = {
     width: 120,
     height: 40,
     alternativeText: 'AppStore Logo',
+  },
+  footerGridClass: {
+    leftSideGrid: 'col-span-full md:col-span-3 mb-8 md:mb-0',
+    rightSideGrid:
+      'col-span-full md:col-span-9 flex flex-wrap gap-3 sm:gap-6 sm:justify-center',
   },
   footerMenus: [
     {
@@ -62,6 +67,7 @@ const sampleData: FooterProps['data'] = {
   ],
   socialMenu: {
     title: 'Follow Us',
+    menuPosition: 'left',
     menuItem: [
       {
         text: 'Twitter',
@@ -105,6 +111,7 @@ const meta: Meta<typeof Footer> = {
   },
   argTypes: {
     // <--- Add containerSize here
+
     containerSize: {
       control: {
         type: 'inline-radio',

@@ -20,7 +20,9 @@ function Install() {
 
   const artifactLogin =
     `
-  @hfn-core:registry=https://{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/
+registry=https://registry.npmjs.org/
+
+@hfn-uicore:registry=https://{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/
 //{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/:always-auth=true
 //{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/:_authToken=` +
     '${CODEARTIFACT_AUTH_TOKEN}';
@@ -44,20 +46,21 @@ $env:CODEARTIFACT_AUTH_TOKEN = (aws codeartifact get-authorization-token --domai
         </p>
         <div className="hfn-mb-10">
           <b>
-            Installing @hfn-core/core (Private Package from AWS CodeArtifact)
+            Installing @hfn-uicore/core (Private Package from AWS CodeArtifact)
           </b>
           <p className="hfn-text-normal hfn-display-3-sm hfn-pt-3 mb-6">
-            This document explains on how to install the package @hfn-core/core
-            from AWS CodeArtifact.
+            This document explains on how to install the package
+            @hfn-uicore/core from AWS CodeArtifact.
           </p>
         </div>
         <div className="hfn-mb-10">
           <b>Prerequisites</b>
           <ul className="hfn-text-normal hfn-display-3-sm hfn-pt-3 mb-6">
             <li className="hfn-mb-1">1) Node.js (v18+ recommended)</li>
-            <li className="hfn-mb-1">2) npm</li>
+            <li className="hfn-mb-1">2) Tailwind (v4.x recommended)</li>
+            <li className="hfn-mb-1">3) npm</li>
             <li className="hfn-mb-1">
-              3) AWS CLI installed (For installation, refer to this link{' '}
+              4) AWS CLI installed (For installation, refer to this link{' '}
               <a
                 className="custom break-words"
                 href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html"
@@ -68,7 +71,7 @@ $env:CODEARTIFACT_AUTH_TOKEN = (aws codeartifact get-authorization-token --domai
               </a>
             </li>
             <li className="hfn-mb-1">
-              4) AWS credentials configured (aws configure or SSO)
+              5) AWS credentials configured (aws configure or SSO)
             </li>
           </ul>
         </div>
@@ -122,7 +125,7 @@ $env:CODEARTIFACT_AUTH_TOKEN = (aws codeartifact get-authorization-token --domai
           </div>
           <p className="my-6">Finally run install command:</p>
           <div className="code-snippet">
-            <CodeSnippet code={`npm install @hfn-core/core`} />
+            <CodeSnippet code={`npm install @hfn-uicore/core`} />
           </div>
         </div>
       </div>

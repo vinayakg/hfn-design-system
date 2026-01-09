@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { TemplateThree } from '@/components/inspirations/template-three';
 import { HFNButton } from '@/components/core/button';
 import type {
@@ -9,6 +9,8 @@ import type {
 
 function TemplateThreePage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const preview = searchParams.get('preview') || null;
 
   const defaultHeaderMenuItems = [
     {
@@ -689,13 +691,13 @@ function TemplateThreePage() {
     playStoreUrl:
       'https://play.google.com/store/apps/details?id=org.heartfulness',
     appStoreUrl: 'https://apps.apple.com/app/heartfulness/id123456789',
-    copyRightText: '© 2025 Heartfulness - All rights reserved',
+    copyRightText: `© ${new Date().getFullYear()} Heartfulness - All rights reserved`,
     termsLink: '/terms',
     privacyLink: '/privacy',
     footerLogo: {
-      url: 'https://cdn-prod.heartfulness.org/ancillary-assets/hfn_logo_7af84d30df_d3e3e7409e.png',
+      url: 'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_b3f020fef3.svg',
       width: 180,
-      height: 56,
+      height: 50,
       alternativeText: 'Heartfulness Logo',
     },
     playStoreLogo: {
@@ -913,17 +915,19 @@ function TemplateThreePage() {
   return (
     <div className="relative">
       {/* Back Button */}
-      <div className="fixed z-[9999] top-30 right-6">
-        <HFNButton
-          onClick={() => navigate('/inspiration')}
-          variant="solid"
-          color="primary"
-          size="md"
-          iconName="arrow-left"
-          iconPosition="left"
-          label="Back"
-        />
-      </div>
+      {!preview && (
+        <div className="fixed z-[9999] top-30 right-6">
+          <HFNButton
+            onClick={() => navigate('/inspiration')}
+            variant="solid"
+            color="primary"
+            size="md"
+            iconName="arrow-left"
+            iconPosition="left"
+            label="Back"
+          />
+        </div>
+      )}
       <TemplateThree {...templateThreeProps} />
     </div>
   );

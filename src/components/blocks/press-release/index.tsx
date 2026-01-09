@@ -21,6 +21,7 @@ export interface PressReleaseProps {
   items: PressReleaseItem[];
   className?: string;
   backgroundColor?: string;
+  borderClass?: string;
 }
 
 const PressRelease: React.FC<PressReleaseProps> = ({
@@ -28,6 +29,7 @@ const PressRelease: React.FC<PressReleaseProps> = ({
   items,
   className,
   backgroundColor = 'bg-[#E6EBF5]', // paleSky - using primary-50 blue
+  borderClass = 'border border-[var(--color-border)]',
 }) => {
   const [currentIndex, setCurrentIndex] = React.useState(0);
   const [windowWidth, setWindowWidth] = React.useState(() => {
@@ -191,24 +193,28 @@ const PressRelease: React.FC<PressReleaseProps> = ({
                       aria-roledescription="slide"
                       aria-current={index === currentIndex ? 'true' : undefined}
                     >
-                      <div className="text-card-foreground border my-[20px] h-full w-full rounded-[8px] border-none bg-white shadow-none hover:cursor-grab active:cursor-grabbing">
-                        <div className="h-full p-[20px]">
-                          <img
-                            alt={item.logo.alt || 'Press Release Logo'}
-                            loading="lazy"
-                            width={260}
-                            height={104}
-                            decoding="async"
-                            className="press-image mb-4 w-[auto] h-auto"
-                            src={item.logo.src}
-                          />
+                      <div
+                        className={`text-card-foreground my-[20px] rounded-[8px]  bg-white shadow-none hover:cursor-grab active:cursor-grabbing ${borderClass}`}
+                      >
+                        <div className="p-[20px]">
+                          <div className="flex justify-center">
+                            <img
+                              alt={item.logo.alt || 'Press Release Logo'}
+                              loading="lazy"
+                              width={260}
+                              height={104}
+                              decoding="async"
+                              className="press-image"
+                              src={item.logo.src}
+                            />
+                          </div>
                           <p className="mb-4 text-sm font-normal text-gray-600">
                             {item.headline}
                           </p>
                           <SmartLink
                             href={item.readMoreUrl}
                             newTab={item.readMoreNewTab ?? true}
-                            className="float-right font-poppins text-sm font-bold text-primary underline"
+                            className="float-right font-poppins text-sm font-bold text-primary underline mb-4"
                           >
                             Read More
                           </SmartLink>

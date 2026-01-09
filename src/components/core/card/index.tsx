@@ -106,15 +106,15 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
 
     const renderImageBlock = () => {
       return (
-        <div
-          className={`card-image relative flex-shrink-0 ${imageWrapperClass}`}
-        >
-          <img
-            src={imageSrc}
-            alt={imageAlt}
-            className={`rounded-t-[8px] object-cover ${widthClass} w-full`}
-            loading="lazy"
-          />
+        <div className={`card-image relative flex-shrink-0`}>
+          <div className={imageWrapperClass}>
+            <img
+              src={imageSrc}
+              alt={imageAlt}
+              className={`rounded-t-[8px] object-cover ${widthClass} w-full`}
+              loading="lazy"
+            />
+          </div>
 
           {/* dynamic overlays */}
           {overlays.map((ovl, i) => {

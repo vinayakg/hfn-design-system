@@ -138,7 +138,7 @@ const SplitHeroSlideComponent: React.FC<SplitHeroSlideComponentProps> = ({
     if (!content) return null;
     if (typeof content === 'string') {
       return (
-        <p className="font-semibold font-publicSans text-base md:text-lg lg:text-[20px] leading-normal text-left text-black whitespace-pre-line">
+        <p className="font-semibold font-publicSans text-base md:text-[16px] lg:text-[20px] leading-normal text-left text-black whitespace-pre-line">
           {content}
         </p>
       );
@@ -165,7 +165,7 @@ const SplitHeroSlideComponent: React.FC<SplitHeroSlideComponentProps> = ({
                         {slide.eyebrow}
                       </span>
                     )}
-                    <h1 className="font-playfair text-[24px] md:text-[36px] lg:text-[48px] leading-[1] font-bold text-black text-left">
+                    <h1 className="font-playfair text-[24px] md:text-[30px] lg:text-[48px] leading-[1] font-bold text-black text-left">
                       {slide.title}
                     </h1>
                     {renderRichText(slide.description)}

@@ -1,5 +1,5 @@
 import { Meta, Story, ArgTypes, Canvas } from '@storybook/addon-docs';
-import ContactForm from '.';
+import {ContactForm} from '.';
 
 <Meta title="Blocks/Contact Form" component={ContactForm} />
 
@@ -12,13 +12,15 @@ This form internally manages its own schema and only exposes simple props.
 
 # Props
 
-- **sectionTitle?**: A short title for the form section. Displayed at the top of the section as a heading.
-- **sectionDescription?**: A longer descriptive text explaining what the section contains or how to fill it out. Appears below the section title.
+- **title?**: A short title for the form section. Displayed at the top of the section as a heading.
+- **description?**: A longer descriptive text explaining what the section contains or how to fill it out. Appears below the section title.
 - **initialValues?**: FormValues (default: `{}`)
 - **onSubmit**: (values: Object) → void — Called when submit passes validation.  
+- **fieldSet**: `FieldConfig[]` — Array of objects defining each form field's configuration (type, label, and optional validations).
 - **buttonText?**: string (default: `Contact`)
 - **buttonFullWidth?**: boolean (default: `false`)
 - **buttonPosition?**: 'left' | 'center' | 'right' (default: `center`)
+- **columns?** (1 | 2 | 3) — Number of grid columns (default 1).
 - **Type:** `Record<string, string>`  
     An optional object where the keys are field names and the values are the custom labels you want to display.
     

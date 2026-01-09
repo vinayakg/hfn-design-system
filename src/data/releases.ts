@@ -1,0 +1,27 @@
+export const releaseData = [
+  {
+    version: '0.1.6',
+    releaseDate: '2025-12-16',
+    enhancements: [
+      'Header: Supports multiple logos',
+      'Header: Optional rendering of site title and sign-in option',
+      "Footer: Configurable social icon list position ('left' | 'right')",
+      'Breadcrumb: Accepts SmartLink properties',
+    ],
+    bugFixes: [
+      'Fixed alignment issues in Product Card and Principle Grid components',
+      'Resolved responsive issues in the Hero Banner',
+    ],
+  },
+  {
+    version: '0.1.4',
+    releaseDate: '2025-12-09',
+    enhancements: [
+      'Build: Optimized CSS output by removing unused styles',
+      'Build: Bundle optimization',
+    ],
+    bugFixes: [
+      'Fixed responsive and next/previous navigation issues in the Carousel component',
+    ],
+  },
+];

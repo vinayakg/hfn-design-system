@@ -15,9 +15,9 @@ export const contact = {
 
 const getKanhaContent = () => {
   return (
-    <div className="my-4 grid md:mb-0 md:grid-cols-2">
+    <div className="my-4 grid md:mb-0">
       <div className="parent1 w-full md:w-[95%]">
-        <div className="relative mb-8 flex w-full items-center justify-center rounded-lg md:aspect-[4/3] md:h-[300px]">
+        <div className="relative mb-8 flex w-full items-center justify-center rounded-lg ">
           <a href="" target="_blank">
             <img
               src={'https://heartfulness.org/in-en/celebrations/kanhamap.png'}
@@ -43,7 +43,7 @@ const getKanhaContent = () => {
           <div className="my-5 justify-end md:my-0 md:flex md:w-2/4 md:items-center">
             <Button
               variant="outline"
-              className="duration-400 group gap-0 overflow-hidden rounded-[7px] border-none bg-[#039] px-[10px] py-[14px] text-sm font-bold leading-[24px] text-black text-white transition-transform hover:scale-[1.02] hover:bg-[#027] hover:text-white md:h-[30px] md:w-[70%] md:gap-2 md:py-[20px] md:text-base md:text-white"
+              className="duration-400 group gap-0 overflow-hidden rounded-[7px] border-none bg-[#039] px-[10px] py-[14px] text-sm font-bold leading-[24px] text-black text-white transition-transform hover:scale-[1.02] hover:bg-[#027] hover:text-white md:w-[70%] md:gap-2 md:py-[6px] md:text-base md:text-white"
               asChild
             >
               <a href="" target="_blank">
@@ -54,7 +54,7 @@ const getKanhaContent = () => {
           </div>
         </div>
         <div className="flex rounded-[5px] border border-[#E8E8E9] p-5">
-          <div className="grid w-full gap-3 md:grid-cols-2">
+          <div className="grid w-full gap-3">
             <div className="flex flex-col justify-between">
               <div className="flex">
                 <div className="w-1/4">
@@ -131,7 +131,7 @@ const getKanhaContent = () => {
 
 const getShahjahanpurContent = () => {
   return (
-    <div className="my-4 grid md:mb-0 md:grid-cols-2">
+    <div className="my-4 grid md:mb-0">
       <div className="parent1 w-full md:w-[95%]">
         <div className="relative mb-8 flex w-full items-center justify-center rounded-lg md:aspect-[4/3] md:h-[300px]">
           <a href="" target="_blank">
@@ -160,7 +160,7 @@ const getShahjahanpurContent = () => {
           <div className="my-5 justify-end md:my-0 md:flex md:w-2/4 md:items-center">
             <Button
               variant="outline"
-              className="duration-400 group inline-flex h-9 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-[7px] border border-none border-input bg-[#039] px-[10px] py-[14px] text-sm font-bold leading-[24px] text-white shadow-sm transition-transform hover:scale-[1.02] hover:bg-[#027] hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 md:h-[30px] md:w-[70%] md:py-[20px] md:text-base md:text-white [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
+              className="duration-400 group inline-flex h-9 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-[7px] border border-none border-input bg-[#039] px-[10px] py-[14px] text-sm font-bold leading-[24px] text-white shadow-sm transition-transform hover:scale-[1.02] hover:bg-[#027] hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 md:w-[70%] md:py-[6px] md:text-base md:text-white [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
               asChild
             >
               <a href="" target="_blank">
@@ -171,7 +171,7 @@ const getShahjahanpurContent = () => {
           </div>
         </div>
         <div className="flex rounded-[5px] border border-[#E8E8E9] p-5">
-          <div className="grid w-full md:grid-cols-2">
+          <div className="grid w-full">
             <div className="flex flex-col justify-between">
               <div className="flex">
                 <div className="w-1/4">

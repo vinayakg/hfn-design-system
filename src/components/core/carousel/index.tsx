@@ -991,6 +991,13 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       );
     }
 
+    const getSlidesPerView = (width: number) => {
+      if (width >= 1280) return 4; // xl
+      if (width >= 1024) return 3; // lg
+      if (width >= 768) return 3; // md
+      return 1.2; // mobile peek
+    };
+
     return (
       <div
         ref={ref}
@@ -1238,19 +1245,28 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                   )}
                 >
                   {slides.map((slide, index) => {
+                    const slidesPerView = getSlidesPerView(windowWidth);
+
                     const gap =
-                      windowWidth >= 768 ? 24 : windowWidth >= 640 ? 16 : 12;
-                    const flexBasis = `calc((100% - (${cardsPerViewCount - 1} * ${gap}px)) / ${cardsPerViewCount})`;
+                      windowWidth >= 1024 ? 24 : windowWidth >= 768 ? 8 : 4;
+
+                    const flexBasis =
+                      slidesPerView >= 2
+                        ? `calc((100% - (${Math.floor(slidesPerView) - 1} * ${gap}px)) / ${slidesPerView})`
+                        : '300px';
+
                     return (
                       <div
                         key={index}
+                        className="
+                            flex items-stretch
+                            min-w-[300px]     /* mobile */
+                            sm:min-w-[350px]
+                            md:min-w-0
+                          "
                         style={{
                           flex: `0 0 ${flexBasis}`,
-                          width: flexBasis,
-                          maxWidth: flexBasis,
-                          minWidth: flexBasis,
                         }}
-                        className="flex items-stretch"
                         role="group"
                         aria-roledescription="slide"
                         aria-current={
