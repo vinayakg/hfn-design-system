@@ -15,9 +15,9 @@ export const contact = {
 
 const getKanhaContent = () => {
   return (
-    <div className="my-4 grid md:mb-0 md:grid-cols-2">
+    <div className="my-4 grid md:mb-0">
       <div className="parent1 w-full md:w-[95%]">
-        <div className="relative mb-8 flex w-full items-center justify-center rounded-lg md:aspect-[4/3] md:h-[300px]">
+        <div className="relative mb-8 flex w-full items-center justify-center rounded-lg ">
           <a href="" target="_blank">
             <img
               src={'https://heartfulness.org/in-en/celebrations/kanhamap.png'}
@@ -54,7 +54,7 @@ const getKanhaContent = () => {
           </div>
         </div>
         <div className="flex rounded-[5px] border border-[#E8E8E9] p-5">
-          <div className="grid w-full gap-3 md:grid-cols-2">
+          <div className="grid w-full gap-3">
             <div className="flex flex-col justify-between">
               <div className="flex">
                 <div className="w-1/4">
@@ -131,7 +131,7 @@ const getKanhaContent = () => {
 
 const getShahjahanpurContent = () => {
   return (
-    <div className="my-4 grid md:mb-0 md:grid-cols-2">
+    <div className="my-4 grid md:mb-0">
       <div className="parent1 w-full md:w-[95%]">
         <div className="relative mb-8 flex w-full items-center justify-center rounded-lg md:aspect-[4/3] md:h-[300px]">
           <a href="" target="_blank">
@@ -171,7 +171,7 @@ const getShahjahanpurContent = () => {
           </div>
         </div>
         <div className="flex rounded-[5px] border border-[#E8E8E9] p-5">
-          <div className="grid w-full md:grid-cols-2">
+          <div className="grid w-full">
             <div className="flex flex-col justify-between">
               <div className="flex">
                 <div className="w-1/4">

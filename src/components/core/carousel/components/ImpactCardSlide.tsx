@@ -65,12 +65,12 @@ const ImpactCardSlideComponent: React.FC<ImpactCardSlideComponentProps> = ({
 
   // Otherwise, use the image-based layout
   return (
-    <div className="w-full h-full">
+    <div className="h-full">
       {/* Mobile Version - Compact image card */}
-      <div className="md:hidden text-card-foreground shadow-md hover:shadow-lg transition-shadow overflow-hidden rounded-xl border border-gray-200 bg-white w-full h-[260px]">
+      <div className="md:hidden text-card-foreground shadow-md hover:shadow-lg transition-shadow overflow-hidden rounded-xl border border-gray-200 bg-white h-[260px]">
         <div className="flex h-full flex-col p-0">
           {slide?.image && (
-            <div className="relative w-full flex-shrink-0 h-[130px]">
+            <div className="relative w-[300px] flex-shrink-0 h-[130px]">
               <img
                 src={slide.image}
                 alt={slide.imageAlt || slide.title || 'Impact card image'}
@@ -89,7 +89,7 @@ const ImpactCardSlideComponent: React.FC<ImpactCardSlideComponentProps> = ({
               {slide.description}
             </p>
             {slide.content && (
-              <p className="font-poppins text-xs font-normal leading-snug text-gray-700 mt-1 line-clamp-2">
+              <p className="font-poppins text-xs font-normal leading-snug break-words text-gray-700 mt-1 line-clamp-2">
                 {slide.content}
               </p>
             )}

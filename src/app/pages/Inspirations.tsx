@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { HFNButton, HFNCard } from '@/index';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 import { inspirationsData } from '../data/inspirations.data';
@@ -49,16 +50,23 @@ function Inspirations() {
                       href={inspiration?.route}
                       className="flex-1"
                     >
-                      <HFNButton label="Desktop" className="w-full" />
+                      <HFNButton
+                        label="Desktop"
+                        variant="outline"
+                        className="w-full"
+                      />
                     </a>
 
-                    <a
-                      target="_blank"
-                      href={`${inspiration?.route}?view=mobile`}
+                    <Link
+                      to={`/mobile-preview?url=${encodeURIComponent(inspiration?.route)}`}
                       className="flex-1"
                     >
-                      <HFNButton label="Mobile" className="w-full" />
-                    </a>
+                      <HFNButton
+                        label="Mobile"
+                        variant="outline"
+                        className="w-full"
+                      />
+                    </Link>
                   </div>
                 }
                 cardContentClassName="hfn-px-4 hfn-pb-1"

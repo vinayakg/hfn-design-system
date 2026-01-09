@@ -102,9 +102,9 @@ export const Tabs = forwardRef<
   );
 
   const sizeClasses: Record<TabSize, string> = {
-    sm: 'px-4 py-1 text-[12px] leading-[18px] h-[30px]',
-    md: 'px-4 py-2 text-[14px] leading-[22px] h-[42px]',
-    lg: 'px-4 py-3 text-[16px] leading-[24px] h-[52px]',
+    sm: 'px-4 py-1 text-[12px] leading-[18px]',
+    md: 'px-4 py-2 text-[14px] leading-[22px]',
+    lg: 'px-4 py-3 text-[16px] leading-[24px]',
   };
 
   const triggerBase = clsx(
