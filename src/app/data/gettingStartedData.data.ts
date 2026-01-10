@@ -6,6 +6,6 @@ export const gettingStartedData = {
   description:
     'Build faster with a consistent, scalable, and fully-typed component library.',
   imageSrc: developersImg,
-  route: '/getting-started#developers',
+  route: '/getting-started',
   imageAlt: 'Developers',
 };

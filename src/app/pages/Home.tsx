@@ -120,8 +120,8 @@ function Home() {
       <div className="mt-16 mb-8 px-6">
         <h3 className="hfn-h4">Get Started</h3>
         <p className="hfn-display-3-sm text-normal border-b py-4 mb-16 text-gray-400">
-          Start designing and developing beautiful interfaces with Heartfulness
-          Design System foundations, components, and standards.
+          Start developing beautiful interfaces with Heartfulness Design System
+          foundations, components, and standards.
         </p>
       </div>
       <div className="max-w-6xl">
