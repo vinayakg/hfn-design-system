@@ -56,8 +56,8 @@ $env:CODEARTIFACT_AUTH_TOKEN = (aws codeartifact get-authorization-token --domai
         <div className="hfn-mb-10">
           <b>Prerequisites</b>
           <ul className="hfn-text-normal hfn-display-3-sm hfn-pt-3 mb-6">
-            <li className="hfn-mb-1">1) Node.js (v18+ recommended)</li>
-            <li className="hfn-mb-1">2) Tailwind (v4.x recommended)</li>
+            <li className="hfn-mb-1">1) Node.js v20+</li>
+            <li className="hfn-mb-1">2) Tailwind v4.x</li>
             <li className="hfn-mb-1">3) npm</li>
             <li className="hfn-mb-1">
               4) AWS CLI installed (For installation, refer to this link{' '}
