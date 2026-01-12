@@ -182,10 +182,10 @@ const generateCardDescription = (cardData: cardDataProps) => {
   return (
     <div className="hfn-container-grid">
       {cardData?.buttonGroup && (
-        <div className="hfn-row hfn-mx-2">
+        <div className="hfn-row">
           {cardData?.buttonGroup?.map((c) => {
             return (
-              <div className="grid-col-12 grid-col-md-6 grid-col-lg-6">
+              <div className="grid-col-12 grid-col-md-12 grid-col-lg-6">
                 <HFNButton {...c} />
               </div>
             );
@@ -196,7 +196,7 @@ const generateCardDescription = (cardData: cardDataProps) => {
         <div className="hfn-row hfn-m-2">
           {cardData?.statData?.map((s) => {
             return (
-              <div className="grid-col-12 grid-col-md-4 grid-col-lg-4">
+              <div className="grid-col-12 grid-col-lg-4">
                 <div className="flex flex-col justify-between justify-center text-center h-full hfn-p-5 border border-[#EAEAEA] rounded-xl bg-card text-card-foreground">
                   <span className="text-md font-publicsan font-bold text-[#090C0F]">
                     {s?.value}
@@ -314,7 +314,7 @@ export const TemplateFour: React.FC<TemplateFourProps> = ({
                   variant="split"
                   slides={bannerSlides}
                   autoPlay={true}
-                  autoPlayInterval={5000}
+                  autoPlayInterval={2000}
                   showDots={false}
                   showArrows={true}
                   arrowsPosition="inside"

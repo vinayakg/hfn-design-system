@@ -120,44 +120,43 @@ function Home() {
       <div className="mt-16 mb-8 px-6">
         <h3 className="hfn-h4">Get Started</h3>
         <p className="hfn-display-3-sm text-normal border-b py-4 mb-16 text-gray-400">
-          Start designing and developing beautiful interfaces with Heartfulness
-          Design System foundations, components, and standards.
+          Start developing beautiful interfaces with Heartfulness Design System
+          foundations, components, and standards.
         </p>
       </div>
       <div className="max-w-6xl">
         <div className="grid grid-row-1 lg:grid-cols-2 gap-4">
           <div className="px-4">
             <div className="space-y-6 mx-auto mb-16">
-              {gettingStartedData.map((section) => (
-                <div
-                  key={section.id}
-                  id={section.id}
-                  className="scroll-mt-24 mb-10 rounded-xl overflow-hidden transition-all duration-300 bg-purple-50 dark:bg-purple-900/10 border border-[#fff] hover:border-purple-500"
-                >
-                  <a href={section.route}>
-                    <div className="flex flex-col sm:flex-row items-stretch">
-                      {/* Image Section */}
-                      <div className="w-full sm:w-44 md:w-48 flex-shrink-0">
-                        <img
-                          src={section.imageSrc}
-                          alt={section.imageAlt}
-                          className="w-full h-56 sm:h-full object-cover"
-                        />
-                      </div>
+              <div
+                key={gettingStartedData.id}
+                id={gettingStartedData.id}
+                className="scroll-mt-24 mb-10 rounded-xl overflow-hidden transition-all duration-300 bg-purple-50 dark:bg-purple-900/10 border border-[#fff]"
+              >
+                <div className="">
+                  <img
+                    src={gettingStartedData.imageSrc}
+                    alt={gettingStartedData.imageAlt}
+                    className="w-full h-[300px] object-cover"
+                  />
 
-                      {/* Content Section */}
-                      <div className="p-5 sm:p-6 md:p-8 flex-1 flex flex-col justify-center">
-                        <h2 className="hfn-h4 font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
-                          {section.title}
-                        </h2>
-                        <p className="text-normal hfn-text-normal leading-relaxed">
-                          {section.description}
-                        </p>
-                      </div>
-                    </div>
-                  </a>
+                  {/* Content Section */}
+                  <div className="p-5 sm:p-6 md:p-8 flex-1 flex flex-col justify-center">
+                    <h2 className="hfn-h4 font-bold mb-2 sm:mb-3 text-gray-900 dark:text-gray-100">
+                      {gettingStartedData.title}
+                    </h2>
+                    <p className="text-normal hfn-text-normal leading-relaxed">
+                      {gettingStartedData.description}
+                    </p>
+                    <a
+                      className="flex justify-end hfn-mt-4 text-blue-500"
+                      href={gettingStartedData.route}
+                    >
+                      View More
+                    </a>
+                  </div>
                 </div>
-              ))}
+              </div>
             </div>
           </div>
           <div className="px-4">

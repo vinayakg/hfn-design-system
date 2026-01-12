@@ -3,10 +3,12 @@ import { TemplateFour } from '@/components/inspirations/template-four';
 import type { SplitShowcaseSlide } from '@/components/core/carousel';
 import { HFNIcon } from '@/components/core/icon';
 import { HFNButton } from '@/components/core/button';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 function TemplateFourPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const preview = searchParams.get('preview') || null;
   const defaultHeaderMenuItems = [
     {
       id: 1,
@@ -221,8 +223,8 @@ function TemplateFourPage() {
     {
       id: 1,
       title: (
-        <div className="hfn-m-6">
-          <h3 className="text-[26px] font-semibold hfn-pb-3">
+        <div className="hfn-m-3">
+          <h3 className="text-[22px] md:text-[26px] font-semibold hfn-pb-3">
             Basant Bhandara Celebration 2026
           </h3>
           <p className="text-muted-foreground color-[#454950]">
@@ -313,8 +315,8 @@ function TemplateFourPage() {
     {
       id: 2,
       title: (
-        <div className="hfn-m-6">
-          <h3 className="text-[26px] font-semibold hfn-pb-3">
+        <div className="hfn-m-3">
+          <h3 className="text-[22px] md:text-[26px] font-semibold hfn-pb-3">
             50 Years of Shahjahanpur Ashram
           </h3>
           <p className="text-muted-foreground color-[#454950]">
@@ -433,7 +435,7 @@ function TemplateFourPage() {
     playStoreUrl:
       'https://play.google.com/store/apps/details?id=org.heartfulness',
     appStoreUrl: 'https://apps.apple.com/app/heartfulness/id123456789',
-    copyRightText: '© 2023 Heartfulness - All rights reserved',
+    copyRightText: `© ${new Date().getFullYear()} Heartfulness - All rights reserved`,
     termsLink: '/terms',
     privacyLink: '/privacy',
     footerLogo: {
@@ -574,17 +576,19 @@ function TemplateFourPage() {
   return (
     <div className="relative">
       {/* Back Button */}
-      <div className="fixed z-[9999] top-30 right-6">
-        <HFNButton
-          onClick={() => navigate('/inspiration')}
-          variant="solid"
-          color="primary"
-          size="md"
-          iconName="arrow-left"
-          iconPosition="left"
-          label="Back"
-        />
-      </div>
+      {!preview && (
+        <div className="fixed z-[9999] top-30 right-6">
+          <HFNButton
+            onClick={() => navigate('/inspiration')}
+            variant="solid"
+            color="primary"
+            size="md"
+            iconName="arrow-left"
+            iconPosition="left"
+            label="Back"
+          />
+        </div>
+      )}
       <TemplateFour {...TemplateFourProps} />
     </div>
   );

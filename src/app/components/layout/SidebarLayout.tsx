@@ -8,11 +8,7 @@ import { PathProvider } from '@/app/context/PathContext';
 const myMenu: NavItem[] = [
   {
     title: 'Getting Started',
-    items: [
-      { title: 'Developers', url: '/getting-started#developers' },
-      { title: 'Designers', url: '/getting-started#designers' },
-      { title: 'Content writers', url: '/getting-started#content-writer' },
-    ],
+    url: '/getting-started',
   },
   { title: 'Installation', url: '/installation' },
   { title: 'Tokens', url: '/tokens' },
@@ -21,6 +17,7 @@ const myMenu: NavItem[] = [
   { title: 'Blocks', url: '/blocks' },
   { title: 'Elements', url: '/elements' },
   { title: 'Inspiration', url: '/inspiration' },
+  { title: 'Quick Start', url: '/quick-start' },
   { title: 'VSCode', url: '/vscode-extension' },
   { title: 'Help', url: '/help' },
 ];

@@ -212,7 +212,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
 
             {/* Desktop nav */}
             {!isAdmin && (
-              <nav className="hidden md:flex items-center gap-2">
+              <nav className="hidden lg:flex items-center gap-2">
                 <DesktopMenu items={menuItems} LinkComponent={LinkComponent} />
               </nav>
             )}
@@ -249,15 +249,17 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
                     onMyAccount={() => {}}
                   />
                 ))}
-              {headerButton && !singInAvailable && (
-                <HFNButton {...headerButton} />
+              {headerButton && (
+                <div className="hidden lg:block">
+                  <HFNButton {...headerButton} />
+                </div>
               )}
 
               {/* Mobile toggle */}
               {!isAdmin && (
                 <button
                   type="button"
-                  className="md:hidden p-2 hover:bg-[#c0daee] rounded"
+                  className="lg:hidden p-2 hover:bg-[#c0daee] rounded"
                   onClick={() => setIsMenuOpen((prev) => !prev)}
                 >
                   <Menu className="h-6 w-6" />
@@ -269,7 +271,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
 
         {/* Mobile nav */}
         {!isAdmin && isMenuOpen && (
-          <div className="md:hidden border-t border-[var(--color-border-primary)] bg-white">
+          <div className="lg:hidden border-t border-[var(--color-border-primary)] bg-white">
             <MobileMenu
               items={menuItems}
               openSubMenus={openSubMenus}
