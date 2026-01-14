@@ -92,7 +92,7 @@ export const Modal: React.FC<ModalProps> = ({
 
           {/* CONTENT */}
           <RadixDialog.Description asChild>
-            <div className="text-sm text-gray-700">{children}</div>
+            <div className="text-sm hfn-text-normal">{children}</div>
           </RadixDialog.Description>
         </RadixDialog.Content>
       </RadixDialog.Portal>

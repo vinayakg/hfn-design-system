@@ -87,7 +87,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           </AlertDialog.Title>
 
           {content && (
-            <AlertDialog.Description className="text-[14px] px-6">
+            <AlertDialog.Description className="text-[14px] px-6 hfn-text-normal">
               {content}
             </AlertDialog.Description>
           )}

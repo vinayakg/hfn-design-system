@@ -1,38 +1,38 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { HFNSidebar, SidebarItem } from './index';
+import { Meta, StoryObj } from '@storybook/react';
+import { HFNSidebar } from './index';
+import DocsPage from './sidebar.stories.mdx';
 
-const menu: SidebarItem[] = [
-  {
-    id: 'dashboard',
-    label: 'Dashboard',
-    href: '/dashboard',
-    icon: 'activity',
-  },
-  {
-    id: 'profile',
-    label: 'Profile',
-    href: '/settings/profile',
-    icon: 'align-justify',
-  },
-  {
-    id: 'security',
-    label: 'Security',
-    href: '/settings/security',
-    icon: 'codepen',
-  },
-];
-
-const meta: Meta<typeof HFNSidebar> = {
-  title: 'Components/HFNSidebar',
+export default {
+  title: 'Components/Sidebar',
   component: HFNSidebar,
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      page: DocsPage,
+    },
+  },
+} as Meta<typeof HFNSidebar>;
+
+// Define the StoryObj type for HFNSidebar
+
+type SidebarStory = StoryObj<typeof HFNSidebar>;
+
+export const Demo: SidebarStory = {
   args: {
-    menu,
-    activePath: '/dashboard',
-    collapsible: 'offcanvas',
+    menu: [
+      { id: 'home', label: 'Home', href: '/home', icon: 'home' },
+      {
+        id: 'docs',
+        label: 'Docs',
+        icon: 'book',
+        items: [
+          { id: 'intro', label: 'Intro', href: '/docs/intro' },
+          { id: 'api', label: 'API', href: '/docs/api' },
+        ],
+      },
+    ],
+    activePath: '/docs/api',
+    open: true,
+    onOpenChange: () => {},
   },
 };
-
-export default meta;
-type Story = StoryObj<typeof HFNSidebar>;
-
-export const Demo: Story = {};
