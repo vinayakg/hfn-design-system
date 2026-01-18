@@ -17,9 +17,6 @@
     },
     "./css": "./dist/hfncore.css"
   },
-  "engines": {
-    "node": ">=20.0.0"
-  },
   "scripts": {
     "dev": "vite",
     "clean": "rimraf dist",
