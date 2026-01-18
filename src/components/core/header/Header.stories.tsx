@@ -2,7 +2,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Header, HeaderProps } from './index';
 import HeaderTemplate from './Header.stories.mdx';
-import HFNLogo from '../../../assets/images/hfn-logo.svg';
 
 const meta: Meta<typeof Header> = {
   title: 'Components/Header',
@@ -61,7 +60,8 @@ const locales: HeaderProps['locales'] = [
 export const Demo: Story = {
   args: {
     logo: {
-      imageSrc: HFNLogo,
+      imageSrc:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
       alt: 'Demo Logo',
       width: 140,
       height: 40,
