@@ -47,3 +47,9 @@ a.custom {
   padding: 0 0 1px 0;
   color: #0058c2;
 }
+
+@media (max-width: 779px) {
+  .selectedValue {
+    display: none;
+  }
+}
