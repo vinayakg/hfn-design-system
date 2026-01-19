@@ -60,7 +60,8 @@ const locales: HeaderProps['locales'] = [
 export const Demo: Story = {
   args: {
     logo: {
-      imageSrc: '.../../src/assets/images/hfn-logo.svg',
+      imageSrc:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
       alt: 'Demo Logo',
       width: 140,
       height: 40,

@@ -94,7 +94,7 @@ export function Toaster({
   // declarative triggering
   const didShow = React.useRef(false);
   React.useEffect(() => {
-    if (display && !didShow.current && severity && summary) {
+    if (display && !didShow.current && severity && (summary || detail)) {
       didShow.current = true;
       toaster[severity](summary, detail, bordered);
     }

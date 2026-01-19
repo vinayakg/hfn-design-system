@@ -266,7 +266,7 @@ const BannerHeroSlideComponent: React.FC<{ slide: BannerHeroSlide }> = ({
                   <div className="text-left font-poppins text-base font-semibold leading-6 text-gray-900 md:text-center">
                     {stat.label}
                   </div>
-                  <div className="text-right font-poppins text-xl font-light leading-[22px] text-secondary md:text-center md:text-[28px] md:leading-[42px]">
+                  <div className="text-right font-poppins text-xl font-light leading-[22px] text-secondary md:text-center md:text-[28px] md:leading-[42px] hfn-text-normal">
                     {stat.value}
                   </div>
                 </div>

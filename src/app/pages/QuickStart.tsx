@@ -84,13 +84,15 @@ function QuickStart() {
           <div className="code-snippet my-6">
             <p>
               Download the source files from the following repository{' '}
-              <Link
-                to="https://github.com/HeartfulnessInstitute/hfn-nextjs-boilerplate"
+              <a
+                href="https://github.com/HeartfulnessInstitute/hfn-nextjs-boilerplate"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="custom"
               >
                 https://github.com/HeartfulnessInstitute/hfn-nextjs-boilerplate{' '}
                 <HFNIcon color="#0058c2" name="external-link" size={14} />
-              </Link>
+              </a>
             </p>
             <p className="hfn-mt-2">
               Follow the guidelines from this &nbsp;{' '}

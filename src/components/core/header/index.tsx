@@ -69,7 +69,7 @@ const DesktopMenu: React.FC<{
     {items.map((item) =>
       item.subItems && item.subItems.length > 0 ? (
         <div key={item.id} className="relative group">
-          <button className="flex items-center px-3 py-2 text-sm font-medium hover:bg-[#c0daee]">
+          <button className="flex items-center px-3 py-2 text-base font-medium hover:bg-[#c0daee]">
             {item.text}
             <ChevronDown className="ml-1 h-4 w-4" />
           </button>
@@ -82,7 +82,7 @@ const DesktopMenu: React.FC<{
           key={item.id}
           href={item.url}
           newTab={item.newTab || false}
-          className="block px-3 py-2 text-sm font-medium hover:bg-[#c0daee]"
+          className="block px-3 py-2 text-base font-medium hover:bg-[#c0daee]"
           LinkComponent={LinkComponent}
         >
           {item.text}
@@ -103,7 +103,7 @@ const MobileMenu: React.FC<{
       item.subItems && item.subItems.length > 0 ? (
         <div key={item.id}>
           <button
-            className="w-full flex justify-between items-center px-4 py-2 text-sm font-medium hover:bg-[#c0daee]"
+            className="w-full flex justify-between items-center px-4 py-2 text-base font-medium hover:bg-[#c0daee]"
             onClick={() => toggleSubMenu(String(item.id))}
           >
             {item.text}
@@ -129,7 +129,7 @@ const MobileMenu: React.FC<{
           key={item.id}
           href={item.url}
           newTab={item.newTab || false}
-          className="block px-4 py-2 text-sm hover:bg-[#c0daee]"
+          className="block px-4 py-2 text-base hover:bg-[#c0daee]"
           LinkComponent={LinkComponent}
         >
           {item.text}
@@ -187,7 +187,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
                   <SmartLink
                     key={idx}
                     href={l.url || '/'}
-                    className={`block px-1 py-2 text-sm font-medium ${
+                    className={`block px-1 py-2 text-base font-medium ${
                       idx > 0 ? 'border-l border-gray-300' : ''
                     }`}
                     LinkComponent={LinkComponent}
@@ -212,7 +212,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
 
             {/* Desktop nav */}
             {!isAdmin && (
-              <nav className="hidden lg:flex items-center gap-2">
+              <nav className="hidden lg:flex items-center gap-1">
                 <DesktopMenu items={menuItems} LinkComponent={LinkComponent} />
               </nav>
             )}
@@ -237,7 +237,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
                 !headerButton &&
                 (!user ? (
                   <button
-                    className="px-1 py-2 min-w-[60px] cursor-pointer text-sm font-medium hover:bg-[#c0daee] w-full"
+                    className="px-1 py-2 min-w-[60px] cursor-pointer text-base font-medium hover:bg-[#c0daee] w-full"
                     onClick={onSignIn}
                   >
                     Sign In

@@ -133,7 +133,7 @@ export const AlertModal: React.FC<AlertModalProps> = ({
           {/* CONTENT */}
           <RadixDialog.Description asChild>
             <div
-              className={clsx('text-sm text-gray-700', {
+              className={clsx('text-sm hfn-text-normal', {
                 'text-left': align === 'left',
                 'text-center': align === 'center',
               })}
