@@ -73,7 +73,7 @@ const DesktopMenu: React.FC<{
             {item.text}
             <ChevronDown className="ml-1 h-4 w-4" />
           </button>
-          <div className="absolute left-0 mt-2 w-48 rounded-md bg-white shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+          <div className="absolute left-0 mt-2 w-56 rounded-md bg-white shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
             <DesktopMenu items={item.subItems} LinkComponent={LinkComponent} />
           </div>
         </div>
@@ -218,7 +218,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
             )}
 
             {/* Right section */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1">
               {/* Locale selector */}
               {locales.length > 0 && (
                 <HFNSelect
@@ -237,7 +237,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
                 !headerButton &&
                 (!user ? (
                   <button
-                    className="px-1 py-2 min-w-[60px] cursor-pointer text-base font-medium hover:bg-[#c0daee] w-full"
+                    className="px-1 py-2 min-w-[80px] cursor-pointer text-base font-medium hover:bg-[#c0daee] w-full"
                     onClick={onSignIn}
                   >
                     Sign In
