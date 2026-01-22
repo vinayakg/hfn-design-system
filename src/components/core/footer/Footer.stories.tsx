@@ -28,11 +28,7 @@ const sampleData: FooterProps['data'] = {
     height: 40,
     alternativeText: 'AppStore Logo',
   },
-  footerGridClass: {
-    leftSideGrid: 'col-span-full md:col-span-3 mb-8 md:mb-0',
-    rightSideGrid:
-      'col-span-full md:col-span-9 flex flex-wrap gap-3 sm:gap-6 sm:justify-center',
-  },
+
   footerMenus: [
     {
       title: 'About Us',

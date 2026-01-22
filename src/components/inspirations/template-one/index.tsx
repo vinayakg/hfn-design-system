@@ -258,7 +258,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
               <div className="hfn-container-grid">
                 <div className="hfn-row">
                   {recentContributorsTitle && (
-                    <div className="grid-col-12 grid-col-md-3 hfn-mb-4">
+                    <div className="hfn-grid-col-12 hfn-grid-col-md-3 hfn-mb-4">
                       <h2 className="text-start font-playfair text-2xl sm:text-2xl md:text-[24px] lg:text-[28px] font-medium leading-none tracking-tight text-[#2E4049] md:max-w-[10rem] md:text-start">
                         {recentContributorsTitle}
                       </h2>
@@ -267,7 +267,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                   {recentContributors.map((contributor) => (
                     <div
                       key={contributor.id}
-                      className="grid-col-12 grid-col-md-3"
+                      className="hfn-grid-col-12 hfn-grid-col-md-3"
                     >
                       <div className="flex justify-start items-center hfn-gap-2">
                         <div className="relative flex-shrink-0">
@@ -339,7 +339,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                     {campaignCards.map((card) => (
                       <div
                         key={card.id}
-                        className="grid-col-12 grid-col-md-6 grid-col-lg-4 h-full"
+                        className="hfn-grid-col-12 hfn-grid-col-md-6 hfn-grid-col-lg-4 h-full"
                       >
                         <DonationCard
                           width="100%"
@@ -443,7 +443,7 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                   {statistics.items.map((item) => (
                     <div
                       key={item.id}
-                      className="grid-col-12 grid-col-md-6 grid-col-lg-3 flex flex-col text-center hfn-px-2 sm:hfn-px-0"
+                      className="hfn-grid-col-12 hfn-grid-col-md-6 hfn-grid-col-lg-3 flex flex-col text-center hfn-px-2 sm:hfn-px-0"
                     >
                       <div className="hfn-mb-2 sm:hfn-mb-4 font-inter text-[32px] md:text-[40px] font-bold text-[#039]">
                         {item.count}

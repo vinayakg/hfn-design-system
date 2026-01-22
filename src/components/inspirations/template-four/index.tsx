@@ -185,7 +185,7 @@ const generateCardDescription = (cardData: cardDataProps) => {
         <div className="hfn-row">
           {cardData?.buttonGroup?.map((c) => {
             return (
-              <div className="grid-col-12 grid-col-md-12 grid-col-lg-6">
+              <div className="hfn-grid-col-12 hfn-grid-col-md-12 hfn-grid-col-lg-6">
                 <HFNButton {...c} />
               </div>
             );
@@ -196,7 +196,7 @@ const generateCardDescription = (cardData: cardDataProps) => {
         <div className="hfn-row hfn-m-2">
           {cardData?.statData?.map((s) => {
             return (
-              <div className="grid-col-12 grid-col-lg-4">
+              <div className="hfn-grid-col-12 hfn-grid-col-lg-4">
                 <div className="flex flex-col justify-between justify-center text-center h-full hfn-p-5 border border-[#EAEAEA] rounded-xl bg-card text-card-foreground">
                   <span className="text-md font-publicsan font-bold text-[#090C0F]">
                     {s?.value}
@@ -216,7 +216,7 @@ const generateCardDescription = (cardData: cardDataProps) => {
         <div className="hfn-row hfn-m-2">
           {cardData?.eventSchedule?.map((e) => {
             return (
-              <div className="grid-col-12 w-full flex-1 rounded-[7px] border border-[#EAEAEA] bg-[#E6EBF580] hfn-p-4 hfn-mb-1">
+              <div className="hfn-grid-col-12 w-full flex-1 rounded-[7px] border border-[#EAEAEA] bg-[#E6EBF580] hfn-p-4 hfn-mb-1">
                 <>{e?.title}</>
                 {e?.description && (
                   <div className="hfn-mt-3">{e?.description}</div>
@@ -336,7 +336,7 @@ export const TemplateFour: React.FC<TemplateFourProps> = ({
                   {eventDataCards.map((card) => (
                     <div
                       key={card.id}
-                      className="grid-col-12 grid-col-md-6 grid-col-lg-6 h-full"
+                      className="hfn-grid-col-12 hfn-grid-col-md-6 hfn-grid-col-lg-6 h-full"
                     >
                       <HFNCard
                         title={card?.title}
@@ -357,7 +357,7 @@ export const TemplateFour: React.FC<TemplateFourProps> = ({
       <Venue />
       <div className="hfn-container-grid hfn-container-xl w-full pb-0">
         <div className="hfn-row hfn-mt-4">
-          <div className="grid-col-12 grid-col-md-6">
+          <div className="hfn-grid-col-12 hfn-grid-col-md-6">
             <h3 className="hfn-h3 hfn-pb-2">
               Experience Bhandara at Kanha Shanti Vanam
             </h3>
@@ -394,7 +394,7 @@ export const TemplateFour: React.FC<TemplateFourProps> = ({
               to peace.
             </p>
           </div>
-          <div className="grid-col-12 grid-col-md-6">
+          <div className="hfn-grid-col-12 hfn-grid-col-md-6">
             <div className="hfn-p-2">
               <img
                 src="https://heartfulness.org/in-en/celebrations/Bhandara2-venue.png"
@@ -406,7 +406,7 @@ export const TemplateFour: React.FC<TemplateFourProps> = ({
           </div>
         </div>
         <div className="hfn-row hfn-mt-3">
-          <div className="grid-col-12 grid-col-md-6">
+          <div className="hfn-grid-col-12 hfn-grid-col-md-6">
             <div className="hfn-p-2">
               <img
                 src="https://heartfulness.org/in-en/celebrations/Bhandara1-venue.png"
@@ -416,7 +416,7 @@ export const TemplateFour: React.FC<TemplateFourProps> = ({
               />
             </div>
           </div>
-          <div className="grid-col-12 grid-col-md-6">
+          <div className="hfn-grid-col-12 hfn-grid-col-md-6">
             <h3 className="hfn-h3 hfn-pb-2">
               Celebrating 50 Years of the Shahjahanpur Ashram
             </h3>

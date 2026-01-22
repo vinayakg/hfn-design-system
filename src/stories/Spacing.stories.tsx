@@ -68,9 +68,9 @@ interface SpacingTableProps {
 
 const SpacingTable: React.FC<SpacingTableProps> = ({ title, prefix }) => (
   <>
-    <h3 className="grid-col-12 hfn-h4 hfn-mt-10">{title}</h3>
-    <hr className="grid-col-12" />
-    <div className="grid-col-9 rounded-t-lg border-collapse border border-[#D1D1D1] text-sm">
+    <h3 className="hfn-grid-col-12 hfn-h4 hfn-mt-10">{title}</h3>
+    <hr className="hfn-grid-col-12" />
+    <div className="hfn-grid-col-9 rounded-t-lg border-collapse border border-[#D1D1D1] text-sm">
       <table className="min-w-full table-auto ">
         <thead>
           <tr className="bg-[#e8e8e9]">

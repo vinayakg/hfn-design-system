@@ -18,7 +18,7 @@ const ColorBox: React.FC<ColorBoxProps> = ({
   return (
     <div className="hfn-container-grid">
       <div className="hfn-row">
-        <div className="grid-col-12 grid-col-md-6 grid-col-lg-6 hfn-p-4">
+        <div className="hfn-grid-col-12 hfn-grid-col-md-6 hfn-grid-col-lg-6 hfn-p-4">
           <h4 className="hfn-h4">Demo For Background</h4>
           <hr />
           <div
@@ -27,7 +27,7 @@ const ColorBox: React.FC<ColorBoxProps> = ({
             {children || `${bgColor}`}
           </div>
         </div>
-        <div className="grid-col-12 grid-col-md-6 grid-col-lg-6 hfn-p-4">
+        <div className="hfn-grid-col-12 hfn-grid-col-md-6 hfn-grid-col-lg-6 hfn-p-4">
           <h4 className="hfn-h4">Demo For Text Color</h4>
           <hr />
           <div

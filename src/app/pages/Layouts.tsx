@@ -31,7 +31,7 @@ function Layouts() {
       <div className="hfn-container-grid">
         <div className="hfn-row">
           {layoutsData?.map((layout) => (
-            <div key={layout?.id} className="grid-col-12 grid-col-md-4">
+            <div key={layout?.id} className="hfn-grid-col-12 hfn-grid-col-md-4">
               <a target="_blank" href={layout?.route}>
                 <HFNCard
                   className="shadow hover:!shadow-lg"

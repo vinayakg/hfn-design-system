@@ -50,10 +50,6 @@ export interface FooterProps {
       alternativeText?: string;
     };
     footerMenus: footerMenu[];
-    footerGridClass?: {
-      leftSideGrid: string;
-      rightSideGrid: string;
-    };
     socialMenu?: socialMenu;
   };
   containerSize?: ContainerProps['size'];
@@ -72,7 +68,6 @@ export const Footer = forwardRef<HTMLDivElement, FooterProps>(
       socialMenu,
       termsLink,
       privacyLink,
-      footerGridClass,
     } = data;
     // Group menus (already flat, no .data needed)
     const groupedFooterItems = useMemo(() => {
@@ -83,10 +78,13 @@ export const Footer = forwardRef<HTMLDivElement, FooterProps>(
     }, [footerMenus]);
 
     const leftSideGridClass =
-      footerGridClass?.leftSideGrid || 'grid-col-12 grid-col-md-4 mb-8 md:mb-0';
+      groupedFooterItems?.length > 3
+        ? 'col-span-full md:col-span-3 mb-8 md:mb-0'
+        : 'hfn-grid-col-12 hfn-grid-col-md-4 mb-8 md:mb-0';
     const rightSideGridClass =
-      footerGridClass?.rightSideGrid ||
-      'col-span-12 md:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-12';
+      groupedFooterItems?.length > 3
+        ? 'col-span-full md:col-span-9 flex flex-wrap gap-3 sm:gap-6 sm:justify-center'
+        : 'col-span-12 md:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-12';
 
     return (
       <footer ref={ref}>

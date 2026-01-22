@@ -6,7 +6,7 @@ import './style.scss';
 import { ContainerProps } from '@/components/shared/Container';
 import { Container } from '@/components/shared/Container';
 import { ButtonProps, HFNButton, HFNSelect } from '@/index';
-import { IconName } from '../icon';
+import { HFNIcon, IconName } from '../icon';
 import { SelectOption } from '../select';
 
 type MenuItem = {
@@ -39,6 +39,9 @@ type logoProps = {
 };
 
 export type HeaderProps = {
+  /** Common click event callback for header */
+  actionButtonCallback?: (value: string) => void;
+
   logo?: logoProps | Array<logoProps>;
   menuItems?: MenuItem[];
   locales?: Array<{
@@ -55,6 +58,8 @@ export type HeaderProps = {
   containerSize?: ContainerProps['size'];
   singInAvailable?: boolean;
   headerButton?: ButtonProps | null;
+  enableNotification?: boolean;
+  enableSearch?: boolean;
   isAdmin?: boolean;
   headerText?: React.ReactNode;
   /** Optional override for link rendering */
@@ -157,8 +162,12 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
       containerSize = 'lg',
       singInAvailable = true,
       headerButton = null,
+      enableNotification = null,
+      enableSearch = false,
       isAdmin = false,
       headerText = null,
+      actionButtonCallback,
+
       ...props
     },
     ref
@@ -230,6 +239,25 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
                   options={locales}
                   placeholder="Locale"
                 />
+              )}
+              {enableSearch && (
+                <div className="hfn-ml-2">
+                  <HFNButton
+                    iconName="search"
+                    iconPosition="right"
+                    label="Search"
+                    onClick={() => actionButtonCallback('search')}
+                  />
+                </div>
+              )}
+
+              {enableNotification && (
+                <div
+                  className="hfn-ml-2 cursor-pointer"
+                  onClick={() => actionButtonCallback('notification')}
+                >
+                  <HFNIcon name="bell" color="currentColor" size={14} />
+                </div>
               )}
 
               {/* User / Auth */}
