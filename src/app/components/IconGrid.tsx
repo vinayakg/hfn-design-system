@@ -14,7 +14,7 @@ const IconGrid: React.FC<IconGridProps> = ({
   icons,
   size = 40,
   containerClassName = 'hfn-container-grid',
-  itemClassName = 'p-1 grid-col-4 grid-col-md-3 grid-col-lg-2 text-center bg-white hover:bg-[var(--color-tertiary-50)] hfn-py-4 cursor-pointer',
+  itemClassName = 'p-1 hfn-grid-col-4 hfn-grid-col-md-3 hfn-grid-col-lg-2 text-center bg-white hover:bg-[var(--color-tertiary-50)] hfn-py-4 cursor-pointer',
   iconClassName = 'hfn-text-blue-P300',
 }) => {
   // state to track which icon was just copied

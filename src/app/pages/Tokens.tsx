@@ -32,7 +32,7 @@ function Tokens() {
       <div className="hfn-container-grid ">
         <div className="hfn-row">
           {tokensData?.map((token) => (
-            <div key={token?.id} className="grid-col-12 grid-col-md-4">
+            <div key={token?.id} className="hfn-grid-col-12 hfn-grid-col-md-4">
               <a target="_blank" href={token?.route}>
                 <HFNCard
                   className="shadow hover:!shadow-lg hfn-text-normal"

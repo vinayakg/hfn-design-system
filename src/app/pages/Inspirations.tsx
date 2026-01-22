@@ -34,7 +34,7 @@ function Inspirations() {
           {inspirationsData.map((inspiration) => (
             <div
               key={inspiration?.id}
-              className="grid-col-12 grid-col-md-6 grid-col-lg-4"
+              className="hfn-grid-col-12 hfn-grid-col-md-6 hfn-grid-col-lg-4"
             >
               <HFNCard
                 className="hfn-p-4 shadow hover:!shadow-lg mb-6"
