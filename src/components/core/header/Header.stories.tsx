@@ -60,11 +60,14 @@ const locales: HeaderProps['locales'] = [
 export const Demo: Story = {
   args: {
     logo: {
-      imageSrc: '.../../src/assets/images/hfn-logo.svg',
+      imageSrc:
+        'https://primary-assets.staging.heartfulness.org/donation-assets/hfn_logo_black_1bdc2496d9.svg',
       alt: 'Demo Logo',
       width: 140,
       height: 40,
     },
+    enableNotification: true,
+    enableSearch: false,
     isAdmin: true,
     headerText: 'COMMUNICATION MANAGEMENT',
     menuItems,
@@ -75,8 +78,9 @@ export const Demo: Story = {
     },
     containerSize: 'xl',
     onLocaleChange: () => {},
-    onSignIn: () => alert('Sign In clicked'),
-    onSignOut: () => alert('Sign Out clicked'),
+    onSignIn: () => {},
+    onSignOut: () => {},
+    actionButtonCallback: () => {},
     user: null,
   },
 };

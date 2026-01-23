@@ -344,7 +344,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
               </h3>
             )}
             {section.sectionDesc && (
-              <p className="text-sm text-gray-500">{section.sectionDesc}</p>
+              <p className="text-sm hfn-text-normal">{section.sectionDesc}</p>
             )}
             <div className={gridClasses}>
               {section.sectionFields.map(({ fieldName, properties }) => {
@@ -366,7 +366,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
                   <div key={uniqueId} className="space-y-1">
                     <label
                       htmlFor={uniqueId}
-                      className="block text-sm font-semibold text-gray-700"
+                      className="block text-sm font-medium hfn-text-normal"
                     >
                       {label}
                       {fieldValidations?.includes('required') && (

@@ -1,7 +1,7 @@
 {
   "name": "@hfn-uicore/core",
   "private": false,
-  "version": "0.1.7",
+  "version": "0.1.8",
   "type": "module",
   "main": "dist/hfn-coreui.umd.js",
   "module": "dist/hfn-coreui.es.js",
@@ -16,6 +16,9 @@
       "require": "./dist/hfn-coreui.umd.js"
     },
     "./css": "./dist/hfncore.css"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   },
   "scripts": {
     "dev": "vite",

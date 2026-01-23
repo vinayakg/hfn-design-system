@@ -2,10 +2,14 @@
 export { HFNButton, type ButtonProps } from './components/core/button';
 
 // icon exports
-export { HFNIcon, type IconProps } from './components/core/icon';
+export { HFNIcon } from './components/core/icon';
+export type { IconProps, IconName } from './components/core/icon';
 
 // toaster exports
-export { Toaster as HFNToaster } from './components/core/toaster';
+export {
+  Toaster as HFNToaster,
+  type ToasterProps,
+} from './components/core/toaster';
 
 // checkbox exports
 export {
@@ -20,7 +24,10 @@ export {
   type AccordionItem,
 } from './components/core/accordion';
 
-export { Breadcrumb as HFNBreadcrumb } from './components/core/breadcrumb';
+export {
+  Breadcrumb as HFNBreadcrumb,
+  type BreadcrumbProps,
+} from './components/core/breadcrumb';
 
 export { FAQ as HFNFAQ, type FAQProps } from './components/blocks/faq';
 
@@ -164,3 +171,8 @@ export {
   type PressReleaseProps,
   type PressReleaseItem,
 } from './components/blocks/press-release';
+
+// export {
+//   SidebarComponent as HFNSidebar,
+//   type SidebarComponentProps,
+// } from './components/core/sidebar';

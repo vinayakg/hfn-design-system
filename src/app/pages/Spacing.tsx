@@ -5,10 +5,10 @@ function Spacing() {
       <h3>Grid</h3>
       <div className="hfn-container-grid">
         <div className="hfn-row">
-          <div className="grid-col-12 grid-col-md-6 grid-col-lg-6 p-4 bg-red-200">
+          <div className="hfn-grid-col-12 hfn-grid-col-md-6 hfn-grid-col-lg-6 p-4 bg-red-200">
             Grid 1
           </div>
-          <div className="grid-col-12 grid-col-md-6 grid-col-lg-6 p-4 bg-red-300">
+          <div className="hfn-grid-col-12 hfn-grid-col-md-6 hfn-grid-col-lg-6 p-4 bg-red-300">
             Grid 2
           </div>
         </div>

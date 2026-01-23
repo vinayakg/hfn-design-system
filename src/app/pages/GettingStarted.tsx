@@ -38,8 +38,7 @@ function GettingStarted() {
           Get Started
         </h3>
         <p className="hfn-text-normal hfn-display-3-sm border-b py-4 mb-12">
-          General information for developers, designers & content creators about
-          HFN design system.
+          General information for developers about HFN design system.
         </p>
       </div>
 
@@ -59,9 +58,11 @@ function GettingStarted() {
               </p>
               <p className="hfn-text-normal text-sm sm:text-base leading-relaxed hfn-my-6">
                 <b>HFN design system</b> is the core system that powers all
-                heartfulness web user interfaces. Its implemented with React &
-                Typescript, And compatiable with ReactJS and NextJS projects.
+                heartfulness web user interfaces. Its developed with ReactJs
+                (Typescript), ShadCN, Radix UI and Tailwind CSS. It's
+                compatiable with all reactJS and NextJS project developments.
               </p>
+              <p>What we get?</p>
               <ul className="hfn-my-6 hfn-text-normal">
                 <li className="hfn-mb-3">
                   <b>Reusable React Components</b> — UI components built with
@@ -69,7 +70,7 @@ function GettingStarted() {
                 </li>
                 <li className="hfn-mb-3">
                   <b>Global Styling</b> — Lightweight CSS framework with global
-                  style guidlines.
+                  HFN style guidlines.
                 </li>
                 <li className="hfn-mb-3">
                   <b>Customizable Themes</b> — Tokens, colors, spacing, and
@@ -85,9 +86,12 @@ function GettingStarted() {
                 </li>
               </ul>
               <p id="designers">
-                Development team spends less time in reinventing UI components
-                and more time building features. All applications stays
-                consistent, maintainable, and future-proof. Get start with the{' '}
+                Development team can spends less time in reinventing UI
+                components and more time building features. All applications
+                stays consistent, maintainable, and future-proof.
+              </p>
+              <p className="hfn-pt-4">
+                Get start with the{' '}
                 <Link to="/installation" className="custom">
                   Installation <HFNIcon color="#0058c2" name="link" size={14} />
                 </Link>

@@ -34,7 +34,7 @@ function Elements() {
           {elementsData.map((element) => (
             <div
               key={element?.id}
-              className="grid-col-12 grid-col-md-3 hfn-mx-2"
+              className="hfn-grid-col-12 hfn-grid-col-md-3 hfn-mx-2"
             >
               <a target="_blank" href={element?.route}>
                 <HFNCard

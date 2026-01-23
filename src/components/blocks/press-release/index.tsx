@@ -208,7 +208,7 @@ const PressRelease: React.FC<PressReleaseProps> = ({
                               src={item.logo.src}
                             />
                           </div>
-                          <p className="mb-4 text-sm font-normal text-gray-600">
+                          <p className="mb-4 text-sm font-normal hfn-text-normal">
                             {item.headline}
                           </p>
                           <SmartLink

@@ -34,7 +34,7 @@ function Inspirations() {
           {inspirationsData.map((inspiration) => (
             <div
               key={inspiration?.id}
-              className="grid-col-12 grid-col-md-6 grid-col-lg-4"
+              className="hfn-grid-col-12 hfn-grid-col-md-6 hfn-grid-col-lg-4"
             >
               <HFNCard
                 className="hfn-p-4 shadow hover:!shadow-lg mb-6"
@@ -44,7 +44,7 @@ function Inspirations() {
                 imageSrc={inspiration?.imageSrc}
                 title={inspiration?.title}
                 description={
-                  <div className="flex gap-2 hfn-mt-4">
+                  <div className="flex gap-2 hfn-mt-4 hfn-mb-2">
                     <a
                       target="_blank"
                       href={inspiration?.route}
@@ -54,6 +54,7 @@ function Inspirations() {
                         label="Desktop"
                         variant="outline"
                         className="w-full"
+                        size="sm"
                       />
                     </a>
 
@@ -65,6 +66,7 @@ function Inspirations() {
                         label="Mobile"
                         variant="outline"
                         className="w-full"
+                        size="sm"
                       />
                     </Link>
                   </div>

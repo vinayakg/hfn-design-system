@@ -148,7 +148,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
         <PopoverTrigger
           disabled={disabled || readonly}
           className={cn(
-            'w-full trigger-wrapper text-[#333] text-sm h-[40px] min-w-[80px] rounded-[8px] border border-[var(--color-border)] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer',
+            'w-full trigger-wrapper text-[#333] text-sm h-[40px] min-w-[60px] rounded-[8px] border border-[var(--color-border)] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer',
             error ? 'border-red-500' : 'border-[var(--color-border)]',
             className
           )}
@@ -200,7 +200,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
                       color="currentColor"
                     />
                   )}
-                  <span>{valueArr[0].label}</span>
+                  <span className="selectedValue">{valueArr[0].label}</span>
                 </div>
               )
             ) : (
