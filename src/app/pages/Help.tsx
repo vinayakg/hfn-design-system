@@ -32,6 +32,18 @@ function Help() {
     },
     {
       content:
+        "No. Tailwind is internal to the design system. You don't need to use Tailwind in your application while using HFN design system.",
+      header: 'Can I use Tailwind in my application?',
+      id: 'q22',
+    },
+    {
+      content:
+        'Yes, but avoid to maintain consistency with HFN design guidelines.',
+      header: 'Can I add my own global CSS?',
+      id: 'q23',
+    },
+    {
+      content:
         'Blocks are a combination of multiple components put together to form a specific section of a web page, like a header, footer, or a card section.',
       header: 'What is blocks?',
       id: 'q3',
@@ -41,6 +53,12 @@ function Help() {
         'Dynamic forms are block components that allow you to create and manage forms with fields that can be added, removed, or modified at runtime based on a JSON structure.',
       header: 'What is Dynamic form?',
       id: 'q4',
+    },
+    {
+      content:
+        'Because HFN uiCore is a compiled design system, not a JIT framework. Allowing arbitrary classes would lead to unpredictable styles and potential conflicts. Instead, we provide a curated set of utility classes that align with HFN design principles, ensuring consistency and maintainability across all applications using the design system.',
+      header: 'Why can’t I use arbitrary Tailwind classes?',
+      id: 'q5',
     },
   ];
 
