@@ -11,7 +11,7 @@ export const blocksData = [
     description:
       'A flexible UI container for displaying details with headers, media, and actions.',
     imageSrc: cardImage,
-    route: 'play/?path=/story/blocks-card--variant',
+    route: '?path=/story/blocks-card--variant',
     imageAlt: 'Card',
   },
   {
@@ -20,7 +20,7 @@ export const blocksData = [
     description:
       'A structured form component for capturing user details such as name, email, phone etc.',
     imageSrc: contactFormImage,
-    route: 'play/?path=/docs/blocks-contact-form--docs',
+    route: '?path=/docs/blocks-contact-form--docs',
     imageAlt: 'Contact Form',
   },
   {
@@ -29,7 +29,7 @@ export const blocksData = [
     description:
       'A structured form component for capturing user details such as name, email, phone etc.',
     imageSrc: contactFormImage,
-    route: 'play/?path=/docs/blocks-dynamic-form--docs',
+    route: '?path=/docs/blocks-dynamic-form--docs',
     imageAlt: 'Dynamic Form',
   },
   {
@@ -38,7 +38,7 @@ export const blocksData = [
     description:
       'Collapsible list of common questions and answers to help users quickly find information',
     imageSrc: faqImage,
-    route: 'play/?path=/docs/blocks-faq--docs',
+    route: '?path=/docs/blocks-faq--docs',
     imageAlt: 'FAQ',
   },
   {
@@ -47,7 +47,7 @@ export const blocksData = [
     description:
       'Rotating content slider that showcases press releases with headlines, summaries and dates',
     imageSrc: carosuleImage,
-    route: 'play/?path=/docs/blocks-pressrelease--docs',
+    route: '?path=/docs/blocks-pressrelease--docs',
     imageAlt: 'Press Realease',
   },
   {
@@ -56,7 +56,7 @@ export const blocksData = [
     description:
       'Structured grid that displays key details with an icon, title, and description',
     imageSrc: gridImage,
-    route: 'play/?path=/docs/blocks-pressrelease--docs',
+    route: '?path=/docs/blocks-pressrelease--docs',
     imageAlt: 'Press Realease',
   },
 ];

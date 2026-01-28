@@ -4,6 +4,7 @@ import { layoutsData } from '../data/layouts.data';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 
 function Layouts() {
+  const storybookUrl = import.meta.env.VITE_STORYBOOK_URL;
   const breadCrumbItems: Array<BreadcrumbItem> = [
     {
       href: '/',
@@ -32,7 +33,7 @@ function Layouts() {
         <div className="hfn-row">
           {layoutsData?.map((layout) => (
             <div key={layout?.id} className="hfn-grid-col-12 hfn-grid-col-md-4">
-              <a target="_blank" href={layout?.route}>
+              <a target="_blank" href={`${storybookUrl}${layout?.route}`}>
                 <HFNCard
                   className="shadow hover:!shadow-lg"
                   contentPosition="bottom"
