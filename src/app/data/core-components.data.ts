@@ -23,7 +23,7 @@ export const coreData = [
     description:
       'Expandable and collapsible sections used to show or hide related content.',
     imageSrc: accordionImage,
-    route: 'play/?path=/docs/components-accordion--docs',
+    route: '?path=/docs/components-accordion--docs',
     imageAlt: 'Accordion',
   },
   {
@@ -33,7 +33,7 @@ export const coreData = [
       'Pop-up dialog displaying warning or critical information that requires user attention.',
     imageSrc: alertImage,
     imageAlt: 'Alert Modal',
-    route: 'play/?path=/docs/components-alert-modal--docs',
+    route: '?path=/docs/components-alert-modal--docs',
   },
   {
     id: 'avatar',
@@ -42,7 +42,7 @@ export const coreData = [
       'A compact component used to represent users with an image, initials..',
     imageSrc: avatarImage,
     imageAlt: 'Avatar',
-    route: 'play/?path=/docs/components-avatar--docs',
+    route: '?path=/docs/components-avatar--docs',
   },
   {
     id: 'badge',
@@ -51,7 +51,7 @@ export const coreData = [
       'Small visual indicator showing counts, statuses, or notifications.',
     imageSrc: badgeImage,
     imageAlt: 'Badge',
-    route: 'play/?path=/docs/components-badge--docs',
+    route: '?path=/docs/components-badge--docs',
   },
   {
     id: 'breadcrumb',
@@ -60,7 +60,7 @@ export const coreData = [
       'Navigation trail that shows the user’s current location within a site hierarchy.',
     imageSrc: breadcrumbImage,
     imageAlt: 'Breadcrumb',
-    route: 'play/?path=/docs/components-breadcrumb--docs',
+    route: '?path=/docs/components-breadcrumb--docs',
   },
   {
     id: 'button',
@@ -69,7 +69,7 @@ export const coreData = [
       'An interactive element that triggers actions when clicked or tapped.',
     imageSrc: buttonImage,
     imageAlt: 'Button',
-    route: 'play/?path=/docs/components-button--docs',
+    route: '?path=/docs/components-button--docs',
   },
   {
     id: 'card',
@@ -78,7 +78,7 @@ export const coreData = [
       'Structured container used to display grouped content like text, images, or actions.',
     imageSrc: cardImage,
     imageAlt: 'Card',
-    route: 'play/?path=/docs/components-card--docs',
+    route: '?path=/docs/components-card--docs',
   },
   {
     id: 'carousel',
@@ -87,7 +87,7 @@ export const coreData = [
       'Versatile slider component like hero banners, card galleries, testimonials etc.',
     imageSrc: carosuleImage,
     imageAlt: 'Carousel',
-    route: 'play/?path=/docs/components-carousel--docs',
+    route: '?path=/docs/components-carousel--docs',
   },
   {
     id: 'confirmDialog',
@@ -95,7 +95,7 @@ export const coreData = [
     description: 'Prompt asking users to confirm or cancel an action.',
     imageSrc: confirmImage,
     imageAlt: 'Confirm Dialog',
-    route: 'play/?path=/docs/components-confirm-dialog--docs',
+    route: '?path=/docs/components-confirm-dialog--docs',
   },
   {
     id: 'dataTable',
@@ -104,7 +104,7 @@ export const coreData = [
       'A flexible table component for rendering and managing tabular data.',
     imageSrc: datatableImage,
     imageAlt: 'DataTable',
-    route: 'play/?path=/docs/components-datatable--docs',
+    route: '?path=/docs/components-datatable--docs',
   },
   {
     id: 'footer',
@@ -113,7 +113,7 @@ export const coreData = [
       'The bottom section of a page containing links, copyright info, or site details.',
     imageSrc: footerImage,
     imageAlt: 'Footer',
-    route: 'play/?path=/docs/components-footer--docs',
+    route: '?path=/docs/components-footer--docs',
   },
   {
     id: 'header',
@@ -122,7 +122,7 @@ export const coreData = [
       'The top section of a page containing navigation, logo, or key actions.',
     imageSrc: headerImage,
     imageAlt: 'Header',
-    route: 'play/?path=/docs/components-header--docs',
+    route: '?path=/docs/components-header--docs',
   },
   {
     id: 'icon',
@@ -131,7 +131,7 @@ export const coreData = [
       'Small graphic symbol representing actions, objects, or concepts.',
     imageSrc: iconImage,
     imageAlt: 'Icon',
-    route: 'play/?path=/docs/components-icon--docs',
+    route: '?path=/docs/components-icon--docs',
   },
   {
     id: 'modal',
@@ -140,7 +140,7 @@ export const coreData = [
       'An overlay window that focuses user attention for specific tasks or content.',
     imageSrc: modalImage,
     imageAlt: 'Modal',
-    route: 'play/?path=/docs/components-modal--docs',
+    route: '?path=/docs/components-modal--docs',
   },
   {
     id: 'slider',
@@ -149,7 +149,7 @@ export const coreData = [
       'A horizontal or vertical control that lets users select a value or range.',
     imageSrc: sliderImage,
     imageAlt: 'Slider',
-    route: 'play/?path=/docs/components-slider--docs',
+    route: '?path=/docs/components-slider--docs',
   },
   {
     id: 'tab',
@@ -158,7 +158,7 @@ export const coreData = [
       'Navigation element allowing users to switch between content sections.',
     imageSrc: tabImage,
     imageAlt: 'Tab',
-    route: 'play/?path=/docs/components-tab--docs',
+    route: '?path=/docs/components-tab--docs',
   },
   {
     id: 'toaster',
@@ -167,7 +167,7 @@ export const coreData = [
       'Small temporary notification displaying success, error, or warning messages.',
     imageSrc: toasterImage,
     imageAlt: 'Toaster',
-    route: 'play/?path=/docs/components-toaster--docs',
+    route: '?path=/docs/components-toaster--docs',
   },
   {
     id: 'tooltip',
@@ -176,6 +176,6 @@ export const coreData = [
       'A small, contextual message that appears on hover or focus to provide helpful information.',
     imageSrc: tabImage,
     imageAlt: 'Tab',
-    route: 'play/?path=/docs/components-tooltip--docs',
+    route: '?path=/docs/components-tooltip--docs',
   },
 ];

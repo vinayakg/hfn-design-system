@@ -3,8 +3,8 @@ import { HFNBadge } from '@/index';
 export type ReleaseNoteData = {
   version: string;
   releaseDate: string; // ISO format: YYYY-MM-DD
-  enhancements: Array<string>;
-  bugFixes: Array<string>;
+  enhancements?: Array<string>;
+  bugFixes?: Array<string>;
 };
 
 type ReleaseNoteProps = {

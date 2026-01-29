@@ -1,5 +1,22 @@
 export const releaseData = [
   {
+    version: '1.0.0',
+    releaseDate: '2026-01-28',
+    bugFixes: [
+      'Resolved mobile responsiveness issues in the header component.',
+    ],
+  },
+  {
+    version: '0.1.8',
+    releaseDate: '2026-01-23',
+    enhancements: [
+      'Header: Supports notification and search icons with callback handlers.',
+    ],
+    bugFixes: [
+      'Added the hfn prefix to grid classes to avoid conflicts with predefined Tailwind classes',
+    ],
+  },
+  {
     version: '0.1.7',
     releaseDate: '2026-01-09',
     enhancements: [
