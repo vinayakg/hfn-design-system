@@ -74,9 +74,9 @@ $breakpoints: (
 }
 
 // Flex utilities
-@include generate-flex-cols(''); // .col-1 to .col-12
-@include responsive-cols('flex', ''); // .col-md-6, etc.
+@include generate-flex-cols('hfn-'); // .hfn-col-1 to .hfn-col-12
+@include responsive-cols('flex', 'hfn-'); // .hfn-col-md-6, etc.
 
 // Grid utilities
-@include generate-grid-cols('grid-'); // .grid-col-1 to .grid-col-12
-@include responsive-cols('grid', 'grid-'); // .grid-col-md-6, etc.
+@include generate-grid-cols('hfn-grid-'); // .hfn-grid-col-1 to .hfn-grid-col-12
+@include responsive-cols('grid', 'hfn-grid-'); // .hfn-grid-col-md-6, etc.

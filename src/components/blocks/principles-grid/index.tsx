@@ -120,7 +120,7 @@ export function PrinciplesGrid({
               return (
                 <div
                   key={item.id}
-                  className={`grid-col-12 grid-col-sm-6 grid-col-md-3 bg-white flex flex-col items-left box-border m-0 hfn-py-6 hfn-px-4 ${
+                  className={`hfn-grid-col-12 hfn-grid-col-sm-6 hfn-grid-col-md-3 bg-white flex flex-col items-left box-border m-0 hfn-py-6 hfn-px-4 ${
                     currentRow === 0 ? '' : 'border-t hfn-border-stroke-subtle'
                   } ${isLastInRow ? '' : 'border-r hfn-border-stroke-subtle'} ${
                     isInLastRow ? '' : 'border-b hfn-border-stroke-subtle'

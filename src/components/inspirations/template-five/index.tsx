@@ -190,31 +190,31 @@ const donationCard = [
     title: 'Babuji Vanam',
     amount: '10,000',
     description: 'Support the development of Babuji Vanam',
-    gridCol: 'col-12 col-md-6 col-lg-4 hfn-p-3',
+    gridCol: 'hfn-col-12 hfn-col-md-6 hfn-col-lg-4 hfn-p-3',
   },
   {
     title: 'Babuji Vanam',
     amount: '10,000',
     description: 'Support the development of Babuji Vanam',
-    gridCol: 'col-12 col-md-6 col-lg-4 hfn-p-3',
+    gridCol: 'hfn-col-12 hfn-col-md-6 hfn-col-lg-4 hfn-p-3',
   },
   {
     title: 'Babuji Vanam',
     amount: '10,000',
     description: 'Support the development of Babuji Vanam',
-    gridCol: 'col-12 col-md-6 col-lg-4 hfn-p-3',
+    gridCol: 'hfn-col-12 hfn-col-md-6 hfn-col-lg-4 hfn-p-3',
   },
   {
     title: 'Babuji Vanam',
     amount: '10,000',
     description: 'Support the development of Babuji Vanam',
-    gridCol: 'col-12 col-md-6 col-lg-4 hfn-p-3',
+    gridCol: 'hfn-col-12 hfn-col-md-6 hfn-col-lg-4 hfn-p-3',
   },
   {
     title: 'Babuji Vanam',
     amount: '10,000',
     description: 'Support the development of Babuji Vanam',
-    gridCol: 'col-12 col-md-6 col-lg-4 hfn-p-3',
+    gridCol: 'hfn-col-12 hfn-col-md-6 hfn-col-lg-4 hfn-p-3',
   },
 ];
 
@@ -292,7 +292,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
           <div className="hfn-row">
             {features.map((item, index) => {
               return (
-                <div className="grid-col-12 grid-col-lg-4 grid-col-md-6">
+                <div className="hfn-grid-col-12 hfn-grid-col-lg-4 hfn-grid-col-md-6">
                   <div
                     key={index}
                     className="rounded-2xl bg-[#F6F8FC] p-6 shadow-sm min-h-[220px]"
@@ -344,7 +344,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
                 </div>
               );
             })}
-            <div className="col-12 col-md-6 col-lg-4 hfn-p-3">
+            <div className="hfn-col-12 hfn-col-md-6 hfn-col-lg-4 hfn-p-3">
               <HFNButton
                 variant="solid"
                 label="Donate Now"
@@ -428,7 +428,7 @@ export const TemplateFive: React.FC<TemplateFiveProps> = ({
                 return (
                   <div
                     key={index}
-                    className="grid-col-12 grid-col-md-4 hfn-p-4 bg-[#fff] text-card-foreground rounded-2xl border bg-white shadow-sm border-gray-50 hover:shadow-md"
+                    className="hfn-grid-col-12 hfn-grid-col-md-4 hfn-p-4 bg-[#fff] text-card-foreground rounded-2xl border bg-white shadow-sm border-gray-50 hover:shadow-md"
                   >
                     <div className="items-left mb-3 flex flex-col gap-3 md:flex-row md:items-center">
                       <div className="h-10 w-10 rounded-xl border border-solid border-[#B7B9BB] bg-white p-2 shadow-sm">

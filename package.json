@@ -1,7 +1,7 @@
 {
   "name": "@hfn-uicore/core",
   "private": false,
-  "version": "0.1.8",
+  "version": "1.0.0",
   "type": "module",
   "main": "dist/hfn-coreui.umd.js",
   "module": "dist/hfn-coreui.es.js",
@@ -34,8 +34,7 @@
     "lint-staged": "lint-staged",
     "storybook": "storybook dev -p 6006 --config-dir .storybook",
     "build-storybook": "storybook build --config-dir .storybook",
-    "publish:aws": "npm publish --registry https://hfnnpm-502390415551.d.codeartifact.ap-south-1.amazonaws.com/npm/HFN_npm_packages/",
-    "postinstall": "node ./scripts/check-node.js"
+    "publish:aws": "npm publish --registry https://hfnnpm-502390415551.d.codeartifact.ap-south-1.amazonaws.com/npm/HFN_npm_packages/"
   },
   "peerDependencies": {
     "react": "^18 || ^19",

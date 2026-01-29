@@ -3,6 +3,7 @@ import { HFNCard } from '@/index';
 import { coreData } from '../data/core-components.data';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 function CoreComponents() {
+  const storybookUrl = import.meta.env.VITE_STORYBOOK_URL;
   const breadCrumbItems: Array<BreadcrumbItem> = [
     {
       href: '/',
@@ -32,9 +33,9 @@ function CoreComponents() {
           {coreData?.map((data) => (
             <div
               key={data?.id}
-              className="grid-col-12 grid-col-md-3 grid-col-sm-12 hfn-mx-2"
+              className="hfn-grid-col-12 hfn-grid-col-md-3 hfn-grid-col-sm-12 hfn-mx-2"
             >
-              <a target="_blank" href={data?.route}>
+              <a target="_blank" href={`${storybookUrl}${data?.route}`}>
                 <HFNCard
                   className="shadow hover:!shadow-lg mb-6"
                   contentPosition="bottom"

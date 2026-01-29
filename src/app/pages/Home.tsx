@@ -84,7 +84,7 @@ function Home() {
             HFN UiCORE
           </h1>
           <p className="hfn-h4 md:text-2xl lg:text-2xl text-gray-600 font-bold leading-8">
-            Design system for Heartfulness
+            Heartfulness Design system Guide
           </p>
           <p className="hfn-h4 md:text-xl lg:text-xl text-gray-600 font-medium leading-6 pt-8">
             The foundation for consistent experiences.

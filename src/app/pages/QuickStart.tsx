@@ -46,10 +46,6 @@ function QuickStart() {
               latest version of the framework.
             </li>
             <li className="hfn-mt-2">
-              <b className="font-medium">Tailwind CSS 4</b> - Modern styling
-              with utility-first CSS.
-            </li>
-            <li className="hfn-mt-2">
               <b className="font-medium">TypeScript</b> - Strongly typed
               development experience.
             </li>
@@ -79,9 +75,21 @@ function QuickStart() {
             </li>
           </ul>
         </section>
+        <section className="hfn-my-4 ">
+          <b>Developer Guidelines</b>
+          <p className="hfn-mb-2 hfn-mt-2">
+            Check the developer guidelines page before getting started to
+            understand on best practices & do's and dont's.
+            <Link to="/getting-started" className="custom">
+              {' '}
+              Developer Guidlines{' '}
+              <HFNIcon color="#0058c2" name="link" size={14} />
+            </Link>
+          </p>
+        </section>
         <section className="hfn-mt-4">
           <b className="hfn-mb-1 hfn-mt-4">Getting started</b>
-          <div className="code-snippet my-6">
+          <div className="code-snippet my-4">
             <p>
               Download the source files from the following repository{' '}
               <a
@@ -95,7 +103,7 @@ function QuickStart() {
               </a>
             </p>
             <p className="hfn-mt-2">
-              Follow the guidelines from this &nbsp;{' '}
+              Follow the guidelines from the{' '}
               <Link to="/installation" className="custom">
                 installation documents{' '}
                 <HFNIcon color="#0058c2" name="link" size={14} />

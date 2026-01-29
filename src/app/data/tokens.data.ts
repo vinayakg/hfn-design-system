@@ -9,7 +9,7 @@ export const tokensData = [
     description:
       'A unified color palette to ensure visual harmony and accessibility.',
     imageSrc: colorsImg,
-    route: 'play/?path=/story/tokens-colors--all-colors',
+    route: '?path=/story/tokens-colors--all-colors',
     imageAlt: 'Colors',
   },
   {
@@ -19,7 +19,7 @@ export const tokensData = [
       'Depth and hierarchy made simple with predefined shadow styles.',
     imageSrc: shadowsImg,
     imageAlt: 'Shadows',
-    route: 'play/?path=/story/tokens-shadows--all-shadows',
+    route: '?path=/story/tokens-shadows--all-shadows',
   },
   {
     id: 'typography',
@@ -28,6 +28,6 @@ export const tokensData = [
       'Consistent text styling for clear, readable, and elegant interfaces.',
     imageSrc: typographyImg,
     imageAlt: 'Typography',
-    route: 'play/?path=/story/tokens-typography--headings',
+    route: '?path=/story/tokens-typography--headings',
   },
 ];

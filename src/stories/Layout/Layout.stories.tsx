@@ -54,7 +54,9 @@ export const Demo: Story = {
     const containerClass = useGrid
       ? 'hfn-container-grid'
       : 'hfn-container-flex';
-    const baseCol = useGrid ? 'grid-col-12 grid-col-md-' : 'col-12 col-md-';
+    const baseCol = useGrid
+      ? 'hfn-grid-col-12 hfn-grid-col-md-'
+      : 'hfn-col-12 hfn-col-md-';
 
     return (
       <div className={containerClass}>

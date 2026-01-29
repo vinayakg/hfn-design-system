@@ -70,11 +70,11 @@ function GettingStarted() {
                 </li>
                 <li className="hfn-mb-3">
                   <b>Global Styling</b> — Lightweight CSS framework with global
-                  HFN style guidlines.
+                  HFN style guidlines. A single CSS foundation (hfncore.css)
                 </li>
                 <li className="hfn-mb-3">
-                  <b>Customizable Themes</b> — Tokens, colors, spacing, and
-                  typography for theming.
+                  <b>Token driven theme</b> — A stable set of hfn- prefixed
+                  layout and utility classes (Colors, spacing, and typography).
                 </li>
                 <li className="hfn-mb-3">
                   <b>Clear Documentation</b> — Code samples, usage guidelines,
@@ -90,13 +90,54 @@ function GettingStarted() {
                 components and more time building features. All applications
                 stays consistent, maintainable, and future-proof.
               </p>
-              <p className="hfn-pt-4">
-                Get start with the{' '}
-                <Link to="/installation" className="custom">
-                  Installation <HFNIcon color="#0058c2" name="link" size={14} />
-                </Link>
-              </p>
             </div>
+            <p className="hfn-text-normal text-sm sm:text-base leading-relaxed hfn-my-6">
+              <b>Do's and Dont's:</b>
+            </p>
+            <ul className="hfn-my-6 hfn-text-normal">
+              <li className="hfn-mb-3">
+                - Tailwind is an internal implementation detail of the HFN
+                Design System. Its not a dependency for consumers.
+              </li>
+              <li className="hfn-mb-3">- Do not install tailwindcss</li>
+              <li className="hfn-mb-3">
+                - Do not add any @tailwind base/components/utilities
+              </li>
+              <li className="hfn-mb-3">
+                - Do not import Tailwind into global.css
+              </li>
+              <li className="hfn-mb-3">- Do not add your own CSS reset</li>
+              <li className="hfn-mb-3">
+                - All base styles are already included
+              </li>
+              <li className="hfn-mb-3">- Do not override hfncore.css</li>
+              <li className="hfn-mb-3">
+                - Avoid building layouts entirely with raw utility classes.
+              </li>
+              <li className="hfn-mb-3">
+                - Always use hfn-prefixed layout classes
+              </li>
+              <li className="hfn-mb-3">- Always use CSS variables</li>
+              <li className="hfn-mb-3">
+                - Identify the missing pattern and propose it as a design-system
+                extension.
+              </li>
+            </ul>
+            <p>
+              <b>Note:</b> Arbitrary Tailwind classes (Eg: h-[40px],
+              text-[#ccc]) will not work in HFN uiCore is a compiled design
+              system, not a JIT framework. Allowing arbitrary classes would lead
+              to unpredictable styles and potential conflicts. Instead, we
+              provide a curated set of utility classes that align with HFN
+              design principles, ensuring consistency and maintainability across
+              all applications using the design system.
+            </p>
+            <p className="hfn-pt-5">
+              Get start with the{' '}
+              <Link to="/installation" className="custom">
+                Installation <HFNIcon color="#0058c2" name="link" size={14} />
+              </Link>
+            </p>
           </div>
         </div>
       </div>

@@ -223,7 +223,7 @@ export function TemplateThree({
                 <div className="hfn-row hfn-gap-6 items-stretch">
                   {/* Large facility card */}
                   {facilities[0] && (
-                    <div className="grid-col-12 grid-col-lg-5 flex">
+                    <div className="hfn-grid-col-12 hfn-grid-col-lg-5 flex">
                       <SmartLink
                         href={facilities[0].url}
                         className="flex-1 flex flex-col"
@@ -255,7 +255,7 @@ export function TemplateThree({
                     </div>
                   )}
                   {/* Smaller facility cards */}
-                  <div className="grid-col-12 grid-col-lg-7">
+                  <div className="hfn-grid-col-12 hfn-grid-col-lg-7">
                     <div className="grid grid-cols-12 gap-6">
                       {/* First card - full width */}
                       {facilities[1] && (
@@ -351,7 +351,7 @@ export function TemplateThree({
               <div>
                 <div className="hfn-container-grid mx-auto hfn-px-0">
                   <div className="hfn-row hfn-gap-5 justify-center hfn-mb-8 lg:hfn-mb-10 hfn-shadow-sm rounded md:hfn-p-6 hfn-p-1 bg-[#F9FCFE] border hfn-border-stroke-subtle">
-                    <div className="flex justify-center grid-col-12 grid-col-md-5 hfn-p-2 self-start md:order-1">
+                    <div className="flex justify-center hfn-grid-col-12 hfn-grid-col-md-5 hfn-p-2 self-start md:order-1">
                       <img
                         alt={hisaInfo.title}
                         loading="lazy"
@@ -361,7 +361,7 @@ export function TemplateThree({
                         src={hisaInfo.image}
                       />
                     </div>
-                    <div className="hfn-p-3 grid-col-12 grid-col-md-7 md:order-2 hfn-px-4 md:hfn-px-0">
+                    <div className="hfn-p-3 hfn-grid-col-12 hfn-grid-col-md-7 md:order-2 hfn-px-4 md:hfn-px-0">
                       <h2 className="sm:text-[32px] text-[24px] font-bold hfn-mb-4 font-pfDisplay">
                         {hisaInfo.title}
                       </h2>
@@ -373,7 +373,7 @@ export function TemplateThree({
                       />
                     </div>
                     {hisaInfo.facilities && hisaInfo.facilities.length > 0 && (
-                      <div className="grid-col-12 text-center order-last">
+                      <div className="hfn-grid-col-12 text-center order-last">
                         <div className="border-t border-[#e5e7eb] hfn-m-4 divide-x divide-y hfn-py-5">
                           <b className="text-bold">
                             World-Class Facilities Spanning 54,680 sq. ft., the
@@ -547,7 +547,7 @@ export function TemplateThree({
                   {accreditations.map((accreditation, index) => (
                     <div
                       key={accreditation.id}
-                      className={`grid-col-6 grid-col-md-4 grid-col-lg-2 flex flex-col items-center justify-between 
+                      className={`hfn-grid-col-6 hfn-grid-col-md-4 hfn-grid-col-lg-2 flex flex-col items-center justify-between 
                         text-center relative hfn-my-5 lg:hfn-my-0 
                         ${index < accreditations.length - 1 ? 'sm:border-r hfn-border-stroke-subtle' : ''}
                         ${index % 2 === 0 ? 'border-r sm:border-r-1' : ''}
@@ -608,7 +608,7 @@ export function TemplateThree({
                   {news.map((item) => (
                     <div
                       key={item.id}
-                      className="grid-col-12 grid-col-md-6 grid-col-lg-4 flex"
+                      className="hfn-grid-col-12 hfn-grid-col-md-6 hfn-grid-col-lg-4 flex"
                     >
                       <HFNNewsCard
                         imageSrc={item.image}
@@ -694,11 +694,6 @@ export function TemplateThree({
                   })),
                 }
               : undefined,
-            footerGridClass: {
-              leftSideGrid: 'col-span-full md:col-span-3 mb-8 md:mb-0',
-              rightSideGrid:
-                'col-span-full md:col-span-9 flex sm:gap-6 gap-3 flex-wrap sm:justify-center',
-            },
           }}
           containerSize="xl"
         />
