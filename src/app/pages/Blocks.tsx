@@ -4,6 +4,7 @@ import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 import { blocksData } from '../data/blocks.data';
 
 function Blocks() {
+  const storybookUrl = import.meta.env.VITE_STORYBOOK_URL;
   const breadCrumbItems: Array<BreadcrumbItem> = [
     {
       href: '/',
@@ -35,7 +36,7 @@ function Blocks() {
               key={block?.id}
               className="hfn-grid-col-12 hfn-grid-col-md-3 hfn-grid-col-sm-12 hfn-mx-2"
             >
-              <a target="_blank" href={block?.route}>
+              <a target="_blank" href={`${storybookUrl}${block?.route}`}>
                 <HFNCard
                   className="shadow hover:!shadow-lg mb-6"
                   contentPosition="bottom"

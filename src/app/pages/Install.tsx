@@ -2,6 +2,7 @@ import React from 'react';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 import CodeSnippet from '../components/CodeSnippet';
 import { HFNIcon } from '@/components/core/icon';
+import { Link } from 'react-router-dom';
 
 function Install() {
   const breadCrumbItems: Array<BreadcrumbItem> = [
@@ -123,10 +124,21 @@ $env:CODEARTIFACT_AUTH_TOKEN = (aws codeartifact get-authorization-token --domai
           <div className="code-snippet">
             <CodeSnippet code={getTokenWindows} />
           </div>
-          <p className="my-6">Finally run install command:</p>
+          <p className="my-6">Run installation command:</p>
           <div className="code-snippet">
             <CodeSnippet code={`npm install @hfn-uicore/core`} />
           </div>
+          <p className="my-6">
+            Finally check the developer guidelines page before getting start
+            with the development to understand on best practices, do's and
+            dont's while using HFN Design System -{' '}
+            <Link to="/getting-started" className="custom">
+              {' '}
+              Developer Guidlines{' '}
+              <HFNIcon color="#0058c2" name="link" size={14} />
+            </Link>
+            .
+          </p>
         </div>
       </div>
     </>

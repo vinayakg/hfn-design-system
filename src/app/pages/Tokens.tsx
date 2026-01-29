@@ -4,6 +4,7 @@ import { tokensData } from '../data/tokens.data';
 import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 
 function Tokens() {
+  const storybookUrl = import.meta.env.VITE_STORYBOOK_URL;
   const breadCrumbItems: Array<BreadcrumbItem> = [
     {
       href: '/',
@@ -33,7 +34,7 @@ function Tokens() {
         <div className="hfn-row">
           {tokensData?.map((token) => (
             <div key={token?.id} className="hfn-grid-col-12 hfn-grid-col-md-4">
-              <a target="_blank" href={token?.route}>
+              <a target="_blank" href={`${storybookUrl}${token?.route}`}>
                 <HFNCard
                   className="shadow hover:!shadow-lg hfn-text-normal"
                   contentPosition="bottom"
