@@ -6,7 +6,7 @@ import vscodeInstallImg from '../../../src/assets/dashboard/vscode-install.png';
 import vscodeExtImg from '../../../src/assets/dashboard/vscode-ext.png';
 
 const VSCODE_EXT_FILE =
-  'https://cdn-prod.heartfulness.org/vscode/hfn-1.0.0.vsix';
+  'https://cdn-prod.heartfulness.org/vscode/hfn-1.0.1.vsix';
 
 function Inspiration() {
   const breadCrumbItems: Array<BreadcrumbItem> = [

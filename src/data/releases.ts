@@ -1,5 +1,10 @@
 export const releaseData = [
   {
+    version: '1.0.1',
+    releaseDate: '2026-01-28',
+    bugFixes: ['Documentation path updated for the VS Code extension.'],
+  },
+  {
     version: '1.0.0',
     releaseDate: '2026-01-28',
     bugFixes: [
