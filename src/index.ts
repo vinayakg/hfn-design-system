@@ -96,6 +96,13 @@ export {
 } from './components/blocks/card/ProductCard';
 
 export {
+  EventCard as HFNEventCard,
+  type EventCardProps as HFNEventCardProps,
+  type EventStatus,
+  type EventCardAttendee,
+} from './components/blocks/card/EventCard';
+
+export {
   ContactForm as HFNContactForm,
   type ContactFormProps as HFNContactFormProps,
 } from './components/blocks/contact-form';
@@ -160,6 +167,8 @@ export {
   type HFNCarouselProps,
   type CardSlide,
   type EventSlide,
+  type EventHeroSlide,
+  type GenericCardSlide,
   type ContentSlide,
   type TestimonialSlide,
   type ImageGallerySlide,

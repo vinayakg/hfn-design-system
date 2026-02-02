@@ -1,0 +1,249 @@
+import React, { memo, FC } from 'react';
+import { HFNCard, HFNCardProps, HFNButton, HFNIcon, HFNAvatar } from '@/index';
+import clsx from 'clsx';
+import { SmartLink } from '@/components/shared/SmartLink';
+
+export type EventStatus = 'registration-open' | 'coming-soon' | 'closed';
+
+export interface EventCardAttendee {
+  src?: string;
+  alt?: string;
+  fallbackText?: string;
+}
+
+export interface EventCardProps
+  extends Omit<
+    HFNCardProps,
+    'title' | 'description' | 'actions' | 'overlays' | 'overlayIcons'
+  > {
+  /** Event status for the badge */
+  status: EventStatus;
+  /** Date and time string (e.g., "Jan 22 - Feb 3, 2026 • 6:30 AM - 6:00 PM") */
+  dateTime: string;
+  /** Price display: "Free" or currency string like "₹ 2250" */
+  price: string;
+  /** Show "Open for All" badge when event is free */
+  isOpenForAll?: boolean;
+  /** Event title */
+  title: string;
+  /** Organizer name */
+  organizer: string;
+  /** Location with optional distance (e.g., "Kanha Shanti Vanam • 2.5 km away") */
+  location: string;
+  /** Comma-separated languages (e.g., "English, Hindi, Telugu") */
+  languages: string;
+  /** Category/tag pills (e.g., ["Spiritual Observance", "In-Person"]) */
+  tags?: string[];
+  /** Attendees for avatar stack and count */
+  attendees?: EventCardAttendee[];
+  /** Attendee count when avatars are shown */
+  attendeeCount?: number;
+  /** Button label: "Register" or "View Details" */
+  buttonLabel: string;
+  /** Button click handler or URL for SmartLink */
+  buttonOnClick?: () => void;
+  buttonUrl?: string;
+  buttonNewTab?: boolean;
+  /** Image source */
+  imageSrc?: string;
+  imageAlt?: string;
+}
+
+const PLACEHOLDER_IMAGE =
+  'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200"%3E%3Crect fill="%23E8E8E9" width="400" height="200"/%3E%3Ccircle cx="200" cy="100" r="40" fill="%23fff"/%3E%3C/svg%3E';
+
+const statusConfig: Record<
+  EventStatus,
+  { label: string; bgClass: string; textClass: string }
+> = {
+  'registration-open': {
+    label: 'Registration Open',
+    bgClass: 'hfn-bg-success-S300',
+    textClass: 'hfn-success-S50',
+  },
+  'coming-soon': {
+    label: 'Coming Soon',
+    bgClass: 'hfn-bg-warning-W300',
+    textClass: 'hfn-warning-W50',
+  },
+  closed: {
+    label: 'Closed',
+    bgClass: 'hfn-bg-grey-300',
+    textClass: 'hfn-grey-50',
+  },
+};
+
+export const EventCard: FC<EventCardProps> = memo(
+  ({
+    status,
+    dateTime,
+    price,
+    isOpenForAll = false,
+    title,
+    organizer,
+    location,
+    languages,
+    tags = [],
+    attendees = [],
+    attendeeCount = 0,
+    buttonLabel,
+    buttonOnClick,
+    buttonUrl,
+    buttonNewTab = false,
+    imageSrc = '',
+    imageAlt = '',
+    width = '360px',
+    className,
+    cardContentClassName,
+    ...rest
+  }) => {
+    const config = statusConfig[status];
+    const isFree = price.toLowerCase() === 'free';
+
+    const statusBadge = (
+      <span
+        className={clsx(
+          'hfn-px-3 hfn-py-1 rounded-full text-sm font-medium uppercase tracking-wide',
+          config.bgClass,
+          config.textClass
+        )}
+      >
+        {config.label}
+      </span>
+    );
+
+    const dateBar = (
+      <div className="hfn-bg-grey-600 hfn-px-4 hfn-py-2 flex items-center hfn-gap-2 hfn-grey-50">
+        <HFNIcon name="calendar" size={16} color="#fff" />
+        <span className="text-sm font-medium">{dateTime}</span>
+      </div>
+    );
+
+    const content = (
+      <div className={clsx('flex flex-col hfn-p-4', cardContentClassName)}>
+        <div className="hfn-mb-3">
+          <span
+            className={clsx(
+              'text-lg font-bold',
+              isFree ? 'hfn-success-S300' : 'hfn-grey-900'
+            )}
+          >
+            {price}
+          </span>
+          {isOpenForAll && isFree && (
+            <span className="hfn-ml-2 hfn-px-3 hfn-py-1 hfn-bg-blue-P50 hfn-blue-P300 text-xs font-medium rounded-full">
+              Open for All
+            </span>
+          )}
+        </div>
+
+        <h3 className="hfn-h4 hfn-grey-900 hfn-mb-2 line-clamp-2">{title}</h3>
+
+        <div className="flex items-center hfn-gap-2 hfn-mb-2 hfn-grey-300 text-sm">
+          <HFNIcon name="home" size={14} />
+          <span>By {organizer}</span>
+        </div>
+
+        <div className="flex items-center hfn-gap-2 hfn-mb-2 hfn-grey-300 text-sm">
+          <HFNIcon name="map-pin" size={14} />
+          <span>{location}</span>
+        </div>
+
+        <div className="flex items-center hfn-gap-2 hfn-mb-3 hfn-grey-300 text-sm">
+          <HFNIcon name="globe" size={14} />
+          <span>{languages}</span>
+        </div>
+
+        {tags.length > 0 && (
+          <div className="flex flex-wrap hfn-gap-2 hfn-mb-3">
+            {tags.map((tag) => (
+              <span
+                key={tag}
+                className="hfn-px-3 hfn-py-1 hfn-bg-blue-P50 hfn-blue-P300 text-xs font-medium uppercase rounded-full"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {attendees.length > 0 && attendeeCount > 0 && (
+          <div className="flex items-center hfn-gap-2 hfn-mb-4">
+            <HFNAvatar variant="group" max={4} size="sm">
+              {attendees.slice(0, 4).map((a, i) => (
+                <HFNAvatar
+                  key={i}
+                  variant="default"
+                  src={a.src}
+                  alt={a.alt}
+                  fallbackText={a.fallbackText}
+                />
+              ))}
+            </HFNAvatar>
+            <span className="text-sm hfn-grey-300">
+              {attendeeCount.toLocaleString()} Attending
+            </span>
+          </div>
+        )}
+
+        {buttonUrl ? (
+          <SmartLink
+            href={buttonUrl}
+            newTab={buttonNewTab}
+            className="block w-full"
+          >
+            <HFNButton
+              label={buttonLabel}
+              variant="solid"
+              color="primary"
+              className="w-full hfn-py-3 rounded-lg"
+            />
+          </SmartLink>
+        ) : (
+          <HFNButton
+            label={buttonLabel}
+            variant="solid"
+            color="primary"
+            onClick={buttonOnClick}
+            className="w-full hfn-py-3 rounded-lg"
+          />
+        )}
+      </div>
+    );
+
+    return (
+      <HFNCard
+        {...rest}
+        width={width}
+        imageSrc={imageSrc || PLACEHOLDER_IMAGE}
+        imageAlt={imageAlt || title}
+        contentPosition="bottom"
+        imageHeight="200px"
+        className={clsx('overflow-hidden rounded-xl hfn-shadow-z8', className)}
+        cardContentClassName="!hfn-pt-0 !hfn-pb-0"
+        overlays={[
+          {
+            content: statusBadge,
+            position: 'top-left',
+            bgClassName: '!bg-transparent',
+            textClassName: '',
+            className: '!hfn-p-0',
+          },
+          {
+            content: dateBar,
+            position: 'bottom-full',
+            bgClassName: 'hfn-bg-grey-600',
+            textClassName: 'hfn-grey-50',
+            className: '!hfn-px-0 !hfn-py-0 w-full rounded-b-lg',
+          },
+        ]}
+        title={null}
+        moreContent={content}
+      />
+    );
+  }
+);
+
+EventCard.displayName = 'HFNEventCard';
+
+export default EventCard;
