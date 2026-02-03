@@ -176,3 +176,8 @@ export {
 //   SidebarComponent as HFNSidebar,
 //   type SidebarComponentProps,
 // } from './components/core/sidebar';
+
+export {
+  Stepper as HFNStepper,
+  type StepItem,
+} from './components/core/stepper';

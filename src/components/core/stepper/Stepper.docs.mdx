@@ -1,0 +1,64 @@
+import { Meta, Canvas, Source, Story } from '@storybook/addon-docs';
+import { Stepper } from './index';
+import { Demo } from './Stepper.stories';
+
+<Meta
+  title="Components/Stepper"
+  component={Stepper}
+  parameters={{
+    docs: { source: { type: 'code' } },
+  }}
+/>
+
+# Stepper
+
+A stepper component used to guide users through multi-step workflows.
+Supports vertical and horizontal layouts with active, completed, and inactive states.
+
+---
+
+## Features
+
+- Vertical and horizontal layouts
+- Supports **active**, **completed**, and **inactive** states
+- Fully custom React content per step
+- Tailwind-based styling
+- Icon or number inside step circle
+
+---
+
+## Props
+
+- `stepsData:` Array of step objects and color code of steps
+- `activeStepId:` Currently active step id
+- `direction?: 'vertical' | 'horizontal'`
+- `onStepChange:` Callback when step changes
+
+---
+---
+
+## Status Semantics
+
+* **active** – Current step
+* **completed** – Finished step
+* **inactive** – Upcoming or disabled step
+
+---
+
+## Notes
+
+* The stepper is intentionally **headless** regarding navigation logic
+* Step transitions should be handled by the parent flow controller
+* Ideal for forms, evaluations, onboarding, and review workflows
+
+
+## Import
+
+  `import { Stepper } from '@hfn-uicore/core';`
+
+## Example
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>
+
