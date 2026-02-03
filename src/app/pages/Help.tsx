@@ -56,7 +56,7 @@ function Help() {
     },
     {
       content:
-        'Because HFN uiCore is a compiled design system, not a JIT framework. Allowing arbitrary classes would lead to unpredictable styles and potential conflicts. Instead, we provide a curated set of utility classes that align with HFN design principles, ensuring consistency and maintainability across all applications using the design system.',
+        'Arbitrary Tailwind classes (Eg: h-[40px], text-[#ccc]) will not work in HFN uiCore is a compiled design system, not a JIT framework. Allowing arbitrary classes would lead to unpredictable styles and potential conflicts. Instead, we provide a curated set of utility classes that align with HFN design principles, ensuring consistency and maintainability across all applications using the design system.',
       header: 'Why can’t I use arbitrary Tailwind classes?',
       id: 'q5',
     },

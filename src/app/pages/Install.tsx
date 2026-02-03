@@ -130,8 +130,8 @@ $env:CODEARTIFACT_AUTH_TOKEN = (aws codeartifact get-authorization-token --domai
           </div>
           <p className="my-6">
             Finally check the developer guidelines page before getting start
-            with the development to understand on best practices, do's and
-            dont's while using HFN Design System -{' '}
+            with the development to understand best practices, do's and dont's
+            while using HFN Design System -{' '}
             <Link to="/getting-started" className="custom">
               {' '}
               Developer Guidlines{' '}

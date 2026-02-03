@@ -78,8 +78,9 @@ function QuickStart() {
         <section className="hfn-my-4 ">
           <b>Developer Guidelines</b>
           <p className="hfn-mb-2 hfn-mt-2">
-            Check the developer guidelines page before getting started to
-            understand on best practices & do's and dont's.
+            Check the developer guidelines page before getting start with the
+            development to understand best practices, do's and dont's while
+            using HFN Design System.
             <Link to="/getting-started" className="custom">
               {' '}
               Developer Guidlines{' '}
