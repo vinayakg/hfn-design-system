@@ -3918,5 +3918,21 @@
       "value": "bg-[#E6EBF5]"
     }
   ]
+},
+  {
+  "label": "Skeleton",
+  "name": "HFNSkeleton",
+  "importText": "import { HFNSkeleton } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNSkeleton skeletonData={{ skeletonWrapper: 'space-y-6', data: [{ type: 'profile', count: 2, size: 'sm' }, { type: 'profile', count: 1, size: 'lg' }, { type: 'line', count: 3, size: 'lg' }, { type: 'line', count: 2, size: 'xl' }, { type: 'box', count: 3, size: 'md' }] }} />",
+  "storybookUrl": "/play/?path=/docs/components-skeleton--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "skeletonData",
+      "type": "STRING",
+      "description": "Main configuration object for rendering skeleton layouts.",
+      "value": ""
+    }
+  ]
 }
 ]
