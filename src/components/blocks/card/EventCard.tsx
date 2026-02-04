@@ -153,73 +153,80 @@ export const EventCard: FC<EventCardProps> = memo(
     }
 
     const content = (
-      <div className={clsx('flex flex-col hfn-p-4', cardContentClassName)}>
-        <div className="hfn-mb-3">
-          <span
-            className={clsx(
-              'text-lg font-bold',
-              isFree ? 'hfn-success-S300' : 'hfn-grey-900'
-            )}
-          >
-            {price}
-          </span>
-          {isOpenForAll && isFree && (
-            <span className="hfn-ml-2 hfn-px-3 hfn-py-1 hfn-bg-blue-P50 hfn-blue-P300 text-xs font-medium rounded-full">
-              Open for All
+      <div
+        className={clsx(
+          'flex flex-col flex-1 min-h-0 hfn-p-4',
+          cardContentClassName
+        )}
+      >
+        <div className="flex-1 min-h-0">
+          <div className="hfn-mb-3">
+            <span
+              className={clsx(
+                'text-lg font-bold',
+                isFree ? 'hfn-success-S300' : 'hfn-grey-900'
+              )}
+            >
+              {price}
             </span>
+            {isOpenForAll && isFree && (
+              <span className="hfn-ml-2 hfn-px-3 hfn-py-1 hfn-bg-blue-P50 hfn-blue-P300 text-xs font-medium rounded-full">
+                Open for All
+              </span>
+            )}
+          </div>
+
+          <h3 className="hfn-h4 hfn-grey-900 hfn-mb-2 line-clamp-2">{title}</h3>
+
+          <div className="flex items-center hfn-gap-2 hfn-mb-2 hfn-grey-300 text-sm">
+            <HFNIcon name="home" size={14} />
+            <span>By {organizer}</span>
+          </div>
+
+          <div className="flex items-center hfn-gap-2 hfn-mb-2 hfn-grey-300 text-sm">
+            <HFNIcon name="map-pin" size={14} />
+            <span>{location}</span>
+          </div>
+
+          <div className="flex items-center hfn-gap-2 hfn-mb-3 hfn-grey-300 text-sm">
+            <HFNIcon name="globe" size={14} />
+            <span>{languages}</span>
+          </div>
+
+          {tags.length > 0 && (
+            <div className="flex flex-wrap hfn-gap-2 hfn-mb-3">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="hfn-px-3 hfn-py-1 hfn-bg-blue-P50 hfn-blue-P300 text-xs font-medium uppercase rounded-full"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {attendees.length > 0 && attendeeCount > 0 && (
+            <div className="flex items-center hfn-gap-2 hfn-mb-4">
+              <HFNAvatar variant="group" max={4} size="sm">
+                {attendees.slice(0, 4).map((a, i) => (
+                  <HFNAvatar
+                    key={i}
+                    variant="default"
+                    src={a.src}
+                    alt={a.alt}
+                    fallbackText={a.fallbackText}
+                  />
+                ))}
+              </HFNAvatar>
+              <span className="text-sm hfn-grey-300">
+                {attendeeCount.toLocaleString()} Attending
+              </span>
+            </div>
           )}
         </div>
 
-        <h3 className="hfn-h4 hfn-grey-900 hfn-mb-2 line-clamp-2">{title}</h3>
-
-        <div className="flex items-center hfn-gap-2 hfn-mb-2 hfn-grey-300 text-sm">
-          <HFNIcon name="home" size={14} />
-          <span>By {organizer}</span>
-        </div>
-
-        <div className="flex items-center hfn-gap-2 hfn-mb-2 hfn-grey-300 text-sm">
-          <HFNIcon name="map-pin" size={14} />
-          <span>{location}</span>
-        </div>
-
-        <div className="flex items-center hfn-gap-2 hfn-mb-3 hfn-grey-300 text-sm">
-          <HFNIcon name="globe" size={14} />
-          <span>{languages}</span>
-        </div>
-
-        {tags.length > 0 && (
-          <div className="flex flex-wrap hfn-gap-2 hfn-mb-3">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="hfn-px-3 hfn-py-1 hfn-bg-blue-P50 hfn-blue-P300 text-xs font-medium uppercase rounded-full"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {attendees.length > 0 && attendeeCount > 0 && (
-          <div className="flex items-center hfn-gap-2 hfn-mb-4">
-            <HFNAvatar variant="group" max={4} size="sm">
-              {attendees.slice(0, 4).map((a, i) => (
-                <HFNAvatar
-                  key={i}
-                  variant="default"
-                  src={a.src}
-                  alt={a.alt}
-                  fallbackText={a.fallbackText}
-                />
-              ))}
-            </HFNAvatar>
-            <span className="text-sm hfn-grey-300">
-              {attendeeCount.toLocaleString()} Attending
-            </span>
-          </div>
-        )}
-
-        <div className="flex flex-col hfn-my-3 hfn-gap-2 md:hfn-gap-3">
+        <div className="flex flex-col mt-auto hfn-pt-3 hfn-gap-2 md:hfn-gap-3">
           {buttonUrl ? (
             <SmartLink
               href={buttonUrl}
@@ -255,7 +262,7 @@ export const EventCard: FC<EventCardProps> = memo(
         contentPosition="bottom"
         imageHeight="200px"
         className={clsx(
-          'overflow-hidden rounded-xl hfn-shadow-z8 min-h-[500px]',
+          'overflow-hidden rounded-xl hfn-shadow-z8 min-h-[500px] h-full flex flex-col',
           className
         )}
         cardContentClassName="!hfn-pt-0"
