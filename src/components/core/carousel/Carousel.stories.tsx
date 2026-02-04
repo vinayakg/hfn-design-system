@@ -280,7 +280,7 @@ const eventHeroSlides: EventHeroSlide[] = [
     date: 'October 10-12, 2025',
     location: 'Kanha Shanti Vanam, Hyderabad, India',
     image:
-      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&h=600&fit=crop',
+      'https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg',
     buttonLabel: 'Register Now',
     onButtonClick: () => {},
   },
@@ -290,7 +290,7 @@ const eventHeroSlides: EventHeroSlide[] = [
     date: 'November 15-17, 2025',
     location: 'Kanha Shanti Vanam, Hyderabad, India',
     image:
-      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=600&fit=crop',
+      'https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg',
     buttonLabel: 'Register Now',
   },
   {
@@ -299,7 +299,7 @@ const eventHeroSlides: EventHeroSlide[] = [
     date: 'December 5-7, 2025',
     location: 'Kanha Shanti Vanam, Hyderabad, India',
     image:
-      'https://images.unsplash.com/photo-1511578314322-379afb476865?w=1200&h=600&fit=crop',
+      'https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg',
     buttonLabel: 'Register Now',
   },
 ];

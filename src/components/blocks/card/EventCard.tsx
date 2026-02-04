@@ -47,10 +47,16 @@ export interface EventCardProps
   /** Image source */
   imageSrc?: string;
   imageAlt?: string;
+  /** Override status badge background class (e.g. custom theme). Falls back to status default when omitted. */
+  statusBadgeBgClass?: string;
+  /** Override status badge text class. Falls back to status default when omitted. */
+  statusBadgeTextClass?: string;
+  /** Optional icon to show before the status badge label (e.g. <HFNIcon name="check" size={14} />). */
+  statusBadgeIcon?: React.ReactNode;
 }
 
 const PLACEHOLDER_IMAGE =
-  'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200"%3E%3Crect fill="%23E8E8E9" width="400" height="200"/%3E%3Ccircle cx="200" cy="100" r="40" fill="%23fff"/%3E%3C/svg%3E';
+  'https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg';
 
 const statusConfig: Record<
   EventStatus,
@@ -95,20 +101,26 @@ export const EventCard: FC<EventCardProps> = memo(
     width = '360px',
     className,
     cardContentClassName,
+    statusBadgeBgClass,
+    statusBadgeTextClass,
+    statusBadgeIcon,
     ...rest
   }) => {
     const config = status ? statusConfig[status] : null;
     const isFree = price.toLowerCase() === 'free';
+    const badgeBgClass = statusBadgeBgClass ?? config?.bgClass;
+    const badgeTextClass = statusBadgeTextClass ?? config?.textClass;
 
     const statusBadge =
       config && status ? (
         <span
           className={clsx(
-            'hfn-px-3 hfn-py-1 rounded-full text-sm font-medium uppercase tracking-wide',
-            config.bgClass,
-            config.textClass
+            'hfn-px-3 hfn-py-1 rounded-full text-xs   font-medium uppercase tracking-wide inline-flex items-center hfn-gap-2',
+            badgeBgClass,
+            badgeTextClass
           )}
         >
+          {statusBadgeIcon}
           {config.label}
         </span>
       ) : null;
@@ -207,28 +219,30 @@ export const EventCard: FC<EventCardProps> = memo(
           </div>
         )}
 
-        {buttonUrl ? (
-          <SmartLink
-            href={buttonUrl}
-            newTab={buttonNewTab}
-            className="block w-full"
-          >
+        <div className="flex flex-col hfn-my-3 hfn-gap-2 md:hfn-gap-3">
+          {buttonUrl ? (
+            <SmartLink
+              href={buttonUrl}
+              newTab={buttonNewTab}
+              className="block w-full"
+            >
+              <HFNButton
+                label={buttonLabel}
+                variant="solid"
+                color="primary"
+                className="w-full hfn-py-3 rounded-lg"
+              />
+            </SmartLink>
+          ) : (
             <HFNButton
               label={buttonLabel}
               variant="solid"
               color="primary"
+              onClick={buttonOnClick}
               className="w-full hfn-py-3 rounded-lg"
             />
-          </SmartLink>
-        ) : (
-          <HFNButton
-            label={buttonLabel}
-            variant="solid"
-            color="primary"
-            onClick={buttonOnClick}
-            className="w-full hfn-py-3 rounded-lg"
-          />
-        )}
+          )}
+        </div>
       </div>
     );
 
@@ -240,8 +254,11 @@ export const EventCard: FC<EventCardProps> = memo(
         imageAlt={imageAlt || title}
         contentPosition="bottom"
         imageHeight="200px"
-        className={clsx('overflow-hidden rounded-xl hfn-shadow-z8', className)}
-        cardContentClassName="!hfn-pt-0 !hfn-pb-0"
+        className={clsx(
+          'overflow-hidden rounded-xl hfn-shadow-z8 min-h-[500px]',
+          className
+        )}
+        cardContentClassName="!hfn-pt-0"
         overlays={overlays}
         title={null}
         moreContent={content}
