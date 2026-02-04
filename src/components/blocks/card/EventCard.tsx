@@ -16,10 +16,10 @@ export interface EventCardProps
     HFNCardProps,
     'title' | 'description' | 'actions' | 'overlays' | 'overlayIcons'
   > {
-  /** Event status for the badge */
-  status: EventStatus;
-  /** Date and time string (e.g., "Jan 22 - Feb 3, 2026 • 6:30 AM - 6:00 PM") */
-  dateTime: string;
+  /** Event status for the badge. Omit to hide status badge. */
+  status?: EventStatus;
+  /** Date and time string (e.g., "Jan 22 - Feb 3, 2026 • 6:30 AM - 6:00 PM"). Omit to hide date bar. */
+  dateTime?: string;
   /** Price display: "Free" or currency string like "₹ 2250" */
   price: string;
   /** Show "Open for All" badge when event is free */
@@ -97,27 +97,48 @@ export const EventCard: FC<EventCardProps> = memo(
     cardContentClassName,
     ...rest
   }) => {
-    const config = statusConfig[status];
+    const config = status ? statusConfig[status] : null;
     const isFree = price.toLowerCase() === 'free';
 
-    const statusBadge = (
-      <span
-        className={clsx(
-          'hfn-px-3 hfn-py-1 rounded-full text-sm font-medium uppercase tracking-wide',
-          config.bgClass,
-          config.textClass
-        )}
-      >
-        {config.label}
-      </span>
-    );
+    const statusBadge =
+      config && status ? (
+        <span
+          className={clsx(
+            'hfn-px-3 hfn-py-1 rounded-full text-sm font-medium uppercase tracking-wide',
+            config.bgClass,
+            config.textClass
+          )}
+        >
+          {config.label}
+        </span>
+      ) : null;
 
-    const dateBar = (
+    const dateBar = dateTime ? (
       <div className="hfn-bg-grey-600 hfn-px-4 hfn-py-2 flex items-center hfn-gap-2 hfn-grey-50">
         <HFNIcon name="calendar" size={16} color="#fff" />
         <span className="text-sm font-medium">{dateTime}</span>
       </div>
-    );
+    ) : null;
+
+    const overlays: NonNullable<HFNCardProps['overlays']> = [];
+    if (statusBadge) {
+      overlays.push({
+        content: statusBadge,
+        position: 'top-left',
+        bgClassName: '!bg-transparent',
+        textClassName: '',
+        className: '!hfn-p-0',
+      });
+    }
+    if (dateBar) {
+      overlays.push({
+        content: dateBar,
+        position: 'bottom-full',
+        bgClassName: 'hfn-bg-grey-600',
+        textClassName: 'hfn-grey-50',
+        className: '!hfn-px-0 !hfn-py-0 w-full rounded-b-lg',
+      });
+    }
 
     const content = (
       <div className={clsx('flex flex-col hfn-p-4', cardContentClassName)}>
@@ -221,22 +242,7 @@ export const EventCard: FC<EventCardProps> = memo(
         imageHeight="200px"
         className={clsx('overflow-hidden rounded-xl hfn-shadow-z8', className)}
         cardContentClassName="!hfn-pt-0 !hfn-pb-0"
-        overlays={[
-          {
-            content: statusBadge,
-            position: 'top-left',
-            bgClassName: '!bg-transparent',
-            textClassName: '',
-            className: '!hfn-p-0',
-          },
-          {
-            content: dateBar,
-            position: 'bottom-full',
-            bgClassName: 'hfn-bg-grey-600',
-            textClassName: 'hfn-grey-50',
-            className: '!hfn-px-0 !hfn-py-0 w-full rounded-b-lg',
-          },
-        ]}
+        overlays={overlays}
         title={null}
         moreContent={content}
       />
