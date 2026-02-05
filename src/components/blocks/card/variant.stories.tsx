@@ -4,6 +4,7 @@ import DonationCard from './DonationCard';
 import ProfileCard from './ProfileCard';
 import NewsCard from './NewsCard';
 import ProductCard from './ProductCard';
+import EventCard from './EventCard';
 import { CodeWindow } from '@/components/shared/CodeWindow';
 
 const meta: Meta<typeof DonationCard> = {
@@ -142,6 +143,25 @@ export const Variant = () => {
     iconName: 'heart',
     iconPosition: 'left',
   }}
+/>`.trim();
+
+  const eventCardCode = `import { HFNEventCard } from '@hfn-uicore/core';
+
+<HFNEventCard
+  status="registration-open"
+  dateTime="Jan 22 - Feb 3, 2026 • 6:30 AM - 6:00 PM"
+  price="Free"
+  isOpenForAll
+  title="153rd Birth Anniversary of Pujya Shri Lalaji Maharaj - 2026"
+  organizer="Heartfulness"
+  location="Kanha Shanti Vanam • 2.5 km away"
+  languages="English, Hindi, Telugu"
+  tags={["Spiritual Observance", "In-Person"]}
+  attendees={[{ src: "..." }, { src: "..." }, { src: "..." }, { src: "..." }]}
+  attendeeCount={12540}
+  buttonLabel="Register"
+  buttonOnClick={() => {}}
+  imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
 />`.trim();
 
   return (
@@ -312,6 +332,70 @@ export const Variant = () => {
           <div>
             <CodeWindow code={productCardCode} />
           </div>
+        </div>
+      </div>
+
+      <div className="hfn-pt-6">
+        <h3 className="hfn-h4">Event Card</h3>
+        <hr />
+        <div className="flex flex-wrap hfn-gap-6 hfn-pt-4">
+          <EventCard
+            status="registration-open"
+            dateTime="Jan 22 - Feb 3, 2026 • 6:30 AM - 6:00 PM"
+            price="Free"
+            isOpenForAll
+            title="153rd Birth Anniversary of Pujya Shri Lalaji Maharaj - 2026"
+            organizer="Heartfulness"
+            location="Kanha Shanti Vanam • 2.5 km away"
+            languages="English, Hindi, Telugu"
+            tags={['Spiritual Observance', 'In-Person']}
+            attendees={[
+              { fallbackText: 'A' },
+              { fallbackText: 'B' },
+              { fallbackText: 'C' },
+              { fallbackText: 'D' },
+            ]}
+            attendeeCount={12540}
+            buttonLabel="Register"
+            buttonOnClick={() => {}}
+            imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+          />
+          <EventCard
+            status="registration-open"
+            dateTime="Feb 10 - Feb 12, 2026 • 9:00 AM - 5:00 PM"
+            price="₹ 2250"
+            title="Neuro Rhythms 2026"
+            organizer="Tranquil Waters Retreat"
+            location="Heartfulness Meditation Center, Tiruvallur • 2.5 km away"
+            languages="English"
+            tags={['Youth', 'In-Person']}
+            attendees={[
+              { fallbackText: 'A' },
+              { fallbackText: 'B' },
+              { fallbackText: 'C' },
+              { fallbackText: 'D' },
+            ]}
+            attendeeCount={1254}
+            buttonLabel="Register"
+            buttonOnClick={() => {}}
+            imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+          />
+          <EventCard
+            status="coming-soon"
+            dateTime="Mar 1 - Mar 5, 2026 • 10:00 AM - 4:00 PM"
+            price="₹ 400"
+            title="Heartful Adizes Leadership Foundations"
+            organizer="Tranquil Waters Retreat"
+            location="Kanha Shanti Vanam • 2.5 km away"
+            languages="English"
+            tags={['Trainings', 'In-Person']}
+            buttonLabel="View Details"
+            buttonOnClick={() => {}}
+            imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+          />
+        </div>
+        <div className="hfn-pt-4">
+          <CodeWindow code={eventCardCode} />
         </div>
       </div>
     </div>

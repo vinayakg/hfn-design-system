@@ -303,6 +303,16 @@ interface CardSlide {
 }
 ```
 
+### GenericCardSlide
+Generic cards variant—each slide is a ReactNode. Use EventCard, ProductCard, or any custom card design. Use `cardsToShow` (4, 3, or 2; default 4) to control how many cards are visible. Set `backgroundColorClassName` (e.g. `hfn-bg-blue-P50`, `hfn-bg-background-light`) to apply a background.
+
+```typescript
+interface GenericCardSlide {
+  id: string | number;
+  content: ReactNode;
+}
+```
+
 ### EventSlide
 ```typescript
 interface EventSlide {
