@@ -1,0 +1,73 @@
+import { Meta, Story, Canvas, Source } from '@storybook/addon-docs';
+import { SkeletonModule } from './index';
+import { Demo } from './Skeleton.stories';
+
+<Meta
+  title="Components/Skeleton"
+  component={SkeletonModule}
+  parameters={{
+    docs: { source: { type: 'code' } },
+  }}
+/>
+
+# Skeleton
+
+A configurable loading placeholder component built using **shadcn/ui Skeleton**.  
+Supports multiple skeleton layouts such as **profile cards**, **lines**, and **boxes**, driven by a declarative configuration.
+
+---
+
+## Props
+
+Here is a list of all props available for `SkeletonModule`:
+
+- `skeletonData:` – Main configuration object for rendering skeleton layouts.
+- skeletonData consist of skeletonWrapper to provide the className and data is an array of configuration objects where each object defines the skeleton variant (profile, line, or box), how many times it should render, and the size to use.
+
+data consist following fields.
+
+**type** - type of skeleton is as follows
+ - **profile** – Avatar + lines + content box
+
+ - **line** – Text placeholders
+
+ - **box** – Rectangular content blocks
+
+**count** - Number of skeletons to render for that variant.
+
+**size** - Controls dimensions using predefined Tailwind mappings: 
+
+  - **sm** - small
+
+  - **md** - medium
+
+  - **lg** - large
+
+  - **xl** - extra large
+
+className - Additional Tailwind classes applied per skeleton item.
+
+```ts
+type SkeletonDataProps = {
+  skeletonWrapper?: string;
+  data: SkeletonItem[];
+};
+
+<Source
+  language="tsx"
+  code={
+    <HFNSkeleton
+      skeletonData={{
+        skeletonWrapper: 'space-y-6',
+        data: [
+          { type: 'profile', count: 2, size: 'sm' },
+          { type: 'profile', count: 1, size: 'lg' },
+          { type: 'line', count: 3, size: 'lg' },
+          { type: 'line', count: 2, size: 'xl' },
+          { type: 'box', count: 3, size: 'md' },
+        ],
+      }}
+    />
+  }
+/>;
+```

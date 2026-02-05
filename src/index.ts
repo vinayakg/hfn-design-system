@@ -172,6 +172,8 @@ export {
   type PressReleaseItem,
 } from './components/blocks/press-release';
 
+export { SkeletonModule as HFNSkeleton } from './components/core/skeleton';
+
 // export {
 //   SidebarComponent as HFNSidebar,
 //   type SidebarComponentProps,
