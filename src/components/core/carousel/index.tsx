@@ -15,6 +15,8 @@ import {
   CommunityTestimonialSlide,
   ContentSlide,
   EventSlide,
+  EventHeroSlide,
+  GenericCardSlide,
   ImpactCardSlide,
   OverlayInfoSlide,
   ProductGridSlide,
@@ -30,6 +32,8 @@ import CardSlideComponent from './components/CardSlide';
 import CommunityTestimonialSlideComponent from './components/CommunityTestimonialSlide';
 import ContentSlideComponent from './components/ContentSlide';
 import EventSlideComponent from './components/EventSlide';
+import EventHeroSlideComponent from './components/EventHeroSlide';
+import GenericCardSlideComponent from './components/GenericCardSlide';
 import ImpactCardSlideComponent from './components/ImpactCardSlide';
 import SplitShowcaseSlideComponent from './components/SplitShowcaseSlide';
 import ImageGallerySlideComponent from './components/ImageGallerySlide';
@@ -47,6 +51,8 @@ const carouselVariants = cva('relative w-full overflow-visible', {
       bannerHero: 'pb-8',
       card: '',
       event: 'bg-gradient-to-r from-purple-50 to-pink-50',
+      eventHero: 'bg-transparent',
+      generic: 'bg-transparent',
       content: 'bg-black/50',
       testimonial: 'bg-gradient-to-br from-orange-100 to-orange-200',
       imageGallery: '',
@@ -79,6 +85,8 @@ export interface HFNCarouselProps
     | 'bannerHero'
     | 'card'
     | 'event'
+    | 'eventHero'
+    | 'generic'
     | 'content'
     | 'testimonial'
     | 'imageGallery'
@@ -113,6 +121,10 @@ export interface HFNCarouselProps
   // Player testimonial variant specific
   backgroundImage?: string;
   sectionTitleText?: string;
+  /** Background color class for generic variant (e.g. "hfn-bg-blue-P50", "hfn-bg-background-light"). Defaults to transparent when not provided. */
+  backgroundColorClassName?: string;
+  /** Generic variant only: number of cards to show (4, 3, or 2). Default 4. Overrides cardsPerView when set. */
+  cardsToShow?: 4 | 3 | 2;
 }
 
 // ============= Main Carousel Component =============
@@ -137,6 +149,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       sectionTitle,
       backgroundImage,
       sectionTitleText,
+      backgroundColorClassName,
+      cardsToShow = 4,
     },
     ref
   ) => {
@@ -152,6 +166,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     const touchEndX = React.useRef<number>(0);
     const impactCardContainerRef = React.useRef<HTMLDivElement>(null);
     const [cardWidth, setCardWidth] = React.useState<number>(0);
+    const [genericContainerWidth, setGenericContainerWidth] =
+      React.useState<number>(0);
 
     const resolvedVariant = (variant ?? 'card') as NonNullable<
       HFNCarouselProps['variant']
@@ -169,25 +185,40 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       resolvedVariant === 'communityTestimonial';
     const isImageGalleryVariant = resolvedVariant === 'imageGallery';
     const isPlayerTestimonialVariant = resolvedVariant === 'playerTestimonial';
+    const isEventHeroVariant = resolvedVariant === 'eventHero';
+    const isGenericVariant = resolvedVariant === 'generic';
     const isPagedVariant =
       isProductGridVariant ||
       isCaptionedCardVariant ||
       isCommunityTestimonialVariant;
 
-    // Responsive cards per view for paged variants (books, captioned cards) and impact cards
-    const getCardsPerView = React.useCallback(() => {
-      if (!isPagedVariant && !isImpactCardVariant) return 1;
+    // Generic variant: cardsToShow (4|3|2) maps to responsive counts
+    const genericCardsConfig = React.useMemo(() => {
+      if (cardsToShow === 2) return { desktop: 2, tablet: 2, mobile: 1 };
+      if (cardsToShow === 3) return { desktop: 3, tablet: 3, mobile: 1 };
+      return { desktop: 4, tablet: 3, mobile: 1 };
+    }, [cardsToShow]);
 
-      const defaultCards = cardsPerView ?? {
-        desktop: 4,
-        tablet: 3,
-        mobile: 1,
-      };
+    // Responsive cards per view for paged variants (books, captioned cards), impact cards, and generic
+    const getCardsPerView = React.useCallback(() => {
+      if (!isPagedVariant && !isImpactCardVariant && !isGenericVariant)
+        return 1;
+
+      const defaultCards = isGenericVariant
+        ? genericCardsConfig
+        : (cardsPerView ?? { desktop: 4, tablet: 3, mobile: 1 });
 
       if (windowWidth >= 1024) return defaultCards.desktop;
       if (windowWidth >= 768) return defaultCards.tablet;
       return defaultCards.mobile;
-    }, [isPagedVariant, isImpactCardVariant, cardsPerView, windowWidth]);
+    }, [
+      isPagedVariant,
+      isImpactCardVariant,
+      isGenericVariant,
+      cardsPerView,
+      genericCardsConfig,
+      windowWidth,
+    ]);
 
     const cardsPerViewCount = getCardsPerView();
 
@@ -221,34 +252,49 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       }
     }, [cardsPerViewCount, isPagedVariant, currentPage, totalPages]);
 
-    // Measure card width for impact card variant (single card navigation)
+    // Measure card width for impact card and event carousel variants (single card navigation)
     React.useEffect(() => {
-      if (!isImpactCardVariant || !impactCardContainerRef.current) return;
+      if (
+        (!isImpactCardVariant && !isGenericVariant) ||
+        !impactCardContainerRef.current
+      )
+        return;
 
       const updateCardWidth = () => {
         const container = impactCardContainerRef.current;
         if (!container) return;
 
-        const flexContainer = container.querySelector(
-          '.flex.items-stretch'
-        ) as HTMLElement;
-        if (!flexContainer) return;
+        const gapPx = windowWidth >= 1024 ? 24 : windowWidth >= 768 ? 24 : 16;
 
-        // Get the first card element to measure actual width
-        const firstCard = flexContainer.querySelector(
-          '[role="group"]'
-        ) as HTMLElement;
-        if (!firstCard) return;
+        if (isGenericVariant) {
+          // Generic: size cards from container so exactly cardsPerViewCount fit
+          const containerWidth = container.offsetWidth;
+          const horizontalPadding =
+            windowWidth >= 768 ? 0 : windowWidth >= 640 ? 24 : 16;
+          const availableWidth = containerWidth - horizontalPadding;
+          setGenericContainerWidth(availableWidth);
+          const cardWidthPx =
+            (availableWidth - (cardsPerViewCount - 1) * gapPx) /
+            cardsPerViewCount;
+          setCardWidth(Math.max(0, cardWidthPx) + gapPx);
+        } else {
+          // Impact: measure first card
+          const flexContainer = container.querySelector(
+            '.flex.items-stretch'
+          ) as HTMLElement;
+          if (!flexContainer) return;
 
-        // Get computed gap from CSS (Tailwind gap classes)
-        const computedGap = window.getComputedStyle(flexContainer).gap;
-        const gapPx =
-          parseFloat(computedGap) ||
-          (windowWidth >= 768 ? 24 : windowWidth >= 640 ? 16 : 12);
+          const firstCard = flexContainer.querySelector(
+            '[role="group"]'
+          ) as HTMLElement;
+          if (!firstCard) return;
 
-        const cardWidth = firstCard.offsetWidth;
-        const cardWidthWithGap = cardWidth + gapPx;
-        setCardWidth(cardWidthWithGap);
+          const computedGap = window.getComputedStyle(flexContainer).gap;
+          const gap = parseFloat(computedGap) || gapPx;
+
+          const cardWidthVal = firstCard.offsetWidth;
+          setCardWidth(cardWidthVal + gap);
+        }
       };
 
       const timer = setTimeout(updateCardWidth, 100);
@@ -257,7 +303,13 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         clearTimeout(timer);
         window.removeEventListener('resize', updateCardWidth);
       };
-    }, [isImpactCardVariant, cardsPerViewCount, windowWidth, slides.length]);
+    }, [
+      isImpactCardVariant,
+      isGenericVariant,
+      cardsPerViewCount,
+      windowWidth,
+      slides.length,
+    ]);
 
     // Check prefers-reduced-motion
     React.useEffect(() => {
@@ -295,7 +347,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
             const img = new Image();
             img.src = cardSlide.image;
           }
-        } else if (isImpactCardVariant) {
+        } else if (isImpactCardVariant || isGenericVariant) {
           const impactSlide = slide as ImpactCardSlide;
           if (impactSlide.image) {
             const img = new Image();
@@ -309,6 +361,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       isProductGridVariant,
       isCaptionedCardVariant,
       isImpactCardVariant,
+      isGenericVariant,
       isCommunityTestimonialVariant,
       totalPages,
       cardsPerViewCount,
@@ -329,7 +382,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         const maxIndex = Math.max(totalSlides - cardsPerViewCount, 0);
         setCurrentIndex(Math.min(nextIndex, maxIndex));
         onSlideChange?.(nextIndex);
-      } else if (isImpactCardVariant) {
+      } else if (isImpactCardVariant || isGenericVariant) {
         // Single card navigation for impact cards (one card at a time)
         const maxIndex = totalSlides - cardsPerViewCount;
         if (currentIndex < maxIndex || loop) {
@@ -386,6 +439,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       isProductGridVariant,
       isCaptionedCardVariant,
       isImpactCardVariant,
+      isGenericVariant,
       isCommunityTestimonialVariant,
       cardsPerViewCount,
     ]);
@@ -398,7 +452,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         const prevIndex = prevPage * cardsPerViewCount;
         setCurrentIndex(Math.max(prevIndex, 0));
         onSlideChange?.(prevIndex);
-      } else if (isImpactCardVariant) {
+      } else if (isImpactCardVariant || isGenericVariant) {
         // Single card navigation for impact cards (one card at a time)
         if (currentIndex > 0 || loop) {
           const prevIndex =
@@ -437,6 +491,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       isProductGridVariant,
       isCaptionedCardVariant,
       isImpactCardVariant,
+      isGenericVariant,
       isCommunityTestimonialVariant,
       cardsPerViewCount,
     ]);
@@ -478,7 +533,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
             Math.min(slideIndex, totalSlides - cardsPerViewCount)
           );
           onSlideChange?.(slideIndex);
-        } else if (isImpactCardVariant) {
+        } else if (isImpactCardVariant || isGenericVariant) {
           // For impact cards, index represents card index (one card at a time)
           const slideIndex = Math.max(0, Math.min(index, totalSlides - 1));
           setCurrentIndex(slideIndex);
@@ -497,6 +552,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         onSlideChange,
         isProductGridVariant,
         isImpactCardVariant,
+        isGenericVariant,
         cardsPerViewCount,
         totalSlides,
         autoPlay,
@@ -563,6 +619,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
     }, [
       isPagedVariant,
       isImpactCardVariant,
+      isGenericVariant,
       loop,
       currentPage,
       currentIndex,
@@ -589,6 +646,20 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         case 'event':
           return (
             <EventSlideComponent slide={slide as EventSlide} key={index} />
+          );
+        case 'eventHero':
+          return (
+            <EventHeroSlideComponent
+              slide={slide as EventHeroSlide}
+              key={index}
+            />
+          );
+        case 'generic':
+          return (
+            <GenericCardSlideComponent
+              slide={slide as GenericCardSlide}
+              key={index}
+            />
           );
         case 'content':
           return (
@@ -1003,6 +1074,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         ref={ref}
         className={cn(
           carouselVariants({ variant: resolvedVariant }),
+          backgroundColorClassName,
           className
         )}
         onMouseEnter={() => setIsHovered(true)}
@@ -1013,21 +1085,25 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
         onKeyDown={handleKeyDown}
         role="region"
         aria-label={
-          isProductGridVariant
-            ? 'Featured books carousel'
-            : isSplitVariant
-              ? 'Event spotlight carousel'
-              : isOverlayInfoVariant
-                ? 'Research insights carousel'
-                : isCaptionedCardVariant
-                  ? 'Featured stories carousel'
-                  : isSplitHeroVariant
-                    ? 'Sports hero carousel'
-                    : isImpactCardVariant
-                      ? 'Impact cards carousel'
-                      : isCommunityTestimonialVariant
-                        ? 'Community testimonials carousel'
-                        : 'Carousel'
+          isGenericVariant
+            ? 'Generic cards carousel'
+            : isEventHeroVariant
+              ? 'Event hero carousel'
+              : isProductGridVariant
+                ? 'Featured books carousel'
+                : isSplitVariant
+                  ? 'Event spotlight carousel'
+                  : isOverlayInfoVariant
+                    ? 'Research insights carousel'
+                    : isCaptionedCardVariant
+                      ? 'Featured stories carousel'
+                      : isSplitHeroVariant
+                        ? 'Sports hero carousel'
+                        : isImpactCardVariant
+                          ? 'Impact cards carousel'
+                          : isCommunityTestimonialVariant
+                            ? 'Community testimonials carousel'
+                            : 'Carousel'
         }
         tabIndex={0}
       >
@@ -1221,23 +1297,28 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               isCaptionedCardVariant && 'pb-3'
             )}
             style={isCaptionedCardVariant ? { padding: '0 0 8px' } : undefined}
-            ref={isImpactCardVariant ? impactCardContainerRef : undefined}
+            ref={
+              isImpactCardVariant || isGenericVariant
+                ? impactCardContainerRef
+                : undefined
+            }
           >
             <div
               className="flex transition-transform ease-in-out"
               style={{
-                transform: isImpactCardVariant
-                  ? cardWidth > 0
-                    ? `translateX(-${currentIndex * cardWidth}px)`
-                    : 'translateX(0)'
-                  : isPagedVariant
-                    ? `translateX(-${currentPage * 100}%)`
-                    : `translateX(-${currentIndex * 100}%)`,
+                transform:
+                  isImpactCardVariant || isGenericVariant
+                    ? cardWidth > 0
+                      ? `translateX(-${currentIndex * cardWidth}px)`
+                      : 'translateX(0)'
+                    : isPagedVariant
+                      ? `translateX(-${currentPage * 100}%)`
+                      : `translateX(-${currentIndex * 100}%)`,
                 transitionDuration: prefersReducedMotion ? '0ms' : '500ms',
               }}
             >
-              {isImpactCardVariant ? (
-                // Impact cards: render all cards in a continuous row, move one card at a time
+              {isImpactCardVariant || isGenericVariant ? (
+                // Impact cards / Generic: render all cards in a continuous row, move one card at a time
                 <div
                   className={cn(
                     'flex items-stretch gap-3 sm:gap-4 md:gap-6',
@@ -1245,27 +1326,43 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                   )}
                 >
                   {slides.map((slide, index) => {
-                    const slidesPerView = getSlidesPerView(windowWidth);
+                    const slidesPerView = isGenericVariant
+                      ? cardsPerViewCount
+                      : getSlidesPerView(windowWidth);
 
                     const gap =
-                      windowWidth >= 1024 ? 24 : windowWidth >= 768 ? 8 : 4;
+                      windowWidth >= 1024 ? 24 : windowWidth >= 768 ? 24 : 16;
+
+                    const genericCardWidthPx =
+                      isGenericVariant &&
+                      genericContainerWidth > 0 &&
+                      slidesPerView >= 1
+                        ? (genericContainerWidth - (slidesPerView - 1) * gap) /
+                          slidesPerView
+                        : 0;
 
                     const flexBasis =
-                      slidesPerView >= 2
-                        ? `calc((100% - (${Math.floor(slidesPerView) - 1} * ${gap}px)) / ${slidesPerView})`
-                        : '300px';
+                      genericCardWidthPx > 0
+                        ? `${genericCardWidthPx}px`
+                        : slidesPerView >= 2
+                          ? `calc((100% - (${Math.floor(slidesPerView) - 1} * ${gap}px)) / ${slidesPerView})`
+                          : '300px';
 
                     return (
                       <div
                         key={index}
-                        className="
-                            flex items-stretch
-                            min-w-[300px]     /* mobile */
-                            sm:min-w-[350px]
-                            md:min-w-0
-                          "
+                        className={cn(
+                          'flex items-stretch',
+                          !isGenericVariant &&
+                            'min-w-[300px] sm:min-w-[350px] md:min-w-0',
+                          isGenericVariant && 'flex-shrink-0'
+                        )}
                         style={{
                           flex: `0 0 ${flexBasis}`,
+                          ...(genericCardWidthPx > 0 && {
+                            minWidth: genericCardWidthPx,
+                            maxWidth: genericCardWidthPx,
+                          }),
                         }}
                         role="group"
                         aria-roledescription="slide"
@@ -1335,6 +1432,30 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                 ))
               )}
             </div>
+          </div>
+        )}
+
+        {/* Event Hero Variant - Pagination Dots (filled blue active, outline inactive) */}
+        {showDots && isEventHeroVariant && totalSlides > 1 && (
+          <div className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2 flex hfn-gap-2">
+            {slides.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => goToSlide(idx)}
+                className={cn(
+                  'h-2 w-2 rounded-full transition-all duration-300 cursor-pointer',
+                  idx === currentIndex
+                    ? 'hfn-bg-blue-P300 w-4'
+                    : 'bg-transparent border-2 border-white/80 w-2 hover:border-white'
+                )}
+                style={{
+                  transitionDuration: prefersReducedMotion ? '0ms' : '300ms',
+                }}
+                aria-label={`Go to slide ${idx + 1}`}
+                aria-current={idx === currentIndex ? 'true' : undefined}
+                type="button"
+              />
+            ))}
           </div>
         )}
 
@@ -1531,6 +1652,38 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           </div>
         )}
 
+        {/* Navigation Arrows - For Event Hero Variant */}
+        {showArrows && isEventHeroVariant && totalSlides > 1 && (
+          <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between hfn-px-4 z-20 pointer-events-none">
+            <button
+              onClick={goToPrev}
+              className={cn(
+                'pointer-events-auto h-10 w-10 rounded-full flex items-center justify-center cursor-pointer transition-all duration-300',
+                'hfn-bg-background-light border border-white/60 hover:bg-white',
+                !loop && !canScrollPrev && 'opacity-40 cursor-not-allowed'
+              )}
+              disabled={!loop && !canScrollPrev}
+              aria-label="Previous slide"
+              type="button"
+            >
+              <ChevronLeft className="h-5 w-5 hfn-grey-900" />
+            </button>
+            <button
+              onClick={goToNext}
+              className={cn(
+                'pointer-events-auto h-10 w-10 rounded-full flex items-center justify-center cursor-pointer transition-all duration-300',
+                'hfn-bg-background-light border border-white/60 hover:bg-white',
+                !loop && !canScrollNext && 'opacity-40 cursor-not-allowed'
+              )}
+              disabled={!loop && !canScrollNext}
+              aria-label="Next slide"
+              type="button"
+            >
+              <ChevronRight className="h-5 w-5 hfn-grey-900" />
+            </button>
+          </div>
+        )}
+
         {/* Navigation Arrows - For Other Variants */}
         {showArrows &&
           !isBannerHeroVariant &&
@@ -1539,9 +1692,11 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           !isCaptionedCardVariant &&
           !isSplitHeroVariant &&
           !isImpactCardVariant &&
+          !isGenericVariant &&
           !isCommunityTestimonialVariant &&
           !isImageGalleryVariant &&
-          !isPlayerTestimonialVariant && (
+          !isPlayerTestimonialVariant &&
+          !isEventHeroVariant && (
             <div
               className={cn(
                 'absolute z-10 flex gap-2',
@@ -1608,8 +1763,8 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           </div>
         )}
 
-        {/* Impact Card Variant - Progress Bar & Navigation */}
-        {isImpactCardVariant && totalSlides > 1 && (
+        {/* Impact Card & Event Carousel Variant - Progress Bar & Navigation */}
+        {(isImpactCardVariant || isGenericVariant) && totalSlides > 1 && (
           <div
             className="flex items-center gap-2 sm:gap-3 mx-auto my-4 sm:my-5 px-4 sm:px-6 md:px-0 max-w-[90%]"
             role="tablist"
@@ -1678,9 +1833,11 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           !isCaptionedCardVariant &&
           !isSplitHeroVariant &&
           !isImpactCardVariant &&
+          !isGenericVariant &&
           !isCommunityTestimonialVariant &&
           !isImageGalleryVariant &&
-          !isPlayerTestimonialVariant && (
+          !isPlayerTestimonialVariant &&
+          !isEventHeroVariant && (
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
               {Array.from({ length: totalSlides }).map((_, index) => (
                 <button
@@ -1734,6 +1891,8 @@ export type {
   CommunityTestimonialSlide,
   ContentSlide,
   EventSlide,
+  EventHeroSlide,
+  GenericCardSlide,
   ImpactCardSlide,
   OverlayInfoSlide,
   ProductGridSlide,

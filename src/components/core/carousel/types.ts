@@ -78,6 +78,20 @@ export interface EventSlide {
   buttons?: CarouselButton[];
 }
 
+/** Hero-style event slide: full-width image, dark overlay, centered content */
+export interface EventHeroSlide {
+  id: string | number;
+  title: string;
+  date: string;
+  location: string;
+  image: string;
+  imageAlt?: string;
+  buttonLabel?: string;
+  onButtonClick?: () => void;
+  buttonUrl?: string;
+  buttonNewTab?: boolean;
+}
+
 export interface ContentSlide {
   id: string | number;
   category?: string;
@@ -250,10 +264,17 @@ export interface PlayerTestimonialSlide {
   playerImageAlt?: string;
 }
 
+/** Generic card slide: each slide is a ReactNode. Use for flexible card designs (EventCard, custom cards, etc.). */
+export interface GenericCardSlide {
+  id: string | number;
+  content: ReactNode;
+}
+
 export type CarouselSlide =
   | BannerHeroSlide
   | CardSlide
   | EventSlide
+  | EventHeroSlide
   | ContentSlide
   | TestimonialSlide
   | ImageGallerySlide
@@ -264,4 +285,5 @@ export type CarouselSlide =
   | SplitHeroSlide
   | ImpactCardSlide
   | CommunityTestimonialSlide
-  | PlayerTestimonialSlide;
+  | PlayerTestimonialSlide
+  | GenericCardSlide;

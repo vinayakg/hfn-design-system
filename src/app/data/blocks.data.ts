@@ -59,4 +59,13 @@ export const blocksData = [
     route: '?path=/docs/blocks-pressrelease--docs',
     imageAlt: 'Press Realease',
   },
+  {
+    id: 'eventCarousel',
+    title: 'Event Carousel',
+    description:
+      'Carousel block for a single section of event cards (e.g. Featured Events or Upcoming Events), with navigation and progress indicator',
+    imageSrc: cardImage,
+    route: '?path=/docs/blocks-event-carousel--docs',
+    imageAlt: 'Event Carousel',
+  },
 ];
