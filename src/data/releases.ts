@@ -1,5 +1,17 @@
 export const releaseData = [
   {
+    version: '1.0.2',
+    releaseDate: '2026-02-05',
+    enhancements: [
+      'Added two new components. HFNSkeleton, EventsCard and EventCard Carousel.',
+    ],
+  },
+  {
+    version: '1.0.1',
+    releaseDate: '2026-01-28',
+    bugFixes: ['Documentation path updated for the VS Code extension.'],
+  },
+  {
     version: '1.0.0',
     releaseDate: '2026-01-28',
     bugFixes: [

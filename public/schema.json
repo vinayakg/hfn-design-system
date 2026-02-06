@@ -4,7 +4,7 @@
     "name" : "HFNBreadcrumb",
     "importText": "import { HFNBreadcrumb } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNBreadcrumb menuItems={[{'label': 'Categories'},{'label': 'Sports'},{'label': 'Football'},{'label': 'Countries'},{'label': 'Spain'},{'label': 'F.C. Barcelona'},{'label': 'Squad'}]} />",
-    "storybookUrl": "/play/?path=/docs/components-breadcrumb--docs",
+    "storybookUrl": "?path=/docs/components-breadcrumb--docs",
     "deprecated": false,
     "props": [
       {
@@ -20,7 +20,7 @@
     "name" : "HFNCard",
     "importText": "import { HFNCard } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNCard title={'Demo Card'} subTitle={'description for title'} children={<div>write the body content here</div>} className='className' />",
-    "storybookUrl": "/play/?path=/docs/components-card--docs",
+    "storybookUrl": "?path=/docs/components-card--docs",
     "deprecated": false,
     "props": [
       {
@@ -52,9 +52,9 @@
   {
     "label": "Accordion",
     "name" : "HFNAccordion",
-    "importText": "import { Accordion as HFNAccordion } from '@hfn-uicore/core';",
+    "importText": "import { HFNAccordion } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNAccordion type='single' defaultValue='item-1' items={[{ id: 'item-1', header: 'Section 1', content: 'Content for section 1' }, { id: 'item-2', header: 'Section 2', content: 'Content for section 2' }]} />",
-    "storybookUrl": "/play/?path=/docs/components-accordion--docs",
+    "storybookUrl": "?path=/docs/components-accordion--docs",
     "deprecated": false,
     "props": [
       {
@@ -98,9 +98,9 @@
   {
     "label": "Alert Modal",
     "name" : "HFNAlertModal",
-    "importText": "import { AlertModal as HFNAlertModal } from '@hfn-uicore/core';",
+    "importText": "import { HFNAlertModal } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNAlertModal title=\"Delete item\" icon=\"warning\" defaultOpen={false}>Are you sure you want to delete this item?</HFNAlertModal>",
-    "storybookUrl": "/play/?path=/docs/components-alert-modal--docs",
+    "storybookUrl": "?path=/docs/components-alert-modal--docs",
     "deprecated": false,
     "props": [
       {
@@ -200,7 +200,7 @@
     "name" : "HFNAutocomplete",
     "importText": "import { HFNAutocomplete } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNAutocomplete selected={null} onChange={(v) => console.log(v)} fetchProps={{ url: '/api/options' }} placeholder=\"Search...\" multiple={true} />",
-    "storybookUrl": "/play/?path=/docs/elements-autocomplete--docs",
+    "storybookUrl": "?path=/docs/elements-autocomplete--docs",
     "deprecated": false,
     "props": [
       {
@@ -270,7 +270,7 @@
     "name" : "HFNAvatar",
     "importText": "import { HFNAvatar } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNAvatar variant=\"default\" src=\"/images/user.jpg\" alt=\"John Doe\" size=\"md\" status=\"online\" />",
-    "storybookUrl": "/play/?path=/docs/components-avatar--docs",
+    "storybookUrl": "?path=/docs/components-avatar--docs",
     "deprecated": false,
     "props": [
       {
@@ -358,7 +358,7 @@
     "name" : "HFNBadge",
     "importText": "import { HFNBadge } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNBadge color=\"primary\" variant=\"solid\">New</HFNBadge>",
-    "storybookUrl": "/play/?path=/docs/components-badge--docs",
+    "storybookUrl": "?path=/docs/components-badge--docs",
     "deprecated": false,
     "props": [
       {
@@ -410,7 +410,7 @@
     "name" : "HFNButton",
     "importText": "import { HFNButton } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNButton label=\"Click Me\" variant=\"solid\" color=\"primary\" />",
-    "storybookUrl": "/play/?path=/docs/components-button--docs",
+    "storybookUrl": "?path=/docs/components-button--docs",
     "deprecated": false,
     "props": [
       {
@@ -474,7 +474,7 @@
     "name" : "HFNInputCalendar",
     "importText": "import { HFNInputCalendar } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNInputCalendar mode=\"single\" placeholder=\"Select date\" onChange={(v) => console.log(v)} />",
-    "storybookUrl": "/play/?path=/docs/elements-input-calendar--docs",
+    "storybookUrl": "?path=/docs/elements-input-calendar--docs",
     "deprecated": false,
     "props": [
       {
@@ -550,7 +550,7 @@
     "name" : "HFNCarousel",
     "importText": "import { HFNCarousel } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNCarousel slides={slidesData} variant=\"card\" autoPlay={true} showDots={true} showArrows={true} />",
-    "storybookUrl": "/play/?path=/docs/components-carousel--docs",
+    "storybookUrl": "?path=/docs/components-carousel--docs",
     "deprecated": false,
     "props": [
       {
@@ -644,7 +644,7 @@
     "name" : "HFNCheckbox",
     "importText": "import { HFNCheckbox } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNCheckbox label=\"Accept Terms\" size=\"md\" color=\"auto\" checked={true} />",
-    "storybookUrl": "/play/?path=/docs/elements-checkbox--docs",
+    "storybookUrl": "?path=/docs/elements-checkbox--docs",
     "deprecated": false,
     "props": [
       {
@@ -702,7 +702,7 @@
     "name" : "HFNCityAutocomplete",
     "importText": "import { HFNCityAutocomplete } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNCityAutocomplete dataFetchUrl=\"/api\" defaultCountry=\"IN\" allowClear={true} onChange={(city) => console.log(city)} />",
-    "storybookUrl": "/play/?path=/docs/elements-city-autocomplete--docs",
+    "storybookUrl": "?path=/docs/elements-city-autocomplete--docs",
     "deprecated": false,
     "props": [
       {
@@ -772,7 +772,7 @@
     "name" : "HFNDataTable",
     "importText": "import { HFNDataTable } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNDataTable options={{ url: '/api/users', columns: [{ field: 'name', header: 'Name' }] }} />",
-    "storybookUrl": "/play/?path=/docs/components-datatable--docs",
+    "storybookUrl": "?path=/docs/components-datatable--docs",
     "deprecated": false,
     "props": [
       {
@@ -823,8 +823,8 @@
     "label": "Footer",
     "name" : "HFNFooter",
     "importText": "import { HFNFooter } from '@hfn-uicore/core';",
-    "codeSnippet": "<HFNFooter data={{\n  playStoreUrl: '',\n  appStoreUrl: '',\n  copyRightText: '© 2025 Heartfulness',\n  termsLink: '/terms',\n  privacyLink: '/privacy',\n  footerLogo: { url: '/logo.svg', width: 120, height: 40 },\n  playStoreLogo: { url: '/playstore.svg', width: 120, height: 40 },\n  appStoreLogo: { url: '/appstore.svg', width: 120, height: 40 },\n  footerMenus: [\n    {\n      title: 'About',\n      menuItem: [\n        { text: 'Mission', url: '/mission', newTab: false },\n        { text: 'Team', url: '/team', newTab: false }\n      ]\n    }\n  ],\n  socialMenu: {\n    title: 'Follow Us',\n    menuItem: [\n      {\n        text: 'Facebook',\n        url: '#',\n        newTab: true,\n        icon: { url: '/fb.svg' }\n      }\n    ]\n  }\n}} />",
-    "storybookUrl": "/play/?path=/docs/components-footer--docs",
+    "codeSnippet": "<HFNFooter data={{\n  playStoreUrl: '',\n  appStoreUrl: '',\n  copyRightText: '© 2025 Heartfulness',\n  termsLink: '/terms',\n  privacyLink: '/privacy',\n  footerLogo: { url: '/logo.svg', width: 120, height: 40 },\n  playStoreLogo: { url: 'store.svg', width: 120, height: 40 },\n  appStoreLogo: { url: '/appstore.svg', width: 120, height: 40 },\n  footerMenus: [\n    {\n      title: 'About',\n      menuItem: [\n        { text: 'Mission', url: '/mission', newTab: false },\n        { text: 'Team', url: '/team', newTab: false }\n      ]\n    }\n  ],\n  socialMenu: {\n    title: 'Follow Us',\n    menuItem: [\n      {\n        text: 'Facebook',\n        url: '#',\n        newTab: true,\n        icon: { url: '/fb.svg' }\n      }\n    ]\n  }\n}} />",
+    "storybookUrl": "?path=/docs/components-footer--docs",
     "deprecated": false,
     "props": [
       {
@@ -846,7 +846,7 @@
     "name" : "HFNHeader",
     "importText": "import { HFNHeader } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNHeader\n  logo={{ url: '/logo.svg', alt: 'Logo', width: 120, height: 40 }}\n  menuItems={[\n    {\n      id: 1,\n      text: 'About',\n      url: '/about',\n      subItems: [\n        { id: 11, text: 'Mission', url: '/about/mission' },\n        { id: 12, text: 'Team', url: '/about/team' }\n      ]\n    },\n    { id: 2, text: 'Events', url: '/events' }\n  ]}\n  locales={[\n    { code: 'en', label: 'English' },\n    { code: 'hi', label: 'Hindi' }\n  ]}\n  selectedLocale=\"en\"\n  onLocaleChange={(code) => console.log(code)}\n  onSignIn={() => console.log('Sign In')}\n  onSignOut={() => console.log('Sign Out')}\n  user={null}\n/>",
-    "storybookUrl": "/play/?path=/docs/components-header--docs",
+    "storybookUrl": "?path=/docs/components-header--docs",
     "deprecated": false,
     "props": [
       {
@@ -910,7 +910,7 @@
     "name" : "HFNIcon",
     "importText": "import { HFNIcon } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNIcon name=\"heart\" size={24} color=\"red\" />",
-    "storybookUrl": "/play/?path=/docs/components-icon--docs",
+    "storybookUrl": "?path=/docs/components-icon--docs",
     "deprecated": false,
     "props": [
       {
@@ -950,7 +950,7 @@
     "name" : "HFNInputText",
     "importText": "import { HFNInputText } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNInputText name=\"fullName\" required onChange={(v) => console.log(v)} placeholder=\"Enter your name\" />",
-    "storybookUrl": "/play/?path=/docs/elements-input-text--docs",
+    "storybookUrl": "?path=/docs/elements-input-text--docs",
     "deprecated": false,
     "props": [
       {
@@ -1050,7 +1050,7 @@
     "name" : "HFNModal",
     "importText": "import { HFNModal } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNModal title=\"Sample Modal\" icon=\"info\" trigger={<button>Open Modal</button>}>\n  <p>This is modal content.</p>\n</HFNModal>",
-    "storybookUrl": "/play/?path=/docs/components-alert-modal--docs",
+    "storybookUrl": "?path=/docs/components-alert-modal--docs",
     "deprecated": false,
     "props": [
       {
@@ -1132,7 +1132,7 @@
     "name" : "HFNPhoneInput",
     "importText": "import { HFNPhoneInput } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNPhoneInput name=\"mobile\" country=\"IN\" onChange={(val) => console.log(val)} />",
-    "storybookUrl": "/play/?path=/docs/elements-phone-input--docs",
+    "storybookUrl": "?path=/docs/elements-phone-input--docs",
     "deprecated": false,
     "props": [
       {
@@ -1202,7 +1202,7 @@
     "name" : "HFNRadioGroup",
     "importText": "import { HFNRadioGroup } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNRadioGroup\n  value=\"option1\"\n  onValueChange={(val) => console.log(val)}\n  options=[\n    { value: 'option1', label: 'Option 1' },\n    { value: 'option2', label: 'Option 2' }\n  ]\n/>",
-    "storybookUrl": "/play/?path=/docs/elements-radio-group--docs",
+    "storybookUrl": "?path=/docs/elements-radio-group--docs",
     "deprecated": false,
     "props": [
       {
@@ -1260,7 +1260,7 @@
     "name" : "HFNSelect",
     "importText": "import { HFNSelect } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNSelect placeholder=\"Select option\" options={[{ value: '1', label: 'Option 1' }]} />",
-    "storybookUrl": "/play/?path=/docs/elements-input-select--docs",
+    "storybookUrl": "?path=/docs/elements-input-select--docs",
     "deprecated": false,
     "props": [
       {
@@ -1342,7 +1342,7 @@
     "name": "HFNSlider",
     "importText": "import { HFNSlider } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNSlider value={50} onChange={(v) => console.log(v)} />",
-    "storybookUrl": "/play/?path=/docs/components-slider--docs",
+    "storybookUrl": "?path=/docs/components-slider--docs",
     "deprecated": false,
     "props": [
       {
@@ -1436,7 +1436,7 @@
     "name": "HFNTab",
     "importText": "import { HFNTab } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNTab items={[{ id: 'tab1', label: 'Tab 1', content: <div>Content 1</div> }]} />",
-    "storybookUrl": "/play/?path=/docs/components-tab--docs",
+    "storybookUrl": "?path=/docs/components-tab--docs",
     "deprecated": false,
     "props": [
       {
@@ -1494,7 +1494,7 @@
     "name": "HFNTextarea",
     "importText": "import { HFNTextarea } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNTextarea placeholder=\"Enter your text\" />",
-    "storybookUrl": "/play/?path=/docs/elements-textarea--docs",
+    "storybookUrl": "?path=/docs/elements-textarea--docs",
     "deprecated": false,
     "props": [
       {
@@ -1558,7 +1558,7 @@
     "name": "HFNToaster",
     "importText": "import { HFNToaster, toaster } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNToaster position=\"top\" />",
-    "storybookUrl": "/play/?path=/docs/components-toaster--docs",
+    "storybookUrl": "?path=/docs/components-toaster--docs",
     "deprecated": false,
     "props": [
       {
@@ -1610,7 +1610,7 @@
     "name": "HFNToggle",
     "importText": "import { HFNToggle } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNToggle label=\"Enable Feature\" onCheckedChange={(v) => console.log(v)} />",
-    "storybookUrl": "/play/?path=/docs/elements-toggle--docs",
+    "storybookUrl": "?path=/docs/elements-toggle--docs",
     "deprecated": false,
     "props": [
       {
@@ -1668,7 +1668,7 @@
     "name": "HFNTooltip",
     "importText": "import { HFNTooltip } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNTooltip content=\"Tooltip text\" supportText=\"Additional info\"><button>Hover me</button></HFNTooltip>",
-    "storybookUrl": "/play/?path=/docs/components-tooltip--docs",
+    "storybookUrl": "?path=/docs/components-tooltip--docs",
     "deprecated": false,
     "props": [
       {
@@ -1714,7 +1714,7 @@
   "name": "HFNDonationCard",
   "importText": "import { HFNDonationCard } from '@hfn-uicore/core';",
   "codeSnippet": "<HFNDonationCard title=\"Plant a Tree\" subtitle=\"Help Nature\" description={<p>Support our environment initiatives</p>} readMoreUrl=\"/donate\" statData={{ title: 'Trees Donated', value: 120, icon: { name: 'sapling' } }} buttonProps={{ label: 'Donate', color: 'primary' }} />",
-  "storybookUrl": "/play/?path=/story/blocks-card--variant",
+  "storybookUrl": "?path=/story/blocks-card--variant",
   "deprecated": false,
   "props": [
     {
@@ -1723,7 +1723,7 @@
                 "label": "Breadcrumb",
                 "importText": "import { HFNBreadcrumb } from 'hfn-core-components';",
                 "codeSnippet": "<HFNBreadcrumb menuItems={[{'label': 'Categories'},{'label': 'Sports'},{'label': 'Football'},{'label': 'Countries'},{'label': 'Spain'},{'label': 'F.C. Barcelona'},{'label': 'Squad'}]} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-breadcrumb--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-breadcrumb--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -1737,8 +1737,8 @@
             {
                 "label": "Card",
                 "importText": "import { HFNCard } from 'hfn-core-components';",
-                "codeSnippet": "<HFNCard title={'Demo Card'} subTitle={'description for title'} children={<div>write the body content here</div>} className='className' />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-card--docs",
+                "codeSnippet": "<HFNCard title={'Demo Card'} children={<div>write the body content here</div>} className='className' />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-card--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -1769,9 +1769,9 @@
             },
             {
                 "label": "Accordion",
-                "importText": "import { Accordion as HFNAccordion } from 'hfn-core-components';",
+                "importText": "import { HFNAccordion } from 'hfn-core-components';",
                 "codeSnippet": "<HFNAccordion type='single' defaultValue='item-1' items={[{ id: 'item-1', header: 'Section 1', content: 'Content for section 1' }, { id: 'item-2', header: 'Section 2', content: 'Content for section 2' }]} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-accordion--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-accordion--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -1814,9 +1814,9 @@
             },
             {
                 "label": "Alert Modal",
-                "importText": "import { AlertModal as HFNAlertModal } from 'hfn-core-components';",
+                "importText": "import { HFNAlertModal } from 'hfn-core-components';",
                 "codeSnippet": "<HFNAlertModal title=\"Delete item\" icon=\"warning\" defaultOpen={false}>Are you sure you want to delete this item?</HFNAlertModal>",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-alert-modal--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-alert-modal--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -1915,7 +1915,7 @@
                 "label": "Avatar",
                 "importText": "import { HFNAvatar } from 'hfn-core-components';",
                 "codeSnippet": "<HFNAvatar variant=\"default\" src=\"../src/assets/images/user.jpg\" alt=\"John Doe\" size=\"md\" status=\"online\" />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-avatar--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-avatar--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -2002,7 +2002,7 @@
                 "label": "Badge",
                 "importText": "import { HFNBadge } from 'hfn-core-components';",
                 "codeSnippet": "<HFNBadge color=\"primary\" variant=\"solid\">New</HFNBadge>",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-badge--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-badge--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -2053,7 +2053,7 @@
                 "label": "Button",
                 "importText": "import { HFNButton } from 'hfn-core-components';",
                 "codeSnippet": "<HFNButton label=\"Click Me\" variant=\"solid\" color=\"primary\" />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-button--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-button--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -2116,7 +2116,7 @@
                 "label": "DataTable",
                 "importText": "import { HFNDataTable } from 'hfn-core-components';",
                 "codeSnippet": "<HFNDataTable options={{ url: '/api/users', columns: [{ field: 'name', header: 'Name' }] }} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-datatable--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-datatable--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -2166,8 +2166,8 @@
             {
                 "label": "Footer",
                 "importText": "import { HFNFooter } from 'hfn-core-components';",
-                "codeSnippet": "<HFNFooter data={{\n  playStoreUrl: '',\n  appStoreUrl: '',\n  copyRightText: '© 2025 Heartfulness',\n  termsLink: '/terms',\n  privacyLink: '/privacy',\n  footerLogo: { url: '/logo.svg', width: 120, height: 40 },\n  playStoreLogo: { url: '/playstore.svg', width: 120, height: 40 },\n  appStoreLogo: { url: '/appstore.svg', width: 120, height: 40 },\n  footerMenus: [\n    {\n      title: 'About',\n      menuItem: [\n        { text: 'Mission', url: '/mission', newTab: false },\n        { text: 'Team', url: '/team', newTab: false }\n      ]\n    }\n  ],\n  socialMenu: {\n    title: 'Follow Us',\n    menuItem: [\n      {\n        text: 'Facebook',\n        url: '#',\n        newTab: true,\n        icon: { url: '/fb.svg' }\n      }\n    ]\n  }\n}} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-footer--docs",
+                "codeSnippet": "<HFNFooter data={{\n  playStoreUrl: '',\n  appStoreUrl: '',\n  copyRightText: '© 2025 Heartfulness',\n  termsLink: '/terms',\n  privacyLink: '/privacy',\n  footerLogo: { url: '/logo.svg', width: 120, height: 40 },\n  playStoreLogo: { url: 'store.svg', width: 120, height: 40 },\n  appStoreLogo: { url: '/appstore.svg', width: 120, height: 40 },\n  footerMenus: [\n    {\n      title: 'About',\n      menuItem: [\n        { text: 'Mission', url: '/mission', newTab: false },\n        { text: 'Team', url: '/team', newTab: false }\n      ]\n    }\n  ],\n  socialMenu: {\n    title: 'Follow Us',\n    menuItem: [\n      {\n        text: 'Facebook',\n        url: '#',\n        newTab: true,\n        icon: { url: '/fb.svg' }\n      }\n    ]\n  }\n}} />",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-footer--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -2188,7 +2188,7 @@
                 "label": "Header",
                 "importText": "import { HFNHeader } from 'hfn-core-components';",
                 "codeSnippet": "<HFNHeader\n  logo={{ url: '/logo.svg', alt: 'Logo', width: 120, height: 40 }}\n  menuItems={[\n    {\n      id: 1,\n      text: 'About',\n      url: '/about',\n      subItems: [\n        { id: 11, text: 'Mission', url: '/about/mission' },\n        { id: 12, text: 'Team', url: '/about/team' }\n      ]\n    },\n    { id: 2, text: 'Events', url: '/events' }\n  ]}\n  locales={[\n    { code: 'en', label: 'English' },\n    { code: 'hi', label: 'Hindi' }\n  ]}\n  selectedLocale=\"en\"\n  onLocaleChange={(code) => console.log(code)}\n  onSignIn={() => console.log('Sign In')}\n  onSignOut={() => console.log('Sign Out')}\n  user={null}\n/>",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-header--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-header--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -2251,7 +2251,7 @@
                 "label": "Icon",
                 "importText": "import { HFNIcon } from 'hfn-core-components';",
                 "codeSnippet": "<HFNIcon name=\"heart\" size={24} color=\"red\" />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-icon--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-icon--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -2290,7 +2290,7 @@
                 "label": "Modal",
                 "importText": "import { HFNModal } from 'hfn-core-components';",
                 "codeSnippet": "<HFNModal title=\"Sample Modal\" icon=\"info\" trigger={<button>Open Modal</button>}>\n  <p>This is modal content.</p>\n</HFNModal>",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-alert-modal--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-alert-modal--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -2371,7 +2371,7 @@
                 "label": "Slider",
                 "importText": "import { HFNSlider } from 'hfn-core-components';",
                 "codeSnippet": "<HFNSlider value={50} onChange={(v) => console.log(v)} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-slider--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-slider--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -2464,7 +2464,7 @@
                 "label": "Tabs",
                 "importText": "import { HFNTab } from 'hfn-core-components';",
                 "codeSnippet": "<HFNTab items={[{ id: 'tab1', label: 'Tab 1', content: <div>Content 1</div> }]} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-tab--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-tab--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -2532,7 +2532,7 @@
                 "label": "Toaster",
                 "importText": "import { HFNToaster, toaster } from 'hfn-core-components';",
                 "codeSnippet": "<HFNToaster position=\"top\" />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-toaster--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-toaster--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -2583,7 +2583,7 @@
                 "label": "Toggle",
                 "importText": "import { HFNToggle } from 'hfn-core-components';",
                 "codeSnippet": "<HFNToggle label=\"Enable Feature\" onCheckedChange={(v) => console.log(v)} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-toggle--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/elements-toggle--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -2640,7 +2640,7 @@
                 "label": "Tooltip",
                 "importText": "import { HFNTooltip } from 'hfn-core-components';",
                 "codeSnippet": "<HFNTooltip content=\"Tooltip text\" supportText=\"Additional info\"><button>Hover me</button></HFNTooltip>",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-tooltip--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-tooltip--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -2687,7 +2687,7 @@
                 "label": "DonationCard",
                 "importText": "import { HFNDonationCard } from 'hfn-core-components';",
                 "codeSnippet": "<HFNDonationCard title=\"Plant a Tree\" subtitle=\"Help Nature\" description={<p>Support our environment initiatives</p>} readMoreUrl=\"/donate\" statData={{ title: 'Trees Donated', value: 120, icon: { name: 'sapling' } }} buttonProps={{ label: 'Donate', color: 'primary' }} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/story/blocks-card--variant",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/story/blocks-card--variant",
                 "deprecated": false,
                 "props": [
                     {
@@ -2738,7 +2738,7 @@
                 "label": "NewsCard",
                 "importText": "import { NewsCard } from 'hfn-core-components';",
                 "codeSnippet": "<NewsCard title={<h3>HFN Event Highlights</h3>} subtitle={<p>Spiritual gatherings</p>} description={<p>Read insights from recent Heartfulness events.</p>} date={new Date()} readMoreUrl=\"/news/1\" readMoreNewTab={false} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/story/blocks-card--variant",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/story/blocks-card--variant",
                 "deprecated": false,
                 "props": [
                     {
@@ -2788,7 +2788,7 @@
                 "label": "ProfileCard",
                 "importText": "import { ProfileCard } from 'hfn-core-components';",
                 "codeSnippet": "<ProfileCard title={<h3>John Doe</h3>} subtitle={<p>Trainer</p>} description={<p>Certified Heartfulness trainer with 10+ years of experience.</p>} readMoreUrl=\"/profile/john\" readMoreNewTab={false} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/story/blocks-card--variant",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/story/blocks-card--variant",
                 "deprecated": false,
                 "props": [
                     {
@@ -2837,7 +2837,7 @@
                 "label": "DynamicForm",
                 "importText": "import { DynamicForm } from 'hfn-core-components';",
                 "codeSnippet": "<DynamicForm formSchema={formSchema} initialValues={{}} onSubmit={(values) => console.log(values)} columns={2} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/blocks-dynamicform--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/blocks-dynamicform--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -2922,7 +2922,7 @@
                 "label": "FAQ",
                 "importText": "import { FAQ } from 'hfn-core-components';",
                 "codeSnippet": "<FAQ items={[{ value: 'q1', trigger: 'What is Heartfulness?', content: 'Heartfulness is...' }]} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/story/blocks-faq--demo",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/story/blocks-faq--demo",
                 "deprecated": false,
                 "props": [
                     {
@@ -2971,7 +2971,7 @@
                 "label": "PressRelease",
                 "importText": "import { PressRelease } from 'hfn-core-components';",
                 "codeSnippet": "<PressRelease title=\"Press Release\" items={[{ id: 1, logo: { src: '/logo.png', alt: 'Logo' }, headline: 'Sample Headline', readMoreUrl: 'https://example.com' }]} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/components-pressrelease--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/components-pressrelease--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -3006,7 +3006,7 @@
                 "label": "Autocomplete",
                 "importText": "import { HFNAutocomplete } from 'hfn-core-components';",
                 "codeSnippet": "<HFNAutocomplete selected={null} onChange={(v) => console.log(v)} fetchProps={{ url: '/api/options' }} placeholder=\"Search...\" multiple={true} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-autocomplete--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/elements-autocomplete--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -3075,7 +3075,7 @@
                 "label": "InputCalendar",
                 "importText": "import { InputCalendar } from 'hfn-core-components';",
                 "codeSnippet": "<InputCalendar mode=\"single\" placeholder=\"Select date\" onChange={(v) => console.log(v)} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-input-calendar--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/elements-input-calendar--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -3150,7 +3150,7 @@
                 "label": "Checkbox",
                 "importText": "import { HFNCheckbox } from 'hfn-core-components';",
                 "codeSnippet": "<HFNCheckbox label=\"Accept Terms\" size=\"md\" color=\"auto\" checked={true} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-checkbox--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/elements-checkbox--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -3207,7 +3207,7 @@
                 "label": "City Autocomplete",
                 "importText": "import { HFNCityAutocomplete } from 'hfn-core-components';",
                 "codeSnippet": "<HFNCityAutocomplete dataFetchUrl=\"/api\" defaultCountry=\"IN\" allowClear={true} onChange={(city) => console.log(city)} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-city-autocomplete--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/elements-city-autocomplete--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -3276,7 +3276,7 @@
                 "label": "InputText",
                 "importText": "import { HFNInputText } from 'hfn-core-components';",
                 "codeSnippet": "<HFNInputText name=\"fullName\" required onChange={(v) => console.log(v)} placeholder=\"Enter your name\" />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-input-text--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/elements-input-text--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -3375,7 +3375,7 @@
                 "label": "PhoneInput",
                 "importText": "import { HFNPhoneInput } from 'hfn-core-components';",
                 "codeSnippet": "<HFNPhoneInput name=\"mobile\" country=\"IN\" onChange={(val) => console.log(val)} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-phone-input--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/elements-phone-input--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -3444,7 +3444,7 @@
                 "label": "RadioGroup",
                 "importText": "import { HFNRadioGroup } from 'hfn-core-components';",
                 "codeSnippet": "<HFNRadioGroup\n  value=\"option1\"\n  onValueChange={(val) => console.log(val)}\n  options=[\n    { value: 'option1', label: 'Option 1' },\n    { value: 'option2', label: 'Option 2' }\n  ]\n/>",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-radio-group--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/elements-radio-group--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -3501,7 +3501,7 @@
                 "label": "Select",
                 "importText": "import { HFNSelect } from 'hfn-core-components';",
                 "codeSnippet": "<HFNSelect placeholder=\"Select option\" options={[{ value: '1', label: 'Option 1' }]} />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-input-select--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/elements-input-select--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -3582,7 +3582,7 @@
                 "label": "Textarea",
                 "importText": "import { HFNTextarea } from 'hfn-core-components';",
                 "codeSnippet": "<HFNTextarea placeholder=\"Enter your text\" />",
-                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org/play/?path=/docs/elements-textarea--docs",
+                "storybookUrl": "https://hfn-uicore.staging.heartfulness.org?path=/docs/elements-textarea--docs",
                 "deprecated": false,
                 "props": [
                     {
@@ -3649,7 +3649,7 @@
   "name": "HFNNewsCard",
   "importText": "import { HFNNewsCard } from '@hfn-uicore/core';",
   "codeSnippet": "<HFNNewsCard title={<h3>HFN Event Highlights</h3>} subtitle={<p>Spiritual gatherings</p>} description={<p>Read insights from recent Heartfulness events.</p>} date={new Date()} readMoreUrl=\"/news/1\" readMoreNewTab={false} />",
-  "storybookUrl": "/play/?path=/story/blocks-card--variant",
+  "storybookUrl": "?path=/story/blocks-card--variant",
   "deprecated": false,
   "props": [
     {
@@ -3706,7 +3706,7 @@
   "name": "HFNProfileCard",
   "importText": "import { HFNProfileCard } from '@hfn-uicore/core';",
   "codeSnippet": "<HFNProfileCard title={<h3>John Doe</h3>} subtitle={<p>Trainer</p>} description={<p>Certified Heartfulness trainer with 10+ years of experience.</p>} readMoreUrl=\"/profile/john\" readMoreNewTab={false} />",
-  "storybookUrl": "/play/?path=/story/blocks-card--variant",
+  "storybookUrl": "?path=/story/blocks-card--variant",
   "deprecated": false,
   "props": [
     {
@@ -3764,7 +3764,7 @@
   "name": "HFNDynamicForm",
   "importText": "import { HFNDynamicForm } from '@hfn-uicore/core';",
   "codeSnippet": "<HFNDynamicForm formSchema={formSchema} initialValues={{}} onSubmit={(values) => console.log(values)} columns={2} />",
-  "storybookUrl": "/play/?path=/docs/blocks-dynamicform--docs",
+  "storybookUrl": "?path=/docs/blocks-dynamicform--docs",
   "deprecated": false,
 
   "props": [
@@ -3855,7 +3855,7 @@
   "name": "HFNFAQ",
   "importText": "import { HFNFAQ } from '@hfn-uicore/core';",
   "codeSnippet": "<HFNFAQ items={[{ value: 'q1', trigger: 'What is Heartfulness?', content: 'Heartfulness is...' }]} />",
-  "storybookUrl": "/play/?path=/story/blocks-faq--demo",
+  "storybookUrl": "?path=/story/blocks-faq--demo",
   "deprecated": false,
 
   "props": [
@@ -3890,7 +3890,7 @@
   "name": "HFNPressRelease",
   "importText": "import { HFNPressRelease } from '@hfn-uicore/core';",
   "codeSnippet": "<HFNPressRelease title=\"Press Release\" items={[{ id: 1, logo: { src: '/logo.png', alt: 'Logo' }, headline: 'Sample Headline', readMoreUrl: 'https://example.com' }]} />",
-  "storybookUrl": "/play/?path=/docs/components-pressrelease--docs",
+  "storybookUrl": "?path=/docs/components-pressrelease--docs",
   "deprecated": false,
   "props": [
     {
@@ -3916,6 +3916,22 @@
       "type": "STRING",
       "description": "Background color for the component wrapper.",
       "value": "bg-[#E6EBF5]"
+    }
+  ]
+},
+  {
+  "label": "Skeleton",
+  "name": "HFNSkeleton",
+  "importText": "import { HFNSkeleton } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNSkeleton skeletonData={{ skeletonWrapper: 'space-y-6', data: [{ type: 'profile', count: 2, size: 'sm' }, { type: 'profile', count: 1, size: 'lg' }, { type: 'line', count: 3, size: 'lg' }, { type: 'line', count: 2, size: 'xl' }, { type: 'box', count: 3, size: 'md' }] }} />",
+  "storybookUrl": "/play/?path=/docs/components-skeleton--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "skeletonData",
+      "type": "STRING",
+      "description": "Main configuration object for rendering skeleton layouts.",
+      "value": ""
     }
   ]
 }

@@ -5,6 +5,8 @@ import type {
   BannerHeroSlide,
   CaptionedCardSlide,
   CommunityTestimonialSlide,
+  EventHeroSlide,
+  GenericCardSlide,
   ImpactCardSlide,
   ImageGallerySlide,
   OverlayInfoSlide,
@@ -14,6 +16,7 @@ import type {
   SplitShowcaseSlide,
   TestimonialSlide,
 } from './index';
+import { EventCard } from '@/components/blocks/card/EventCard';
 
 const meta: Meta<typeof HFNCarousel> = {
   title: 'Components/Carousel',
@@ -27,6 +30,8 @@ const meta: Meta<typeof HFNCarousel> = {
       control: { type: 'select' },
       options: [
         'bannerHero',
+        'eventHero',
+        'generic',
         'testimonial',
         'imageGallery',
         'productGrid',
@@ -89,6 +94,17 @@ const meta: Meta<typeof HFNCarousel> = {
     sectionTitleText: {
       control: 'text',
       description: 'Section title text for playerTestimonial variant',
+    },
+    backgroundColorClassName: {
+      control: 'text',
+      description:
+        'Background color class for generic variant (e.g. hfn-bg-blue-P50, hfn-bg-background-light)',
+    },
+    cardsToShow: {
+      control: { type: 'select' },
+      options: [4, 3, 2],
+      description:
+        'Generic variant only: number of cards to show (4, 3, or 2). Default 4.',
     },
   },
 };
@@ -253,6 +269,246 @@ const splitHeroPreset: Story['args'] = {
   showDots: true,
   showArrows: true,
   loop: true,
+};
+
+// ============= Event Hero Carousel =============
+
+const eventHeroSlides: EventHeroSlide[] = [
+  {
+    id: 1,
+    title: 'The 3rd International Conference on Health and Wellbeing – 2025',
+    date: 'October 10-12, 2025',
+    location: 'Kanha Shanti Vanam, Hyderabad, India',
+    image:
+      'https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg',
+    buttonLabel: 'Register Now',
+    onButtonClick: () => {},
+  },
+  {
+    id: 2,
+    title: 'Heartfulness Meditation Retreat 2025',
+    date: 'November 15-17, 2025',
+    location: 'Kanha Shanti Vanam, Hyderabad, India',
+    image:
+      'https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg',
+    buttonLabel: 'Register Now',
+  },
+  {
+    id: 3,
+    title: 'Youth Leadership Summit 2025',
+    date: 'December 5-7, 2025',
+    location: 'Kanha Shanti Vanam, Hyderabad, India',
+    image:
+      'https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg',
+    buttonLabel: 'Register Now',
+  },
+];
+
+const eventHeroPreset: Story['args'] = {
+  variant: 'eventHero',
+  slides: eventHeroSlides,
+  autoPlay: true,
+  autoPlayInterval: 6000,
+  showDots: true,
+  showArrows: true,
+  loop: true,
+};
+
+// ============= Generic Cards Carousel =============
+
+const genericSlides: GenericCardSlide[] = [
+  {
+    id: 1,
+    content: (
+      <EventCard
+        status="registration-open"
+        dateTime="Jan 22 - Feb 3, 2026 - 6:30 AM - 6:00 PM"
+        price="Free"
+        isOpenForAll
+        title="153rd Birth Anniversary of Pujya Shri Lalaji Maharaj - 2026"
+        organizer="Heartfulness"
+        location="Kanha Shanti Vanam - 2.5 km away"
+        languages="English, Hindi, Telugu"
+        tags={['Spiritual Observance', 'In-Person']}
+        attendees={[
+          { fallbackText: 'A' },
+          { fallbackText: 'B' },
+          { fallbackText: 'C' },
+          { fallbackText: 'D' },
+        ]}
+        attendeeCount={12540}
+        buttonLabel="Register"
+        buttonOnClick={() => {}}
+        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        width="100%"
+      />
+    ),
+  },
+  {
+    id: 2,
+    content: (
+      <EventCard
+        status="registration-open"
+        dateTime="Feb 10 - Feb 12, 2026 - 9:00 AM - 5:00 PM"
+        price="₹ 2250"
+        title="Neuro Rhythms 2026"
+        organizer="Tranquil Waters Retreat"
+        location="Heartfulness Meditation Center, Tiruvallur - 2.5 km away"
+        languages="English"
+        tags={['Youth', 'In-Person']}
+        attendees={[
+          { fallbackText: 'A' },
+          { fallbackText: 'B' },
+          { fallbackText: 'C' },
+          { fallbackText: 'D' },
+        ]}
+        attendeeCount={1254}
+        buttonLabel="Register"
+        buttonOnClick={() => {}}
+        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        width="100%"
+      />
+    ),
+  },
+  {
+    id: 3,
+    content: (
+      <EventCard
+        status="coming-soon"
+        dateTime="Mar 1 - Mar 5, 2026 - 10:00 AM - 4:00 PM"
+        price="₹ 400"
+        title="Heartful Adizes Leadership Foundations"
+        organizer="Tranquil Waters Retreat"
+        location="Kanha Shanti Vanam - 2.5 km away"
+        languages="English"
+        tags={['Trainings', 'In-Person']}
+        buttonLabel="View Details"
+        buttonOnClick={() => {}}
+        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        width="100%"
+      />
+    ),
+  },
+  {
+    id: 4,
+    content: (
+      <EventCard
+        status="coming-soon"
+        dateTime="Jan 16 - Jan 18, 2026 - 9:00 AM - 6:00 PM"
+        price="₹ 600"
+        title="Heartfulness Retreat 16th January - 18th January 2026"
+        organizer="Tranquil Waters Retreat"
+        location="Kanha Shanti Vanam - 2.5 km away"
+        languages="English"
+        tags={['Workshops & Retreats', 'In-Person']}
+        buttonLabel="View Details"
+        buttonOnClick={() => {}}
+        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        width="100%"
+      />
+    ),
+  },
+  {
+    id: 5,
+    content: (
+      <EventCard
+        status="registration-open"
+        dateTime="Jan 22 - Feb 3, 2026 - 6:30 AM - 6:00 PM"
+        price="Free"
+        isOpenForAll
+        title="153rd Birth Anniversary of Pujya Shri Lalaji Maharaj - 2026"
+        organizer="Heartfulness"
+        location="Kanha Shanti Vanam - 2.5 km away"
+        languages="English, Hindi, Telugu"
+        tags={['Spiritual Observance', 'In-Person']}
+        attendees={[
+          { fallbackText: 'A' },
+          { fallbackText: 'B' },
+          { fallbackText: 'C' },
+          { fallbackText: 'D' },
+        ]}
+        attendeeCount={12540}
+        buttonLabel="Register"
+        buttonOnClick={() => {}}
+        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        width="100%"
+      />
+    ),
+  },
+  {
+    id: 6,
+    content: (
+      <EventCard
+        status="registration-open"
+        dateTime="Feb 10 - Feb 12, 2026 - 9:00 AM - 5:00 PM"
+        price="₹ 2250"
+        title="Neuro Rhythms 2026"
+        organizer="Tranquil Waters Retreat"
+        location="Heartfulness Meditation Center, Tiruvallur - 2.5 km away"
+        languages="English"
+        tags={['Youth', 'In-Person']}
+        attendees={[
+          { fallbackText: 'A' },
+          { fallbackText: 'B' },
+          { fallbackText: 'C' },
+          { fallbackText: 'D' },
+        ]}
+        attendeeCount={1254}
+        buttonLabel="Register"
+        buttonOnClick={() => {}}
+        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        width="100%"
+      />
+    ),
+  },
+  {
+    id: 7,
+    content: (
+      <EventCard
+        status="coming-soon"
+        dateTime="Mar 1 - Mar 5, 2026 - 10:00 AM - 4:00 PM"
+        price="₹ 400"
+        title="Heartful Adizes Leadership Foundations"
+        organizer="Tranquil Waters Retreat"
+        location="Kanha Shanti Vanam - 2.5 km away"
+        languages="English"
+        tags={['Trainings', 'In-Person']}
+        buttonLabel="View Details"
+        buttonOnClick={() => {}}
+        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        width="100%"
+      />
+    ),
+  },
+  {
+    id: 8,
+    content: (
+      <EventCard
+        status="coming-soon"
+        dateTime="Jan 16 - Jan 18, 2026 - 9:00 AM - 6:00 PM"
+        price="₹ 600"
+        title="Heartfulness Retreat 16th January - 18th January 2026"
+        organizer="Tranquil Waters Retreat"
+        location="Kanha Shanti Vanam - 2.5 km away"
+        languages="English"
+        tags={['Workshops & Retreats', 'In-Person']}
+        buttonLabel="View Details"
+        buttonOnClick={() => {}}
+        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        width="100%"
+      />
+    ),
+  },
+];
+
+const genericPreset: Story['args'] = {
+  variant: 'generic',
+  slides: genericSlides,
+  showDots: true,
+  showArrows: true,
+  loop: true,
+  cardsToShow: 4,
+  backgroundColorClassName: 'hfn-bg-background-light',
 };
 
 // ============= Research Hero Carousel =============
@@ -1044,6 +1300,8 @@ const playerTestimonialPreset: Story['args'] = {
 
 const variantPresets: Record<string, Story['args']> = {
   bannerHero: bannerHeroPreset,
+  eventHero: eventHeroPreset,
+  generic: genericPreset,
   splitHero: splitHeroPreset,
   overlayInfo: overlayInfoPreset,
   testimonial: testimonialPreset,
