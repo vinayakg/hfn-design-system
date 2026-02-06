@@ -25,16 +25,31 @@ Supports vertical and horizontal layouts with active, completed, and inactive st
 
 ## Props
 
-- `stepsData:` Array of step objects and color code of steps
+- `stepsData:` Array of step objects
 - `activeStepId:` Currently active step id
-- `direction?: 'vertical' | 'horizontal'`
+- `direction:` 'vertical' | 'horizontal'
 - `onStepChange:` Callback when step changes
+- `activeColor:` Color code of active step
+- `variant:` 'fill' | 'outline'
 
-## Status Semantics
+### stepsData (Step Object)
 
-* **active** – Current step
-* **completed** – Finished step
-* **inactive** – Upcoming or disabled step
+Each step object in `stepsData` supports the following properties:
+
+- **`id`** (`number`, required)  
+  Unique identifier for the step.
+
+- **`title`** (`string`, required)  
+  Step title displayed next to the step circle.
+
+- **`description`** (`string`, optional)  
+  Supporting text displayed below the title.
+
+- **`icon`** (`ReactNode`, optional)  
+  Icon rendered inside the step circle.
+
+- **`content`** (`ReactNode`, optional)  
+  Content rendered when the step is active.
 
 
 ## Import

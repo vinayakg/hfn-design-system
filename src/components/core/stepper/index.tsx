@@ -2,18 +2,15 @@ import React from 'react';
 
 export type StepStatus = 'active' | 'completed' | 'inactive';
 export type StepDirection = 'vertical' | 'horizontal';
+export type StepVariant = 'fill' | 'outline';
 
-export interface StepperData {
-  steps: StepItem[];
-  statusStyles: StepperStatusStyles;
-}
-export interface StepItem {
+export interface StepItemType {
   id: number;
   title: string;
   description?: string;
   content?: React.ReactNode;
   icon?: React.ReactNode | null;
-  status?: string | null;
+  status?: string;
 }
 
 export interface StepperStatusStyle {
@@ -24,20 +21,50 @@ export interface StepperStatusStyle {
 export type StepperStatusStyles = Record<StepStatus, StepperStatusStyle>;
 
 export interface StepperProps {
-  stepsData: StepperData;
-  activeStepId: number;
+  stepsData: StepItemType[];
+  activeStepId?: number;
   direction?: StepDirection;
   onStepChange: (id: number) => void;
+  activeColor: string;
+  variant: StepVariant;
 }
+export interface StatusColorType {
+  circle: string;
+  line: string;
+  text: string;
+}
+const colorCode = {
+  completed: {
+    text: 'var(--color-accent-200)',
+    border: 'border-[var(--color-accent-200)]',
+    bg: 'bg-[var(--color-accent-200)] text-white',
+  },
+  inactive: {
+    text: 'var(--color-gray-100)',
+    border: 'border-[var(--color-gray-100)]',
+    bg: 'bg-[var(--color-gray-100)] text-gray-500',
+  },
+};
 
 const StepCircle: React.FC<{
-  step: StepItem;
-  styles: StepperStatusStyle;
-}> = ({ step, styles }) => {
+  step: StepItemType;
+  styles: StatusColorType;
+  variant: string;
+  activeColor: string;
+}> = ({ step, styles, variant, activeColor }) => {
   const isIcon = Boolean(step.icon);
+  const isActive = step?.status === 'active';
+
+  const activeCircleStyle =
+    isActive && variant === 'fill'
+      ? { backgroundColor: activeColor }
+      : isActive && variant === 'outline'
+        ? { borderColor: activeColor }
+        : undefined;
 
   return (
     <div
+      style={activeCircleStyle}
       className={`
         relative
         flex
@@ -48,16 +75,20 @@ const StepCircle: React.FC<{
         items-center
         justify-center
         rounded-full
-        border-[3px]
-        ${styles.circle}
+        ${
+          variant === 'outline'
+            ? `border-[3px] bg-transparent ${!isActive ? styles.circle : ''}`
+            : `border-0 ${!isActive ? styles.circle : ''}`
+        }
       `}
     >
       <span
+        style={{
+          color:
+            variant === 'fill' ? '#fff' : isActive ? activeColor : styles.text,
+        }}
         className={`
-          flex
-          items-center
-          justify-center
-          text-gray-900
+          flex items-center justify-center
           ${isIcon ? 'translate-y-[0.01rem]' : ''}
         `}
       >
@@ -66,43 +97,78 @@ const StepCircle: React.FC<{
             {step.icon}
           </span>
         ) : (
-          <span className="text-sm font-semibold text-gray-500">{step.id}</span>
+          <span className="text-[12px] font-semibold">{step.id}</span>
         )}
       </span>
     </div>
   );
 };
 
+const getStepStyle = (
+  status: StepStatus,
+  variant: string,
+  activeColor: string
+) => {
+  if (status === 'active') {
+    return {
+      circle: variant === 'fill' ? activeColor : `${activeColor}`,
+      line: activeColor,
+      text: variant === 'fill' ? activeColor : `${activeColor}`,
+    };
+  }
+
+  return {
+    circle:
+      variant === 'fill' ? colorCode[status].bg : `${colorCode[status].border}`,
+    line: colorCode[status].bg,
+    text: variant === 'fill' ? 'text-white' : `${colorCode[status].text}`,
+  };
+};
+
 // Vertical Stepper
 
 const VerticalSteps: React.FC<{
-  steps: StepItem[];
-  styles: StepperStatusStyles;
+  steps: StepItemType[];
   onStepChange: (id: number) => void;
-}> = ({ steps, styles, onStepChange }) => {
+  activeColor: string;
+  variant: string;
+}> = ({ steps, onStepChange, activeColor, variant }) => {
   return (
     <div className="flex flex-col">
       {steps.map((step, index) => {
         const isLast = index === steps.length - 1;
-        const style = styles[step.status];
+        const style = getStepStyle(
+          step.status as StepStatus,
+          variant,
+          activeColor
+        );
+        const lineColor =
+          step?.status === 'active' ? 'bg-[var(--color-gray-100)]' : style.line;
 
         return (
           <div key={step.id} className="flex flex-col items-start">
             <button onClick={() => onStepChange(step.id)} className="mb-2">
-              <StepCircle step={step} styles={style} />
+              <StepCircle
+                step={step}
+                styles={style}
+                variant={variant}
+                activeColor={activeColor}
+              />
             </button>
 
-            <h4 className="text-sm font-semibold text-gray-900">
+            <h4 className="font-bold text-[15px] text-gray-900 ">
               {step.title}
             </h4>
 
             {step.description && (
-              <p className="mt-1 text-sm text-gray-500">{step.description}</p>
+              <p className="mt-1 text-[14px] text-gray-500">
+                {step.description}
+              </p>
             )}
 
             {!isLast && (
               <div className="my-3 ml-[18px] flex">
-                <div className={`w-px min-h-[60px] ${style.line}`} />
+                <div className={`w-px min-h-[60px] ${lineColor}`} />
               </div>
             )}
           </div>
@@ -115,37 +181,51 @@ const VerticalSteps: React.FC<{
 // Horizontal Stepper
 
 const HorizontalSteps: React.FC<{
-  steps: StepItem[];
-  styles: StepperStatusStyles;
+  steps: StepItemType[];
   onStepChange: (id: number) => void;
-}> = ({ steps, styles, onStepChange }) => {
+  activeColor: string;
+  variant: string;
+}> = ({ steps, onStepChange, activeColor, variant }) => {
   return (
     <div className="flex w-full overflow-x-auto sm:overflow-x-visible py-4">
       {steps.map((step, index) => {
         const isLast = index === steps.length - 1;
-        const style = styles[step.status];
+        const style = getStepStyle(
+          step.status as StepStatus,
+          variant,
+          activeColor
+        );
 
+        const lineColor =
+          step?.status === 'active' ? 'bg-[var(--color-gray-100)]' : style.line;
         return (
           <div key={step.id} className="flex flex-1 flex-col items-start">
             <div className="flex w-full items-center">
               <button onClick={() => onStepChange(step.id)}>
-                <StepCircle step={step} styles={style} />
+                <StepCircle
+                  step={step}
+                  styles={style}
+                  variant={variant}
+                  activeColor={activeColor}
+                />
               </button>
 
               {!isLast && (
                 <div className="mx-3 flex-1">
-                  <div className={`h-px w-full ${style.line}`} />
+                  <div className={`h-px w-full ${lineColor}`} />
                 </div>
               )}
             </div>
 
             <div className="mt-3 w-[160px]">
-              <h4 className="text-sm font-semibold text-gray-900">
+              <h4 className="font-bold text-[15px] text-gray-900">
                 {step.title}
               </h4>
 
               {step.description && (
-                <p className="mt-1 text-xs text-gray-500">{step.description}</p>
+                <p className="mt-1 text-[14px] text-gray-500">
+                  {step.description}
+                </p>
               )}
             </div>
           </div>
@@ -157,23 +237,29 @@ const HorizontalSteps: React.FC<{
 
 export const Stepper: React.FC<StepperProps> = ({
   stepsData,
-  activeStepId,
+  activeStepId = 1,
   direction = 'vertical',
   onStepChange,
+  activeColor,
+  variant = 'fill',
 }) => {
-  const derivedSteps = stepsData?.steps.map((step) => {
-    if (step.id < activeStepId) {
+  const resolvedActiveColor = activeColor || '#2b56aa';
+  const checkActiveStepId =
+    activeStepId <= 0 || activeStepId > stepsData?.length ? 1 : activeStepId;
+
+  const derivedSteps = stepsData?.map((step) => {
+    if (step.id < checkActiveStepId) {
       return { ...step, status: 'completed' as StepStatus };
     }
 
-    if (step.id === activeStepId) {
+    if (step.id === checkActiveStepId) {
       return { ...step, status: 'active' as StepStatus };
     }
 
     return { ...step, status: 'inactive' as StepStatus };
   });
 
-  const activeStep = derivedSteps.find((s) => s.id === activeStepId);
+  const activeStep = derivedSteps.find((s) => s.id === checkActiveStepId);
 
   if (direction === 'vertical') {
     return (
@@ -181,8 +267,9 @@ export const Stepper: React.FC<StepperProps> = ({
         <div className="w-1/5">
           <VerticalSteps
             steps={derivedSteps}
-            styles={stepsData?.statusStyles}
             onStepChange={onStepChange}
+            activeColor={resolvedActiveColor}
+            variant={variant}
           />
         </div>
         <div className="w-4/5">{activeStep.content}</div>
@@ -194,8 +281,9 @@ export const Stepper: React.FC<StepperProps> = ({
     <div className="w-full">
       <HorizontalSteps
         steps={derivedSteps}
-        styles={stepsData?.statusStyles}
         onStepChange={onStepChange}
+        activeColor={resolvedActiveColor}
+        variant={variant}
       />
       <div className="mt-6">
         <div className="mt-4">{activeStep.content}</div>
