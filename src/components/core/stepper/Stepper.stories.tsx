@@ -93,7 +93,13 @@ const stepsData = [
   },
 ];
 
-const StepsStory = ({ direction, activeStepId, activeColor, variant }) => {
+const StepsStory = ({
+  direction,
+  activeStepId,
+  activeColor,
+  variant,
+  stepperClassName,
+}) => {
   const [activeStep, setActiveStep] = React.useState(activeStepId);
   const stepperData: StepItemType[] = [
     {
@@ -128,7 +134,7 @@ const StepsStory = ({ direction, activeStepId, activeColor, variant }) => {
       id: 2,
       title: 'Practice',
       description: 'Consistency and depth of personal practice',
-      icon: <HFNIcon color="#932a2aff" name="home" size={16} />,
+      icon: <HFNIcon color="currentColor" name="home" size={16} />,
       content: (
         <>
           <h2 className="mb-4">Step 2 Content</h2>
@@ -141,7 +147,7 @@ const StepsStory = ({ direction, activeStepId, activeColor, variant }) => {
             aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut,
             imperdiet a, venenatis vitae, justo.
           </p>
-          <div className="flex gap-4">
+          <div className="flex gap-4 flex-end">
             <HFNButton
               color="auto"
               iconPosition="right"
@@ -237,6 +243,7 @@ const StepsStory = ({ direction, activeStepId, activeColor, variant }) => {
       onStepChange={setActiveStep}
       activeColor={activeColor}
       variant={variant}
+      stepperClassName={stepperClassName}
     />
   );
 };
@@ -249,6 +256,7 @@ export const Demo = {
     onStepChange: () => {},
     variant: 'fill',
     activeColor: '#1a52d6ff',
+    stepperClassName: '',
   },
   render: (args) => <StepsStory {...args} />,
 };

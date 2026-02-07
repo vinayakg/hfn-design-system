@@ -31,6 +31,7 @@ export interface SingleAccordionProps
   /** Additional classes for the trigger button */
   triggerClassName?: string;
   items: AccordionItem[];
+  borderColor?: string;
 }
 //
 // 2) Multiple mode props (no collapsible, defaultValue is string[])
@@ -43,13 +44,14 @@ export interface MultipleAccordionProps
   /** Additional classes for the trigger button */
   triggerClassName?: string;
   items: AccordionItem[];
+  borderColor?: string;
 }
 
 //
 // 3) Our component can be called in either mode
 //
 export type AccordionProps = SingleAccordionProps | MultipleAccordionProps;
-
+const defaultBorderColor = '#e5e7eb';
 const ITEM_STYLES: Record<AccordionVariant, string> = {
   card: 'mt-4 overflow-hidden shadow-sm shadow-[1px_1px_2px_0_rgba(133,133,133,0.30)]',
   list: 'border-b border-[#e5e7eb]',
@@ -76,6 +78,7 @@ const _Accordion = forwardRef<
     className,
     variant = 'card',
     triggerClassName = 'px-4 py-2',
+    borderColor,
   } = props;
 
   // 2) now narrow on the discriminant
@@ -94,14 +97,21 @@ const _Accordion = forwardRef<
       ...rest,
     };
   }
-
+  const borderCol = borderColor ? borderColor : defaultBorderColor;
+  let itemsStyles = ITEM_STYLES;
+  if (borderColor) {
+    itemsStyles = {
+      ...itemsStyles,
+      list: `border-b border-${[borderCol]}`,
+    };
+  }
   const renderItems = () =>
     items.map((item) => (
       <RadixAccordion.Item
         key={item.id}
         value={item.id}
         disabled={item.disabled}
-        className={ITEM_STYLES[variant]}
+        className={itemsStyles[variant]}
       >
         <RadixAccordion.Header className="flex">
           <RadixAccordion.Trigger
@@ -135,7 +145,7 @@ const _Accordion = forwardRef<
   return (
     <RadixAccordion.Root
       ref={ref}
-      className={clsx('border-t border-[#e5e7eb] space-y-2', className)}
+      className={clsx(`border-t border-${[borderCol]} space-y-2`, className)}
       {...rootProps}
     >
       {renderItems()}

@@ -54,5 +54,6 @@ export const Demo: Story = {
     defaultValue: 'item-1',
     type: 'single',
     variant: 'card',
+    borderColor: '',
   },
 };

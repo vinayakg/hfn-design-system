@@ -190,5 +190,6 @@ export { SkeletonModule as HFNSkeleton } from './components/core/skeleton';
 
 export {
   Stepper as HFNStepper,
-  type StepItem,
+  type StepItemType,
+  type StepperProps,
 } from './components/core/stepper';

@@ -27,6 +27,7 @@ export interface StepperProps {
   onStepChange: (id: number) => void;
   activeColor: string;
   variant: StepVariant;
+  stepperClassName: string;
 }
 export interface StatusColorType {
   circle: string;
@@ -132,7 +133,8 @@ const VerticalSteps: React.FC<{
   onStepChange: (id: number) => void;
   activeColor: string;
   variant: string;
-}> = ({ steps, onStepChange, activeColor, variant }) => {
+  stepperClassName: string;
+}> = ({ steps, onStepChange, activeColor, variant, stepperClassName }) => {
   return (
     <div className="flex flex-col">
       {steps.map((step, index) => {
@@ -146,7 +148,10 @@ const VerticalSteps: React.FC<{
           step?.status === 'active' ? 'bg-[var(--color-gray-100)]' : style.line;
 
         return (
-          <div key={step.id} className="flex flex-col items-start">
+          <div
+            key={step.id}
+            className={`flex flex-col items-start ${stepperClassName}`}
+          >
             <button onClick={() => onStepChange(step.id)} className="mb-2">
               <StepCircle
                 step={step}
@@ -185,7 +190,8 @@ const HorizontalSteps: React.FC<{
   onStepChange: (id: number) => void;
   activeColor: string;
   variant: string;
-}> = ({ steps, onStepChange, activeColor, variant }) => {
+  stepperClassName: string;
+}> = ({ steps, onStepChange, activeColor, variant, stepperClassName }) => {
   return (
     <div className="flex w-full overflow-x-auto sm:overflow-x-visible py-4">
       {steps.map((step, index) => {
@@ -199,7 +205,10 @@ const HorizontalSteps: React.FC<{
         const lineColor =
           step?.status === 'active' ? 'bg-[var(--color-gray-100)]' : style.line;
         return (
-          <div key={step.id} className="flex flex-1 flex-col items-start">
+          <div
+            key={step.id}
+            className={`flex flex-1 flex-col items-start ${stepperClassName}`}
+          >
             <div className="flex w-full items-center">
               <button onClick={() => onStepChange(step.id)}>
                 <StepCircle
@@ -242,6 +251,7 @@ export const Stepper: React.FC<StepperProps> = ({
   onStepChange,
   activeColor,
   variant = 'fill',
+  stepperClassName,
 }) => {
   const resolvedActiveColor = activeColor || '#2b56aa';
   const checkActiveStepId =
@@ -270,6 +280,7 @@ export const Stepper: React.FC<StepperProps> = ({
             onStepChange={onStepChange}
             activeColor={resolvedActiveColor}
             variant={variant}
+            stepperClassName={stepperClassName}
           />
         </div>
         <div className="w-4/5">{activeStep.content}</div>
@@ -284,6 +295,7 @@ export const Stepper: React.FC<StepperProps> = ({
         onStepChange={onStepChange}
         activeColor={resolvedActiveColor}
         variant={variant}
+        stepperClassName={stepperClassName}
       />
       <div className="mt-6">
         <div className="mt-4">{activeStep.content}</div>
