@@ -134,6 +134,15 @@ export const coreData = [
     route: '?path=/docs/components-icon--docs',
   },
   {
+    id: 'inputotp',
+    title: 'InputOtp',
+    description:
+      'An input component for entering verification codes, commonly used in authentication and account verification flows.',
+    imageSrc: tabImage,
+    imageAlt: 'InputOtp',
+    route: '?path=/docs/components-inputotp--docs',
+  },
+  {
     id: 'modal',
     title: 'Modal',
     description:

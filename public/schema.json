@@ -3934,5 +3934,47 @@
       "value": ""
     }
   ]
+},
+{
+  "label": "InputOtp",
+  "name": "HFNInputOtp",
+  "importText": "import { HFNInputOtp } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNInputOtp maxOtpLength={5} variant=\"mail\" onVerifyOtp={(otp) => {}} onCancel={() => {}} onResendOtp={() => {}} />",
+  "storybookUrl": "/play/?path=/docs/components-inputotp--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "maxOtpLength",
+      "type": "CUSTOM",
+      "description": "Defines the maximum number of digits allowed in the OTP input.",
+      "value": 5
+    },
+    {
+      "name": "variant",
+      "type": "STRING",
+      "description": "Specifies the OTP variant type (e.g., mail, phone).",
+      "value": "mail|phone"
+    },
+    {
+      "name": "onVerifyOtp",
+      "type": "CUSTOM",
+      "description": "Callback triggered when the OTP is submitted for verification.",
+      "value": "(otp: string) => void"
+    },
+    {
+      "name": "onCancel",
+      "type": "CUSTOM",
+      "description": "Callback triggered when the cancel action is invoked.",
+      "value": "() => void"
+    },
+    {
+      "name": "onResendOtp",
+      "type": "CUSTOM",
+      "description": "Callback triggered when the resend OTP action is invoked.",
+      "value": "() => void"
+    }
+  ]
 }
+
+
 ]
