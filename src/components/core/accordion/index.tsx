@@ -102,9 +102,10 @@ const _Accordion = forwardRef<
   if (borderColor) {
     itemsStyles = {
       ...itemsStyles,
-      list: `border-b border-${[borderCol]}`,
+      list: `border-b`,
     };
   }
+
   const renderItems = () =>
     items.map((item) => (
       <RadixAccordion.Item
@@ -112,6 +113,7 @@ const _Accordion = forwardRef<
         value={item.id}
         disabled={item.disabled}
         className={itemsStyles[variant]}
+        style={{ borderBottomColor: `${borderCol}` }}
       >
         <RadixAccordion.Header className="flex">
           <RadixAccordion.Trigger
@@ -145,7 +147,8 @@ const _Accordion = forwardRef<
   return (
     <RadixAccordion.Root
       ref={ref}
-      className={clsx(`border-t border-${[borderCol]} space-y-2`, className)}
+      className={clsx(`border-t space-y-2`, className)}
+      style={{ borderTopColor: `${borderCol}` }}
       {...rootProps}
     >
       {renderItems()}
