@@ -188,4 +188,13 @@ export { SkeletonModule as HFNSkeleton } from './components/core/skeleton';
 //   type SidebarComponentProps,
 // } from './components/core/sidebar';
 
-export { InputOtp as HFNInputOtp } from './components/core/input-otp';
+export {
+  InputOtp as HFNInputOtp,
+  type InputOtpProps,
+} from './components/core/input-otp';
+
+export {
+  Stepper as HFNStepper,
+  type StepItemType,
+  type StepperProps,
+} from './components/core/stepper';

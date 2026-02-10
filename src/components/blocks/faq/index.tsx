@@ -7,6 +7,7 @@ export interface FAQProps {
   className?: string;
   defaultValue?: React.ComponentProps<typeof HFNAccordion>['defaultValue'];
   emptyMessage?: string;
+  borderColor?: string;
 }
 
 export const FAQ: React.FC<FAQProps> = ({
@@ -14,6 +15,7 @@ export const FAQ: React.FC<FAQProps> = ({
   className,
   triggerClass,
   emptyMessage = 'No FAQs available.',
+  borderColor,
 }) => {
   if (!items || items.length === 0) {
     return <p className={className}>{emptyMessage}</p>;
@@ -26,6 +28,7 @@ export const FAQ: React.FC<FAQProps> = ({
         triggerClassName={triggerClass}
         items={items}
         variant="list"
+        borderColor={borderColor}
       />
     </div>
   );
