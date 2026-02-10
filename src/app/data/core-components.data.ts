@@ -143,6 +143,15 @@ export const coreData = [
     route: '?path=/docs/components-modal--docs',
   },
   {
+    id: 'skeleton',
+    title: 'Skeleton',
+    description:
+      'A placeholder UI component used to indicate loading content by mimicking the structure and layout of the final interface.',
+    imageSrc: tabImage,
+    imageAlt: 'Skeleton',
+    route: '?path=/docs/components-skeleton--docs',
+  },
+  {
     id: 'slider',
     title: 'Slider',
     description:
@@ -150,6 +159,15 @@ export const coreData = [
     imageSrc: sliderImage,
     imageAlt: 'Slider',
     route: '?path=/docs/components-slider--docs',
+  },
+  {
+    id: 'stepper',
+    title: 'Stepper',
+    description:
+      'A navigational component that visually represents progress through a sequence of steps, guiding users through multi-step workflows.',
+    imageSrc: tabImage,
+    imageAlt: 'Stepper',
+    route: '?path=/docs/components-stepper--docs',
   },
   {
     id: 'tab',
