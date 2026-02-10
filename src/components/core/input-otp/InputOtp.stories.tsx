@@ -22,5 +22,6 @@ export const Demo: Story = {
     onVerifyOtp: () => {},
     onCancel: () => {},
     onResendOtp: () => {},
+    headerBgColor: 'auto',
   },
 };
