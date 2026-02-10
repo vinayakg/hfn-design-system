@@ -3934,5 +3934,57 @@
       "value": ""
     }
   ]
+},
+{
+  "label": "Stepper",
+  "name": "HFNStepper",
+  "importText": "import { HFNStepper } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNStepper stepsData={[{id:1,title:'Inspiration',description:'Consistency and depth of personal practice',content:(<><h2 className='mb-4'>Step 1 Content</h2><p className='mb-4'>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium.</p><HFNButton color='auto' iconPosition='right' label='Next' onClick={()=>setActiveStep(2)} size='md' variant='solid' /></>)},{id:2,title:'Practice',description:'Consistency and depth of personal practice',icon:<HFNIcon color='#932a2aff' name='home' size={16} />,content:(<><h2 className='mb-4'>Step 2 Content</h2><p className='mb-4'>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo.</p><div className='flex gap-4'><HFNButton color='auto' iconPosition='right' label='Previous' onClick={()=>setActiveStep(1)} size='md' variant='solid' /><HFNButton color='auto' iconPosition='right' label='Next' onClick={()=>setActiveStep(3)} size='md' variant='solid' /></div></>)},{id:3,title:'Character',description:'Consistency and depth of personal practice',content:(<><h2 className='mb-4'>Step 3 Content</h2><p className='mb-4'>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium.</p><div className='flex gap-4'><HFNButton color='auto' iconPosition='right' label='Previous' onClick={()=>setActiveStep(2)} size='md' variant='solid' /><HFNButton color='auto' iconPosition='right' label='Next' onClick={()=>setActiveStep(4)} size='md' variant='solid' /></div></>)},{id:4,title:'Solid',description:'Depth of personal practice',content:(<><h2 className='mb-4'>Step 4 Content</h2><p className='mb-4'>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium.</p><HFNButton color='auto' iconPosition='right' label='Previous' onClick={()=>setActiveStep(3)} size='md' variant='solid' /></>)},]} direction='vertical' activeStepId={1} onStepChange={()=>{}} variant='fill' activeColor='#1a52d6ff' />",
+  "storybookUrl": "/play/?path=/docs/components-stepper--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "stepsData",
+      "type": "CUSTOM",
+      "description": "Array of step objects defining each step’s title, description, icon, and content.",
+      "value": []
+    },
+    {
+      "name": "direction",
+      "type": "STRING",
+      "description": "Layout direction of the stepper. Supports 'vertical' or 'horizontal'.",
+      "value": "vertical"
+    },
+    {
+      "name": "activeStepId",
+      "type": "CUSTOM",
+      "description": "Currently active step ID.",
+      "value": 1
+    },
+    {
+      "name": "onStepChange",
+      "type": "CUSTOM",
+      "description": "Callback fired when the active step changes.",
+      "value": "() => {}"
+    },
+    {
+      "name": "variant",
+      "type": "STRING",
+      "description": "Visual variant of the stepper. Example: 'fill', 'outline'.",
+      "value": "fill"
+    },
+    {
+      "name": "activeColor",
+      "type": "STRING",
+      "description": "Color applied to the active step indicator.",
+      "value": "#1a52d6ff"
+    },
+    {
+      "name": "stepperClassName",
+      "type": "STRING",
+      "description": "Custom CSS class applied to the stepper container.",
+      "value": ""
+    }
+  ]
 }
 ]

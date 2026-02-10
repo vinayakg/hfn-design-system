@@ -187,3 +187,9 @@ export { SkeletonModule as HFNSkeleton } from './components/core/skeleton';
 //   SidebarComponent as HFNSidebar,
 //   type SidebarComponentProps,
 // } from './components/core/sidebar';
+
+export {
+  Stepper as HFNStepper,
+  type StepItemType,
+  type StepperProps,
+} from './components/core/stepper';

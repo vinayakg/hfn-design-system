@@ -53,6 +53,7 @@ export const Demo: Story = {
     items: defaultItems,
     defaultValue: 'item-1',
     type: 'single',
-    variant: 'card',
+    variant: 'list',
+    borderColor: '#a4e837ff',
   },
 };
