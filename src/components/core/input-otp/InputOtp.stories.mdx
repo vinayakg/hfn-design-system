@@ -1,0 +1,34 @@
+import { Meta, Canvas, Story } from "@storybook/blocks"
+import { InputOtp } from "./index"
+import { Demo } from './InputOtp.stories';
+
+<Meta 
+  title="Components/InputOtp" 
+  component={InputOtp} 
+  parameters={{
+    docs: { source: { type: 'code' } },
+  }}
+/>
+
+# Input OTP
+
+This component is a customized version of the **shadcn/ui InputOTP** component
+styled to match a modern email verification flow.
+
+## Features
+- Header with icon and description
+- Pass the OTP length value as required.
+
+## Props
+- **maxOtpLength** - Maximum length of the OTP number.
+- **vairant** - 'mail' | 'phone'
+- **onVerifyOtp** - Callback to verify OTP
+- **onCancel** - Cancel Callback
+- **onResendOtp** - Callback to resend OTP
+- **headerBgColor** - One of <code>auto</code> | <code>gray</code> | <code>primary</code> | <code>red</code> | <code>green</code> | <code>yellow</code>
+
+## Example
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>
