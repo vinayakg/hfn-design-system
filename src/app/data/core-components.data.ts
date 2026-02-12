@@ -36,6 +36,15 @@ export const coreData = [
     route: '?path=/docs/components-alert-modal--docs',
   },
   {
+    id: 'audio',
+    title: 'Audio',
+    description:
+      'The Audio component is used to render audio playback. It supports inline playback as well as optional modal-based playback triggered by a button.',
+    imageSrc: alertImage,
+    imageAlt: 'Audio',
+    route: '?path=/docs/components-audio--docs',
+  },
+  {
     id: 'avatar',
     title: 'Avatar',
     description:
@@ -195,5 +204,14 @@ export const coreData = [
     imageSrc: tabImage,
     imageAlt: 'Tab',
     route: '?path=/docs/components-tooltip--docs',
+  },
+  {
+    id: 'video',
+    title: 'Video',
+    description:
+      'The Video component is used to render embedded videos with optional thumbnail previews.',
+    imageSrc: alertImage,
+    imageAlt: 'Video',
+    route: '?path=/docs/components-video--docs',
   },
 ];

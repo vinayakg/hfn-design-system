@@ -93,7 +93,7 @@ const stepsData = [
   },
 ];
 
-const StepsStory = ({
+const HFNStepper = ({
   direction,
   activeStepId,
   activeColor,
@@ -258,5 +258,5 @@ export const Demo = {
     activeColor: '#1a52d6ff',
     stepperClassName: '',
   },
-  render: (args) => <StepsStory {...args} />,
+  render: (args) => <HFNStepper {...args} />,
 };

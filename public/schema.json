@@ -3986,5 +3986,98 @@
       "value": ""
     }
   ]
+},
+{
+  "label": "Audio",
+  "name": "HFNAudio",
+  "importText": "import { HFNAudio } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNAudio title=\"Sample Audio\" src=\"https://www.example.com/html/horse.mp3\" displayOnModal={false} />",
+  "storybookUrl": "/play/?path=/docs/components-audio--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "title",
+      "type": "STRING",
+      "description": "Optional title displayed above the audio player.",
+      "value": ""
+    },
+    {
+      "name": "src",
+      "type": "STRING",
+      "description": "Audio source URL.",
+      "value": ""
+    },
+    {
+      "name": "displayOnModal",
+      "type": "BOOLEAN",
+      "description": "Determines whether the audio player is displayed inside a modal.",
+      "value": false
+    },
+    {
+      "name": "buttonText",
+      "type": "STRING",
+      "description": "Text displayed on the trigger button when audio is shown in a modal.",
+      "value": "Play Audio"
+    },
+    {
+      "name": "buttonText",
+      "type": "STRING",
+      "description": "Audio control ref",
+      "value": "Play Audio"
+    }
+  ]
+},
+{
+  "label": "Video",
+  "name": "HFNVideo",
+  "importText": "import { HFNVideo } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNVideo displayType=\"button\" thumbnailsUrl=\"https://picsum.photos/seed/picsum/400/200\" buttonText=\"Play Video\" videoTitle=\"Youtube Video\" videoType=\"youtube\" src=\"rFXk8hiJHow\" />",
+  "storybookUrl": "/play/?path=/docs/components-video--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "displayType",
+      "type": "STRING",
+      "description": "Determines how the video is rendered. Supports 'button' or 'thumbnails'.",
+      "value": "button"
+    },
+    {
+      "name": "thumbnailsUrl",
+      "type": "STRING",
+      "description": "Thumbnail image URL shown before video playback when displayType is 'thumbnails'.",
+      "value": ""
+    },
+    {
+      "name": "buttonText",
+      "type": "STRING",
+      "description": "Text displayed on the play button when displayType is 'button'.",
+      "value": "Play Video"
+    },
+    {
+      "name": "videoTitle",
+      "type": "STRING",
+      "description": "Title displayed above the video player.",
+      "value": ""
+    },
+    {
+      "name": "videoType",
+      "type": "STRING",
+      "description": "Video provider type. Supported values are 'youtube' and 'vimeo'.",
+      "value": "youtube"
+    },
+    {
+      "name": "src",
+      "type": "STRING",
+      "description": "Video source identifier (YouTube or Vimeo video ID).",
+      "value": ""
+    },
+    {
+      "name": "videoRef",
+      "type": "CUSTOM",
+      "description": "Ref object used to control the video player externally.",
+      "value": null
+    }
+  ]
 }
+
 ]

@@ -303,3 +303,5 @@ export const Stepper: React.FC<StepperProps> = ({
     </div>
   );
 };
+
+Stepper.displayName = 'HFNStepper';

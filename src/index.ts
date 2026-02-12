@@ -193,3 +193,7 @@ export {
   type StepItemType,
   type StepperProps,
 } from './components/core/stepper';
+
+export { Video as HFNVideo } from './components/core/video';
+
+export { Audio as HFNAudio } from './components/core/audio';
