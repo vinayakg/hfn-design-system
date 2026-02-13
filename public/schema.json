@@ -4060,10 +4060,28 @@
       "value": "Play Audio"
     },
     {
-      "name": "buttonText",
-      "type": "STRING",
-      "description": "Audio control ref",
-      "value": "Play Audio"
+      "name": "audioRef",
+      "type": "CUSTOM",
+      "description": "Ref object used to control the audio player externally.",
+      "value": null
+    },
+    {
+      "name": "open",
+      "type": "BOOLEAN",
+      "description": "Controls the open state of the video modal. When provided, the component becomes controlled.",
+      "value": true
+    },
+    {
+      "name": "onOpenChange",
+      "type": "CUSTOM",
+      "description": "Callback fired when the video modal open state changes.",
+      "value": "() => {}"
+    },
+    {
+      "name": "customModalHeader",
+      "type": "CUSTOM",
+      "description": "Custom React node rendered in place of the default modal header.",
+      "value": null
     }
   ]
 },
@@ -4116,7 +4134,26 @@
       "type": "CUSTOM",
       "description": "Ref object used to control the video player externally.",
       "value": null
+    },
+    {
+      "name": "open",
+      "type": "BOOLEAN",
+      "description": "Controls the open state of the video modal. When provided, the component becomes controlled.",
+      "value": true
+    },
+    {
+      "name": "onOpenChange",
+      "type": "CUSTOM",
+      "description": "Callback fired when the video modal open state changes.",
+      "value": "() => {}"
+    },
+    {
+      "name": "customModalHeader",
+      "type": "CUSTOM",
+      "description": "Custom React node rendered in place of the default modal header.",
+      "value": null
     }
   ]
 }
+
 ]

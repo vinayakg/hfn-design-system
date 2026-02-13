@@ -1,5 +1,5 @@
-import { HFNButton, HFNModal } from '@/index';
-import React, { forwardRef, useState } from 'react';
+import { HFNButton, HFNIcon, HFNModal } from '@/index';
+import React, { forwardRef } from 'react';
 
 export type AudioProps = {
   title?: string;
@@ -7,6 +7,9 @@ export type AudioProps = {
   displayOnModal?: boolean;
   buttonText?: string;
   audioRef?: React.RefObject<HTMLAudioElement> | null;
+  customModalHeader?: React.ReactNode | null;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
 export const Audio = forwardRef<HTMLAudioElement, AudioProps>(
@@ -16,8 +19,21 @@ export const Audio = forwardRef<HTMLAudioElement, AudioProps>(
     displayOnModal = false,
     buttonText = 'Play Audio',
     audioRef,
+    customModalHeader,
+    open,
+    onOpenChange,
   }) => {
-    const [openModal, setOpenModal] = useState(false);
+    const [internalOpen, setInternalOpen] = React.useState(false);
+
+    const isControlled = typeof open === 'boolean';
+    const modalOpen = isControlled ? open : internalOpen;
+
+    const setModalOpen = (value: boolean) => {
+      if (!isControlled) {
+        setInternalOpen(value);
+      }
+      onOpenChange?.(value);
+    };
 
     return (
       <div>
@@ -39,7 +55,7 @@ export const Audio = forwardRef<HTMLAudioElement, AudioProps>(
             iconPosition="right"
             label={buttonText}
             onClick={() => {
-              setOpenModal(true);
+              setModalOpen(true);
             }}
             size="md"
             variant="solid"
@@ -47,15 +63,33 @@ export const Audio = forwardRef<HTMLAudioElement, AudioProps>(
         )}
         {displayOnModal && (
           <HFNModal
-            defaultHeader
+            defaultHeader={false}
             onClose={() => {
-              setOpenModal(false);
+              setModalOpen(false);
             }}
-            onOpenChange={() => setOpenModal(!openModal)}
+            onOpenChange={(open) => setModalOpen(open)}
             title={title}
-            open={openModal}
+            open={modalOpen}
             children={
               <div className="hfn-pl-4 hfn pr-4 hfn-pb-6">
+                {customModalHeader ? (
+                  customModalHeader
+                ) : (
+                  <div className="hfn-py-4 flex justify-between">
+                    <div className="flex items-center gap-2">
+                      <h2 className="hfn-h4">{title}</h2>
+                    </div>
+
+                    <span
+                      className="cursor-pointer"
+                      onClick={
+                        onOpenChange ? () => onOpenChange(false) : undefined
+                      }
+                    >
+                      <HFNIcon name="x" size={18} color="#000" />
+                    </span>
+                  </div>
+                )}
                 <audio
                   ref={audioRef}
                   src={src}

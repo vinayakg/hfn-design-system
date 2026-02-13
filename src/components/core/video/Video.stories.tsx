@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Video } from './index';
+import { Video, VideoProps } from './index';
 import Docs from './Video.docs.mdx';
+import { HFNIcon } from '../icon';
+import { useState } from 'react';
 
 const meta: Meta<typeof Video> = {
   title: 'Components/Video',
@@ -13,6 +15,26 @@ export default meta;
 
 type Story = StoryObj<typeof Video>;
 
+const HFNVideo = (args: VideoProps) => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Video
+      {...args}
+      open={open}
+      onOpenChange={setOpen}
+      customModalHeader={
+        <div className="hfn-py-4 flex justify-between">
+          <h2 className="hfn-h4">Demo Video</h2>
+          <span className="cursor-pointer" onClick={() => setOpen(false)}>
+            <HFNIcon name="x" size={18} color="#000" />
+          </span>
+        </div>
+      }
+    />
+  );
+};
+
 export const Demo: Story = {
   args: {
     displayType: 'button',
@@ -22,9 +44,11 @@ export const Demo: Story = {
     videoType: 'youtube',
     src: 'rFXk8hiJHow',
     videoRef: null,
-    modalHeaderIcon: null,
+    open: true,
+    onOpenChange: () => {},
+    customModalHeader: null,
   },
-  render: (args) => <Video {...args} />,
+  render: (args) => <HFNVideo {...args} />,
 };
 
 export const Vimeo: Story = {
@@ -35,7 +59,9 @@ export const Vimeo: Story = {
     videoType: 'vimeo',
     src: '336812686',
     videoRef: null,
-    modalHeaderIcon: null,
+    open: true,
+    onOpenChange: () => {},
+    customModalHeader: null,
   },
-  render: (args) => <Video {...args} />,
+  render: (args) => <HFNVideo {...args} />,
 };
