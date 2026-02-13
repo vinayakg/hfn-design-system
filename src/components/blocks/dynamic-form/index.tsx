@@ -1,6 +1,6 @@
 'use client';
 
-import React, { ChangeEvent, useState } from 'react';
+import React, { ChangeEvent, useEffect, useState } from 'react';
 import { validations } from './validation';
 import {
   HFNInputText,
@@ -14,16 +14,27 @@ import {
   HFNToggle,
   HFNCheckbox,
   HFNAutocomplete,
+  HFNIcon,
+  HFNTooltip,
 } from '@/index';
-import { FormSchema, FormValues } from './DynamicForm.types';
+import {
+  Condition,
+  FormSchema,
+  FormValues,
+  RuleGroup,
+} from './DynamicForm.types';
 
 export interface DynamicFormProps {
   formSchema: FormSchema;
   initialValues?: FormValues;
+  sectionSeparator?: 'line' | 'block';
   onSubmit?: (values: Record<string, unknown>) => void;
   onReset?: () => void;
   submitButton?: React.ReactNode;
   resetButton?: React.ReactNode;
+  onVerify?: (sectionKey: string, fieldName: string, value: unknown) => void;
+  /** Map of sectionKey -> fieldName -> verified status */
+  verified?: Record<string, Record<string, boolean>>;
   columns?: 1 | 2 | 3;
   buttonGroupProps?: React.HTMLAttributes<HTMLDivElement>;
 }
@@ -55,9 +66,11 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
   initialValues = {},
   onSubmit,
   onReset,
+  onVerify,
+  verified = {},
   submitButton,
+  sectionSeparator = 'block',
   resetButton,
-  columns = 2,
   buttonGroupProps = {},
 }) => {
   const {
@@ -71,7 +84,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
     'items-center',
     'justify-end',
     'space-x-2',
-    'mt-4',
+    'py-4',
   ];
 
   const dynamicClassName = buttonGroupClassName
@@ -87,6 +100,27 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
   const [errors, setErrors] = useState<Record<string, Record<string, string>>>(
     {}
   );
+
+  useEffect(() => {
+    formSchema.forEach((section) => {
+      section.sectionFields.forEach(({ fieldName, properties }) => {
+        const isVisible = evaluateRuleGroup(
+          properties?.visibleWhen,
+          section.sectionKey
+        );
+
+        if (!isVisible && formData?.[section.sectionKey]?.[fieldName]) {
+          setFormData((prev) => ({
+            ...prev,
+            [section.sectionKey]: {
+              ...prev[section.sectionKey],
+              [fieldName]: null,
+            },
+          }));
+        }
+      });
+    });
+  }, [formData]);
 
   // --- handle change ---
   const handleChange = (
@@ -138,6 +172,42 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
     return undefined;
   };
 
+  const evaluateCondition = (condition: Condition) => {
+    const sectionKey = condition.section;
+    const actualValue = formData?.[sectionKey]?.[condition.field];
+
+    switch (condition.operator) {
+      case 'equals':
+        return actualValue === condition.value;
+      case 'notEquals':
+        return actualValue !== condition.value;
+      case 'in':
+        return condition.value?.includes(actualValue);
+      case 'notIn':
+        return !condition.value?.includes(actualValue);
+      default:
+        return false;
+    }
+  };
+
+  const evaluateRuleGroup = (
+    ruleGroup?: RuleGroup,
+    currentSectionKey?: string
+  ) => {
+    if (!ruleGroup) return true;
+
+    const results = ruleGroup.conditions.map((condition) =>
+      evaluateCondition({
+        ...condition,
+        section: condition.section || currentSectionKey,
+      })
+    );
+
+    return ruleGroup.operator === 'AND'
+      ? results.every(Boolean)
+      : results.some(Boolean);
+  };
+
   const handleBlur = (
     sectionKey: string,
     fieldKey: string,
@@ -157,6 +227,30 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
         [fieldKey]: msg || '',
       },
     }));
+  };
+
+  const handleVerify = (
+    sectionKey: string,
+    fieldKey: string,
+    type: string,
+    rawValue: unknown,
+    fieldValidations: string[] = []
+  ) => {
+    // apply default + custom rules and set inline errors
+    const rules = applyDefaultRules(type, fieldValidations);
+    const msg = validateField(rawValue, rules);
+    setErrors((prev) => ({
+      ...prev,
+      [sectionKey]: {
+        ...prev[sectionKey],
+        [fieldKey]: msg || '',
+      },
+    }));
+
+    // only trigger callback if no validation message
+    if (!msg) {
+      onVerify?.(sectionKey, fieldKey, rawValue);
+    }
   };
 
   // --- submit ---
@@ -324,36 +418,37 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
+    <form onSubmit={handleSubmit} className={`space-y-4 `}>
       {formSchema.map((section) => {
-        const gridClasses = [
-          'grid',
-          'grid-cols-1',
-          columns >= 2 ? 'sm:grid-cols-2' : '',
-          columns >= 3 ? 'lg:grid-cols-3' : '',
-          'gap-6',
-        ]
-          .filter(Boolean)
-          .join(' ');
-
         return (
-          <div key={section.sectionKey} className={`px-4 hfn-pb-6 space-y-4 `}>
+          <div
+            key={section.sectionKey}
+            className={`hfn-py-4  space-y-4 hfn-container-flex ${sectionSeparator === 'block' ? `bg-white hfn-shadow-z8` : ``}`}
+          >
             {section.sectionTitle && (
-              <h3 className="hfn-h4 border-b border-[var(--color-border)] pb-4">
-                {section.sectionTitle}
-              </h3>
+              <div className="flex items-center gap-2 border-b border-[var(--color-border)] pb-4">
+                {section?.sectionIcon && (
+                  <div className="flex items-center justify-center w-8 h-8 rounded-full bg-[var(--theme-notification-bg)]">
+                    <HFNIcon name={section.sectionIcon} />
+                  </div>
+                )}
+                <h3 className="hfn-h4">{section.sectionTitle}</h3>
+              </div>
             )}
             {section.sectionDesc && (
               <p className="text-sm hfn-text-normal">{section.sectionDesc}</p>
             )}
-            <div className={gridClasses}>
+            <div className="hfn-row">
               {section.sectionFields.map(({ fieldName, properties }) => {
                 const {
                   type,
                   label,
                   placeholder,
                   hint, // ← pull out the hint
+                  hintPosition = 'bottom',
                   additionProps,
+                  gridClass,
+                  enableVerify,
                   validations: fieldValidations,
                 } = properties;
 
@@ -362,34 +457,123 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
                 const error = errors[section.sectionKey]?.[fieldName];
                 const uniqueId = `${section.sectionKey}_${fieldName}`;
 
+                const verifyBtnEnabled =
+                  enableVerify && ['email', 'phone']?.includes(type);
+                // check if this field has already been verified
+                const isVerified =
+                  verified[section.sectionKey]?.[fieldName] ?? false;
+
+                const isVisible = evaluateRuleGroup(
+                  properties?.visibleWhen,
+                  section.sectionKey
+                );
+
+                if (!isVisible) {
+                  // auto reset hidden field
+                  if (formData[section.sectionKey]?.[fieldName]) {
+                    handleChange(section.sectionKey, fieldName, null);
+                  }
+                  return null;
+                }
+
+                const isReadOnly = properties?.readOnlyWhen
+                  ? evaluateRuleGroup(
+                      properties.readOnlyWhen,
+                      section.sectionKey
+                    )
+                  : false;
+
+                const isDisabled = properties?.disableWhen
+                  ? evaluateRuleGroup(
+                      properties.disableWhen,
+                      section.sectionKey
+                    )
+                  : false;
+
                 return (
-                  <div key={uniqueId} className="space-y-1">
+                  <div
+                    key={uniqueId}
+                    className={`${gridClass || `hfn-col-12 hfn-col-md-6`} gap-4 hfn-my-2`}
+                  >
                     <label
                       htmlFor={uniqueId}
-                      className="block text-sm font-medium hfn-text-normal"
+                      className="flex items-center gap-1 text-sm font-medium hfn-text-normal"
                     >
-                      {label}
-                      {fieldValidations?.includes('required') && (
-                        <span className="text-red-500"> *</span>
+                      <span className="font-bold min-h-4">{label}</span>
+
+                      {label && fieldValidations?.includes('required') && (
+                        <span className="text-red-500">*</span>
+                      )}
+
+                      {hint && hintPosition === 'top' && (
+                        <HFNTooltip
+                          content={hint}
+                          side="bottom"
+                          sideOffset={8}
+                          variant="black"
+                        >
+                          <HFNIcon
+                            name="info"
+                            color="currentColor"
+                            className="align-middle"
+                            size={16}
+                          />
+                        </HFNTooltip>
                       )}
                     </label>
-                    <div className="mt-1">
-                      {renderField(
-                        section.sectionKey,
-                        fieldName,
-                        type,
-                        value,
-                        {
-                          id: uniqueId,
-                          name: fieldName,
-                          placeholder,
-                          ...additionProps,
-                        },
-                        error
+                    <div
+                      className={`${verifyBtnEnabled ? `flex mt-1` : `mt-1`}`}
+                    >
+                      <div className={`${verifyBtnEnabled ? `w-[80%]` : ``}`}>
+                        {renderField(
+                          section.sectionKey,
+                          fieldName,
+                          type,
+                          value,
+                          {
+                            id: uniqueId,
+                            name: fieldName,
+                            placeholder,
+                            ...additionProps,
+
+                            ...(isVerified || isReadOnly
+                              ? { readOnly: true }
+                              : {}),
+                            ...(isDisabled ? { disabled: true } : {}),
+                          },
+                          error
+                        )}
+                      </div>
+
+                      {verifyBtnEnabled && (
+                        <div className="w-[20%] hfn-ml-2">
+                          {isVerified ? (
+                            <HFNButton
+                              label="Verified"
+                              className="w-full"
+                              color="success"
+                              disabled
+                            />
+                          ) : (
+                            <HFNButton
+                              label="Verify"
+                              className="w-full"
+                              onClick={() =>
+                                handleVerify(
+                                  section.sectionKey,
+                                  fieldName,
+                                  type,
+                                  value,
+                                  fieldValidations
+                                )
+                              }
+                            />
+                          )}
+                        </div>
                       )}
                     </div>
                     {/* only show hint when there is no error */}
-                    {hint && !error && (
+                    {hint && !error && hintPosition === 'bottom' && (
                       <p className="text-sm text-gray-400 font-normal mt-1">
                         {hint}
                       </p>

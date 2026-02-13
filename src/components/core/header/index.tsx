@@ -241,13 +241,11 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
                 />
               )}
               {enableSearch && (
-                <div className="hfn-ml-2">
-                  <HFNButton
-                    iconName="search"
-                    iconPosition="right"
-                    label="Search"
-                    onClick={() => actionButtonCallback('search')}
-                  />
+                <div
+                  className="hfn-ml-2 cursor-pointer"
+                  onClick={() => actionButtonCallback('search')}
+                >
+                  <HFNIcon name="search" color="currentColor" size={14} />
                 </div>
               )}
 

@@ -117,7 +117,7 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
       <label
         {...labelProps}
         className={clsx(
-          'inline-flex items-center select-none',
+          'inline-flex items-center select-none text-sm',
           // if you want the label itself not to be clickable, remove pointer
           readonly ? 'cursor-default' : 'cursor-pointer',
           labelProps?.className

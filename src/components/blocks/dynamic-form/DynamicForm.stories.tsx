@@ -3,11 +3,17 @@ import DocsPage from './DynamicForm.docs.mdx';
 
 // import the component – and its types – from your library
 import { DynamicForm } from '.';
+import { useState } from 'react';
 
 const meta: Meta<typeof DynamicForm> = {
   title: 'Blocks/Dynamic Form',
   component: DynamicForm,
   tags: ['autodocs'],
+  argTypes: {
+    sectionSeparator: {
+      control: { type: 'radio', options: ['line', 'block'] },
+    },
+  },
   parameters: {
     docs: {
       page: DocsPage,
@@ -47,17 +53,42 @@ const initialValues = {
     is_paid: true,
     terms: true,
   },
-  session: {
-    venue: 'in-person',
-  },
+  // session: {
+  //   venue: 'in-person',
+  // },
 };
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function DemoRender(args: any) {
+  const [verified, setVerified] = useState<
+    Record<string, Record<string, boolean>>
+  >({});
+
+  const handleVerify = (
+    sectionKey: string,
+    fieldName: string,
+    _value: unknown
+  ) => {
+    setVerified((prev) => ({
+      ...prev,
+      [sectionKey]: {
+        ...(prev[sectionKey] || {}),
+        [fieldName]: true,
+      },
+    }));
+  };
+
+  return <DynamicForm {...args} verified={verified} onVerify={handleVerify} />;
+}
 
 export const Demo: Story = {
+  render: (args) => <DemoRender {...args} />,
   args: {
+    sectionSeparator: 'line',
     formSchema: [
       {
         sectionKey: 'event',
         sectionTitle: 'Event',
+        sectionIcon: 'globe',
         sectionDesc: '',
 
         sectionFields: [
@@ -68,6 +99,7 @@ export const Demo: Story = {
               type: 'text',
               label: 'Event Name',
               hint: 'Name should alphabet',
+              hintPosition: 'top',
               validations: ['required', 'whiteSpace'],
             },
           },
@@ -88,6 +120,7 @@ export const Demo: Story = {
               label: 'Email',
               hint: 'Name should alphabet',
               validations: ['required', 'whiteSpace'],
+              enableVerify: true,
             },
           },
           {
@@ -98,6 +131,7 @@ export const Demo: Story = {
               label: 'Contact',
               hint: 'Primary phone number',
               validations: ['required', 'whiteSpace'],
+              enableVerify: true,
             },
           },
           {
@@ -168,8 +202,7 @@ export const Demo: Story = {
 
             properties: {
               type: 'toggle',
-              label: 'Is Paid',
-
+              label: '',
               additionProps: {
                 label: 'Is paid event or not?',
               },
@@ -192,18 +225,10 @@ export const Demo: Story = {
       {
         sectionKey: 'session',
         sectionTitle: 'Session',
-        sectionDesc: '',
-
+        sectionDesc:
+          'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+        sectionIcon: 'image',
         sectionFields: [
-          {
-            fieldName: 'description',
-
-            properties: {
-              type: 'textarea',
-              label: 'Description',
-              validations: ['required'],
-            },
-          },
           {
             fieldName: 'venue',
 
@@ -213,7 +238,7 @@ export const Demo: Story = {
               validations: ['required'],
 
               additionProps: {
-                readonly: true,
+                readonly: false,
                 options: [
                   {
                     label: 'Online',
@@ -221,6 +246,45 @@ export const Demo: Story = {
                   },
                   {
                     label: 'In Person',
+                    value: 'in-person',
+                  },
+                ],
+              },
+            },
+          },
+          {
+            fieldName: 'location',
+            properties: {
+              type: 'text',
+              label: 'Location',
+              validations: ['required'],
+              visibleWhen: {
+                operator: 'AND',
+                conditions: [
+                  {
+                    section: 'session',
+                    field: 'venue',
+                    operator: 'equals',
+                    value: 'in-person',
+                  },
+                ],
+              },
+            },
+          },
+
+          // Make readonly if venue === "online"
+          {
+            fieldName: 'description',
+            properties: {
+              type: 'textarea',
+              label: 'Description',
+              disableWhen: {
+                operator: 'AND',
+                conditions: [
+                  {
+                    section: 'session',
+                    field: 'venue',
+                    operator: 'equals',
                     value: 'in-person',
                   },
                 ],

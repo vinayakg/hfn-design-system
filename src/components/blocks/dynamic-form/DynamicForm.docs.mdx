@@ -20,6 +20,37 @@ A fully dynamic form driven by a JSON schema.
 - `submitButton?` (React.ReactNode) — Custom submit button. Defaults to a solid “Submit” HFNButton.  
 - `resetButton?` (React.ReactNode) — Custom reset button. Defaults to a solid “Reset” HFNButton.  
 - `columns?` (1 | 2 | 3) — Number of grid columns (default 2).
+- `enableVerify?` (boolean) — Enable the verify button.  
+- `onVerify?` (values: Object) → void — Called when verify action passes validation.  
+- `handleVerify?` () → void — Function to programmatically trigger the verify action.  
+
+```jsx
+  const handleVerify = async (
+      sectionKey: string,
+      fieldName: string,
+      value: unknown
+    ) => {
+      // 1. Call your OTP‐service
+      const res = await fetch('/api/send-otp', {
+        method: 'POST',
+        body: JSON.stringify({ sectionKey, fieldName, value }),
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const data = await res.json();
+
+      // 2. After user enters OTP and you verify server‐side, mark verified:
+      if (data.verified) {
+        setVerifiedMap((prev) => ({
+          ...prev,
+          [sectionKey]: {
+            ...prev[sectionKey],
+            [fieldName]: true,
+          },
+        }));
+      }
+    };
+    
+  ```
 
 ### FormSchema shapes
 
@@ -37,8 +68,12 @@ A fully dynamic form driven by a JSON schema.
   - `label?`: string  
   - `placeholder?`: string  
   - `hint?`: string  
+  - `hintPosition?`: 'top' | 'bottom' — Position of the hint relative to the input; defaults to 'bottom'.  
   - `validations?`: string[] — e.g. `['required']`, `['email']`, `['numeric']`  
   - `additionProps?`: Object — any extra props to the underlying HFN component  
+- `visibleWhen?` (RuleGroup) — Field visibility rules. Configure when to show or hide this field dynamically.
+- `readOnlyWhen?` (RuleGroup) — Field read-only rules. Configure when to make this field read-only dynamically.
+- `disableWhen?` (RuleGroup) — Field disabled rules. Configure when to disable this field dynamically.  
 
 ---
 

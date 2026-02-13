@@ -67,7 +67,7 @@ export const Demo: Story = {
       height: 40,
     },
     enableNotification: true,
-    enableSearch: false,
+    enableSearch: true,
     isAdmin: true,
     headerText: 'COMMUNICATION MANAGEMENT',
     menuItems,
