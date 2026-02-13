@@ -22,6 +22,7 @@ export const Demo: Story = {
     videoType: 'youtube',
     src: 'rFXk8hiJHow',
     videoRef: null,
+    modalHeaderIcon: null,
   },
   render: (args) => <Video {...args} />,
 };
@@ -34,6 +35,7 @@ export const Vimeo: Story = {
     videoType: 'vimeo',
     src: '336812686',
     videoRef: null,
+    modalHeaderIcon: null,
   },
   render: (args) => <Video {...args} />,
 };

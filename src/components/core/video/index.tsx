@@ -9,6 +9,7 @@ export type VideoProps = {
   videoType: 'youtube' | 'vimeo';
   src: string;
   videoRef: React.RefObject<HTMLIFrameElement> | null;
+  modalHeaderIcon: React.ReactNode | null;
 };
 
 const getEmbedUrl = (videoType: VideoProps['videoType'], src: string) => {
@@ -26,6 +27,7 @@ export const Video: React.FC<VideoProps> = ({
   videoType,
   src,
   videoRef,
+  modalHeaderIcon = <HFNIcon name="play" size={32} color="currentColor" />,
 }) => {
   const [open, setOpen] = React.useState(false);
 
@@ -36,8 +38,8 @@ export const Video: React.FC<VideoProps> = ({
       {!open && displayType === 'button' && (
         <HFNButton
           color="auto"
-          iconName="play"
-          iconPosition="right"
+          iconName="play-circle"
+          iconPosition="left"
           label={buttonText}
           onClick={() => {
             setOpen(true);
@@ -72,13 +74,12 @@ export const Video: React.FC<VideoProps> = ({
               pointerEvents: 'none',
             }}
           >
-            <HFNIcon name="play" size={32} color="#ffffff" />
+            <HFNIcon name="play" size={32} color="#fff" />
           </div>
         </div>
       )}
 
       <HFNModal
-        defaultHeader
         icon="youtube"
         onClose={() => {
           setOpen(false);
@@ -86,8 +87,19 @@ export const Video: React.FC<VideoProps> = ({
         onOpenChange={() => {}}
         title={videoTitle}
         open={open}
+        defaultHeader={false}
         children={
           <div className="hfn-pl-4 hfn pr-4 hfn-pb-6">
+            <div className="hfn-py-4 flex justify-between">
+              <div className="flex items-center gap-2">
+                {modalHeaderIcon ? modalHeaderIcon : ''}
+                <h2 className="hfn-h4">{videoTitle}</h2>
+              </div>
+
+              <span className="cursor-pointer" onClick={() => setOpen(false)}>
+                <HFNIcon name="x" size={18} color="#000" />
+              </span>
+            </div>
             <iframe
               ref={videoRef}
               title={videoTitle}
