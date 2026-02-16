@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   InputOTP,
   InputOTPGroup,
@@ -21,6 +21,7 @@ export type InputOtpProps = {
   onCancel?: () => void;
   onResendOtp?: () => void;
   headerBgColor?: string;
+  otpExpirySeconds?: number;
 };
 
 const colorStyles = {
@@ -39,11 +40,50 @@ export const InputOtp = ({
   onCancel,
   onResendOtp,
   headerBgColor = 'auto',
+  otpExpirySeconds = 120,
 }: InputOtpProps) => {
   const [otp, setOtp] = useState('');
   const maxLength = maxOtpLength <= 0 || maxOtpLength > 6 ? 6 : maxOtpLength;
   const colorBg = colorStyles[headerBgColor] || colorStyles.auto;
+  const [isTimerRunning, setIsTimerRunning] = useState(false);
+  const [timeLeft, setTimeLeft] = useState<number>(0);
+  const [hasVerified, setHasVerified] = useState(false);
 
+  useEffect(() => {
+    if (!isTimerRunning || timeLeft <= 0) return;
+
+    const interval = setInterval(() => {
+      setTimeLeft((prev) => prev - 1);
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [isTimerRunning, timeLeft]);
+
+  useEffect(() => {
+    if (timeLeft === 0) {
+      setIsTimerRunning(false);
+    }
+  }, [timeLeft]);
+
+  const handleVerifyOtp = () => {
+    onVerifyOtp?.(otp);
+
+    setHasVerified(true);
+
+    if (otpExpirySeconds && otpExpirySeconds > 0) {
+      setTimeLeft(otpExpirySeconds);
+      setIsTimerRunning(true);
+    }
+  };
+
+  const handleResendOtp = () => {
+    onResendOtp?.();
+
+    if (otpExpirySeconds && otpExpirySeconds > 0) {
+      setTimeLeft(otpExpirySeconds);
+      setIsTimerRunning(true);
+    }
+  };
   return (
     <div className="w-full rounded-2xl shadow-xl">
       <div
@@ -105,7 +145,7 @@ export const InputOtp = ({
           iconPosition="right"
           variant="solid"
           size="md"
-          onClick={() => onVerifyOtp?.(otp)}
+          onClick={handleVerifyOtp}
           disabled={otp.length !== maxLength}
         />
 
@@ -126,8 +166,14 @@ export const InputOtp = ({
           iconPosition="left"
           variant="text"
           size="sm"
-          onClick={onResendOtp}
+          onClick={handleResendOtp}
+          disabled={!hasVerified || timeLeft > 0}
         />
+        {timeLeft > 0 && (
+          <p className="text-sm text-gray-500 text-center">
+            {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
+          </p>
+        )}
       </div>
     </div>
   );

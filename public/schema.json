@@ -3945,45 +3945,51 @@
   "props": [
     {
       "name": "stepsData",
-      "type": "CUSTOM",
+      "type": "string",
       "description": "Array of step objects defining each step’s title, description, icon, and content.",
-      "value": []
+      "value": ""
     },
     {
       "name": "direction",
       "type": "STRING",
       "description": "Layout direction of the stepper. Supports 'vertical' or 'horizontal'.",
-      "value": "vertical"
+      "value": ""
     },
     {
       "name": "activeStepId",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Currently active step ID.",
-      "value": 1
+      "value": ""
     },
     {
       "name": "onStepChange",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Callback fired when the active step changes.",
-      "value": "() => {}"
+      "value": ""
     },
     {
       "name": "variant",
       "type": "STRING",
       "description": "Visual variant of the stepper. Example: 'fill', 'outline'.",
-      "value": "fill"
+      "value": ""
     },
     {
       "name": "activeColor",
       "type": "STRING",
       "description": "Color applied to the active step indicator.",
-      "value": "#1a52d6ff"
+      "value": ""
     },
     {
       "name": "stepperClassName",
       "type": "STRING",
       "description": "Custom CSS class applied to the stepper container.",
       "value": ""
+    },
+    {
+      "name": "onComplete",
+      "type": "BOOLEAN",
+      "description": "Set to true to mark the current step as completed. When enabled, the step’s status changes to completed and the active color updates accordingly.",
+      "value": "true|false"
     }
   ]
 },
@@ -3997,34 +4003,175 @@
   "props": [
     {
       "name": "maxOtpLength",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Defines the maximum number of digits allowed in the OTP input.",
-      "value": 5
+      "value": ""
     },
     {
       "name": "variant",
-      "type": "STRING",
+      "type": "CUSTOM",
       "description": "Specifies the OTP variant type (e.g., mail, phone).",
       "value": "mail|phone"
     },
     {
       "name": "onVerifyOtp",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Callback triggered when the OTP is submitted for verification.",
-      "value": "(otp: string) => void"
+      "value": ""
     },
     {
       "name": "onCancel",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Callback triggered when the cancel action is invoked.",
-      "value": "() => void"
+      "value": ""
     },
     {
       "name": "onResendOtp",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Callback triggered when the resend OTP action is invoked.",
-      "value": "() => void"
+      "value": ""
+    },
+    {
+      "name": "otpExpirySeconds",
+      "type": "STRING",
+      "description": "Duration (in seconds) for which the OTP remains valid before it expires.",
+      "value": ""
+    }
+  ]
+},
+{
+  "label": "Audio",
+  "name": "HFNAudio",
+  "importText": "import { HFNAudio } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNAudio title=\"Sample Audio\" src=\"\" displayOnModal={false} />",
+  "storybookUrl": "/play/?path=/docs/components-audio--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "title",
+      "type": "STRING",
+      "description": "Optional title displayed above the audio player.",
+      "value": ""
+    },
+    {
+      "name": "src",
+      "type": "STRING",
+      "description": "Audio source URL.",
+      "value": ""
+    },
+    {
+      "name": "displayOnModal",
+      "type": "BOOLEAN",
+      "description": "Determines whether the audio player is displayed inside a modal.",
+      "value": "true|false"
+    },
+    {
+      "name": "buttonText",
+      "type": "STRING",
+      "description": "Text displayed on the trigger button when audio is shown in a modal.",
+      "value": ""
+    },
+    {
+      "name": "audioRef",
+      "type": "string",
+      "description": "Ref object used to control the audio player externally.",
+      "value": ""
+    },
+    {
+      "name": "open",
+      "type": "BOOLEAN",
+      "description": "Controls the open state of the video modal. When provided, the component becomes controlled.",
+      "value": "true|false"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "STRING",
+      "description": "Callback fired when the video modal open state changes.",
+      "value": ""
+    },
+    {
+      "name": "customModalHeader",
+      "type": "STRING",
+      "description": "Custom React node rendered in place of the default modal header.",
+      "value": ""
+    }
+  ]
+},
+{
+  "label": "Video",
+  "name": "HFNVideo",
+  "importText": "import { HFNVideo } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNVideo displayType=\"button\" thumbnailsUrl=\"\" buttonText=\"Play Video\" videoTitle=\"Youtube Video\" videoType=\"youtube\" src=\"\" />",
+  "storybookUrl": "/play/?path=/docs/components-video--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "displayType",
+      "type": "CUSTOM",
+      "description": "Determines how the video is rendered. Supports 'button' or 'thumbnails'.",
+      "value": "youtube|vimeo"
+    },
+    {
+      "name": "thumbnailsUrl",
+      "type": "STRING",
+      "description": "Thumbnail image URL shown before video playback when displayType is 'thumbnails'.",
+      "value": ""
+    },
+    {
+      "name": "buttonText",
+      "type": "STRING",
+      "description": "Text displayed on the play button when displayType is 'button'.",
+      "value": ""
+    },
+    {
+      "name": "videoTitle",
+      "type": "STRING",
+      "description": "Title displayed above the video player.",
+      "value": ""
+    },
+    {
+      "name": "videoType",
+      "type": "STRING",
+      "description": "Video provider type. Supported values are 'youtube' and 'vimeo'.",
+      "value": ""
+    },
+    {
+      "name": "src",
+      "type": "STRING",
+      "description": "Video source identifier (YouTube or Vimeo video ID).",
+      "value": ""
+    },
+    {
+      "name": "videoRef",
+      "type": "string",
+      "description": "Ref object used to control the video player externally.",
+      "value": ""
+    },
+    {
+      "name": "open",
+      "type": "BOOLEAN",
+      "description": "Controls the open state of the video modal. When provided, the component becomes controlled.",
+      "value": "true|false"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "STRING",
+      "description": "Callback fired when the video modal open state changes.",
+      "value": ""
+    },
+    {
+      "name": "customModalHeader",
+      "type": "STRING",
+      "description": "Custom React node rendered in place of the default modal header.",
+      "value": ""
+    },
+    {
+      "name": "modalWidth",
+      "type": "STRING",
+      "description": "Specifies the width of the modal. Pass a valid width value (e.g., 90%) to adjust the modal size.",
+      "value": ""
     }
   ]
 }
+
 ]

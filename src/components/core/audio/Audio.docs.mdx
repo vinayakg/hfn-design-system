@@ -1,0 +1,40 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs';
+import { Audio } from './index';
+import { Demo } from './Audio.stories';
+
+<Meta
+  title="Components/Audio"
+  component={Audio}
+  parameters={{
+    docs: { source: { type: 'code' } },
+  }}
+/>
+
+# Audio
+
+The Audio component is used to render audio playback. It supports inline playback as well as optional modal-based
+playback triggered by a button.
+
+---
+
+## Props
+
+- `title:` Optional title displayed above the audio player
+- `src:` Audio source URL
+- `displayOnModal:` Determines whether the audio player opens inside a modal
+- `buttonText:` Custom text for the trigger button when using modal display
+- `audioRef:` Audio control ref
+- `open:` Boolean value to open the modal
+- `onOpenChange:` Callback to open and close the modal
+- `customModalHeader:` Custom modal header
+---
+
+## Import
+
+ `import { HFNAudio } from '@hfn-uicore/core';`
+
+## Example
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>

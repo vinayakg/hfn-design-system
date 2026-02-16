@@ -32,6 +32,8 @@ Supports vertical and horizontal layouts with active, completed, and inactive st
 - `activeColor:` Color code of active step
 - `variant:` 'fill' | 'outline'
 - `stepperClassName:` Stepper wrapper class name
+- `onComplete?: boolean` – Set to true to mark the current step as completed. When enabled, the step’s status changes to completed and the active color updates accordingly.
+  
 
 ### stepsData (Step Object)
 
@@ -54,7 +56,7 @@ Each step object in `stepsData` supports the following properties:
 
 ## Import
 
-  `import { Stepper } from '@hfn-uicore/core';`
+  `import { HFNStepper } from '@hfn-uicore/core';`
 
 ## Example
 
