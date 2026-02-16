@@ -47,6 +47,7 @@ export const Demo: Story = {
     open: true,
     onOpenChange: () => {},
     customModalHeader: null,
+    modalWidth: '80%',
   },
   render: (args) => <HFNVideo {...args} />,
 };
@@ -62,6 +63,7 @@ export const Vimeo: Story = {
     open: true,
     onOpenChange: () => {},
     customModalHeader: null,
+    modalWidth: '80%',
   },
   render: (args) => <HFNVideo {...args} />,
 };

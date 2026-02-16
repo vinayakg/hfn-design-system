@@ -101,10 +101,10 @@ const HFNStepper = ({
   stepperClassName,
 }) => {
   const [activeStep, setActiveStep] = React.useState(activeStepId);
-  const [completeTick, setCompleteTick] = React.useState(0);
+  const [completeTick, setCompleteTick] = React.useState(false);
 
   const handleSubmit = () => {
-    setCompleteTick((c) => c + 1); // trigger completion
+    setCompleteTick(true);
   };
 
   const stepperData: StepItemType[] = [
@@ -261,7 +261,6 @@ const HFNStepper = ({
       variant={variant}
       stepperClassName={stepperClassName}
       onComplete={completeTick}
-      completeDuration={2000}
     />
   );
 };
@@ -275,8 +274,6 @@ export const Demo = {
     variant: 'fill',
     activeColor: '#1a52d6ff',
     stepperClassName: '',
-    onComplete: null,
-    completeDuration: 2000,
   },
   render: (args) => <HFNStepper {...args} />,
 };

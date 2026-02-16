@@ -3987,15 +3987,9 @@
     },
     {
       "name": "onComplete",
-      "type": "NUMBER",
-      "description": "External trigger to temporarily mark the currently active step as completed without changing the active step index. Change this value (e.g., increment) to trigger completion.",
-      "value": 0
-    },
-    {
-      "name": "completeDuration",
-      "type": "NUMBER",
-      "description": "Duration in milliseconds for which the completed state is shown after onComplete is triggered. Defaults to 2000ms.",
-      "value": 2000
+      "type": "BOOLEAN",
+      "description": "Set to true to mark the current step as completed. When enabled, the step’s status changes to completed and the active color updates accordingly.",
+      "value": false
     }
   ]
 },

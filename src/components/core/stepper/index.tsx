@@ -28,8 +28,7 @@ export interface StepperProps {
   activeColor: string;
   variant: StepVariant;
   stepperClassName: string;
-  onComplete?: number;
-  completeDuration?: number;
+  onComplete?: boolean;
 }
 
 export interface StatusColorType {
@@ -257,7 +256,6 @@ export const Stepper: React.FC<StepperProps> = ({
   variant = 'fill',
   stepperClassName,
   onComplete,
-  completeDuration,
 }) => {
   const resolvedActiveColor = activeColor || '#2b56aa';
   const checkActiveStepId =
@@ -270,15 +268,8 @@ export const Stepper: React.FC<StepperProps> = ({
       isInitialRender.current = false;
       return;
     }
-
-    setComplete(true);
-
-    const timer = setTimeout(() => {
-      setComplete(false);
-    }, completeDuration ?? 2000);
-
-    return () => clearTimeout(timer);
-  }, [onComplete, completeDuration]);
+    setComplete(onComplete);
+  }, [onComplete]);
 
   const derivedSteps = stepsData.map((step) => {
     if (step.id < checkActiveStepId) {

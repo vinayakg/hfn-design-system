@@ -1,5 +1,5 @@
 import React from 'react';
-import { HFNButton, HFNIcon, HFNModal } from '@/index';
+import { HFNButton, HFNIcon } from '@/index';
 import * as RadixDialog from '@radix-ui/react-dialog';
 
 export type VideoProps = {
@@ -13,6 +13,7 @@ export type VideoProps = {
   customModalHeader: React.ReactNode | null;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  modalWidth?: string;
 };
 
 const getEmbedUrl = (videoType: VideoProps['videoType'], src: string) => {
@@ -33,6 +34,7 @@ export const Video: React.FC<VideoProps> = ({
   customModalHeader,
   open,
   onOpenChange,
+  modalWidth,
 }) => {
   const [internalOpen, setInternalOpen] = React.useState(false);
 
@@ -98,48 +100,19 @@ export const Video: React.FC<VideoProps> = ({
           </div>
         </div>
       )}
-
-      <HFNModal
-        icon="youtube"
-        open={modalOpen}
-        onClose={onOpenChange ? () => onOpenChange(false) : undefined}
-        onOpenChange={setModalOpen}
-        title={videoTitle}
-        defaultHeader={false}
-        children={
-          <div className="hfn-pl-4 hfn pr-4 hfn-pb-6">
-            {customModalHeader ? (
-              customModalHeader
-            ) : (
-              <div className="hfn-py-4 flex justify-between">
-                <div className="flex items-center gap-2">
-                  <h2 className="hfn-h4">{videoTitle}</h2>
-                </div>
-
-                <span
-                  className="cursor-pointer"
-                  onClick={onOpenChange ? () => onOpenChange(false) : undefined}
-                >
-                  <HFNIcon name="x" size={18} color="#000" />
-                </span>
-              </div>
-            )}
-          </div>
-        }
-      />
       <RadixDialog.Root open={modalOpen} onOpenChange={setModalOpen}>
         <RadixDialog.Portal>
           <RadixDialog.Overlay className="fixed inset-0 bg-black/50" />
 
           <RadixDialog.Content
-            className="
+            className={`
                   fixed top-1/2 left-1/2
-                  w-[85%] px-4 pb-4
+                  ${modalWidth ? `w-[${modalWidth}]` : 'w-[90%]'} px-4 pb-4
                   bg-white rounded-lg
                   shadow-lg
                   transform -translate-x-1/2 -translate-y-1/2
                   focus:outline-none
-                "
+                `}
           >
             {customModalHeader ? (
               customModalHeader

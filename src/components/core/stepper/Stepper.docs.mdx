@@ -32,12 +32,8 @@ Supports vertical and horizontal layouts with active, completed, and inactive st
 - `activeColor:` Color code of active step
 - `variant:` 'fill' | 'outline'
 - `stepperClassName:` Stepper wrapper class name
-- `onComplete?: number`  
-  External trigger used to mark the current (usually last) active step as **completed** without changing the active step index.  
-  Updating this value (for example, incrementing it) will trigger the completion state internally.
-- `completeDuration?: number`  
-  Duration in milliseconds for which the step remains in the **completed** visual state after `onComplete` is triggered.  
-  Defaults to `2000` ms if not provided.
+- `onComplete?: boolean` – Set to true to mark the current step as completed. When enabled, the step’s status changes to completed and the active color updates accordingly.
+  
 
 ### stepsData (Step Object)
 
