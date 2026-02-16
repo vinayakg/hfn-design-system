@@ -58,7 +58,7 @@ export const Vimeo: Story = {
     thumbnailsUrl: 'https://picsum.photos/seed/picsum/400/200',
     videoTitle: 'Vimeo Video',
     videoType: 'vimeo',
-    src: '325785650',
+    src: '336812686',
     videoRef: null,
     open: true,
     onOpenChange: () => {},
