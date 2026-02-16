@@ -42,8 +42,8 @@ const CommunityTestimonialSlideComponent: React.FC<
 
         {/* Avatar */}
         <div className="flex flex-col items-center gap-3 pt-4">
-          <div className="w-24 h-24 rounded-full flex items-center justify-center overflow-hidden">
-            {slide.authorImage ? (
+          {slide?.authorImage && (
+            <div className="w-24 h-24 rounded-full flex items-center justify-center overflow-hidden">
               <img
                 src={slide.authorImage}
                 alt={slide.authorImageAlt || slide.authorName || 'Author'}
@@ -53,10 +53,8 @@ const CommunityTestimonialSlideComponent: React.FC<
                 loading="lazy"
                 decoding="async"
               />
-            ) : (
-              <div className="w-10 h-10 rounded-full bg-gray-400"></div>
-            )}
-          </div>
+            </div>
+          )}
           <p className="text-center font-inter text-base font-medium text-[#2E4049]">
             {slide.authorName}
           </p>
