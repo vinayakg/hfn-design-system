@@ -3945,39 +3945,39 @@
   "props": [
     {
       "name": "stepsData",
-      "type": "CUSTOM",
+      "type": "string",
       "description": "Array of step objects defining each step’s title, description, icon, and content.",
-      "value": []
+      "value": ""
     },
     {
       "name": "direction",
       "type": "STRING",
       "description": "Layout direction of the stepper. Supports 'vertical' or 'horizontal'.",
-      "value": "vertical"
+      "value": ""
     },
     {
       "name": "activeStepId",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Currently active step ID.",
-      "value": 1
+      "value": ""
     },
     {
       "name": "onStepChange",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Callback fired when the active step changes.",
-      "value": "() => {}"
+      "value": ""
     },
     {
       "name": "variant",
       "type": "STRING",
       "description": "Visual variant of the stepper. Example: 'fill', 'outline'.",
-      "value": "fill"
+      "value": ""
     },
     {
       "name": "activeColor",
       "type": "STRING",
       "description": "Color applied to the active step indicator.",
-      "value": "#1a52d6ff"
+      "value": ""
     },
     {
       "name": "stepperClassName",
@@ -3989,7 +3989,7 @@
       "name": "onComplete",
       "type": "BOOLEAN",
       "description": "Set to true to mark the current step as completed. When enabled, the step’s status changes to completed and the active color updates accordingly.",
-      "value": false
+      "value": "true|false"
     }
   ]
 },
@@ -4063,31 +4063,31 @@
       "name": "buttonText",
       "type": "STRING",
       "description": "Text displayed on the trigger button when audio is shown in a modal.",
-      "value": "Play Audio"
+      "value": ""
     },
     {
       "name": "audioRef",
-      "type": "CUSTOM",
+      "type": "string",
       "description": "Ref object used to control the audio player externally.",
-      "value": null
+      "value": ""
     },
     {
       "name": "open",
       "type": "BOOLEAN",
       "description": "Controls the open state of the video modal. When provided, the component becomes controlled.",
-      "value": true
+      "value": "true|false"
     },
     {
       "name": "onOpenChange",
       "type": "STRING",
       "description": "Callback fired when the video modal open state changes.",
-      "value": "() => {}"
+      "value": ""
     },
     {
       "name": "customModalHeader",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Custom React node rendered in place of the default modal header.",
-      "value": null
+      "value": ""
     }
   ]
 },
@@ -4101,9 +4101,9 @@
   "props": [
     {
       "name": "displayType",
-      "type": "STRING",
+      "type": "CUSTOM",
       "description": "Determines how the video is rendered. Supports 'button' or 'thumbnails'.",
-      "value": "button"
+      "value": "youtube|vimeo"
     },
     {
       "name": "thumbnailsUrl",
@@ -4115,7 +4115,7 @@
       "name": "buttonText",
       "type": "STRING",
       "description": "Text displayed on the play button when displayType is 'button'.",
-      "value": "Play Video"
+      "value": ""
     },
     {
       "name": "videoTitle",
@@ -4127,7 +4127,7 @@
       "name": "videoType",
       "type": "STRING",
       "description": "Video provider type. Supported values are 'youtube' and 'vimeo'.",
-      "value": "youtube"
+      "value": ""
     },
     {
       "name": "src",
@@ -4137,27 +4137,27 @@
     },
     {
       "name": "videoRef",
-      "type": "CUSTOM",
+      "type": "string",
       "description": "Ref object used to control the video player externally.",
-      "value": null
+      "value": ""
     },
     {
       "name": "open",
       "type": "BOOLEAN",
       "description": "Controls the open state of the video modal. When provided, the component becomes controlled.",
-      "value": true
+      "value": "true|false"
     },
     {
       "name": "onOpenChange",
       "type": "STRING",
       "description": "Callback fired when the video modal open state changes.",
-      "value": "() => {}"
+      "value": ""
     },
     {
       "name": "customModalHeader",
       "type": "STRING",
       "description": "Custom React node rendered in place of the default modal header.",
-      "value": null
+      "value": ""
     },
     {
       "name": "modalWidth",
