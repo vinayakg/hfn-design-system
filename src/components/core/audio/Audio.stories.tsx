@@ -38,7 +38,7 @@ const HFNAudio = (args: AudioProps) => {
 export const Demo: Story = {
   args: {
     title: 'Demo Audio',
-    src: '',
+    src: 'https://cdn-prod.heartfulness.org/hfn/daily-practices/Heartfulness_Relaxation_English.mp3',
     displayOnModal: true,
     buttonText: 'Listen Now',
     audioRef: null,

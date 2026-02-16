@@ -4037,7 +4037,7 @@
   "label": "Audio",
   "name": "HFNAudio",
   "importText": "import { HFNAudio } from '@hfn-uicore/core';",
-  "codeSnippet": "<HFNAudio title=\"Sample Audio\" src=\"https://www.example.com/html/horse.mp3\" displayOnModal={false} />",
+  "codeSnippet": "<HFNAudio title=\"Sample Audio\" src=\"\" displayOnModal={false} />",
   "storybookUrl": "/play/?path=/docs/components-audio--docs",
   "deprecated": false,
   "props": [
@@ -4057,7 +4057,7 @@
       "name": "displayOnModal",
       "type": "BOOLEAN",
       "description": "Determines whether the audio player is displayed inside a modal.",
-      "value": false
+      "value": "true|false"
     },
     {
       "name": "buttonText",
@@ -4079,7 +4079,7 @@
     },
     {
       "name": "onOpenChange",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Callback fired when the video modal open state changes.",
       "value": "() => {}"
     },
@@ -4095,7 +4095,7 @@
   "label": "Video",
   "name": "HFNVideo",
   "importText": "import { HFNVideo } from '@hfn-uicore/core';",
-  "codeSnippet": "<HFNVideo displayType=\"button\" thumbnailsUrl=\"https://picsum.photos/seed/picsum/400/200\" buttonText=\"Play Video\" videoTitle=\"Youtube Video\" videoType=\"youtube\" src=\"rFXk8hiJHow\" />",
+  "codeSnippet": "<HFNVideo displayType=\"button\" thumbnailsUrl=\"\" buttonText=\"Play Video\" videoTitle=\"Youtube Video\" videoType=\"youtube\" src=\"\" />",
   "storybookUrl": "/play/?path=/docs/components-video--docs",
   "deprecated": false,
   "props": [
@@ -4149,15 +4149,21 @@
     },
     {
       "name": "onOpenChange",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Callback fired when the video modal open state changes.",
       "value": "() => {}"
     },
     {
       "name": "customModalHeader",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Custom React node rendered in place of the default modal header.",
       "value": null
+    },
+    {
+      "name": "modalWidth",
+      "type": "STRING",
+      "description": "Specifies the width of the modal. Pass a valid width value (e.g., 90%) to adjust the modal size.",
+      "value": ""
     }
   ]
 }

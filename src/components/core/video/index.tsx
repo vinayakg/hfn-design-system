@@ -105,9 +105,10 @@ export const Video: React.FC<VideoProps> = ({
           <RadixDialog.Overlay className="fixed inset-0 bg-black/50" />
 
           <RadixDialog.Content
+            style={{ width: modalWidth ?? '90%' } as React.CSSProperties}
             className={`
                   fixed top-1/2 left-1/2
-                  ${modalWidth ? `w-[${modalWidth}]` : 'w-[90%]'} px-4 pb-4
+                  px-4 pb-4
                   bg-white rounded-lg
                   shadow-lg
                   transform -translate-x-1/2 -translate-y-1/2
