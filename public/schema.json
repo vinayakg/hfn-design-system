@@ -3763,7 +3763,7 @@
   "label": "DynamicForm",
   "name": "HFNDynamicForm",
   "importText": "import { HFNDynamicForm } from '@hfn-uicore/core';",
-  "codeSnippet": "<HFNDynamicForm formSchema={formSchema} initialValues={{}} onSubmit={(values) => console.log(values)} columns={2} />",
+  "codeSnippet": "<HFNDynamicForm formSchema={formSchema} initialValues={{}} onSubmit={(values) => console.log(values)} sectionSeparator='line' enableCancelButton submitButtonProps={{ label: 'Next'}} />",
   "storybookUrl": "?path=/docs/blocks-dynamicform--docs",
   "deprecated": false,
 
@@ -3799,16 +3799,58 @@
       "value": ""
     },
     {
-      "name": "resetButton",
-      "type": "STRING",
+      "name": "enableResetButton",
+      "type": "BOOLEAN",
       "description": "Custom component for the reset button. Defaults to HFNButton.",
+      "value": "true | false"
+    },
+    {
+      "name": "resetButtonProps",
+      "type": "STRING",
+      "description": "Button Props to pass to the reset button.",
+      "value": ""
+    },
+        {
+      "name": "enableCancelButton",
+      "type": "BOOLEAN",
+      "description": "Custom component for the cancel button. Defaults to HFNButton.",
+      "value": "true | false"
+    },
+    {
+      "name": "cancelButtonProps",
+      "type": "STRING",
+      "description": "Button Props to pass to the cancel button.",
       "value": ""
     },
     {
-      "name": "columns",
-      "type": "CUSTOM",
-      "description": "Controls how many columns the form uses responsively (1, 2, or 3).",
-      "value": "1|2|3"
+      "name": "gridClass",
+      "type": "STRING",
+      "description": "CSS grid classes to apply to each field container. For example: 'hfn-col-12 hfn-col-md-4'",
+      "value": ""
+    },
+    {
+      "name": "handleVerify",
+      "type": "STRING",
+      "description": "Function to programmatically trigger the verify action.",
+      "value": ""
+    },
+    {
+      "name": "visibleWhen",
+      "type": "STRING",
+      "description": "Field visibility rules. Configure when to show or hide this field dynamically.",
+      "value": ""
+    },
+    {
+      "name": "readOnlyWhen",
+      "type": "STRING",
+      "description": "Field read-only rules. Configure when to make this field read-only dynamically.",
+      "value": ""
+    },
+    {
+      "name": "disableWhen",
+      "type": "STRING",
+      "description": "Field disabled rules. Configure when to disable this field dynamically.",
+      "value": ""
     }
   ],
 

@@ -1,5 +1,13 @@
 export const releaseData = [
   {
+    version: '1.0.3',
+    releaseDate: '2026-02-16',
+    enhancements: [
+      'Added new components. HFNInputOtp, HFNStepper, HFNVideo HFNAudio.',
+      'Dynamic form enhancement: Added support for OTP verification (Email / Phone) within dynamic forms. Configure dynamic field visibility, read-only, and disabled states.',
+    ],
+  },
+  {
     version: '1.0.2',
     releaseDate: '2026-02-05',
     enhancements: [

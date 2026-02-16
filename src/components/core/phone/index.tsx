@@ -211,7 +211,7 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
           />
         </div>
         {(error || (!isValid && phoneNumber)) && (
-          <p className="required mt-1 text-sm">
+          <p className="required text-red-600 mt-1 text-sm">
             {error || 'Please enter a valid phone number'}
           </p>
         )}

@@ -18,8 +18,44 @@ A fully dynamic form driven by a JSON schema.
 - `onSubmit?` (values: Object) → void — Called when submit passes validation.  
 - `onReset?` () → void — Called when the form is reset.  
 - `submitButton?` (React.ReactNode) — Custom submit button. Defaults to a solid “Submit” HFNButton.  
-- `resetButton?` (React.ReactNode) — Custom reset button. Defaults to a solid “Reset” HFNButton.  
+- `submitButtonProps?` (ButtonProps) — Props to pass to the submit button.  
+- `enableResetButton?` (boolean) — Enable the reset button.  
+- `resetButtonProps?` (ButtonProps) — Props to pass to the reset button.  
+- `enableCancelButton?` (boolean) — Enable the cancel button.  
+- `cancelButtonProps?` (ButtonProps) — Props to pass to the cancel button.  
 - `columns?` (1 | 2 | 3) — Number of grid columns (default 2).
+- `gridClass?` (string) — CSS grid classes to apply to each field container. For example: `"hfn-col-12 hfn-col-md-4"`.
+- `enableVerify?` (boolean) — Enable the verify button.  
+- `onVerify?` (values: Object) → void — Called when verify action passes validation.  
+- `handleVerify?` () → void — Function to programmatically trigger the verify action.  
+
+```jsx
+  const handleVerify = async (
+      sectionKey: string,
+      fieldName: string,
+      value: unknown
+    ) => {
+      // 1. Call your OTP‐service
+      const res = await fetch('/api/send-otp', {
+        method: 'POST',
+        body: JSON.stringify({ sectionKey, fieldName, value }),
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const data = await res.json();
+
+      // 2. After user enters OTP and you verify server‐side, mark verified:
+      if (data.verified) {
+        setVerifiedMap((prev) => ({
+          ...prev,
+          [sectionKey]: {
+            ...prev[sectionKey],
+            [fieldName]: true,
+          },
+        }));
+      }
+    };
+    
+  ```
 
 ### FormSchema shapes
 
@@ -28,6 +64,7 @@ A fully dynamic form driven by a JSON schema.
   - `sectionKey`: string  
   - `sectionTitle`: string  
   - `sectionDesc?`: string  
+  - `sectionIcon?`: IconName — Optional icon to display next to the section title.  
   - `sectionFields`: `SectionField[]`  
 - **SectionField**  
   - `fieldName`: string  
@@ -37,8 +74,12 @@ A fully dynamic form driven by a JSON schema.
   - `label?`: string  
   - `placeholder?`: string  
   - `hint?`: string  
+  - `hintPosition?`: 'top' | 'bottom' — Position of the hint relative to the input; defaults to 'bottom'.  
   - `validations?`: string[] — e.g. `['required']`, `['email']`, `['numeric']`  
   - `additionProps?`: Object — any extra props to the underlying HFN component  
+- `visibleWhen?` (RuleGroup) — Field visibility rules. Configure when to show or hide this field dynamically.
+- `readOnlyWhen?` (RuleGroup) — Field read-only rules. Configure when to make this field read-only dynamically.
+- `disableWhen?` (RuleGroup) — Field disabled rules. Configure when to disable this field dynamically.  
 
 ---
 

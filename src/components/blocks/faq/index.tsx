@@ -13,7 +13,7 @@ export interface FAQProps {
 export const FAQ: React.FC<FAQProps> = ({
   items,
   className,
-  triggerClass,
+  triggerClass = '',
   emptyMessage = 'No FAQs available.',
   borderColor,
 }) => {
