@@ -94,13 +94,13 @@ export const Demo: Story = {
         sectionFields: [
           {
             fieldName: 'name',
-
             properties: {
               type: 'text',
               label: 'Event Name',
               hint: 'Name should alphabet',
               hintPosition: 'top',
               validations: ['required', 'whiteSpace'],
+              gridClass: 'hfn-col-12 hfn-col-md-4',
             },
           },
           {
@@ -110,6 +110,17 @@ export const Demo: Story = {
               type: 'date',
               label: 'Event On',
               validations: ['required'],
+              gridClass: 'hfn-col-12 hfn-col-md-4',
+            },
+          },
+          {
+            fieldName: 'end_date',
+
+            properties: {
+              type: 'date',
+              label: 'Event Ends On',
+              validations: ['required'],
+              gridClass: 'hfn-col-12 hfn-col-md-4',
             },
           },
           {
@@ -132,6 +143,14 @@ export const Demo: Story = {
               hint: 'Primary phone number',
               validations: ['required', 'whiteSpace'],
               enableVerify: true,
+            },
+          },
+          {
+            fieldName: 'description',
+            properties: {
+              type: 'textarea',
+              label: 'Description',
+              gridClass: 'hfn-col-12 hfn-col-md-12',
             },
           },
           {
@@ -216,7 +235,11 @@ export const Demo: Story = {
               label: '',
               validations: ['required'],
               additionProps: {
-                label: 'Terms and condition',
+                label: (
+                  <p>
+                    Terms and condition <a href="hfn">Term</a>
+                  </p>
+                ),
               },
             },
           },
@@ -295,6 +318,14 @@ export const Demo: Story = {
       },
     ],
     initialValues,
+    enableCancelButton: true,
+    cancelButtonProps: {
+      label: 'Previous',
+      color: 'default',
+    },
+    submitButtonProps: {
+      label: 'Next',
+    },
     onSubmit: (data) => console.log('Form Submitted:', data), // eslint-disable-line no-console
   },
 };

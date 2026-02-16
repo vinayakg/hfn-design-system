@@ -19,7 +19,7 @@ export interface RuleGroup {
 // src/components/blocks/dynamic-form/DynamicForm.types.ts
 export interface FieldProperties {
   type: string;
-  label?: string;
+  label?: string | React.ReactNode;
   placeholder?: string;
   hint?: string;
   hintPosition?: 'top' | 'bottom';

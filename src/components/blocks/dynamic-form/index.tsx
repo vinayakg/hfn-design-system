@@ -16,6 +16,7 @@ import {
   HFNAutocomplete,
   HFNIcon,
   HFNTooltip,
+  ButtonProps,
 } from '@/index';
 import {
   Condition,
@@ -29,9 +30,12 @@ export interface DynamicFormProps {
   initialValues?: FormValues;
   sectionSeparator?: 'line' | 'block';
   onSubmit?: (values: Record<string, unknown>) => void;
-  onReset?: () => void;
   submitButton?: React.ReactNode;
-  resetButton?: React.ReactNode;
+  submitButtonProps?: ButtonProps;
+  enableResetButton?: boolean;
+  resetButtonProps?: ButtonProps;
+  enableCancelButton?: boolean;
+  cancelButtonProps?: ButtonProps;
   onVerify?: (sectionKey: string, fieldName: string, value: unknown) => void;
   /** Map of sectionKey -> fieldName -> verified status */
   verified?: Record<string, Record<string, boolean>>;
@@ -65,12 +69,15 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
   formSchema,
   initialValues = {},
   onSubmit,
-  onReset,
   onVerify,
   verified = {},
   submitButton,
   sectionSeparator = 'block',
-  resetButton,
+  enableResetButton,
+  resetButtonProps,
+  enableCancelButton,
+  cancelButtonProps,
+  submitButtonProps,
   buttonGroupProps = {},
 }) => {
   const {
@@ -286,13 +293,6 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
     if (!hasError) {
       onSubmit?.(formData);
     }
-  };
-
-  // --- reset ---
-  const handleReset = () => {
-    setFormData(initialValues);
-    setErrors({});
-    onReset?.();
   };
 
   type HTMLFormElementEvent = ChangeEvent<
@@ -574,7 +574,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
                     </div>
                     {/* only show hint when there is no error */}
                     {hint && !error && hintPosition === 'bottom' && (
-                      <p className="text-sm text-gray-400 font-normal mt-1">
+                      <p className="text-sm hfn-text-light font-normal mt-1">
                         {hint}
                       </p>
                     )}
@@ -596,24 +596,20 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
         style={buttonGroupStyles}
         {...restButtonGroupProps}
       >
-        {resetButton ?? (
-          <HFNButton
-            color="default"
-            label="Reset"
-            onClick={handleReset}
-            size="md"
-            variant="solid"
-          />
-        )}
-        {submitButton ?? (
-          <HFNButton
-            color="auto"
-            label="Submit"
-            onClick={() => {}}
-            size="md"
-            variant="solid"
-          />
-        )}
+        <div>{enableCancelButton && <HFNButton {...cancelButtonProps} />}</div>
+        <div className="ml-auto">
+          {enableResetButton && <HFNButton {...resetButtonProps} />}
+          {submitButton ?? (
+            <HFNButton
+              color="auto"
+              label="Submit"
+              onClick={() => {}}
+              size="md"
+              variant="solid"
+              {...submitButtonProps}
+            />
+          )}
+        </div>
       </div>
     </form>
   );
