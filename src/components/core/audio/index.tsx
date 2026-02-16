@@ -51,7 +51,7 @@ export const Audio = forwardRef<HTMLAudioElement, AudioProps>(
         {displayOnModal && (
           <HFNButton
             color="auto"
-            iconName="play"
+            iconName="headphones"
             iconPosition="right"
             label={buttonText}
             onClick={() => {

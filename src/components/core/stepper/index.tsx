@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 export type StepStatus = 'active' | 'completed' | 'inactive';
 export type StepDirection = 'vertical' | 'horizontal';
@@ -28,12 +28,16 @@ export interface StepperProps {
   activeColor: string;
   variant: StepVariant;
   stepperClassName: string;
+  onComplete?: number;
+  completeDuration?: number;
 }
+
 export interface StatusColorType {
   circle: string;
   line: string;
   text: string;
 }
+
 const colorCode = {
   completed: {
     text: 'var(--color-accent-200)',
@@ -78,7 +82,7 @@ const StepCircle: React.FC<{
         rounded-full
         ${
           variant === 'outline'
-            ? `border-[3px] bg-transparent ${!isActive ? styles.circle : ''}`
+            ? `border-[2px] bg-transparent ${!isActive ? styles.circle : ''}`
             : `border-0 ${!isActive ? styles.circle : ''}`
         }
       `}
@@ -98,7 +102,7 @@ const StepCircle: React.FC<{
             {step.icon}
           </span>
         ) : (
-          <span className="text-[12px] font-semibold">{step.id}</span>
+          <span className="text-[14px] font-semibold">{step.id}</span>
         )}
       </span>
     </div>
@@ -252,21 +256,43 @@ export const Stepper: React.FC<StepperProps> = ({
   activeColor,
   variant = 'fill',
   stepperClassName,
+  onComplete,
+  completeDuration,
 }) => {
   const resolvedActiveColor = activeColor || '#2b56aa';
   const checkActiveStepId =
     activeStepId <= 0 || activeStepId > stepsData?.length ? 1 : activeStepId;
+  const [complete, setComplete] = React.useState(false);
+  const isInitialRender = React.useRef(true);
 
-  const derivedSteps = stepsData?.map((step) => {
+  useEffect(() => {
+    if (isInitialRender.current) {
+      isInitialRender.current = false;
+      return;
+    }
+
+    setComplete(true);
+
+    const timer = setTimeout(() => {
+      setComplete(false);
+    }, completeDuration ?? 2000);
+
+    return () => clearTimeout(timer);
+  }, [onComplete, completeDuration]);
+
+  const derivedSteps = stepsData.map((step) => {
     if (step.id < checkActiveStepId) {
-      return { ...step, status: 'completed' as StepStatus };
+      return { ...step, status: 'completed' };
     }
 
     if (step.id === checkActiveStepId) {
-      return { ...step, status: 'active' as StepStatus };
+      return {
+        ...step,
+        status: complete ? 'completed' : 'active',
+      };
     }
 
-    return { ...step, status: 'inactive' as StepStatus };
+    return { ...step, status: 'inactive' };
   });
 
   const activeStep = derivedSteps.find((s) => s.id === checkActiveStepId);

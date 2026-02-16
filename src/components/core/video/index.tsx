@@ -1,5 +1,6 @@
-import { HFNButton, HFNIcon, HFNModal } from '@/index';
 import React from 'react';
+import { HFNButton, HFNIcon, HFNModal } from '@/index';
+import * as RadixDialog from '@radix-ui/react-dialog';
 
 export type VideoProps = {
   displayType: 'button' | 'thumbnails';
@@ -53,7 +54,7 @@ export const Video: React.FC<VideoProps> = ({
         <HFNButton
           color="auto"
           iconName="play-circle"
-          iconPosition="left"
+          iconPosition="right"
           label={buttonText}
           onClick={() => {
             setModalOpen(true);
@@ -80,15 +81,20 @@ export const Video: React.FC<VideoProps> = ({
             className="rounded"
           />
           <div
-            style={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
-              pointerEvents: 'none',
-            }}
+            className="
+              absolute
+              top-1/2 left-1/2
+              -translate-x-1/2 -translate-y-1/2
+              h-12 w-12
+              rounded-full
+              bg-gray-500/70
+              flex items-center justify-center
+              pointer-events-none
+              text-center
+              hfn-pl-1
+            "
           >
-            <HFNIcon name="play" size={32} color="#fff" />
+            <HFNIcon name="play" size={24} color="#fff" />
           </div>
         </div>
       )}
@@ -118,21 +124,61 @@ export const Video: React.FC<VideoProps> = ({
                 </span>
               </div>
             )}
-
-            <iframe
-              ref={videoRef}
-              title={videoTitle}
-              width="100%"
-              height="200"
-              src={getEmbedUrl(videoType, src)}
-              frameBorder="0"
-              allow="autoplay; encrypted-media"
-              allowFullScreen
-              className="rounded"
-            />
           </div>
         }
       />
+      <RadixDialog.Root open={modalOpen} onOpenChange={setModalOpen}>
+        <RadixDialog.Portal>
+          <RadixDialog.Overlay className="fixed inset-0 bg-black/50" />
+
+          <RadixDialog.Content
+            className="
+                  fixed top-1/2 left-1/2
+                  w-[85%] px-4 pb-4
+                  bg-white rounded-lg
+                  shadow-lg
+                  transform -translate-x-1/2 -translate-y-1/2
+                  focus:outline-none
+                "
+          >
+            {customModalHeader ? (
+              customModalHeader
+            ) : (
+              <RadixDialog.Title asChild>
+                <div className="flex items-center justify-between py-3 w-full font-medium text-[16px]">
+                  <div className={'flex items-center gap-2'}>{videoTitle}</div>
+
+                  <RadixDialog.Close asChild>
+                    <button
+                      aria-label="Close"
+                      className="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-gray-200 focus:outline-none cursor-pointer"
+                    >
+                      <HFNIcon name="x" size={16} color="currentColor" />
+                    </button>
+                  </RadixDialog.Close>
+                </div>
+              </RadixDialog.Title>
+            )}
+
+            {/* CONTENT */}
+            <RadixDialog.Description asChild>
+              <div className="text-sm hfn-text-normal">
+                <iframe
+                  ref={videoRef}
+                  title={videoTitle}
+                  width="100%"
+                  height="400"
+                  src={getEmbedUrl(videoType, src)}
+                  frameBorder="0"
+                  allow="autoplay; encrypted-media"
+                  allowFullScreen
+                  className="rounded"
+                />
+              </div>
+            </RadixDialog.Description>
+          </RadixDialog.Content>
+        </RadixDialog.Portal>
+      </RadixDialog.Root>
     </div>
   );
 };

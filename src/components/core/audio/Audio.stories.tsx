@@ -40,7 +40,7 @@ export const Demo: Story = {
     title: 'Demo Audio',
     src: '',
     displayOnModal: true,
-    buttonText: 'Play Audio',
+    buttonText: 'Listen Now',
     audioRef: null,
     open: true,
     onOpenChange: () => {},

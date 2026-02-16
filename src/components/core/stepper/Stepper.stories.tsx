@@ -101,6 +101,12 @@ const HFNStepper = ({
   stepperClassName,
 }) => {
   const [activeStep, setActiveStep] = React.useState(activeStepId);
+  const [completeTick, setCompleteTick] = React.useState(0);
+
+  const handleSubmit = () => {
+    setCompleteTick((c) => c + 1); // trigger completion
+  };
+
   const stepperData: StepItemType[] = [
     {
       id: 1,
@@ -223,18 +229,28 @@ const HFNStepper = ({
             imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede
             mollis pretium.
           </p>
-          <HFNButton
-            color="auto"
-            iconPosition="right"
-            label="Previous"
-            onClick={() => setActiveStep(3)}
-            size="md"
-            variant="solid"
-          />
+          <div className="flex gap-3">
+            <HFNButton
+              color="auto"
+              iconPosition="right"
+              label="Previous"
+              onClick={() => setActiveStep(3)}
+              size="md"
+              variant="solid"
+            />
+            <HFNButton
+              color="auto"
+              label="Submit"
+              onClick={handleSubmit}
+              size="md"
+              variant="solid"
+            />
+          </div>
         </>
       ),
     },
   ];
+
   return (
     <Stepper
       stepsData={stepperData}
@@ -244,6 +260,8 @@ const HFNStepper = ({
       activeColor={activeColor}
       variant={variant}
       stepperClassName={stepperClassName}
+      onComplete={completeTick}
+      completeDuration={2000}
     />
   );
 };
@@ -257,6 +275,8 @@ export const Demo = {
     variant: 'fill',
     activeColor: '#1a52d6ff',
     stepperClassName: '',
+    onComplete: null,
+    completeDuration: 2000,
   },
   render: (args) => <HFNStepper {...args} />,
 };
