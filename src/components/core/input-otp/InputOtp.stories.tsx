@@ -23,5 +23,6 @@ export const Demo: Story = {
     onCancel: () => {},
     onResendOtp: () => {},
     headerBgColor: 'auto',
+    otpExpirySeconds: 10,
   },
 };

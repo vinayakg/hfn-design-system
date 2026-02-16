@@ -4003,33 +4003,39 @@
   "props": [
     {
       "name": "maxOtpLength",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Defines the maximum number of digits allowed in the OTP input.",
-      "value": 5
+      "value": ""
     },
     {
       "name": "variant",
-      "type": "STRING",
+      "type": "CUSTOM",
       "description": "Specifies the OTP variant type (e.g., mail, phone).",
       "value": "mail|phone"
     },
     {
       "name": "onVerifyOtp",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Callback triggered when the OTP is submitted for verification.",
-      "value": "(otp: string) => void"
+      "value": ""
     },
     {
       "name": "onCancel",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Callback triggered when the cancel action is invoked.",
-      "value": "() => void"
+      "value": ""
     },
     {
       "name": "onResendOtp",
-      "type": "CUSTOM",
+      "type": "STRING",
       "description": "Callback triggered when the resend OTP action is invoked.",
-      "value": "() => void"
+      "value": ""
+    },
+    {
+      "name": "otpExpirySeconds",
+      "type": "STRING",
+      "description": "Duration (in seconds) for which the OTP remains valid before it expires.",
+      "value": ""
     }
   ]
 },
