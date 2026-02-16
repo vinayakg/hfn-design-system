@@ -93,7 +93,7 @@ const stepsData = [
   },
 ];
 
-const StepsStory = ({
+const HFNStepper = ({
   direction,
   activeStepId,
   activeColor,
@@ -101,6 +101,12 @@ const StepsStory = ({
   stepperClassName,
 }) => {
   const [activeStep, setActiveStep] = React.useState(activeStepId);
+  const [completeTick, setCompleteTick] = React.useState(false);
+
+  const handleSubmit = () => {
+    setCompleteTick(true);
+  };
+
   const stepperData: StepItemType[] = [
     {
       id: 1,
@@ -223,18 +229,28 @@ const StepsStory = ({
             imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede
             mollis pretium.
           </p>
-          <HFNButton
-            color="auto"
-            iconPosition="right"
-            label="Previous"
-            onClick={() => setActiveStep(3)}
-            size="md"
-            variant="solid"
-          />
+          <div className="flex gap-3">
+            <HFNButton
+              color="auto"
+              iconPosition="right"
+              label="Previous"
+              onClick={() => setActiveStep(3)}
+              size="md"
+              variant="solid"
+            />
+            <HFNButton
+              color="auto"
+              label="Submit"
+              onClick={handleSubmit}
+              size="md"
+              variant="solid"
+            />
+          </div>
         </>
       ),
     },
   ];
+
   return (
     <Stepper
       stepsData={stepperData}
@@ -244,6 +260,7 @@ const StepsStory = ({
       activeColor={activeColor}
       variant={variant}
       stepperClassName={stepperClassName}
+      onComplete={completeTick}
     />
   );
 };
@@ -258,5 +275,5 @@ export const Demo = {
     activeColor: '#1a52d6ff',
     stepperClassName: '',
   },
-  render: (args) => <StepsStory {...args} />,
+  render: (args) => <HFNStepper {...args} />,
 };

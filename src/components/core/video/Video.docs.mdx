@@ -1,0 +1,53 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs';
+import { Video } from './index';
+import { Demo } from './Video.stories';
+
+<Meta
+  title="Components/Video"
+  component={Video}
+  parameters={{
+    docs: { source: { type: 'code' } },
+  }}
+/>
+
+# Video
+
+The Video component is used to render embedded videos with optional thumbnail previews.
+It supports external video providers such as **Vimeo** and allows videos to be displayed
+as clickable thumbnails or inline players.
+
+---
+
+## Features
+
+- Supports external video providers (e.g. Vimeo)
+- Thumbnail-based video preview
+- Custom video title support
+- Lightweight and responsive
+- Easy integration with Storybook
+
+---
+
+## Props
+
+- `displayType:` Determines how the video is rendered (`thumbnails`, `inline`)
+- `thumbnailsUrl:` Thumbnail image URL shown before video playback
+- `videoTitle:` Title displayed for the video
+- `videoType:` Video provider type (e.g. `vimeo`)
+- `src:` Video source identifier (e.g. Vimeo video ID)
+- `videoRef:` Ref to control the video component
+- `open:` Boolean value to open the modal
+- `onOpenChange:` Callback to open and close the modal
+- `customModalHeader:` Custom modal header
+- `modalWidth:` Specifies the width of the modal. Pass a valid width value (e.g., 90%) to adjust the modal size.
+---
+
+## Import
+
+ `import { HFNVideo } from '@hfn-uicore/core';`
+
+## Example
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>
