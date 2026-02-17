@@ -44,5 +44,6 @@ export const Demo: Story = {
   args: {
     items: sampleItems,
     defaultValue: ['q1'],
+    borderColor: '#e00d0dff',
   },
 };

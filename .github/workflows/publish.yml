@@ -22,16 +22,16 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-access-key-id: ${{ secrets.STAGE_AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.STAGE_AWS_SECRET_ACCESS_KEY }}
           aws-region: ap-south-1
 
       # Generate CodeArtifact token and export to env
       - name: Get CodeArtifact token
         run: |
           echo "CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token \
-            --domain hfnnpm \
-            --domain-owner 502390415551 \
+            --domain hfnstagenpm \
+            --domain-owner 774775168009 \
             --query authorizationToken \
             --output text)" >> $GITHUB_ENV
 
@@ -44,4 +44,4 @@ jobs:
 
       # Publish using CodeArtifact registry
       - name: Publish to CodeArtifact
-        run: npm publish --registry https://hfnnpm-502390415551.d.codeartifact.ap-south-1.amazonaws.com/npm/HFN_npm_packages/
+        run: npm publish --registry https://hfnstagenpm-774775168009.d.codeartifact.ap-south-1.amazonaws.com/npm/HFN_npm_packages/

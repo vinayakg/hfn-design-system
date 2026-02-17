@@ -250,7 +250,7 @@ export interface CommunityTestimonialSlide {
   id: string | number;
   quote: string;
   authorName: string;
-  authorImage: string;
+  authorImage?: string;
   authorImageAlt?: string;
   quoteIcon?: string;
 }

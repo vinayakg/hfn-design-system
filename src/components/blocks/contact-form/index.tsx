@@ -114,7 +114,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           className={buttonClass}
         />
       }
-      resetButton=""
     />
   );
 };

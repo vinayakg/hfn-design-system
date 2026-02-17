@@ -36,6 +36,15 @@ export const coreData = [
     route: '?path=/docs/components-alert-modal--docs',
   },
   {
+    id: 'audio',
+    title: 'Audio',
+    description:
+      'The Audio component is used to render audio playback. It supports inline playback as well as optional modal-based playback triggered by a button.',
+    imageSrc: alertImage,
+    imageAlt: 'Audio',
+    route: '?path=/docs/components-audio--docs',
+  },
+  {
     id: 'avatar',
     title: 'Avatar',
     description:
@@ -134,6 +143,15 @@ export const coreData = [
     route: '?path=/docs/components-icon--docs',
   },
   {
+    id: 'inputotp',
+    title: 'InputOtp',
+    description:
+      'An input component for entering verification codes, commonly used in authentication and account verification flows.',
+    imageSrc: tabImage,
+    imageAlt: 'InputOtp',
+    route: '?path=/docs/components-inputotp--docs',
+  },
+  {
     id: 'modal',
     title: 'Modal',
     description:
@@ -143,6 +161,15 @@ export const coreData = [
     route: '?path=/docs/components-modal--docs',
   },
   {
+    id: 'skeleton',
+    title: 'Skeleton',
+    description:
+      'A placeholder UI component used to indicate loading content by mimicking the structure and layout of the final interface.',
+    imageSrc: tabImage,
+    imageAlt: 'Skeleton',
+    route: '?path=/docs/components-skeleton--docs',
+  },
+  {
     id: 'slider',
     title: 'Slider',
     description:
@@ -150,6 +177,15 @@ export const coreData = [
     imageSrc: sliderImage,
     imageAlt: 'Slider',
     route: '?path=/docs/components-slider--docs',
+  },
+  {
+    id: 'stepper',
+    title: 'Stepper',
+    description:
+      'A navigational component that visually represents progress through a sequence of steps, guiding users through multi-step workflows.',
+    imageSrc: tabImage,
+    imageAlt: 'Stepper',
+    route: '?path=/docs/components-stepper--docs',
   },
   {
     id: 'tab',
@@ -177,5 +213,14 @@ export const coreData = [
     imageSrc: tabImage,
     imageAlt: 'Tab',
     route: '?path=/docs/components-tooltip--docs',
+  },
+  {
+    id: 'video',
+    title: 'Video',
+    description:
+      'The Video component is used to render embedded videos with optional thumbnail previews.',
+    imageSrc: alertImage,
+    imageAlt: 'Video',
+    route: '?path=/docs/components-video--docs',
   },
 ];

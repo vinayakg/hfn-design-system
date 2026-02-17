@@ -1,0 +1,66 @@
+import { Meta, Canvas, Source, Story } from '@storybook/addon-docs';
+import { Stepper } from './index';
+import { Demo } from './Stepper.stories';
+
+<Meta
+  title="Components/Stepper"
+  component={Stepper}
+  parameters={{
+    docs: { source: { type: 'code' } },
+  }}
+/>
+
+# Stepper
+
+A stepper component used to guide users through multi-step workflows.
+Supports vertical and horizontal layouts with active, completed, and inactive states.
+
+## Features
+
+- Vertical and horizontal layouts
+- Supports **active**, **completed**, and **inactive** states
+- Fully custom React content per step
+- Tailwind-based styling
+- Icon or number inside step circle
+
+## Props
+
+- `stepsData:` Array of step objects
+- `activeStepId:` Currently active step id
+- `direction:` 'vertical' | 'horizontal'
+- `onStepChange:` Callback when step changes
+- `activeColor:` Color code of active step
+- `variant:` 'fill' | 'outline'
+- `stepperClassName:` Stepper wrapper class name
+- `onComplete?: boolean` – Set to true to mark the current step as completed. When enabled, the step’s status changes to completed and the active color updates accordingly.
+  
+
+### stepsData (Step Object)
+
+Each step object in `stepsData` supports the following properties:
+
+- **`id`** (`number`, required)  
+  Unique identifier for the step.
+
+- **`title`** (`string`, required)  
+  Step title displayed next to the step circle.
+
+- **`description`** (`string`, optional)  
+  Supporting text displayed below the title.
+
+- **`icon`** (`ReactNode`, optional)  
+  Icon rendered inside the step circle.
+
+- **`content`** (`ReactNode`, optional)  
+  Content rendered when the step is active.
+
+## Import
+
+  `import { HFNStepper } from '@hfn-uicore/core';`
+
+## Example
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>
+

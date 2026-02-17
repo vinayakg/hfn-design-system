@@ -187,3 +187,18 @@ export { SkeletonModule as HFNSkeleton } from './components/core/skeleton';
 //   SidebarComponent as HFNSidebar,
 //   type SidebarComponentProps,
 // } from './components/core/sidebar';
+
+export {
+  InputOtp as HFNInputOtp,
+  type InputOtpProps,
+} from './components/core/input-otp';
+
+export {
+  Stepper as HFNStepper,
+  type StepItemType,
+  type StepperProps,
+} from './components/core/stepper';
+
+export { Video as HFNVideo, type VideoProps } from './components/core/video';
+
+export { Audio as HFNAudio, type AudioProps } from './components/core/audio';
