@@ -99,6 +99,9 @@ const HFNStepper = ({
   activeColor,
   variant,
   stepperClassName,
+  verticalWrapperClassName,
+  verticalStepsClassName,
+  verticalContentClassName,
 }) => {
   const [activeStep, setActiveStep] = React.useState(activeStepId);
   const [completeTick, setCompleteTick] = React.useState(false);
@@ -260,7 +263,10 @@ const HFNStepper = ({
       activeColor={activeColor}
       variant={variant}
       stepperClassName={stepperClassName}
-      onComplete={completeTick}
+      isCompleted={completeTick}
+      verticalWrapperClassName={verticalWrapperClassName}
+      verticalStepsClassName={verticalStepsClassName}
+      verticalContentClassName={verticalContentClassName}
     />
   );
 };
@@ -273,7 +279,10 @@ export const Demo = {
     onStepChange: () => {},
     variant: 'fill',
     activeColor: '#1a52d6ff',
-    stepperClassName: '',
+    isCompleted: false,
+    verticalWrapperClassName: '',
+    verticalStepsClassName: '',
+    verticalContentClassName: '',
   },
   render: (args) => <HFNStepper {...args} />,
 };
