@@ -24,7 +24,7 @@ jobs:
         with:
           aws-access-key-id: ${{ secrets.STAGE_AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.STAGE_AWS_SECRET_ACCESS_KEY }}
-          aws-region: ap-south-1
+          aws-region: eu-west-1
 
       - name: Verify AWS CodeArtifact Access
         run: |
