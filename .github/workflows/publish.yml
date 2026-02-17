@@ -2,8 +2,8 @@ name: Publish to AWS CodeArtifact
 
 on:
   push:
-    tags:
-      - "v*"
+    branches:
+      - staging
 
 jobs:
   publish:
@@ -26,7 +26,7 @@ jobs:
           aws-secret-access-key: ${{ secrets.STAGE_AWS_SECRET_ACCESS_KEY }}
           aws-region: ap-south-1
 
-      # Generate CodeArtifact token and export to env
+      # Generate CodeArtifact token and export to env var
       - name: Get CodeArtifact token
         run: |
           echo "CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token \
