@@ -3,7 +3,7 @@ name: Publish to AWS CodeArtifact
 on:
   push:
     branches:
-      - staging
+      - master
 
 jobs:
   publish:
