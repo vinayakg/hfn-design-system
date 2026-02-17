@@ -1,6 +1,7 @@
 import React from 'react';
 import { HFNButton, HFNIcon } from '@/index';
 import * as RadixDialog from '@radix-ui/react-dialog';
+import { MODAL_Z_INDEX, OVERLAY_Z_INDEX } from '@/app/const';
 
 export type VideoProps = {
   displayType: 'button' | 'thumbnails';
@@ -102,7 +103,9 @@ export const Video: React.FC<VideoProps> = ({
       )}
       <RadixDialog.Root open={modalOpen} onOpenChange={setModalOpen}>
         <RadixDialog.Portal>
-          <RadixDialog.Overlay className="fixed inset-0 bg-black/50" />
+          <RadixDialog.Overlay
+            className={`fixed inset-0 bg-black/50 z-${OVERLAY_Z_INDEX}`}
+          />
 
           <RadixDialog.Content
             style={{ width: modalWidth ?? '90%' } as React.CSSProperties}
@@ -113,6 +116,7 @@ export const Video: React.FC<VideoProps> = ({
                   shadow-lg
                   transform -translate-x-1/2 -translate-y-1/2
                   focus:outline-none
+                  z-${MODAL_Z_INDEX}
                 `}
           >
             {customModalHeader ? (
