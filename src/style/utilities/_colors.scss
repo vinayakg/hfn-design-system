@@ -3,9 +3,24 @@
 
 @each $group, $values in $colors {
   @each $key, $value in $values {
+    // Normal background
     .hfn-bg-#{$group}-#{$key} {
       background-color: $value;
     }
+
+    // Opacity variants (10%, 20%, 30% etc)
+    @for $i from 1 through 10 {
+      $opacity: $i * 10;
+
+      .hfn-bg-#{$group}-#{$key}\/#{$opacity} {
+        background-color: color-mix(
+          in srgb,
+          #{$value} #{$opacity + '%'},
+          transparent
+        );
+      }
+    }
+
     .hfn-#{$group}-#{$key} {
       color: $value;
     }
