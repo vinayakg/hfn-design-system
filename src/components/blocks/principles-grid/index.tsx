@@ -50,7 +50,7 @@ export const PrinciplesGrid: FC<PrinciplesGridProps> = ({
               {items.map((item, index) => (
                 <div
                   key={item.id}
-                  className={`${items?.length - 1 === index && items?.length % 2 === 1 ? `col-12 col-md-2` : `col-6 col-md-2`} hfn-my-2 items-center justify-center text-center hfn-px-4 md:hfn-px-8 lg:hfn-px-12 hfn-pt-4 ${
+                  className={`${items?.length - 1 === index && items?.length % 2 === 1 ? `col-12 col-md-2` : `col-6 col-md-2`} hfn-my-2 items-center justify-center text-center hfn-px-4 hfn-pt-4 ${
                     index > 0 ? 'border-l hfn-border-stroke-subtle' : ''
                   }`}
                 >
