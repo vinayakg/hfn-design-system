@@ -3,6 +3,7 @@ import React from 'react';
 import * as AlertDialog from '@radix-ui/react-alert-dialog';
 import { ButtonProps, HFNButton } from '../button';
 import { HFNIcon, IconName } from '../icon';
+import { MODAL_Z_INDEX, OVERLAY_Z_INDEX } from '@/app/const';
 
 type HorizontalAlign = 'center' | 'right';
 
@@ -67,15 +68,18 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       {trigger && <AlertDialog.Trigger asChild>{trigger}</AlertDialog.Trigger>}
 
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className="fixed inset-0 bg-black bg-opacity-50" />
+        <AlertDialog.Overlay
+          className={`fixed inset-0 bg-black/50 z-${OVERLAY_Z_INDEX}`}
+        />
         <AlertDialog.Content
-          className="
+          className={`
             fixed top-1/2 left-1/2
             w-[90%] max-w-[450px]
             bg-white rounded
             transform -translate-x-1/2 -translate-y-1/2
             focus:outline-none
-          "
+            z-${MODAL_Z_INDEX}
+          `}
         >
           <AlertDialog.Title className="m-0 text-[16px] p-6 font-medium flex items-center">
             {icon && (

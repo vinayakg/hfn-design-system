@@ -122,7 +122,7 @@ const bannerHeroSlides: BannerHeroSlide[] = [
     description:
       'Like drops in an ocean, your daily kindness builds a sea of hope and change with Heartfulness.',
     image:
-      'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200&h=600&fit=crop',
+      'https://primary-assets.staging.heartfulness.org/donation-assets/tiny_drop_might_ocean_feaatured_banner_948a853e3a.png',
     // backgroundColor is dynamically extracted from the image
     buttons: [
       {
@@ -150,7 +150,7 @@ const bannerHeroSlides: BannerHeroSlide[] = [
     description:
       'Like drops in an ocean, your daily kindness builds a sea of hope and change with Heartfulness.',
     image:
-      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=600&fit=crop',
+      'https://primary-assets.staging.heartfulness.org/donation-assets/20240213_ADV_7276_4_994ec1cbc4.png',
     // backgroundColor is dynamically extracted from the image
     buttons: [
       {
@@ -172,7 +172,7 @@ const bannerHeroSlides: BannerHeroSlide[] = [
     description:
       'Experience the power of meditation and mindfulness in creating positive change in the world.',
     image:
-      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=600&fit=crop',
+      'https://primary-assets.staging.heartfulness.org/donation-assets/Donate_1500_a_Month_e216691bcf.png',
     // backgroundColor is dynamically extracted from the image
     buttons: [
       {
@@ -279,8 +279,7 @@ const eventHeroSlides: EventHeroSlide[] = [
     title: 'The 3rd International Conference on Health and Wellbeing – 2025',
     date: 'October 10-12, 2025',
     location: 'Kanha Shanti Vanam, Hyderabad, India',
-    image:
-      'https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg',
+    image: 'https://heartfulness.org/in-en/celebrations/Bhandara2.png',
     buttonLabel: 'Register Now',
     onButtonClick: () => {},
   },
@@ -289,8 +288,7 @@ const eventHeroSlides: EventHeroSlide[] = [
     title: 'Heartfulness Meditation Retreat 2025',
     date: 'November 15-17, 2025',
     location: 'Kanha Shanti Vanam, Hyderabad, India',
-    image:
-      'https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg',
+    image: 'https://heartfulness.org/in-en/celebrations/Bhandara2.png',
     buttonLabel: 'Register Now',
   },
   {
@@ -298,8 +296,7 @@ const eventHeroSlides: EventHeroSlide[] = [
     title: 'Youth Leadership Summit 2025',
     date: 'December 5-7, 2025',
     location: 'Kanha Shanti Vanam, Hyderabad, India',
-    image:
-      'https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg',
+    image: 'https://heartfulness.org/in-en/celebrations/Bhandara2.png',
     buttonLabel: 'Register Now',
   },
 ];
@@ -339,7 +336,7 @@ const genericSlides: GenericCardSlide[] = [
         attendeeCount={12540}
         buttonLabel="Register"
         buttonOnClick={() => {}}
-        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        imageSrc="https://heartfulness.org/in-en/celebrations/Bhandara2.png"
         width="100%"
       />
     ),
@@ -365,7 +362,7 @@ const genericSlides: GenericCardSlide[] = [
         attendeeCount={1254}
         buttonLabel="Register"
         buttonOnClick={() => {}}
-        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        imageSrc="https://heartfulness.org/in-en/celebrations/Bhandara2.png"
         width="100%"
       />
     ),
@@ -384,7 +381,7 @@ const genericSlides: GenericCardSlide[] = [
         tags={['Trainings', 'In-Person']}
         buttonLabel="View Details"
         buttonOnClick={() => {}}
-        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        imageSrc="https://heartfulness.org/in-en/celebrations/Bhandara2.png"
         width="100%"
       />
     ),
@@ -403,7 +400,7 @@ const genericSlides: GenericCardSlide[] = [
         tags={['Workshops & Retreats', 'In-Person']}
         buttonLabel="View Details"
         buttonOnClick={() => {}}
-        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        imageSrc="https://heartfulness.org/in-en/celebrations/Bhandara2.png"
         width="100%"
       />
     ),
@@ -430,7 +427,7 @@ const genericSlides: GenericCardSlide[] = [
         attendeeCount={12540}
         buttonLabel="Register"
         buttonOnClick={() => {}}
-        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        imageSrc="https://heartfulness.org/in-en/celebrations/Bhandara2.png"
         width="100%"
       />
     ),
@@ -456,7 +453,7 @@ const genericSlides: GenericCardSlide[] = [
         attendeeCount={1254}
         buttonLabel="Register"
         buttonOnClick={() => {}}
-        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        imageSrc="https://heartfulness.org/in-en/celebrations/Bhandara2.png"
         width="100%"
       />
     ),
@@ -475,7 +472,7 @@ const genericSlides: GenericCardSlide[] = [
         tags={['Trainings', 'In-Person']}
         buttonLabel="View Details"
         buttonOnClick={() => {}}
-        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        imageSrc="https://heartfulness.org/in-en/celebrations/Bhandara2.png"
         width="100%"
       />
     ),
@@ -494,7 +491,7 @@ const genericSlides: GenericCardSlide[] = [
         tags={['Workshops & Retreats', 'In-Person']}
         buttonLabel="View Details"
         buttonOnClick={() => {}}
-        imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+        imageSrc="https://heartfulness.org/in-en/celebrations/Bhandara2.png"
         width="100%"
       />
     ),
@@ -507,14 +504,14 @@ const genericPreset: Story['args'] = {
   showDots: true,
   showArrows: true,
   loop: true,
-  cardsToShow: 4,
+  cardsToShow: 3,
   backgroundColorClassName: 'hfn-bg-background-light',
 };
 
 // ============= Research Hero Carousel =============
 
 const researchHeroBackground =
-  'https://primary-assets.heartfulness.org/strapi-assets/banner_4b3668ba24_6f039c1877.png';
+  'https://primary-assets.staging.heartfulness.org/donation-assets/1214_X_619_Featured_Banner_75ddc17d4d.png';
 
 const overlayInfoSlides: OverlayInfoSlide[] = [
   {
@@ -633,7 +630,7 @@ const testimonialSlides: TestimonialSlide[] = [
     description:
       'Kamlesh Patel, known as Daaji, has a unique way of illuminating the transforming insights in ways that both novices and experienced meditators will find valuable. ',
     image:
-      'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop',
+      'https://primary-assets.heartfulness.org/strapi-assets/The_Heartfulness_Way_2_cover_front_4_d3f4fda213_55138ad1b1.png',
   },
   {
     id: 2,
@@ -642,7 +639,7 @@ const testimonialSlides: TestimonialSlide[] = [
     description:
       'This transformative book has changed my perspective on meditation and personal growth. The practical wisdom shared by Daaji is invaluable for anyone on a spiritual journey.',
     image:
-      'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop',
+      'https://primary-assets.heartfulness.org/strapi-assets/Tirthankars_64069f4518_c7cf17cd52.png',
   },
   {
     id: 3,
@@ -651,7 +648,7 @@ const testimonialSlides: TestimonialSlide[] = [
     description:
       'A profound exploration of the human spiritual experience. This book bridges ancient wisdom with modern understanding in a way that is both accessible and deeply meaningful.',
     image:
-      'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop',
+      'https://primary-assets.heartfulness.org/strapi-assets/POP_Wrapper_0bedbc1bf3.png',
   },
 ];
 
@@ -672,25 +669,25 @@ const imageGallerySlides: ImageGallerySlide[] = [
   {
     id: 1,
     image:
-      'https://images.unsplash.com/photo-1517164850305-99a3e65bb47e?w=1200&h=800&fit=crop',
+      'https://cdn-prod.heartfulness.org/ancillary-assets/4_1_c55f4d3c38.png',
     caption: 'Creating Champions of the Champions - Badminton Training',
   },
   {
     id: 2,
     image:
-      'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1200&h=800&fit=crop',
+      'https://cdn-prod.heartfulness.org/ancillary-assets/with_med_hall_highlighted_2_44ce35a2c6.jpg',
     caption: 'Guiding Athletes and Performers to Win the World',
   },
   {
     id: 3,
     image:
-      'https://images.unsplash.com/photo-1519311965067-36d3e5f33d39?w=1200&h=800&fit=crop',
+      'https://cdn-prod.heartfulness.org/ancillary-assets/4_1_c55f4d3c38.png',
     caption: 'Professional Sports Training Facilities',
   },
   {
     id: 4,
     image:
-      'https://images.unsplash.com/photo-1551958219-acbc608c6377?w=1200&h=800&fit=crop',
+      'https://cdn-prod.heartfulness.org/ancillary-assets/with_med_hall_highlighted_2_44ce35a2c6.jpg',
     caption: 'Team Building and Collaboration',
   },
 ];
@@ -713,35 +710,35 @@ const captionedCardSlides: CaptionedCardSlide[] = [
     id: 'diwali-awakening',
     title: "The Light of Consciousness: Diwali's Spiritual Awakening",
     image:
-      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&h=600&fit=crop',
+      'https://cdn-prod-static.heartfulness.org/daaji_gallery_11_0688d19e95.jpg',
     href: '',
   },
   {
     id: 'purpose-of-existence',
     title: 'Exploring the Purpose of Our Existence',
     image:
-      'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&h=600&fit=crop',
+      'https://cdn-prod-static.heartfulness.org/daaji_gallery_10_5ce9bac594.jpg',
     href: '',
   },
   {
     id: 'inner-journey',
     title: 'Journey Within: Navigating the Inner Universe',
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900&h=600&fit=crop',
+      'https://cdn-prod-static.heartfulness.org/daaji_gallery_14_c70e21d20d.jpg',
     href: '',
   },
   {
     id: 'purpose-of-existence',
     title: 'Exploring the Purpose of Our Existence',
     image:
-      'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=900&h=600&fit=crop',
+      'https://cdn-prod-static.heartfulness.org/daaji_gallery_10_5ce9bac594.jpg',
     href: '',
   },
   {
     id: 'inner-journey',
     title: 'Journey Within: Navigating the Inner Universe',
     image:
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900&h=600&fit=crop',
+      'https://cdn-prod-static.heartfulness.org/daaji_gallery_10_5ce9bac594.jpg',
     href: '',
   },
 ];
@@ -768,7 +765,7 @@ const productGridSlides: ProductGridSlide[] = [
     id: 'holy-tirthankar',
     title: 'Holy Tirthankar',
     coverImage: {
-      src: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop',
+      src: 'https://primary-assets.heartfulness.org/strapi-assets/Tirthankars_64069f4518_c7cf17cd52.png',
       alt: 'Holy Tirthankar book cover',
     },
     rating: {
@@ -784,7 +781,7 @@ const productGridSlides: ProductGridSlide[] = [
     id: 'power-of-paradox',
     title: 'The Power of Paradox',
     coverImage: {
-      src: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop',
+      src: 'https://primary-assets.heartfulness.org/strapi-assets/POP_Wrapper_0bedbc1bf3.png',
       alt: 'The Power of Paradox book cover',
     },
     rating: {
@@ -800,7 +797,7 @@ const productGridSlides: ProductGridSlide[] = [
     id: 'spiritual-anatomy',
     title: 'Spiritual Anatomy',
     coverImage: {
-      src: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop',
+      src: 'https://primary-assets.heartfulness.org/strapi-assets/Spiritual_Anatomy_Revised_1_56860668a1_6bf90e496d.png',
       alt: 'Spiritual Anatomy book cover',
     },
     rating: {
@@ -816,7 +813,7 @@ const productGridSlides: ProductGridSlide[] = [
     id: 'wisdom-bridge',
     title: 'Wisdom Bridge',
     coverImage: {
-      src: 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=400&h=600&fit=crop',
+      src: 'https://primary-assets.heartfulness.org/strapi-assets/TWB_HB_Cover_Spread_b4d8219f61.png',
       alt: 'Wisdom Bridge book cover',
     },
     rating: {
@@ -832,7 +829,7 @@ const productGridSlides: ProductGridSlide[] = [
     id: 'designing-destiny',
     title: 'Designing Destiny',
     coverImage: {
-      src: 'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=400&h=600&fit=crop',
+      src: 'https://primary-assets.heartfulness.org/strapi-assets/DD_US_version_ddf05b199e.jpg',
       alt: 'Designing Destiny book cover',
     },
     rating: {
@@ -848,7 +845,7 @@ const productGridSlides: ProductGridSlide[] = [
     id: 'authentic-yoga',
     title: 'The Authentic Yoga',
     coverImage: {
-      src: 'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400&h=600&fit=crop',
+      src: 'https://primary-assets.heartfulness.org/strapi-assets/Daaji_JP_THW_080218_lowres_7029ee058d_ceb3bc8537.png',
       alt: 'The Authentic Yoga book cover',
     },
     rating: {
@@ -864,7 +861,7 @@ const productGridSlides: ProductGridSlide[] = [
     id: 'heartfulness-way',
     title: 'The Heartfulness Way',
     coverImage: {
-      src: 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=400&h=600&fit=crop',
+      src: 'https://primary-assets.heartfulness.org/strapi-assets/Daaji_JP_THW_080218_lowres_7029ee058d_ceb3bc8537.png',
       alt: 'The Heartfulness Way book cover',
     },
     rating: {
@@ -880,7 +877,7 @@ const productGridSlides: ProductGridSlide[] = [
     id: 'meditation-for-life',
     title: 'Meditation for Life',
     coverImage: {
-      src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop',
+      src: 'https://primary-assets.heartfulness.org/strapi-assets/Daaji_JP_THW_080218_lowres_7029ee058d_ceb3bc8537.png',
       alt: 'Meditation for Life book cover',
     },
     rating: {
@@ -903,7 +900,7 @@ const productGridPreset: Story['args'] = {
   spaceBetween: 20,
   loop: false,
   cardsPerView: {
-    desktop: 4,
+    desktop: 3,
     tablet: 2,
     mobile: 1,
   },
@@ -934,12 +931,12 @@ const splitShowcaseSlides: SplitShowcaseSlide[] = [
     },
     images: [
       {
-        src: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop',
+        src: 'https://primary-assets.staging.heartfulness.org/donation-assets/tiny_drop_might_ocean_feaatured_banner_948a853e3a.png',
         alt: 'Crowd gathering at Basant Bhandara celebration',
         priority: true,
       },
       {
-        src: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800&h=600&fit=crop',
+        src: 'https://primary-assets.staging.heartfulness.org/donation-assets/Donate_1500_a_Month_e216691bcf.png',
         alt: 'Stage setup at the event venue',
         priority: false,
       },
@@ -992,7 +989,7 @@ const splitShowcaseSlides: SplitShowcaseSlide[] = [
     },
     images: [
       {
-        src: 'https://images.unsplash.com/photo-1544306094-e2dcf9479da3?w=800&h=600&fit=crop',
+        src: 'https://primary-assets.staging.heartfulness.org/donation-assets/Donate_1500_a_Month_e216691bcf.png',
         alt: 'Beautiful ashram architecture with dome',
         priority: true,
       },
@@ -1030,12 +1027,12 @@ const splitShowcaseSlides: SplitShowcaseSlide[] = [
     },
     images: [
       {
-        src: 'https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?w=800&h=600&fit=crop',
+        src: 'https://primary-assets.staging.heartfulness.org/donation-assets/Donate_1500_a_Month_e216691bcf.png',
         alt: 'Retreat participants practicing meditation outdoors',
         priority: true,
       },
       {
-        src: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=800&h=600&fit=crop',
+        src: 'https://primary-assets.staging.heartfulness.org/donation-assets/Donate_1500_a_Month_e216691bcf.png',
         alt: 'Lavish wellness retreat facilities',
       },
     ],
@@ -1077,7 +1074,7 @@ const splitShowcaseSlides: SplitShowcaseSlide[] = [
     },
     images: [
       {
-        src: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&h=600&fit=crop',
+        src: 'https://primary-assets.staging.heartfulness.org/donation-assets/Donate_1500_a_Month_e216691bcf.png',
         alt: 'Youth leaders celebrating at a summit',
         priority: true,
       },
@@ -1113,7 +1110,7 @@ const impactCardSlides: ImpactCardSlide[] = [
     description:
       'Heartfulness is dedicated to making education accessible to everyone, regardless of background or privilege. Even the smallest daily contribution can help expand these initiatives and change lives.',
     image:
-      'https://primary-assets.staging.heartfulness.org/donation-assets/image_62_1_90998375ee.png',
+      'https://cdn-prod-static.heartfulness.org/daaji_gallery_6_1a9bf9d300.jpg',
     imageAlt: 'Bring Education to All',
   },
   {
@@ -1122,7 +1119,7 @@ const impactCardSlides: ImpactCardSlide[] = [
     description:
       'Kanha Shanti Vanam, once barren land, now thrives with over 80,000 trees, forming a vibrant ecosystem. Imagine the impact of your contribution—turning more dry lands into lush green forests.',
     image:
-      'https://primary-assets.staging.heartfulness.org/donation-assets/image_63_8568d31204.png',
+      'https://cdn-prod-static.heartfulness.org/daaji_gallery_11_0688d19e95.jpg',
     imageAlt: 'Create a Greener Planet',
   },
   {
@@ -1131,7 +1128,7 @@ const impactCardSlides: ImpactCardSlide[] = [
     description:
       'More meditation centers worldwide mean more people gaining access to Heartfulness meditation with certified trainers. Your small contribution can help make this vision a reality, bringing peace and calmness to more people.',
     image:
-      'https://primary-assets.staging.heartfulness.org/donation-assets/image_64_74f2bea6a6.png',
+      'https://cdn-prod-static.heartfulness.org/daaji_gallery_6_1a9bf9d300.jpg',
     imageAlt: 'Expand Meditation Centers',
   },
   {
@@ -1140,7 +1137,7 @@ const impactCardSlides: ImpactCardSlide[] = [
     description:
       'Heartfulness healthcare programs provide medical support to underserved communities. Your contribution helps bring quality healthcare to those who need it most.',
     image:
-      'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop',
+      'https://cdn-prod-static.heartfulness.org/daaji_gallery_11_0688d19e95.jpg',
     imageAlt: 'Support Healthcare Initiatives',
   },
   {
@@ -1149,7 +1146,7 @@ const impactCardSlides: ImpactCardSlide[] = [
     description:
       'Youth development programs create opportunities for young people to grow, learn, and contribute to society. Help us expand these transformative programs.',
     image:
-      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop',
+      'https://cdn-prod-static.heartfulness.org/daaji_gallery_6_1a9bf9d300.jpg',
     imageAlt: 'Empower Youth Programs',
   },
   {
@@ -1158,7 +1155,7 @@ const impactCardSlides: ImpactCardSlide[] = [
     description:
       'Community support initiatives bring people together and create lasting positive change. Your contribution helps build stronger, more connected communities.',
     image:
-      'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop',
+      'https://cdn-prod-static.heartfulness.org/daaji_gallery_11_0688d19e95.jpg',
     imageAlt: 'Strengthen Community Support',
   },
 ];

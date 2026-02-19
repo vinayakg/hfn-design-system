@@ -1,0 +1,49 @@
+name: Publish to AWS CodeArtifact
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.STAGE_AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.STAGE_AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-south-1
+
+      # Generate CodeArtifact token and export to env var
+      - name: Get CodeArtifact token
+        run: |
+          echo "CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token \
+            --domain ${{ secrets.STAGE_AWS_ARTIFACT_DOMAIN }} \
+            --domain-owner ${{ secrets.STAGE_AWS_ARTIFACT_DOMAIN_OWNER }} \
+            --query authorizationToken \
+            --output text)" >> $GITHUB_ENV
+          echo "CODEARTIFACT_DOMAIN=${{ secrets.STAGE_AWS_ARTIFACT_DOMAIN }}" >> $GITHUB_ENV
+          echo "CODEARTIFACT_DOMAIN_OWNER=${{ secrets.STAGE_AWS_ARTIFACT_DOMAIN_OWNER }}" >> $GITHUB_ENV
+
+      # Install dependencies, using token via .npmrc
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build package
+        run: npm run build:lib
+
+      # Publish using CodeArtifact registry
+      - name: Publish to CodeArtifact
+        run: npm publish --registry https://${{ secrets.STAGE_AWS_ARTIFACT_DOMAIN }}-${{ secrets.STAGE_AWS_ARTIFACT_DOMAIN_OWNER }}.d.codeartifact.ap-south-1.amazonaws.com/npm/HFN_npm_packages/
