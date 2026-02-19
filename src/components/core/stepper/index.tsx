@@ -287,7 +287,7 @@ export const Stepper: React.FC<StepperProps> = ({
 
   const wrapperClass = verticalWrapperClassName?.trim()
     ? verticalWrapperClassName
-    : 'hfn-container-flex w-full';
+    : 'flex w-full';
 
   const stepsClass = verticalStepsClassName?.trim()
     ? verticalStepsClassName
