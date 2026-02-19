@@ -280,9 +280,13 @@ export const Demo = {
     variant: 'fill',
     activeColor: '#1a52d6ff',
     isCompleted: false,
-    verticalWrapperClassName: '',
-    verticalStepsClassName: '',
-    verticalContentClassName: '',
+    verticalWrapperClassName: 'hfn-row',
+    verticalStepsClassName: 'hfn-grid-col-12 hfn-grid-col-md-3',
+    verticalContentClassName: 'hfn-grid-col-12 hfn-grid-col-md-9',
   },
-  render: (args) => <HFNStepper {...args} />,
+  render: (args) => (
+    <div className="hfn-container-grid">
+      <HFNStepper {...args} />
+    </div>
+  ),
 };

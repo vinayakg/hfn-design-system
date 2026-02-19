@@ -285,33 +285,30 @@ export const Stepper: React.FC<StepperProps> = ({
 
   const activeStep = derivedSteps.find((s) => s.id === checkActiveStepId);
 
-  const wrapperClass =
-    verticalWrapperClassName && verticalContentClassName?.length > 0
-      ? verticalWrapperClassName
-      : 'hfn-container-flex w-full';
-  const stepsClass =
-    verticalStepsClassName && verticalStepsClassName?.length > 0
-      ? verticalStepsClassName
-      : 'w-1/5';
-  const contentClass =
-    verticalContentClassName && verticalContentClassName?.length > 0
-      ? verticalContentClassName
-      : 'w-4/5 hfn-pl-8';
+  const wrapperClass = verticalWrapperClassName?.trim()
+    ? verticalWrapperClassName
+    : 'hfn-container-flex w-full';
+
+  const stepsClass = verticalStepsClassName?.trim()
+    ? verticalStepsClassName
+    : 'w-1/5';
+
+  const contentClass = verticalContentClassName?.trim()
+    ? verticalContentClassName
+    : 'w-4/5 hfn-pl-8';
 
   if (direction === 'vertical') {
     return (
       <div className={wrapperClass}>
-        <div className="hfn-row">
-          <div className={stepsClass}>
-            <VerticalSteps
-              steps={derivedSteps}
-              onStepChange={onStepChange}
-              activeColor={resolvedActiveColor}
-              variant={variant}
-            />
-          </div>
-          <div className={contentClass}>{activeStep.content}</div>
+        <div className={stepsClass}>
+          <VerticalSteps
+            steps={derivedSteps}
+            onStepChange={onStepChange}
+            activeColor={resolvedActiveColor}
+            variant={variant}
+          />
         </div>
+        <div className={contentClass}>{activeStep.content}</div>
       </div>
     );
   }
