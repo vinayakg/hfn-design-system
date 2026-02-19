@@ -60,6 +60,9 @@ const colorTokens: Record<string, string[]> = {
   ],
 };
 
+const sampleOpacityBgClass = 'hfn-bg-blue-P300';
+
+const opacityValue: number[] = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 // text tokens
 const textTokens: Record<string, string[]> = {
   text: ['light', 'semi-dark', 'disabled', 'normal', 'dark'],
@@ -175,6 +178,34 @@ export const BgClassVariants: StoryFn = () => (
   </div>
 );
 BgClassVariants.parameters = {
+  controls: { disable: true },
+};
+
+// --------- BgClassVariants ---------
+
+export const BgClassOpacity: StoryFn = () => (
+  <div>
+    <h3 className="hfn-h4">Background Opacity Classes</h3>
+
+    <hr />
+
+    <p className="text-sm text-gray-600 hfn-my-4">
+      The opacity modifier can be used with any <code>hfn-bg-*</code> background
+      class.
+    </p>
+
+    <div className="flex flex-wrap items-center gap-4 hfn-mt-10">
+      {opacityValue.map((opacity) => {
+        const cls = `${sampleOpacityBgClass}/${opacity} hfn-text-inverse`;
+        const label = `${sampleOpacityBgClass}/${opacity}`;
+
+        return <Swatch key={opacity} label={label} bgClass={cls} />;
+      })}
+    </div>
+  </div>
+);
+
+BgClassOpacity.parameters = {
   controls: { disable: true },
 };
 

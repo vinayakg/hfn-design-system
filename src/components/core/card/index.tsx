@@ -129,9 +129,9 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
               <div
                 key={i}
                 className={clsx(
-                  'absolute px-4 py-2',
+                  'absolute px-2 py-2',
                   pos,
-                  ovl.bgClassName || 'bg-black bg-opacity-60',
+                  ovl.bgClassName || 'bg-black/50',
                   ovl.textClassName || 'text-white',
                   ovl.className
                 )}

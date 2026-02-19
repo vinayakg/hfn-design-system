@@ -35,6 +35,10 @@ const meta: Meta<typeof Accordion> = {
       options: ['card', 'list'],
       description: 'Visual style of the accordion',
     },
+    borderColor: {
+      control: 'color',
+      description: 'Border color of the accordion',
+    },
   },
   tags: ['autodocs'],
   parameters: {
@@ -54,6 +58,5 @@ export const Demo: Story = {
     defaultValue: 'item-1',
     type: 'single',
     variant: 'list',
-    borderColor: '#a4e837ff',
   },
 };
