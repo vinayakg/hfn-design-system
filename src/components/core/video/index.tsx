@@ -93,6 +93,7 @@ export const Video: React.FC<VideoProps> = ({
               bg-gray-500/70
               flex items-center justify-center
               pointer-events-none
+              overflow-hidden
               text-center
               hfn-pl-1
             "
