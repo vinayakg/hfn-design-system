@@ -38,7 +38,7 @@ function Blocks() {
             >
               <a target="_blank" href={`${storybookUrl}${block?.route}`}>
                 <HFNCard
-                  className="shadow hover:!shadow-lg mb-6"
+                  className="shadow hover:!shadow-lg mb-6 border border-solid border-[#e1e1e1] !bg-[#f1f1f1]"
                   contentPosition="bottom"
                   description={block?.description}
                   imageAlt={block?.imageAlt}

@@ -33,11 +33,11 @@ function CoreComponents() {
           {coreData?.map((data) => (
             <div
               key={data?.id}
-              className="hfn-grid-col-12 hfn-grid-col-md-3 hfn-grid-col-sm-12 hfn-mx-2"
+              className="hfn-grid-col-12 hfn-grid-col-md-3 hfn-grid-col-sm-12 hfn-mx-2]"
             >
               <a target="_blank" href={`${storybookUrl}${data?.route}`}>
                 <HFNCard
-                  className="shadow hover:!shadow-lg mb-6"
+                  className="shadow hover:!shadow-lg mb-6 border border-solid border-[#e1e1e1] !bg-[#f1f1f1]"
                   contentPosition="bottom"
                   description={data?.description}
                   imageAlt={data?.imageAlt}
