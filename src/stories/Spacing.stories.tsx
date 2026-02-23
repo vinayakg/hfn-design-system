@@ -3,6 +3,13 @@ import React from 'react';
 
 export default {
   title: 'Layout/Spacing',
+  parameters: {
+    docs: {
+      description: {
+        component: `Utility classes for margin and padding. Supports responsive breakpoints, e.g. hfn-px-4 md:hfn-px-8 lg:hfn-px-12`,
+      },
+    },
+  },
 };
 
 // 1) YOUR SINGLE SOURCE-OF-TRUTH SPACING MAP
@@ -66,51 +73,57 @@ interface SpacingTableProps {
   prefix: string;
 }
 
-const SpacingTable: React.FC<SpacingTableProps> = ({ title, prefix }) => (
-  <>
-    <h3 className="hfn-grid-col-12 hfn-h4 hfn-mt-10">{title}</h3>
-    <hr className="hfn-grid-col-12" />
-    <div className="hfn-grid-col-9 rounded-t-lg border-collapse border border-[#D1D1D1] text-sm">
-      <table className="min-w-full table-auto ">
-        <thead>
-          <tr className="bg-[#e8e8e9]">
-            <th className="px-4 py-3 text-left border-b border-[#D1D1D1]">
-              <span className="font-semibold text-[#454950]">Class Name</span>
-            </th>
-            <th className="px-4 py-3 text-left border-b border-[#D1D1D1]">
-              <span className="font-semibold text-[#454950]">Value</span>
-            </th>
-            <th className="px-4 py-3 text-center border-b border-[#D1D1D1]">
-              <span className="font-semibold text-[#454950]">Copy</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-[#D1D1D1]">
-          {SIZES.map((s) => {
-            const className = `hfn-${prefix}-${s}`;
-            const value = spacing[s];
-            return (
+const SpacingTable: React.FC<SpacingTableProps> = ({ title, prefix }) => {
+  return (
+    <>
+      <h3 className="hfn-grid-col-12 hfn-h4 hfn-mt-10">{title}</h3>
+      <hr className="hfn-grid-col-12" />
+      <p className="hfn-grid-col-12  hfn-mt-10">
+        Utility classes for padding. Supports responsive breakpoints, e.g (
+        {`hfn-${prefix}-4 md:hfn-${prefix}-8`})
+      </p>
+      <div className="hfn-grid-col-9 rounded-t-lg border-collapse border border-[#D1D1D1] text-sm">
+        <table className="min-w-full table-auto ">
+          <thead>
+            <tr className="bg-[#e8e8e9]">
+              <th className="px-4 py-3 text-left border-b border-[#D1D1D1]">
+                <span className="font-semibold text-[#454950]">Class Name</span>
+              </th>
+              <th className="px-4 py-3 text-left border-b border-[#D1D1D1]">
+                <span className="font-semibold text-[#454950]">Value</span>
+              </th>
+              <th className="px-4 py-3 text-center border-b border-[#D1D1D1]">
+                <span className="font-semibold text-[#454950]">Copy</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#D1D1D1]">
+            {SIZES.map((s) => {
+              const className = `hfn-${prefix}-${s}`;
+              const value = spacing[s];
+              return (
+                <DemoRow
+                  key={className}
+                  className={className}
+                  value={value}
+                  onCopy={() => copyClassName(className)}
+                />
+              );
+            })}
+            {prefix.startsWith('m') && (
               <DemoRow
-                key={className}
-                className={className}
-                value={value}
-                onCopy={() => copyClassName(className)}
+                key={`hfn-${prefix}-auto`}
+                className={`hfn-${prefix}-auto`}
+                value="auto"
+                onCopy={() => copyClassName(`hfn-${prefix}-auto`)}
               />
-            );
-          })}
-          {prefix.startsWith('m') && (
-            <DemoRow
-              key={`hfn-${prefix}-auto`}
-              className={`hfn-${prefix}-auto`}
-              value="auto"
-              onCopy={() => copyClassName(`hfn-${prefix}-auto`)}
-            />
-          )}
-        </tbody>
-      </table>
-    </div>
-  </>
-);
+            )}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+};
 
 // 5) MARGIN STORY
 export const Margins: React.FC = () => (

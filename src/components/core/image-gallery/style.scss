@@ -1,0 +1,42 @@
+.isotope {
+  position: relative;
+}
+
+/* column width */
+.grid-sizer,
+.item {
+  width: 33.3333%;
+}
+
+@media (max-width: 1024px) {
+  .grid-sizer,
+  .item {
+    width: 50%;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-sizer,
+  .item {
+    width: 100%;
+  }
+}
+
+/* spacing control */
+.item {
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+/* card */
+.card {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f3f4f6;
+}
+
+.img {
+  width: 100%;
+  height: auto;
+  display: block;
+}

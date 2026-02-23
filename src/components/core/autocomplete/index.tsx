@@ -40,12 +40,14 @@ export interface AutocompleteProps {
   readonly?: boolean;
   multiple?: boolean;
   invalid?: boolean;
+  onSearch?: (term: string) => void;
 }
 
 export const Autocomplete: FC<AutocompleteProps> = ({
   className,
   selected,
   onChange,
+  onSearch,
   fetchProps,
   placeholder = 'Select option...',
   allowClear = false,
@@ -189,7 +191,10 @@ export const Autocomplete: FC<AutocompleteProps> = ({
             <CommandInput
               placeholder="Search..."
               value={searchTerm}
-              onValueChange={setSearchTerm}
+              onValueChange={(value) => {
+                setSearchTerm(value);
+                onSearch?.(value);
+              }}
               className="border-0 px-3 py-2"
               ref={inputRef}
             />

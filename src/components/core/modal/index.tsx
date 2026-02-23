@@ -65,6 +65,7 @@ export const Modal: React.FC<ModalProps> = ({
             shadow-lg
             transform -translate-x-1/2 -translate-y-1/2
             focus:outline-none
+            overflow-hidden
             z-${MODAL_Z_INDEX}
           `}
         >

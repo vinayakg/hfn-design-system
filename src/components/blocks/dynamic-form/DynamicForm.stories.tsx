@@ -174,6 +174,28 @@ export const Demo: Story = {
             },
           },
           {
+            fieldName: 'gender',
+
+            properties: {
+              type: 'select',
+              label: 'gender',
+              validations: ['required'],
+              placeholder: 'Select Gender',
+              additionProps: {
+                options: [
+                  {
+                    label: 'Male',
+                    value: 'Male',
+                  },
+                  {
+                    label: 'Female',
+                    value: 'Female',
+                  },
+                ],
+              },
+            },
+          },
+          {
             fieldName: 'city',
 
             properties: {

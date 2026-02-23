@@ -158,6 +158,15 @@ export const coreData = [
     route: '?path=/docs/components-icon--docs',
   },
   {
+    id: 'imagegallery',
+    title: 'Image Gallery',
+    description:
+      'Image gallery is a responsive, masonry-style image grid component designed for displaying collections of images with varying dimensions.',
+    imageSrc: tabImage,
+    imageAlt: 'Image Gallery',
+    route: '?path=/docs/components-imagegallery--docs',
+  },
+  {
     id: 'inputotp',
     title: 'InputOtp',
     description:

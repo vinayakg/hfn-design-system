@@ -57,6 +57,68 @@
   }
 }
 
+// Responsive spacing utilities
+@each $bp, $min-width in $breakpoints {
+  @media (min-width: $min-width) {
+    @each $key, $value in $spacing {
+      // Margin
+      .#{$bp}\:hfn-m-#{$key} {
+        margin: $value;
+      }
+      .#{$bp}\:hfn-mt-#{$key} {
+        margin-top: $value;
+      }
+      .#{$bp}\:hfn-mr-#{$key} {
+        margin-right: $value;
+      }
+      .#{$bp}\:hfn-mb-#{$key} {
+        margin-bottom: $value;
+      }
+      .#{$bp}\:hfn-ml-#{$key} {
+        margin-left: $value;
+      }
+      .#{$bp}\:hfn-mx-#{$key} {
+        margin-left: $value;
+        margin-right: $value;
+      }
+      .#{$bp}\:hfn-my-#{$key} {
+        margin-top: $value;
+        margin-bottom: $value;
+      }
+
+      // Padding
+      .#{$bp}\:hfn-p-#{$key} {
+        padding: $value;
+      }
+      .#{$bp}\:hfn-pt-#{$key} {
+        padding-top: $value;
+      }
+      .#{$bp}\:hfn-pr-#{$key} {
+        padding-right: $value;
+      }
+      .#{$bp}\:hfn-pb-#{$key} {
+        padding-bottom: $value;
+      }
+      .#{$bp}\:hfn-pl-#{$key} {
+        padding-left: $value;
+      }
+      .#{$bp}\:hfn-px-#{$key} {
+        padding-left: $value;
+        padding-right: $value;
+      }
+      .#{$bp}\:hfn-py-#{$key} {
+        padding-top: $value;
+        padding-bottom: $value;
+      }
+
+      // Gap
+      .#{$bp}\:hfn-gap-#{$key} {
+        gap: $value;
+      }
+    }
+  }
+}
+
 .hfn-m-auto {
   margin: auto;
 }
