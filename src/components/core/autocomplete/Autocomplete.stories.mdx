@@ -17,6 +17,9 @@ A versatile autocomplete component with support for single or multiple selection
 - **onChange**?: `(val: SelectOption \| SelectOption[] \| null) => void`  
   Callback invoked when selection changes. Returns the new value(s) matching the shape of `selected`.
 
+- **onSearch**?: `(searchTerm: string) => void`  
+  Callback invoked when the search input changes (after debounce). Returns the current search term.
+
 - **fetchProps**: `Omit<UseFetchOptionsProps, 'searchTerm'>`  
   Props to drive the internal data‐fetch hook (URL, method, headers, etc.). The component handles `searchTerm` and debouncing automatically.
 

@@ -4232,5 +4232,39 @@
       "value": ""
     }
   ]
+},
+{
+  "label": "Image Gallery",
+  "name": "HFNImageGallery",
+  "importText": "import { HFNImageGallery } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNImageGallery gallery={[{id:1,url:'',name:'Gallery Image 1',width:600,height:800},{id:2,url:'',name:'Gallery Image 2',width:600,height:500}]} visibleCount={7} onClickRemainingImages={() => {}} />",
+  "storybookUrl": "/play/?path=/docs/components-imagegallery--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "gallery",
+      "type": "STRING",
+      "description": "Array of image objects used to render the masonry image gallery.",
+      "value": ""
+    },
+    {
+      "name": "visibleCount",
+      "type": "STRING",
+      "description": "Number of images visible initially before showing remaining images indicator.",
+      "value": ""
+    },
+    {
+      "name": "onClickRemainingImages",
+      "type": "STRING",
+      "description": "Callback triggered when the remaining images indicator is clicked.",
+      "value": ""
+    },
+    {
+      "name": "onClickImage",
+      "type": "STRING",
+      "description": "Callback function triggered when clicked on individual image.",
+      "value": ""
+    }
+  ]
 }
 ]
