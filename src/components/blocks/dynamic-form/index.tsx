@@ -268,6 +268,12 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
 
     formSchema.forEach(({ sectionKey, sectionFields }) => {
       sectionFields.forEach(({ fieldName, properties }) => {
+        // skip any fields that are currently hidden
+        const isVisible = evaluateRuleGroup(
+          properties?.visibleWhen,
+          sectionKey
+        );
+        if (!isVisible) return;
         const { type, validations: fieldValidations = [] } = properties;
         let value = formData[sectionKey]?.[fieldName];
         if (value === '' || value === null) {
@@ -353,6 +359,7 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
         );
       case 'textarea':
         return <HFNTextarea {...commonProps} error={hasError} />;
+      case 'select':
       case 'country':
         return (
           <HFNSelect

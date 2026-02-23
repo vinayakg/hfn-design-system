@@ -4028,10 +4028,28 @@
       "value": ""
     },
     {
-      "name": "onComplete",
+      "name": "isCompleted",
       "type": "BOOLEAN",
       "description": "Set to true to mark the current step as completed. When enabled, the step’s status changes to completed and the active color updates accordingly.",
       "value": "true|false"
+    },
+    {
+      "name": "verticalWrapperClassName",
+      "type": "STRING",
+      "description": "Custom CSS class applied to the outer wrapper of the vertical stepper layout. Overrides the default layout classes.",
+      "value": ""
+    },
+    {
+      "name": "verticalStepsClassName",
+      "type": "STRING",
+      "description": "Custom CSS class applied to the steps container in vertical mode. Overrides the default width and layout styles.",
+      "value": ""
+    },
+    {
+      "name": "verticalContentClassName",
+      "type": "STRING",
+      "description": "Custom CSS class applied to the content container in vertical mode. Overrides the default width and layout styles.",
+      "value": ""
     }
   ]
 },

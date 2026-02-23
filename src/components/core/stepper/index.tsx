@@ -28,7 +28,10 @@ export interface StepperProps {
   activeColor: string;
   variant: StepVariant;
   stepperClassName: string;
-  onComplete?: boolean;
+  isCompleted?: boolean;
+  verticalContentClassName?: string | null;
+  verticalStepsClassName?: string | null;
+  verticalWrapperClassName?: string | null;
 }
 
 export interface StatusColorType {
@@ -136,8 +139,7 @@ const VerticalSteps: React.FC<{
   onStepChange: (id: number) => void;
   activeColor: string;
   variant: string;
-  stepperClassName: string;
-}> = ({ steps, onStepChange, activeColor, variant, stepperClassName }) => {
+}> = ({ steps, onStepChange, activeColor, variant }) => {
   return (
     <div className="flex flex-col">
       {steps.map((step, index) => {
@@ -151,10 +153,7 @@ const VerticalSteps: React.FC<{
           step?.status === 'active' ? 'bg-[var(--color-gray-100)]' : style.line;
 
         return (
-          <div
-            key={step.id}
-            className={`flex flex-col items-start ${stepperClassName}`}
-          >
+          <div key={step.id} className={`flex flex-col items-start`}>
             <button onClick={() => onStepChange(step.id)} className="mb-2">
               <StepCircle
                 step={step}
@@ -193,8 +192,7 @@ const HorizontalSteps: React.FC<{
   onStepChange: (id: number) => void;
   activeColor: string;
   variant: string;
-  stepperClassName: string;
-}> = ({ steps, onStepChange, activeColor, variant, stepperClassName }) => {
+}> = ({ steps, onStepChange, activeColor, variant }) => {
   return (
     <div className="flex w-full overflow-x-auto sm:overflow-x-visible py-4">
       {steps.map((step, index) => {
@@ -208,10 +206,7 @@ const HorizontalSteps: React.FC<{
         const lineColor =
           step?.status === 'active' ? 'bg-[var(--color-gray-100)]' : style.line;
         return (
-          <div
-            key={step.id}
-            className={`flex flex-1 flex-col items-start ${stepperClassName}`}
-          >
+          <div key={step.id} className={`flex flex-1 flex-col items-start`}>
             <div className="flex w-full items-center">
               <button onClick={() => onStepChange(step.id)}>
                 <StepCircle
@@ -254,8 +249,10 @@ export const Stepper: React.FC<StepperProps> = ({
   onStepChange,
   activeColor,
   variant = 'fill',
-  stepperClassName,
-  onComplete,
+  isCompleted = false,
+  verticalContentClassName,
+  verticalStepsClassName,
+  verticalWrapperClassName,
 }) => {
   const resolvedActiveColor = activeColor || '#2b56aa';
   const checkActiveStepId =
@@ -268,8 +265,8 @@ export const Stepper: React.FC<StepperProps> = ({
       isInitialRender.current = false;
       return;
     }
-    setComplete(onComplete);
-  }, [onComplete]);
+    setComplete(isCompleted);
+  }, [isCompleted]);
 
   const derivedSteps = stepsData.map((step) => {
     if (step.id < checkActiveStepId) {
@@ -288,19 +285,30 @@ export const Stepper: React.FC<StepperProps> = ({
 
   const activeStep = derivedSteps.find((s) => s.id === checkActiveStepId);
 
+  const wrapperClass = verticalWrapperClassName?.trim()
+    ? verticalWrapperClassName
+    : 'flex w-full';
+
+  const stepsClass = verticalStepsClassName?.trim()
+    ? verticalStepsClassName
+    : 'w-1/5';
+
+  const contentClass = verticalContentClassName?.trim()
+    ? verticalContentClassName
+    : 'w-4/5 hfn-pl-8';
+
   if (direction === 'vertical') {
     return (
-      <div className="flex w-full gap-8">
-        <div className="w-1/5">
+      <div className={wrapperClass}>
+        <div className={stepsClass}>
           <VerticalSteps
             steps={derivedSteps}
             onStepChange={onStepChange}
             activeColor={resolvedActiveColor}
             variant={variant}
-            stepperClassName={stepperClassName}
           />
         </div>
-        <div className="w-4/5">{activeStep.content}</div>
+        <div className={contentClass}>{activeStep.content}</div>
       </div>
     );
   }
@@ -312,7 +320,6 @@ export const Stepper: React.FC<StepperProps> = ({
         onStepChange={onStepChange}
         activeColor={resolvedActiveColor}
         variant={variant}
-        stepperClassName={stepperClassName}
       />
       <div className="mt-6">
         <div className="mt-4">{activeStep.content}</div>

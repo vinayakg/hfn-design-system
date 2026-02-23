@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { FC } from 'react';
 
-export interface GridItem {
+export type GridItem = {
   id: number | string;
   icon: string;
   /** For principles layout */
@@ -11,9 +11,9 @@ export interface GridItem {
   value?: string;
   /** For statistics layout */
   label?: string;
-}
+};
 
-export interface PrinciplesGridProps {
+export type PrinciplesGridProps = {
   items: GridItem[];
   /**
    * Layout variant
@@ -27,16 +27,16 @@ export interface PrinciplesGridProps {
   className?: string;
   /** Optional bottom note text for statistics layout */
   bottomNote?: string;
-}
+};
 
-export function PrinciplesGrid({
+export const PrinciplesGrid: FC<PrinciplesGridProps> = ({
   items,
   variant = 'principles',
   sectionTitle = 'Our Principles',
   sectionDescription = 'Guided by the values of Heartfulness, We Help Aspiring Champions to Achieve Their Dreams',
   className = '',
   bottomNote,
-}: PrinciplesGridProps) {
+}: PrinciplesGridProps) => {
   if (!items || items.length === 0) return null;
 
   if (variant === 'statistics') {
@@ -154,4 +154,6 @@ export function PrinciplesGrid({
       </div>
     </section>
   );
-}
+};
+
+PrinciplesGrid.displayName = 'HFNPrinciplesGrid';
