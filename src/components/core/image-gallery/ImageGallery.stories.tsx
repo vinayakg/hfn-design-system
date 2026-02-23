@@ -58,5 +58,6 @@ export const Demo: Story = {
     gallery: mockGallery,
     visibleCount: 5,
     onClickRemainingImages: () => {},
+    onClickImage: () => {},
   },
 };

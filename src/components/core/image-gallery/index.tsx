@@ -13,12 +13,13 @@ export interface ImageGalleryProps {
   gallery: GalleryType[];
   visibleCount?: number;
   onClickRemainingImages?: () => void;
+  onClickImage?: (img: GalleryType) => void;
 }
 
 export const ImageGallery = (props: ImageGalleryProps) => {
   const gridRef = useRef<HTMLDivElement | null>(null);
 
-  const { gallery, visibleCount, onClickRemainingImages } = props;
+  const { gallery, visibleCount, onClickRemainingImages, onClickImage } = props;
 
   useEffect(() => {
     const grid = gridRef.current;
@@ -68,11 +69,16 @@ export const ImageGallery = (props: ImageGalleryProps) => {
                   height={img.height}
                   sizes="(max-width:768px) 100vw, (max-width:1200px) 50vw, 33vw"
                   className="img"
+                  onClick={onClickImage ? () => onClickImage(img) : undefined}
                 />
                 {isLast && (
                   <div
                     className="cursor-pointer"
-                    onClick={onClickRemainingImages}
+                    onClick={
+                      onClickRemainingImages
+                        ? () => onClickRemainingImages()
+                        : undefined
+                    }
                   >
                     <div
                       className="absolute inset-0 bg-black/60 opacity-100 transition flex justify-center items-center rounded-xl"

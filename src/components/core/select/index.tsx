@@ -31,7 +31,7 @@ export interface InputSelectProps {
   fetchProps?: UseFetchOptionsProps;
 
   /** controlled selected value(s) */
-  selected?: SelectOption | SelectOption[];
+  selected?: SelectOption | SelectOption[] | null;
   /** callback when selection changes */
   onChange?: (selected: SelectOption | SelectOption[]) => void;
   /** uncontrolled default */
