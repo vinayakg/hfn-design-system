@@ -181,6 +181,12 @@ export {
   type PressReleaseItem,
 } from './components/blocks/press-release';
 
+export {
+  PrinciplesGrid as HFNPrinciplesGrid,
+  type GridItem,
+  type PrinciplesGridProps,
+} from './components/blocks/principles-grid';
+
 export { SkeletonModule as HFNSkeleton } from './components/core/skeleton';
 
 // export {

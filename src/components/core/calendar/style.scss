@@ -7,7 +7,6 @@ div#radix-\:r0\: {
 }
 
 .rdp-day {
-  // make it a square block
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -16,8 +15,8 @@ div#radix-\:r0\: {
   height: 2rem;
   font-size: 14px;
   margin: 0.25rem;
-  padding: 0; // reset default
-  border-radius: 50%; // full circle
+  padding: 0;
+  border-radius: 50%;
   cursor: pointer;
 
   &:hover,

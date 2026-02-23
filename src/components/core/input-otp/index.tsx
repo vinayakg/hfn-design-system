@@ -85,9 +85,9 @@ export const InputOtp = ({
     }
   };
   return (
-    <div className="w-full rounded-2xl shadow-xl">
+    <div className="w-full rounded-2xl shadow-xl overflow-hidden">
       <div
-        className={`${colorBg} text-white rounded-t-2xl flex flex-col items-center gap-3 py-8`}
+        className={`${colorBg} text-white flex flex-col items-center gap-3 py-8`}
       >
         <div className="h-12 w-12 rounded-full bg-white/20 flex items-center justify-center">
           <HFNIcon
