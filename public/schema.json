@@ -4258,6 +4258,12 @@
       "type": "STRING",
       "description": "Callback triggered when the remaining images indicator is clicked.",
       "value": ""
+    },
+    {
+      "name": "onClickImage",
+      "type": "STRING",
+      "description": "Callback function triggered when clicked on individual image.",
+      "value": ""
     }
   ]
 }
