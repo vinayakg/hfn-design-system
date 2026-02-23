@@ -1,0 +1,33 @@
+import { Meta, Canvas, Story } from "@storybook/blocks";
+import { ImageGallery } from "./index"
+import { Demo } from "./ImageGallery.stories";
+
+
+<Meta 
+  title="Components/ImageGallery" 
+  component={ImageGallery} 
+  parameters={{
+    docs: { source: { type: 'code' } },
+  }}
+/>
+
+# Image Gallery
+
+Image gallery is a responsive, masonry-style image grid component designed for displaying collections of images with varying dimensions. It leverages a dynamic layout engine to ensure optimal spacing and alignment while images load asynchronously.
+
+## Features
+- Responsive masonry-style layout using Isotope.
+- Automatically recalculates layout as images load
+- Supports limiting visible images with a configurable count
+- Provides callback when remaining images are clicked
+
+## Props
+- **gallery** - An array of image objects used to render the gallery. Each image can include metadata such as id, url, name, width, and height.
+- **visibleCount** - Controls how many images are displayed initially. If the gallery contains more images than this value, the remaining images are hidden until user interaction.
+- **onClickRemainingImages** - Callback function triggered when the user interacts with the indicator for hidden images. Useful for opening modals, lightboxes, or navigating to a full gallery view.
+
+## Example
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>
