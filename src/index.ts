@@ -181,6 +181,12 @@ export {
   type PressReleaseItem,
 } from './components/blocks/press-release';
 
+export {
+  PrinciplesGrid as HFNPrinciplesGrid,
+  type GridItem,
+  type PrinciplesGridProps,
+} from './components/blocks/principles-grid';
+
 export { SkeletonModule as HFNSkeleton } from './components/core/skeleton';
 
 // export {
@@ -202,3 +208,14 @@ export {
 export { Video as HFNVideo, type VideoProps } from './components/core/video';
 
 export { Audio as HFNAudio, type AudioProps } from './components/core/audio';
+
+export {
+  ImageGallery as HFNImageGallery,
+  type ImageGalleryProps,
+  type GalleryType,
+} from './components/core/image-gallery';
+
+export {
+  Slider as HFNSlider,
+  type RangeSliderProps as HFNSliderProps,
+} from './components/core/slider';

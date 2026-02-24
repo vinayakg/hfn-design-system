@@ -56,7 +56,7 @@ export interface EventCardProps
 }
 
 const PLACEHOLDER_IMAGE =
-  'https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg';
+  'https://heartfulness.org/in-en/celebrations/Bhandara2.png';
 
 const statusConfig: Record<
   EventStatus,
@@ -126,7 +126,7 @@ export const EventCard: FC<EventCardProps> = memo(
       ) : null;
 
     const dateBar = dateTime ? (
-      <div className="hfn-bg-grey-600 hfn-px-4 hfn-py-2 flex items-center hfn-gap-2 hfn-grey-50">
+      <div className="hfn-bg-grey-600 hfn-px-2 hfn-py-2 flex items-center hfn-gap-2 hfn-grey-50">
         <HFNIcon name="calendar" size={16} color="#fff" />
         <span className="text-sm font-medium">{dateTime}</span>
       </div>

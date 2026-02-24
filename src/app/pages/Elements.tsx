@@ -32,24 +32,27 @@ function Elements() {
 
       <div className="hfn-container-grid">
         <div className="hfn-row">
-          {elementsData.map((element) => (
-            <div
-              key={element?.id}
-              className="hfn-grid-col-12 hfn-grid-col-md-3 hfn-mx-2"
-            >
-              <a target="_blank" href={`${storybookUrl}${element?.route}`}>
-                <HFNCard
-                  className="shadow hover:!shadow-lg mb-6"
-                  contentPosition="bottom"
-                  description={element?.description}
-                  imageAlt={element?.imageAlt}
-                  imageSrc={element?.imageSrc}
-                  title={element?.title}
-                  cardContentClassName="hfn-px-4 hfn-pb-10"
-                />
-              </a>
-            </div>
-          ))}
+          {elementsData.map((element) => {
+            const desc = <p className="min-h-[60px]">{element?.description}</p>;
+            return (
+              <div
+                key={element?.id}
+                className="hfn-grid-col-12 hfn-grid-col-md-3 hfn-mx-2"
+              >
+                <a target="_blank" href={`${storybookUrl}${element?.route}`}>
+                  <HFNCard
+                    className="shadow hover:!shadow-lg mb-6 border border-solid border-[#e1e1e1] !bg-[#f8f8f8]"
+                    contentPosition="bottom"
+                    description={desc}
+                    imageAlt={element?.imageAlt}
+                    imageSrc={element?.imageSrc}
+                    title={element?.title}
+                    cardContentClassName="hfn-px-4 hfn-pb-10"
+                  />
+                </a>
+              </div>
+            );
+          })}
         </div>
       </div>
     </>

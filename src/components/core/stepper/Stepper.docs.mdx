@@ -31,9 +31,14 @@ Supports vertical and horizontal layouts with active, completed, and inactive st
 - `onStepChange:` Callback when step changes
 - `activeColor:` Color code of active step
 - `variant:` 'fill' | 'outline'
-- `stepperClassName:` Stepper wrapper class name
-- `onComplete?: boolean` – Set to true to mark the current step as completed. When enabled, the step’s status changes to completed and the active color updates accordingly.
-  
+- `isCompleted: boolean` – Set to true to mark the current step as completed. When enabled, the step’s status changes to completed and the active color updates accordingly.
+- `verticalWrapperClassName: string`  
+  Custom class for the outer wrapper of the vertical stepper layout.  
+- `verticalStepsClassName: string`  
+  Custom class for the steps (left) container in vertical mode.  
+- `verticalContentClassName: string`  
+  Custom class for the content (right) container in vertical mode.  
+
 
 ### stepsData (Step Object)
 

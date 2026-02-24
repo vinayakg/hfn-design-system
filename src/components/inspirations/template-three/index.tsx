@@ -8,7 +8,7 @@ import {
   type SplitHeroSlide,
   type PlayerTestimonialSlide,
 } from '@/components/core/carousel';
-import { HFNCard } from '@/index';
+import { HFNCard, HFNPrinciplesGrid } from '@/index';
 import { HFNTab } from '@/index';
 import { HFNNewsCard } from '@/index';
 import { PrinciplesGrid } from '@/components/blocks/principles-grid';
@@ -201,7 +201,7 @@ export function TemplateThree({
 
         {/* Statistics Section */}
         {statistics.length > 0 && (
-          <PrinciplesGrid
+          <HFNPrinciplesGrid
             variant="statistics"
             items={statistics}
             bottomNote="Note: The stats are taken from the PGBA website."

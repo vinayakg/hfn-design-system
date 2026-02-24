@@ -38,7 +38,8 @@ const HFNVideo = (args: VideoProps) => {
 export const Demo: Story = {
   args: {
     displayType: 'button',
-    thumbnailsUrl: 'https://picsum.photos/seed/picsum/400/200',
+    thumbnailsUrl:
+      'https://cdn-prod-static.heartfulness.org/The_Wisdom_Bridge_Conversation_between_Daaji_and_Kaveree_Bamzai_India_Today_Group_featured_d134159cb2.jpg',
     buttonText: 'Play Video',
     videoTitle: 'Youtube Video',
     videoType: 'youtube',
@@ -55,7 +56,8 @@ export const Demo: Story = {
 export const Vimeo: Story = {
   args: {
     displayType: 'thumbnails',
-    thumbnailsUrl: 'https://picsum.photos/seed/picsum/400/200',
+    thumbnailsUrl:
+      'https://cdn-prod-static.heartfulness.org/The_Wisdom_Bridge_Conversation_between_Daaji_and_Kaveree_Bamzai_India_Today_Group_featured_d134159cb2.jpg',
     videoTitle: 'Vimeo Video',
     videoType: 'vimeo',
     src: '336812686',

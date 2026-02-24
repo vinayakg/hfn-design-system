@@ -1,7 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { PrinciplesGrid, type PrinciplesGridProps } from './index';
+import DocsPage from './PrinciplesGrid.docs.mdx';
 
 const meta: Meta<typeof PrinciplesGrid> = {
+  tags: ['autodocs'],
+  parameters: {
+    docs: {
+      page: DocsPage,
+    },
+  },
   title: 'Blocks/PrinciplesGrid',
   component: PrinciplesGrid,
 };

@@ -19,14 +19,13 @@ function Install() {
     },
   ];
 
-  const artifactLogin =
-    `
+  const artifactLogin = `
 registry=https://registry.npmjs.org/
 
-@hfn-uicore:registry=https://{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/
-//{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/:always-auth=true
-//{{domain}}-{{domainOwner}}.d.codeartifact.ap-south-1.amazonaws.com/npm/{{artifactRepo}}/:_authToken=` +
-    '${CODEARTIFACT_AUTH_TOKEN}';
+@hfn-uicore:registry=https://\${CODEARTIFACT_DOMAIN}-\${CODEARTIFACT_DOMAIN_OWNER}.d.codeartifact.ap-south-1.amazonaws.com/npm/HFN_npm_packages/
+# Auth only for CodeArtifact
+//\${CODEARTIFACT_DOMAIN}-\${CODEARTIFACT_DOMAIN_OWNER}.d.codeartifact.ap-south-1.amazonaws.com/npm/HFN_npm_packages/:always-auth=true
+//\${CODEARTIFACT_DOMAIN}-\${CODEARTIFACT_DOMAIN_OWNER}.d.codeartifact.ap-south-1.amazonaws.com/npm/HFN_npm_packages/:_authToken=\${CODEARTIFACT_AUTH_TOKEN}`;
 
   const getTokenMac = `
  export CODEARTIFACT_AUTH_TOKEN=$(aws codeartifact get-authorization-token --domain {{domain}} --domain-owner {{domainOwner}}
