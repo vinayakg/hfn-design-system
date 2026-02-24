@@ -214,3 +214,8 @@ export {
   type ImageGalleryProps,
   type GalleryType,
 } from './components/core/image-gallery';
+
+export {
+  Slider as HFNSlider,
+  type RangeSliderProps as HFNSliderProps,
+} from './components/core/slider';
