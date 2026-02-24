@@ -1,9 +1,3 @@
-// import cardImage from '../../../src/assets/dashboard/card-min.png';
-// import contactFormImage from '../../../src/assets/dashboard/contact-form.png';
-// import faqImage from '../../../src/assets/dashboard/FAQ.png';
-// import carosuleImage from '../../../src/assets/dashboard/carosule.png';
-// import gridImage from '../../../src/assets/dashboard/datatable.png';
-
 export const blocksData = [
   {
     id: 'card',
@@ -20,7 +14,8 @@ export const blocksData = [
     title: 'Contact Form',
     description:
       'A structured form component for capturing user details such as name, email, phone etc.',
-    imageSrc: '',
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Contact_form_5f30158017.png',
     route: '?path=/docs/blocks-contact-form--docs',
     imageAlt: 'Contact Form',
   },
@@ -29,7 +24,8 @@ export const blocksData = [
     title: 'Dynamic Form',
     description:
       'A structured form component for capturing user details such as name, email, phone etc.',
-    imageSrc: '',
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Contact_form_5f30158017.png',
     route: '?path=/docs/blocks-dynamic-form--docs',
     imageAlt: 'Dynamic Form',
   },
@@ -58,7 +54,8 @@ export const blocksData = [
     title: 'Principle Grid',
     description:
       'Structured grid that displays key details with an icon, title, and description',
-    imageSrc: '',
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Principle_Grid_393bdce9bb.png',
     route: '?path=/docs/blocks-pressrelease--docs',
     imageAlt: 'Press Realease',
   },
@@ -66,7 +63,7 @@ export const blocksData = [
     id: 'eventCarousel',
     title: 'Event Carousel',
     description:
-      'Carousel block for a single section of event cards (e.g. Featured Events or Upcoming Events), with navigation and progress indicator',
+      'Carousel block for a single section of event cards with navigation and progress indicator',
     imageSrc:
       'https://primary-assets.heartfulness.org/strapi-assets/Carousel_3110a9268a.png',
     route: '?path=/docs/blocks-event-carousel--docs',

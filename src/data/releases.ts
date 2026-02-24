@@ -1,8 +1,11 @@
 export const releaseData = [
   {
     version: '1.0.6',
-    releaseDate: '2026-02-17',
-    bugFixes: ['Fixed the popup modal overlay issue.'],
+    releaseDate: '2026-02-24',
+    bugFixes: [
+      'Fixed the popup modal overlay issue, Spacing support for breakpoints',
+    ],
+    enhancements: ['New gallery component is added.'],
   },
   {
     version: '1.0.3',

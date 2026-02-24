@@ -1,21 +1,11 @@
-import dropdownImg from '../../../src/assets/dashboard/dropdown-min.png';
-import calendarImg from '../../../src/assets/dashboard/calendar.png';
-import checkboxImg from '../../../src/assets/dashboard/Checkbox.png';
-import cityDropdownImg from '../../../src/assets/dashboard/dropdown-min.png';
-import inputTextImg from '../../../src/assets/dashboard/input-checkbox.png';
-import phoneInputImg from '../../../src/assets/dashboard/phone-input.png';
-import radioImg from '../../../src/assets/dashboard/radio-min.png';
-import inputSelectImg from '../../../src/assets/dashboard/dropdown-min.png';
-import textareaImg from '../../../src/assets/dashboard/card-min.png';
-import toggleImg from '../../../src/assets/dashboard/toggle-min.png';
-
 export const elementsData = [
   {
     id: 'autocomplete',
     title: 'AutoComplete',
     description:
       'Text input that suggests options as the user types, helping them find items.',
-    imageSrc: dropdownImg,
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Auto_Complete_e3aef62378.png',
     route: 'path=/docs/elements-autocomplete--docs',
     imageAlt: 'AutoComplete',
   },
@@ -24,7 +14,8 @@ export const elementsData = [
     title: 'Input Calendar',
     description:
       'An input field with an integrated calendar picker to select dates with ease.',
-    imageSrc: calendarImg,
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Input_Calendar_58b8538ded.png',
     route: '?path=/docs/elements-input-calendar--docs',
     imageAlt: 'Input Calendar',
   },
@@ -33,7 +24,8 @@ export const elementsData = [
     title: 'Checkbox',
     description:
       'Small input element allowing users to select one or multiple options from a set.',
-    imageSrc: checkboxImg,
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Checkbox_5354541d24.png',
     route: '?path=/docs/elements-checkbox--docs',
     imageAlt: 'Checkbox',
   },
@@ -42,7 +34,8 @@ export const elementsData = [
     title: 'City AutoComplete',
     description:
       'An input field that suggests HFN cities as the user types, helping them to find location.',
-    imageSrc: cityDropdownImg,
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/City_Auto_Complete_81be003bf9.png',
     route: '?path=/docs/elements-city-autocomplete--docs',
     imageAlt: 'City AutoComplete',
   },
@@ -51,7 +44,8 @@ export const elementsData = [
     title: 'Input Text',
     description:
       'A basic text field that allows users to enter and edit single-line textual information.',
-    imageSrc: inputTextImg,
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Input_Text_d9c1192e71.png',
     route: '?path=/docs/elements-input-text--docs',
     imageAlt: 'Input Text',
   },
@@ -60,7 +54,8 @@ export const elementsData = [
     title: 'Phone Input',
     description:
       'Input field designed for phone numbers, with country code selection and formatting.',
-    imageSrc: phoneInputImg,
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Phone_Input_1da3cbf735.png',
     route: '?path=/docs/elements-phone-input--docs',
     imageAlt: 'Phone Input',
   },
@@ -69,7 +64,8 @@ export const elementsData = [
     title: 'Radio Group',
     description:
       'Set of options where users can select only one choice from the group.',
-    imageSrc: radioImg,
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Radio_Group_ed9053bf7b.png',
     route: '?path=/docs/elements-radio-group--docs',
     imageAlt: 'Radio Group',
   },
@@ -78,7 +74,8 @@ export const elementsData = [
     title: 'Input Select',
     description:
       'Dropdown control to choose a single option from a predefined list.',
-    imageSrc: inputSelectImg,
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Input_Select_225e031eed.png',
     route: '?path=/docs/elements-input-select--docs',
     imageAlt: 'Input Select',
   },
@@ -87,7 +84,8 @@ export const elementsData = [
     title: 'Textarea',
     description:
       'Multi-line input field that allows users to enter longer blocks of text.',
-    imageSrc: textareaImg,
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Textarea_491d4afaae.png',
     route: '?path=/docs/elements-textarea--docs',
     imageAlt: 'Textarea',
   },
@@ -96,7 +94,8 @@ export const elementsData = [
     title: 'Toggle',
     description:
       'A switch control for enabling or disabling a setting with a single click.',
-    imageSrc: toggleImg,
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Toggle_aaf9f79730.png',
     route: '?path=/docs/elements-toggle--docs',
     imageAlt: 'Toggle',
   },

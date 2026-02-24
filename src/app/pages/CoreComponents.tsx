@@ -30,24 +30,27 @@ function CoreComponents() {
 
       <div className="hfn-container-grid">
         <div className="hfn-row">
-          {coreData?.map((data) => (
-            <div
-              key={data?.id}
-              className="hfn-grid-col-12 hfn-grid-col-md-3 hfn-grid-col-sm-12 hfn-mx-2]"
-            >
-              <a target="_blank" href={`${storybookUrl}${data?.route}`}>
-                <HFNCard
-                  className="shadow hover:!shadow-lg mb-6 border border-solid border-[#e1e1e1] !bg-[#f1f1f1]"
-                  contentPosition="bottom"
-                  description={data?.description}
-                  imageAlt={data?.imageAlt}
-                  imageSrc={data?.imageSrc}
-                  title={data?.title}
-                  cardContentClassName="hfn-px-4 hfn-pb-10"
-                />
-              </a>
-            </div>
-          ))}
+          {coreData?.map((data) => {
+            const desc = <p className="min-h-[60px]">{data?.description}</p>;
+            return (
+              <div
+                key={data?.id}
+                className="hfn-grid-col-12 hfn-grid-col-md-3 hfn-grid-col-sm-12 hfn-mx-2]"
+              >
+                <a target="_blank" href={`${storybookUrl}${data?.route}`}>
+                  <HFNCard
+                    className="shadow hover:!shadow-lg mb-6 border border-solid border-[#e1e1e1] !bg-[#f8f8f8]"
+                    contentPosition="bottom"
+                    description={desc}
+                    imageAlt={data?.imageAlt}
+                    imageSrc={data?.imageSrc}
+                    title={data?.title}
+                    cardContentClassName="hfn-px-4 hfn-pb-10"
+                  />
+                </a>
+              </div>
+            );
+          })}
         </div>
       </div>
     </>

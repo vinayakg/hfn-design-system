@@ -1,21 +1,3 @@
-// import accordionImage from '../../../src/assets/dashboard/Accordion.png';
-// import alertImage from '../../../src/assets/dashboard/Alert-Modal.png';
-// import avatarImage from '../../../src/assets/dashboard/avatar.png';
-// import badgeImage from '../../../src/assets/dashboard/Badge.png';
-// import breadcrumbImage from '../../../src/assets/dashboard/Breadcrumb.png';
-// import buttonImage from '../../../src/assets/dashboard/Button.png';
-// import cardImage from '../../../src/assets/dashboard/Card.png';
-// import carosuleImage from '../../../src/assets/dashboard/carosule.png';
-// import confirmImage from '../../../src/assets/dashboard/confirm-dialog.png';
-// import datatableImage from '../../../src/assets/dashboard/datatable.png';
-// import footerImage from '../../../src/assets/dashboard/Footer.png';
-// import headerImage from '../../../src/assets/dashboard/Header.png';
-// import iconImage from '../../../src/assets/dashboard/Icon.png';
-// import modalImage from '../../../src/assets/dashboard/Modal.png';
-// import sliderImage from '../../../src/assets/dashboard/slider.png';
-// import tabImage from '../../../src/assets/dashboard/Tab.png';
-// import toasterImage from '../../../src/assets/dashboard/Toaster.png';
-
 export const coreData = [
   {
     id: 'accordion',
@@ -161,8 +143,9 @@ export const coreData = [
     id: 'imagegallery',
     title: 'Image Gallery',
     description:
-      'Image gallery is a responsive, masonry-style image grid component designed for displaying collections of images with varying dimensions.',
-    imageSrc: tabImage,
+      'Image gallery is a masonry-style image grid component designed for displaying images.',
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Card_e45222e93a.png',
     imageAlt: 'Image Gallery',
     route: '?path=/docs/components-imagegallery--docs',
   },
