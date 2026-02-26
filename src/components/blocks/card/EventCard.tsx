@@ -1,5 +1,12 @@
 import React, { memo, FC } from 'react';
-import { HFNCard, HFNCardProps, HFNButton, HFNIcon, HFNAvatar } from '@/index';
+import {
+  HFNCard,
+  HFNCardProps,
+  HFNButton,
+  HFNIcon,
+  HFNAvatar,
+  HFNBadge,
+} from '@/index';
 import clsx from 'clsx';
 import { SmartLink } from '@/components/shared/SmartLink';
 
@@ -58,22 +65,27 @@ export interface EventCardProps
 const PLACEHOLDER_IMAGE =
   'https://heartfulness.org/in-en/celebrations/Bhandara2.png';
 
+type BadgeColor = 'green' | 'yellow' | 'gray';
+
 const statusConfig: Record<
   EventStatus,
-  { label: string; bgClass: string; textClass: string }
+  { label: string; badgeColor: BadgeColor; bgClass: string; textClass: string }
 > = {
   'registration-open': {
     label: 'Registration Open',
+    badgeColor: 'green',
     bgClass: 'hfn-bg-success-S300',
     textClass: 'hfn-success-S50',
   },
   'coming-soon': {
     label: 'Coming Soon',
+    badgeColor: 'yellow',
     bgClass: 'hfn-bg-warning-W300',
     textClass: 'hfn-warning-W50',
   },
   closed: {
     label: 'Closed',
+    badgeColor: 'gray',
     bgClass: 'hfn-bg-grey-300',
     textClass: 'hfn-grey-50',
   },
@@ -113,23 +125,31 @@ export const EventCard: FC<EventCardProps> = memo(
 
     const statusBadge =
       config && status ? (
-        <span
+        <HFNBadge
+          size="sm"
+          color={config.badgeColor}
+          variant="solid"
+          startDecorator={statusBadgeIcon}
           className={clsx(
-            'hfn-px-3 hfn-py-1 rounded-full text-xs   font-medium uppercase tracking-wide inline-flex items-center hfn-gap-2',
+            'uppercase tracking-wide',
             badgeBgClass,
             badgeTextClass
           )}
         >
-          {statusBadgeIcon}
           {config.label}
-        </span>
+        </HFNBadge>
       ) : null;
 
     const dateBar = dateTime ? (
-      <div className="hfn-bg-grey-600 hfn-px-2 hfn-py-2 flex items-center hfn-gap-2 hfn-grey-50">
-        <HFNIcon name="calendar" size={16} color="#fff" />
-        <span className="text-sm font-medium">{dateTime}</span>
-      </div>
+      <HFNBadge
+        size="sm"
+        color="gray"
+        variant="subtle"
+        startDecorator={<HFNIcon name="calendar" size={14} color="#fff" />}
+        className=""
+      >
+        {dateTime}
+      </HFNBadge>
     ) : null;
 
     const overlays: NonNullable<HFNCardProps['overlays']> = [];
@@ -146,8 +166,8 @@ export const EventCard: FC<EventCardProps> = memo(
       overlays.push({
         content: dateBar,
         position: 'bottom-full',
-        bgClassName: 'hfn-bg-grey-600',
-        textClassName: 'hfn-grey-50',
+        bgClassName: '!bg-transparent',
+        textClassName: '',
         className: '!hfn-px-0 !hfn-py-0 w-full rounded-b-lg',
       });
     }
@@ -176,7 +196,9 @@ export const EventCard: FC<EventCardProps> = memo(
             )}
           </div>
 
-          <h3 className="hfn-h4 hfn-grey-900 hfn-mb-2 line-clamp-2">{title}</h3>
+          <h5 className="hfn-h5-md hfn-text-dark font-bold hfn-mb-2 line-clamp-2">
+            {title}
+          </h5>
 
           <div className="flex items-center hfn-gap-2 hfn-mb-2 hfn-grey-300 text-sm">
             <HFNIcon name="home" size={14} />
@@ -237,16 +259,18 @@ export const EventCard: FC<EventCardProps> = memo(
                 label={buttonLabel}
                 variant="solid"
                 color="primary"
-                className="w-full hfn-py-3 rounded-lg"
+                size="sm"
+                className="w-full rounded-lg"
               />
             </SmartLink>
           ) : (
             <HFNButton
               label={buttonLabel}
+              size="sm"
               variant="solid"
               color="primary"
               onClick={buttonOnClick}
-              className="w-full hfn-py-3 rounded-lg"
+              className="w-full rounded-lg"
             />
           )}
         </div>
