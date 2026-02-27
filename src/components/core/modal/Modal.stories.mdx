@@ -19,8 +19,8 @@ Example use cases: Editing profile details, Viewing a larger image, Multi-step f
   Custom trigger element (e.g. a button) to open the modal.
 - **title?** (React.ReactNode)  
   Title or heading content shown in the header.
-- **icon?** (string)  
-  Name of the icon to display next to the title.
+- **icon?** (IconName | React.ReactNode)  
+  Icon next to the title: icon name string (e.g. `'check-circle'`) or a custom React node.
 - **children?** (React.ReactNode)  
   Main content of the modal.
 - **defaultHeader?** (boolean)  
@@ -37,6 +37,12 @@ Example use cases: Editing profile details, Viewing a larger image, Multi-step f
   Whether clicking outside closes the modal. Default `true`.
 - **closeOnEscapeKeyDown?** (boolean)  
   Whether pressing Escape closes the modal. Default `true`.
+- **showCloseButton?** (boolean)  
+  Whether to show the close button in the header. Default `true`.
+- **width?** (string)  
+  Modal width (e.g. `'400px'`, `'90%'`, `'32rem'`). Default: `90%` with max-width `28rem`.
+- **height?** (string)  
+  Modal height (e.g. `'400px'`, `'80vh'`, `'auto'`). Omit for auto height.
 
 ---
 

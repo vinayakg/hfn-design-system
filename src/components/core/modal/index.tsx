@@ -6,7 +6,8 @@ import { MODAL_Z_INDEX, OVERLAY_Z_INDEX } from '@/app/const';
 export type ModalProps = {
   trigger?: React.ReactNode;
   title?: React.ReactNode;
-  icon?: IconName;
+  /** Icon name (string) or custom React node */
+  icon?: IconName | React.ReactNode;
   children?: React.ReactNode;
   defaultHeader?: boolean;
   open?: boolean;
@@ -16,6 +17,10 @@ export type ModalProps = {
   closeOnInteractOutside?: boolean;
   closeOnEscapeKeyDown?: boolean;
   showCloseButton?: boolean;
+  /** Modal width (e.g. '400px', '90%', '32rem'). Default: 90% with max-w-md */
+  width?: string;
+  /** Modal height (e.g. '400px', '80vh', 'auto'). Default: auto */
+  height?: string;
 };
 
 export const Modal: React.FC<ModalProps> = ({
@@ -31,6 +36,8 @@ export const Modal: React.FC<ModalProps> = ({
   showCloseButton = true,
   closeOnInteractOutside = true,
   closeOnEscapeKeyDown = true,
+  width,
+  height,
 }) => {
   // Handle controlled/uncontrolled open  fire onClose when it actually closes.
   const handleOpenChange = (isOpen: boolean) => {
@@ -60,7 +67,6 @@ export const Modal: React.FC<ModalProps> = ({
           }}
           className={`
             fixed top-1/2 left-1/2
-            w-[90%] max-w-md
             bg-white rounded-lg
             shadow-lg
             transform -translate-x-1/2 -translate-y-1/2
@@ -68,6 +74,11 @@ export const Modal: React.FC<ModalProps> = ({
             overflow-hidden
             z-${MODAL_Z_INDEX}
           `}
+          style={{
+            width: width ?? '90%',
+            maxWidth: width ? undefined : '28rem',
+            ...(height && { height }),
+          }}
         >
           {/* HEADER */}
           {defaultHeader && (title || icon) && (
@@ -75,9 +86,16 @@ export const Modal: React.FC<ModalProps> = ({
               <div className="flex items-center justify-between p-6 w-full font-medium text-[16px]">
                 {/* the title  icon flex is now purely centered if align==='center' */}
                 <div className={'flex items-center gap-2'}>
-                  {icon && (
-                    <HFNIcon name={icon} size={18} color="currentColor" />
-                  )}
+                  {icon &&
+                    (typeof icon === 'string' ? (
+                      <HFNIcon
+                        name={icon as IconName}
+                        size={18}
+                        color="currentColor"
+                      />
+                    ) : (
+                      icon
+                    ))}
                   {title}
                 </div>
                 {/* absolute close button no longer disturbs the centering */}
