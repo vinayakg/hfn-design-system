@@ -1134,7 +1134,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
               >
                 {/* Navigation Arrows */}
                 {showArrows && totalSlides > 1 && (
-                  <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-4 z-20 pointer-events-none">
+                  <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-4 z-10 pointer-events-none">
                     <button
                       onClick={goToPrev}
                       className={cn(
@@ -1437,7 +1437,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
         {/* Event Hero Variant - Pagination Dots (filled blue circle active, outline circle inactive) */}
         {showDots && isEventHeroVariant && totalSlides > 1 && (
-          <div className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2 flex hfn-gap-2">
+          <div className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 flex hfn-gap-2">
             {slides.map((_, idx) => (
               <button
                 key={idx}
@@ -1461,7 +1461,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
         {/* Navigation Arrows - For Hero Variant - Bottom Right of Image Section */}
         {showArrows && isBannerHeroVariant && (
-          <div className="absolute bottom-[209px] md:bottom-[225px] right-8 md:right-12 z-30 hidden gap-2 md:flex">
+          <div className="absolute bottom-[209px] md:bottom-[225px] right-8 md:right-12 z-10 hidden gap-2 md:flex">
             <HFNButton
               type="button"
               onClick={goToPrev}
@@ -1582,7 +1582,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
         {/* Image Gallery Variant - Dots and Arrows in Same Row */}
         {isImageGalleryVariant && showDots && totalSlides > 1 && (
-          <div className="absolute bottom-0 left-0 right-0 z-20">
+          <div className="absolute bottom-0 left-0 right-0 z-10">
             {(() => {
               const currentSlide = slides[currentIndex] as ImageGallerySlide;
               const hasCaption = currentSlide?.caption;
@@ -1654,7 +1654,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
 
         {/* Navigation Arrows - For Event Hero Variant */}
         {showArrows && isEventHeroVariant && totalSlides > 1 && (
-          <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between hfn-px-4 z-20 pointer-events-none">
+          <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between hfn-px-4 z-10 pointer-events-none">
             <button
               onClick={goToPrev}
               className={cn(
