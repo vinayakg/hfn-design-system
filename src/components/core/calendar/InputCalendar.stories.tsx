@@ -62,6 +62,7 @@ export const SingleDate: Story = {
   args: {
     mode: 'single',
     defaultValue: new Date(),
+    headerVariant: 'top',
   },
 };
 

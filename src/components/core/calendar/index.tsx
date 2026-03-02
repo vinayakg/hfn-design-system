@@ -29,7 +29,44 @@ export interface InputCalendarProps {
   /** Choose between single date or date‐range */
   mode?: 'single' | 'range';
   readonly?: boolean;
+  headerVariant?: string;
 }
+
+const Header = ({
+  date,
+  variant = 'top',
+}: {
+  date?: Date;
+  variant?: string;
+}) => {
+  if (!date) return null;
+
+  if (variant === 'left') {
+    return (
+      <div className="flex flex-col justify-start justify-between bg-[#0B3AA4] text-white px-4 py-5 min-w-[170px] rounded-l-lg">
+        <div className="text-xs opacity-80">SELECT DATE</div>
+        <div className="hfn-mt-16">
+          <div className="text-lg font-medium">
+            {formatDate(date, 'EEE, MMM')}
+          </div>
+
+          <div className="text-3xl font-medium mt-1">
+            {formatDate(date, 'dd')}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col px-4 py-3 border-b bg-[#0B3AA4] text-white rounded-t-lg">
+      <div className="text-xs opacity-90">SELECT DATE</div>
+      <div className="text-lg font-medium hfn-mt-4">
+        {formatDate(date, 'EEE, MMM dd')}
+      </div>
+    </div>
+  );
+};
 
 const InputCalendar = React.forwardRef<HTMLButtonElement, InputCalendarProps>(
   (
@@ -45,6 +82,7 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, InputCalendarProps>(
       maxDate,
       formatStr = 'MM/dd/yyyy',
       mode = 'single',
+      headerVariant = 'top',
     },
     ref
   ) => {
@@ -113,7 +151,7 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, InputCalendarProps>(
         if (!isControlled) setInternal(range);
         onChange?.([range.from.toISOString(), range.to.toISOString()]);
       }
-      // setIsOpen(false);
+      setIsOpen(false);
     };
 
     // formatted display value
@@ -130,6 +168,11 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, InputCalendarProps>(
               )}`;
             })()
           : placeholder;
+
+    const headerDate =
+      mode === 'single'
+        ? (selected as Date | undefined)
+        : (selected as DateRange | undefined)?.from;
 
     return (
       <Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -151,27 +194,38 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, InputCalendarProps>(
             <CalendarDays className="w-4 h-4 opacity-70" />
           </div>
         </PopoverTrigger>
-        <PopoverContent side="bottom" className="bg-white p-0 calendar-wrapper">
-          {mode === 'single' ? (
-            <Calendar
-              mode="single"
-              selected={selected as Date | undefined}
-              defaultMonth={(selected as Date) ?? new Date()}
-              onSelect={(d) => handleSelect(d as Date)}
-              disabled={isDateDisabled}
-              captionLayout="dropdown"
-            />
-          ) : (
-            <Calendar
-              mode="range"
-              selected={selected as DateRange | undefined}
-              defaultMonth={(selected as DateRange)?.from ?? new Date()}
-              onSelect={(range) => handleSelect(range as DateRange)}
-              disabled={isDateDisabled}
-              numberOfMonths={2}
-              captionLayout="dropdown"
-            />
+        <PopoverContent
+          side="bottom"
+          className={[
+            'bg-white p-0 calendar-wrapper border-0',
+            headerVariant === 'left' ? 'flex' : 'block',
+          ].join(' ')}
+        >
+          {mode === 'single' && (
+            <Header date={headerDate} variant={headerVariant} />
           )}
+          <div className="p-2">
+            {mode === 'single' ? (
+              <Calendar
+                mode="single"
+                selected={selected as Date | undefined}
+                defaultMonth={(selected as Date) ?? new Date()}
+                onSelect={(d) => handleSelect(d as Date)}
+                disabled={isDateDisabled}
+                captionLayout="dropdown"
+              />
+            ) : (
+              <Calendar
+                mode="range"
+                selected={selected as DateRange | undefined}
+                defaultMonth={(selected as DateRange)?.from ?? new Date()}
+                onSelect={(range) => handleSelect(range as DateRange)}
+                disabled={isDateDisabled}
+                numberOfMonths={2}
+                captionLayout="dropdown"
+              />
+            )}
+          </div>
         </PopoverContent>
       </Popover>
     );
