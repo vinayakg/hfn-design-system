@@ -1435,7 +1435,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
           </div>
         )}
 
-        {/* Event Hero Variant - Pagination Dots (filled blue active, outline inactive) */}
+        {/* Event Hero Variant - Pagination Dots (filled blue circle active, outline circle inactive) */}
         {showDots && isEventHeroVariant && totalSlides > 1 && (
           <div className="absolute bottom-6 left-1/2 z-20 -translate-x-1/2 flex hfn-gap-2">
             {slides.map((_, idx) => (
@@ -1445,7 +1445,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                 className={cn(
                   'h-2 w-2 rounded-full transition-all duration-300 cursor-pointer',
                   idx === currentIndex
-                    ? 'hfn-bg-blue-P300 w-4'
+                    ? 'hfn-bg-blue-P300 w-2'
                     : 'bg-transparent border-2 border-white/80 w-2 hover:border-white'
                 )}
                 style={{

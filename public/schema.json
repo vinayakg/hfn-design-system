@@ -542,6 +542,12 @@
         "type": "CUSTOM",
         "description": "Determines whether the component selects a single date or a date range.",
         "value": "single | range"
+      },
+      {
+        "name": "headerVariant",
+        "type": "CUSTOM",
+        "description": "Header position (Eg. \"top\" or \"left\")",
+        "value": "top | left"
       }
     ]
   },
