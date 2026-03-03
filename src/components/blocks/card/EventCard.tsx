@@ -54,6 +54,8 @@ export interface EventCardProps
   /** Image source */
   imageSrc?: string;
   imageAlt?: string;
+  /** Card image height (e.g. "200px", "12rem"). Default "200px". */
+  imageHeight?: string;
   /** Override status badge background class (e.g. custom theme). Falls back to status default when omitted. */
   statusBadgeBgClass?: string;
   /** Override status badge text class. Falls back to status default when omitted. */
@@ -110,6 +112,7 @@ export const EventCard: FC<EventCardProps> = memo(
     buttonNewTab = false,
     imageSrc = '',
     imageAlt = '',
+    imageHeight = '200px',
     width = '360px',
     className,
     cardContentClassName,
@@ -284,7 +287,7 @@ export const EventCard: FC<EventCardProps> = memo(
         imageSrc={imageSrc || PLACEHOLDER_IMAGE}
         imageAlt={imageAlt || title}
         contentPosition="bottom"
-        imageHeight="200px"
+        imageHeight={imageHeight}
         className={clsx(
           'overflow-hidden rounded-xl hfn-shadow-z8 min-h-[500px] h-full flex flex-col',
           className

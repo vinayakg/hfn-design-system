@@ -162,6 +162,7 @@ export const Variant = () => {
   buttonLabel="Register"
   buttonOnClick={() => {}}
   imageSrc="https://cdn-prod.heartfulness.org/ancillary-assets/slider1sq_2126841034_8242bd1640.jpg"
+  imageHeight="200px"
 />`.trim();
 
   return (
