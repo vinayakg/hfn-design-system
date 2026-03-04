@@ -100,6 +100,16 @@ export const coreData = [
     route: '?path=/docs/components-confirm-dialog--docs',
   },
   {
+    id: 'content',
+    title: 'Content',
+    description:
+      'Content is a typography component designed for rendering body text and long-form content.',
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Card_e45222e93a.png',
+    imageAlt: 'Content',
+    route: '?path=/docs/components-content--docs',
+  },
+  {
     id: 'dataTable',
     title: 'DataTable',
     description:
@@ -130,6 +140,16 @@ export const coreData = [
     route: '?path=/docs/components-header--docs',
   },
   {
+    id: 'heading',
+    title: 'Heading',
+    description:
+      'Heading is a typography component used to display section titles and establish visual hierarchy.',
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Header_e2c0528487.png',
+    imageAlt: 'Heading',
+    route: '?path=/docs/components-heading--docs',
+  },
+  {
     id: 'icon',
     title: 'Icon',
     description:
@@ -138,6 +158,16 @@ export const coreData = [
       'https://primary-assets.heartfulness.org/strapi-assets/Icon_42e502bb0e.png',
     imageAlt: 'Icon',
     route: '?path=/docs/components-icon--docs',
+  },
+  {
+    id: 'image',
+    title: 'Image',
+    description:
+      'Image is a reusable media component that renders responsive images with consistent rounded corners.',
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Card_e45222e93a.png',
+    imageAlt: 'Image',
+    route: '?path=/docs/components-image--docs',
   },
   {
     id: 'imagegallery',
@@ -151,12 +181,12 @@ export const coreData = [
   },
   {
     id: 'inputotp',
-    title: 'InputOtp',
+    title: 'Input Otp',
     description:
       'An input component for entering verification codes, commonly used for authentication.',
     imageSrc:
       'https://primary-assets.heartfulness.org/strapi-assets/Inputotp_adfcc5eb62.png',
-    imageAlt: 'InputOtp',
+    imageAlt: 'Input Otp',
     route: '?path=/docs/components-inputotp--docs',
   },
   {
@@ -198,6 +228,16 @@ export const coreData = [
       'https://primary-assets.heartfulness.org/strapi-assets/Stepper_a6cc0dc37d.png',
     imageAlt: 'Stepper',
     route: '?path=/docs/components-stepper--docs',
+  },
+  {
+    id: 'subheading',
+    title: 'Sub Heading',
+    description:
+      'Sub Heading is a supporting typography component used to complement headings and provide contextual emphasis.',
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Tooltip_6f5782af8d.png',
+    imageAlt: 'Sub Heading',
+    route: '?path=/docs/components-subheading--docs',
   },
   {
     id: 'tab',

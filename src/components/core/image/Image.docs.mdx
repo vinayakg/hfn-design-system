@@ -1,0 +1,34 @@
+import { Meta, Canvas, Story } from "@storybook/blocks";
+import { Demo } from "./Image.stories";
+import { Image } from "./index";
+
+<Meta 
+  title="Components/Image" 
+  component={Image} 
+  parameters={{
+    docs: { source: { type: 'code' } },
+  }}
+  includeStories={['Default']}
+/>
+
+# Image
+
+A reusable image component.
+
+The Image component **does not manage its own size**.  
+Instead, it fills its parent container, allowing layouts to remain flexible and responsive.
+
+## Props
+
+- **src**: `string` **(required)**  
+  The source URL or path of the image to be rendered.
+
+- **alt**: `string` **(required)**  
+  Alternative text that describes the image content for screen readers and assistive technologies.  
+  This text is also displayed if the image fails to load.
+
+## Example
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>
