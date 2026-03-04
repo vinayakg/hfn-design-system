@@ -1,5 +1,5 @@
 export interface HeadingProps {
-  heading: string;
+  content: string;
   size: string;
   isInverse: boolean;
 }
@@ -12,15 +12,14 @@ const headingSize = {
   sm: 'hfn-h5',
 };
 
-export const Heading = ({ heading, size, isInverse = false }: HeadingProps) => {
-  const sizeClassName = headingSize[size] || 'hfn-h1';
+export const Heading = ({ content, size, isInverse = false }: HeadingProps) => {
   return (
     <span
-      className={`${sizeClassName} ${
+      className={`${headingSize[size]} ${
         isInverse ? 'text-white' : 'hfn-text-dark'
       }`}
     >
-      {heading || ''}
+      {content}
     </span>
   );
 };

@@ -1,27 +1,26 @@
 export interface SubHeadingProps {
-  subHeading: string;
+  content: string;
   size: string;
   isInverse: boolean;
 }
 
 const subHeadingSize = {
   lg: 'hfn-title-lg',
-  md: 'hfn-title-md',
+  sm: 'hfn-title-md',
 };
 
 export const SubHeading = ({
-  subHeading,
+  content,
   size,
   isInverse = false,
 }: SubHeadingProps) => {
-  const sizeClassName = subHeadingSize[size] || 'hfn-title-lg';
   return (
     <span
-      className={`${sizeClassName} ${
+      className={`${subHeadingSize[size]} ${
         isInverse ? 'text-white' : 'hfn-text-dark'
       }`}
     >
-      {subHeading || ''}
+      {content}
     </span>
   );
 };

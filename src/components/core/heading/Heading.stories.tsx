@@ -25,7 +25,7 @@ type Story = StoryObj<typeof Heading>;
 
 export const Demo: Story = {
   args: {
-    heading: 'Lorem ipsum dolor sit amet.',
+    content: 'Lorem ipsum dolor sit amet.',
     size: 'xxl',
     isInverse: false,
   },

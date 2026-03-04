@@ -14,7 +14,7 @@ const meta: Meta<typeof SubHeading> = {
   argTypes: {
     size: {
       control: { type: 'select' },
-      options: ['lg', 'md'],
+      options: ['lg', 'sm'],
     },
   },
 };
@@ -25,7 +25,7 @@ type Story = StoryObj<typeof SubHeading>;
 
 export const Demo: Story = {
   args: {
-    subHeading: 'Lorem ipsum dolor sit amet',
+    content: 'Lorem ipsum dolor sit amet',
     size: 'lg',
     isInverse: false,
   },

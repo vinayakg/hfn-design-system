@@ -4299,12 +4299,12 @@
   "label": "Heading",
   "name": "HFNHeading",
   "importText": "import { HFNHeading } from '@hfn-uicore/core';",
-  "codeSnippet": "<HFNHeading heading=\"\" size=\"xxl\" isInverse={false} />",
+  "codeSnippet": "<HFNHeading content=\"\" size=\"xxl\" isInverse={false} />",
   "storybookUrl": "/play/?path=/docs/components-heading--docs",
   "deprecated": false,
   "props": [
     {
-      "name": "heading",
+      "name": "content",
       "type": "STRING",
       "description": "The text content displayed by the Heading component.",
       "value": ""
@@ -4319,7 +4319,7 @@
       "name": "isInverse",
       "type": "BOOLEAN",
       "description": "Toggles inverse color styling for use on dark backgrounds.",
-      "value": false
+      "value": "true | false"
     }
   ]
 },
@@ -4327,12 +4327,12 @@
   "label": "Sub Heading",
   "name": "HFNSubHeading",
   "importText": "import { HFNSubHeading } from '@hfn-uicore/core';",
-  "codeSnippet": "<HFNSubHeading subHeading=\"\" size=\"lg\" isInverse={false} />",
+  "codeSnippet": "<HFNSubHeading content=\"\" size=\"lg\" isInverse={false} />",
   "storybookUrl": "/play/?path=/docs/components-subheading--docs",
   "deprecated": false,
   "props": [
     {
-      "name": "subHeading",
+      "name": "content",
       "type": "STRING",
       "description": "The text content displayed by the SubHeading component.",
       "value": ""
@@ -4341,13 +4341,13 @@
       "name": "size",
       "type": "STRING",
       "description": "Controls the visual hierarchy and typography scale of the subheading. Accepted values: lg, md, sm.",
-      "value": "md"
+      "value": ""
     },
     {
       "name": "isInverse",
       "type": "BOOLEAN",
       "description": "Toggles inverse color styling for use on dark backgrounds.",
-      "value": false
+      "value": "true | false"
     }
   ]
 },
@@ -4369,19 +4369,19 @@
       "name": "size",
       "type": "STRING",
       "description": "Controls the typography scale of the content text. Accepted values: lg, md, sm.",
-      "value": "md"
+      "value": ""
     },
     {
       "name": "isInverse",
       "type": "BOOLEAN",
       "description": "Toggles inverse color styling for use on dark backgrounds.",
-      "value": false
+      "value": "true | false"
     },
     {
       "name": "isDisable",
       "type": "BOOLEAN",
       "description": "Applies a visually disabled style to indicate inactive or non-interactive content.",
-      "value": false
+      "value": "true | false"
     }
   ]
 }
