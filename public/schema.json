@@ -3972,7 +3972,7 @@
   "name": "HFNSkeleton",
   "importText": "import { HFNSkeleton } from '@hfn-uicore/core';",
   "codeSnippet": "<HFNSkeleton skeletonData={{ skeletonWrapper: 'space-y-6', data: [{ type: 'profile', count: 2, size: 'sm' }, { type: 'profile', count: 1, size: 'lg' }, { type: 'line', count: 3, size: 'lg' }, { type: 'line', count: 2, size: 'xl' }, { type: 'box', count: 3, size: 'md' }] }} />",
-  "storybookUrl": "/play/?path=/docs/components-skeleton--docs",
+  "storybookUrl": "?path=/docs/components-skeleton--docs",
   "deprecated": false,
   "props": [
     {
@@ -3988,7 +3988,7 @@
   "name": "HFNStepper",
   "importText": "import { HFNStepper } from '@hfn-uicore/core';",
   "codeSnippet": "<HFNStepper stepsData={[{id:1,title:'Inspiration',description:'Consistency and depth of personal practice',content:(<><h2 className='mb-4'>Step 1 Content</h2><p className='mb-4'>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium.</p><HFNButton color='auto' iconPosition='right' label='Next' onClick={()=>setActiveStep(2)} size='md' variant='solid' /></>)},{id:2,title:'Practice',description:'Consistency and depth of personal practice',icon:<HFNIcon color='#932a2aff' name='home' size={16} />,content:(<><h2 className='mb-4'>Step 2 Content</h2><p className='mb-4'>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo.</p><div className='flex gap-4'><HFNButton color='auto' iconPosition='right' label='Previous' onClick={()=>setActiveStep(1)} size='md' variant='solid' /><HFNButton color='auto' iconPosition='right' label='Next' onClick={()=>setActiveStep(3)} size='md' variant='solid' /></div></>)},{id:3,title:'Character',description:'Consistency and depth of personal practice',content:(<><h2 className='mb-4'>Step 3 Content</h2><p className='mb-4'>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium.</p><div className='flex gap-4'><HFNButton color='auto' iconPosition='right' label='Previous' onClick={()=>setActiveStep(2)} size='md' variant='solid' /><HFNButton color='auto' iconPosition='right' label='Next' onClick={()=>setActiveStep(4)} size='md' variant='solid' /></div></>)},{id:4,title:'Solid',description:'Depth of personal practice',content:(<><h2 className='mb-4'>Step 4 Content</h2><p className='mb-4'>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium.</p><HFNButton color='auto' iconPosition='right' label='Previous' onClick={()=>setActiveStep(3)} size='md' variant='solid' /></>)},]} direction='vertical' activeStepId={1} onStepChange={()=>{}} variant='fill' activeColor='#1a52d6ff' />",
-  "storybookUrl": "/play/?path=/docs/components-stepper--docs",
+  "storybookUrl": "?path=/docs/components-stepper--docs",
   "deprecated": false,
   "props": [
     {
@@ -4064,7 +4064,7 @@
   "name": "HFNInputOtp",
   "importText": "import { HFNInputOtp } from '@hfn-uicore/core';",
   "codeSnippet": "<HFNInputOtp maxOtpLength={5} variant=\"mail\" onVerifyOtp={(otp) => {}} onCancel={() => {}} onResendOtp={() => {}} />",
-  "storybookUrl": "/play/?path=/docs/components-inputotp--docs",
+  "storybookUrl": "?path=/docs/components-inputotp--docs",
   "deprecated": false,
   "props": [
     {
@@ -4110,7 +4110,7 @@
   "name": "HFNAudio",
   "importText": "import { HFNAudio } from '@hfn-uicore/core';",
   "codeSnippet": "<HFNAudio title=\"Sample Audio\" src=\"\" displayOnModal={false} />",
-  "storybookUrl": "/play/?path=/docs/components-audio--docs",
+  "storybookUrl": "?path=/docs/components-audio--docs",
   "deprecated": false,
   "props": [
     {
@@ -4168,7 +4168,7 @@
   "name": "HFNVideo",
   "importText": "import { HFNVideo } from '@hfn-uicore/core';",
   "codeSnippet": "<HFNVideo displayType=\"button\" thumbnailsUrl=\"\" buttonText=\"Play Video\" videoTitle=\"Youtube Video\" videoType=\"youtube\" src=\"\" />",
-  "storybookUrl": "/play/?path=/docs/components-video--docs",
+  "storybookUrl": "?path=/docs/components-video--docs",
   "deprecated": false,
   "props": [
     {
@@ -4244,7 +4244,7 @@
   "name": "HFNImageGallery",
   "importText": "import { HFNImageGallery } from '@hfn-uicore/core';",
   "codeSnippet": "<HFNImageGallery gallery={[{id:1,url:'',name:'Gallery Image 1',width:600,height:800},{id:2,url:'',name:'Gallery Image 2',width:600,height:500}]} visibleCount={7} onClickRemainingImages={() => {}} />",
-  "storybookUrl": "/play/?path=/docs/components-imagegallery--docs",
+  "storybookUrl": "?path=/docs/components-imagegallery--docs",
   "deprecated": false,
   "props": [
     {
