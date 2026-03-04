@@ -24,7 +24,7 @@ export const Demo: Story = {
     title: 'Connect with us',
     description:
       'Please fill out the form, and we will get back to you shortly.',
-    buttonFullWidth: false,
+    buttonFullWidth: true,
     buttonPosition: 'right',
     fieldSet: [
       {

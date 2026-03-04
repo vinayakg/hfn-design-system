@@ -295,7 +295,7 @@ const SplitShowcaseSlideComponent: React.FC<
 
       {/* Navigation arrows */}
       {showArrows && (
-        <div className="absolute bottom-4 right-8 lg:right-12 z-30 hidden gap-2 lg:flex">
+        <div className="absolute bottom-4 right-8 lg:right-12 z-10 hidden gap-2 lg:flex">
           <button
             onClick={goToPrev}
             className={cn(

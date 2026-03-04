@@ -208,7 +208,7 @@ const SplitHeroSlideComponent: React.FC<SplitHeroSlideComponentProps> = ({
               )}
             </div>
             {isActive && showArrows && (
-              <div className="absolute inset-x-0 bottom-3 px-4 hfn-mx-4 md:px-0 z-20 flex justify-end">
+              <div className="absolute inset-x-0 bottom-3 px-4 hfn-mx-4 md:px-0 z-10 flex justify-end">
                 <div className="flex items-center hfn-mx-6 gap-4">
                   <button
                     onClick={goToPrev}

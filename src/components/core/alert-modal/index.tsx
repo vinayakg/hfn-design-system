@@ -3,7 +3,6 @@ import * as RadixDialog from '@radix-ui/react-dialog';
 import { HFNIcon, IconName } from '../icon';
 import { ButtonProps, HFNButton } from '../button';
 import clsx from 'clsx';
-import { MODAL_Z_INDEX, OVERLAY_Z_INDEX } from '@/app/const';
 
 export type Align = 'left' | 'center';
 
@@ -76,9 +75,7 @@ export const AlertModal: React.FC<AlertModalProps> = ({
       {trigger && <RadixDialog.Trigger asChild>{trigger}</RadixDialog.Trigger>}
 
       <RadixDialog.Portal>
-        <RadixDialog.Overlay
-          className={`fixed inset-0 bg-black/50 z-${OVERLAY_Z_INDEX}`}
-        />
+        <RadixDialog.Overlay className={`fixed inset-0 bg-black/50 z-40`} />
 
         <RadixDialog.Content
           onInteractOutside={(e) => {
@@ -95,7 +92,7 @@ export const AlertModal: React.FC<AlertModalProps> = ({
             transform -translate-x-1/2 -translate-y-1/2
             focus:outline-none
             overflow-hidden
-             z-${MODAL_Z_INDEX}
+             z-50
           `}
         >
           {/* HEADER */}

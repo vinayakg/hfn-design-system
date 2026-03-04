@@ -1,7 +1,6 @@
 import React from 'react';
 import * as RadixDialog from '@radix-ui/react-dialog';
 import { HFNIcon, IconName } from '../icon';
-import { MODAL_Z_INDEX, OVERLAY_Z_INDEX } from '@/app/const';
 
 export type ModalProps = {
   trigger?: React.ReactNode;
@@ -54,9 +53,7 @@ export const Modal: React.FC<ModalProps> = ({
       {trigger && <RadixDialog.Trigger asChild>{trigger}</RadixDialog.Trigger>}
 
       <RadixDialog.Portal>
-        <RadixDialog.Overlay
-          className={`fixed inset-0 bg-black/50 z-${OVERLAY_Z_INDEX}`}
-        />
+        <RadixDialog.Overlay className={`fixed inset-0 bg-black/50 z-40`} />
 
         <RadixDialog.Content
           onInteractOutside={(e) => {
@@ -72,7 +69,7 @@ export const Modal: React.FC<ModalProps> = ({
             transform -translate-x-1/2 -translate-y-1/2
             focus:outline-none
             overflow-hidden
-            z-${MODAL_Z_INDEX}
+            z-50
           `}
           style={{
             width: width ?? '90%',

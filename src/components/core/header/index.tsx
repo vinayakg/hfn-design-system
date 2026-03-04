@@ -184,7 +184,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
     return (
       <header
         ref={ref}
-        className="sticky top-0 z-10 bg-white border-b-2 border-[var(--color-border-primary)]"
+        className="sticky top-0 z-20 bg-white border-b-2 border-[var(--color-border-primary)]"
         {...props}
       >
         <Container size={containerSize}>
