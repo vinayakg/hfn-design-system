@@ -10,7 +10,10 @@ const meta: Meta<ModalProps> = {
   argTypes: {
     trigger: { control: { disable: true } },
     title: { control: 'text' },
-    icon: { control: 'text' },
+    icon: {
+      description: 'Icon name (string) or custom React node',
+      control: 'text',
+    },
     children: { control: { disable: true } },
     defaultHeader: { control: 'boolean' },
     open: { control: 'boolean' },
@@ -20,6 +23,14 @@ const meta: Meta<ModalProps> = {
     closeOnInteractOutside: { control: 'boolean' },
     closeOnEscapeKeyDown: { control: 'boolean' },
     showCloseButton: { control: 'boolean' },
+    width: {
+      description: 'Modal width (e.g. 400px, 90%, 32rem)',
+      control: 'text',
+    },
+    height: {
+      description: 'Modal height (e.g. 400px, 80vh, auto)',
+      control: 'text',
+    },
   },
   tags: ['autodocs'],
   parameters: {

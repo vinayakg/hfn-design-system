@@ -1,0 +1,32 @@
+import { Meta, Canvas, Story } from '@storybook/blocks';
+import { SubHeading } from './index';
+
+<Meta
+  title="Components/Sub Heading"
+  component={SubHeading}
+  includeStories={['Default']}
+/>
+
+# Sub Heading
+
+## Props
+
+- **content**: The text content displayed by the Sub Heading component.
+
+- **size**: Controls the visual size of the subheading text. Accepted values: `"lg"` (large) and `"sm"` (small).
+
+- **isInverse**: Toggles inverse color styling for use on dark backgrounds. When `true`, the text renders in an inverse white color.
+
+## Import
+
+To use the `HFNSubHeading` in your application, import it like this:
+
+ `import { HFNSubHeading } from '@hfn-uicore/core';`
+
+## Example
+
+<Canvas>
+  <Story name="Home Icon">
+    <SubHeading>Default</SubHeading>
+  </Story>
+</Canvas>

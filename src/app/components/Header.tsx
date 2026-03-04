@@ -10,7 +10,7 @@ export function Header() {
       <Separator orientation="vertical" className="mr-2 h-4" />
       <a href="/">
         <img
-          src="/hfn-logo.svg"
+          src="/logo-black.png"
           alt="heartfulness"
           className="w-[120px] sm:w-[160px] h-auto"
         />

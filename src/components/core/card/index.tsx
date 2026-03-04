@@ -54,6 +54,8 @@ export interface CardProps
   showProfileIcon?: boolean;
   contentPosition?: 'top' | 'left' | 'right' | 'bottom';
   imagePosition?: 'top' | 'middle' | 'bottom';
+  /** When true, applies hfn-shadow-z8. Set to false to remove card shadow. Default true. */
+  showShadow?: boolean;
 }
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(
@@ -76,6 +78,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       moreContent,
       cardContentClassName,
       showProfileIcon,
+      showShadow = true,
       ...rest
     },
     ref
@@ -193,7 +196,13 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
 
     return (
       <div
-        className={clsx('card', 'flex hfn-shadow-z8', flexDir, className)}
+        className={clsx(
+          'card',
+          'flex',
+          showShadow && 'hfn-shadow-z8',
+          flexDir,
+          className
+        )}
         style={{ width }}
         ref={ref}
         {...rest}
