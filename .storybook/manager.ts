@@ -7,7 +7,7 @@ addons.setConfig({
     base: 'light',
     brandTitle: 'HFN Design System',
     brandUrl: '/',
-    brandImage: '/hfn-logo.svg',
+    brandImage: '/logo-black.png',
     textColor: '#000',
     barTextColor: '#000',
   }),

@@ -3,7 +3,7 @@ import { Breadcrumb, BreadcrumbItem } from '@/components/core/breadcrumb';
 import { HFNIcon } from '@/components/core/icon';
 import { useLocation, Link } from 'react-router-dom';
 import vscodeInstallImg from '../../../src/assets/dashboard/vscode-install.png';
-import vscodeExtImg from '../../../src/assets/dashboard/vscode-ext.png';
+import vscodeExtImg from '../../../src/assets/dashboard/vscode-ext-rounded.png';
 
 const VSCODE_EXT_FILE =
   'https://cdn-prod.heartfulness.org/vscode/hfn-1.0.1.vsix';
@@ -154,7 +154,7 @@ function Inspiration() {
         </div>
         <p className="hfn-my-10">
           <img
-            className="w-[100%] md:w-[auto]"
+            className="w-[100%] md:w-[680px]"
             src={vscodeExtImg}
             alt="VScode HFN Extension"
           />
