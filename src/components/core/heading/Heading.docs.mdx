@@ -1,0 +1,41 @@
+import { Meta, Canvas, Story } from '@storybook/blocks';
+import { Heading } from './index';
+
+<Meta
+  title="Components/Heading"
+  component={Heading}
+  includeStories={['Default']}
+/>
+
+# Heading
+
+## Props
+
+- **heading**:  
+  The text content displayed by the Heading component.
+
+- **size**:  
+  Controls the visual hierarchy and typography scale of the heading.  
+  Accepted values:  
+  - `"xxl"` – Highest-level heading (H1 style)  
+  - `"xl"` – Large heading (H2 style)  
+  - `"lg"` – Medium-large heading (H3 style)  
+  - `"md"` – Medium heading (H4 style)  
+  - `"sm"` – Small heading (H5 style)
+
+- **isInverse**:  
+  Toggles inverse color styling for use on dark backgrounds. When `true`, the heading renders in an inverse white color.
+
+## Import
+
+To use the `HFNHeading` in your application, import it like this:
+
+ `import { HFNHeading } from '@hfn-uicore/core';`
+
+## Example
+
+<Canvas>
+  <Story name="Home Icon">
+    <Heading>Default</Heading>
+  </Story>
+</Canvas>

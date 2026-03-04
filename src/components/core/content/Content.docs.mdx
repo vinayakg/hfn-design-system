@@ -1,0 +1,42 @@
+import { Meta, Canvas, Story } from '@storybook/blocks';
+import { Content } from './index';
+
+<Meta
+  title="Components/Content"
+  component={Content}
+  includeStories={['Default']}
+/>
+
+# Content
+
+## Props
+
+- **content**:  
+  The text content rendered by the Content component.
+
+- **size**:  
+  Controls the typography style applied to the content text.  
+  Accepted values:  
+  - `"lg"` – Large display text
+  - `"sm"` – Small display text
+  - `"caption"` – Caption-style text
+
+- **isInverse**:  
+  Toggles inverse color styling for use on dark backgrounds. When `true`, the content renders in a white color.
+
+- **isDisable**:  
+  Applies a disabled visual state to the content. When `true`, the text renders in black with 50% opacity to indicate a non-interactive or disabled state. 
+
+## Import
+
+To use the `HFNContent` in your application, import it like this:
+
+ `import { HFNContent } from '@hfn-uicore/core';`
+
+## Example
+
+<Canvas>
+  <Story name="Home Icon">
+    <Content>Default</Content>
+  </Story>
+</Canvas>

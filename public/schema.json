@@ -4272,5 +4272,117 @@
       "value": ""
     }
   ]
+},
+{
+  "label": "Image",
+  "name": "HFNImage",
+  "importText": "import { HFNImage } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNImage src=\"/\" alt=\"Sample image\" />",
+  "storybookUrl": "/play/?path=/docs/components-image--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "src",
+      "type": "STRING",
+      "description": "Source URL or path of the image to be rendered.",
+      "value": ""
+    },
+    {
+      "name": "alt",
+      "type": "STRING",
+      "description": "Alternative text describing the image content for accessibility and screen readers.",
+      "value": ""
+    }
+  ]
+},
+{
+  "label": "Heading",
+  "name": "HFNHeading",
+  "importText": "import { HFNHeading } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNHeading heading=\"\" size=\"xxl\" isInverse={false} />",
+  "storybookUrl": "/play/?path=/docs/components-heading--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "heading",
+      "type": "STRING",
+      "description": "The text content displayed by the Heading component.",
+      "value": ""
+    },
+    {
+      "name": "size",
+      "type": "STRING",
+      "description": "Controls the visual hierarchy and typography scale of the heading. Accepted values: xxl, xl, lg, md, sm.",
+      "value": "md"
+    },
+    {
+      "name": "isInverse",
+      "type": "BOOLEAN",
+      "description": "Toggles inverse color styling for use on dark backgrounds.",
+      "value": false
+    }
+  ]
+},
+{
+  "label": "Sub Heading",
+  "name": "HFNSubHeading",
+  "importText": "import { HFNSubHeading } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNSubHeading subHeading=\"\" size=\"lg\" isInverse={false} />",
+  "storybookUrl": "/play/?path=/docs/components-subheading--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "subHeading",
+      "type": "STRING",
+      "description": "The text content displayed by the SubHeading component.",
+      "value": ""
+    },
+    {
+      "name": "size",
+      "type": "STRING",
+      "description": "Controls the visual hierarchy and typography scale of the subheading. Accepted values: lg, md, sm.",
+      "value": "md"
+    },
+    {
+      "name": "isInverse",
+      "type": "BOOLEAN",
+      "description": "Toggles inverse color styling for use on dark backgrounds.",
+      "value": false
+    }
+  ]
+},
+{
+  "label": "Content",
+  "name": "HFNContent",
+  "importText": "import { HFNContent } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNContent content=\"\" size=\"lg\" isInverse={false} isDisable={false} />",
+  "storybookUrl": "/play/?path=/docs/components-content--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "content",
+      "type": "STRING",
+      "description": "The textual content displayed by the Content component, typically used for paragraphs or long-form text.",
+      "value": ""
+    },
+    {
+      "name": "size",
+      "type": "STRING",
+      "description": "Controls the typography scale of the content text. Accepted values: lg, md, sm.",
+      "value": "md"
+    },
+    {
+      "name": "isInverse",
+      "type": "BOOLEAN",
+      "description": "Toggles inverse color styling for use on dark backgrounds.",
+      "value": false
+    },
+    {
+      "name": "isDisable",
+      "type": "BOOLEAN",
+      "description": "Applies a visually disabled style to indicate inactive or non-interactive content.",
+      "value": false
+    }
+  ]
 }
 ]

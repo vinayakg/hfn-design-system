@@ -219,3 +219,20 @@ export {
   Slider as HFNSlider,
   type RangeSliderProps as HFNSliderProps,
 } from './components/core/slider';
+
+export {
+  Heading as HFNHeading,
+  type HeadingProps,
+} from './components/core/heading';
+
+export {
+  Content as HFNContent,
+  type ContentProps,
+} from './components/core/content';
+
+export {
+  SubHeading as HFNSubHeading,
+  type SubHeadingProps,
+} from './components/core/sub-heading';
+
+export { Image as HFNImage, type ImageProps } from './components/core/image';
