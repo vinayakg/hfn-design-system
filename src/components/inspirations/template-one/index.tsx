@@ -14,7 +14,6 @@ import { Footer } from '@/components/core/footer';
 import { SmartLink } from '@/components/shared/SmartLink';
 import { IconName } from '@/components/core/icon';
 import { SelectOption } from '@/components/core/select';
-import { HFNButton, HFNModal } from '@/index';
 
 export interface TemplateOneProps {
   headerMenuItems?: Array<{
@@ -247,18 +246,6 @@ export const TemplateOne: React.FC<TemplateOneProps> = ({
                 />
               </div>
             )}
-          <HFNModal
-            defaultHeader
-            icon="check-circle"
-            onClose={() => {}}
-            onOpenChange={() => {}}
-            title="Modal Title"
-            trigger={<HFNButton>Open Modal</HFNButton>}
-          >
-            <p className="hfn-p-6">
-              This is the modal content. You can put any ReactNode here.
-            </p>
-          </HFNModal>
         </div>
       )}
 
