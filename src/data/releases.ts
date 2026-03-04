@@ -1,5 +1,12 @@
 export const releaseData = [
   {
+    version: '1.0.7',
+    releaseDate: '2026-03-04',
+    enhancements: [
+      'Released new UI components: HFNHeading, HFNSubHeading, HFNContent, and HFNImage.',
+    ],
+  },
+  {
     version: '1.0.6',
     releaseDate: '2026-02-24',
     bugFixes: [
