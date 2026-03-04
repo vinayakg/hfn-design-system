@@ -19,32 +19,116 @@
     "label": "Card",
     "name" : "HFNCard",
     "importText": "import { HFNCard } from '@hfn-uicore/core';",
-    "codeSnippet": "<HFNCard title={'Demo Card'} subTitle={'description for title'} children={<div>write the body content here</div>} className='className' />",
+    "codeSnippet": "<HFNCard title={'Demo Card'} imageSrc={'...'} imageAlt={'...'} description={<p>Body content</p>} className='className' />",
     "storybookUrl": "?path=/docs/components-card--docs",
     "deprecated": false,
     "props": [
       {
         "name": "title",
         "type": "STRING",
-        "description": "Lorem ipsum is a dummy text.",
+        "description": "Card title. Can be a string or React node.",
         "value": ""
       },
       {
-        "name": "subTitle",
-        "type": "STRING",
-        "description": "Lorem ipsum is a dummy text.",
+        "name": "description",
+        "type": "CUSTOM",
+        "description": "Main body content of the card (React node).",
         "value": ""
       },
       {
-        "name": "children",
-        "type": "STRING",
-        "description": "Lorem ipsum is a dummy text.",
+        "name": "moreContent",
+        "type": "CUSTOM",
+        "description": "Additional React node rendered below description and actions.",
         "value": ""
+      },
+      {
+        "name": "imageSrc",
+        "type": "STRING",
+        "description": "URL of the card image.",
+        "value": ""
+      },
+      {
+        "name": "imageAlt",
+        "type": "STRING",
+        "description": "Alt text for the card image.",
+        "value": ""
+      },
+      {
+        "name": "imageHeight",
+        "type": "STRING",
+        "description": "Height of the image (e.g. px, rem).",
+        "value": ""
+      },
+      {
+        "name": "imagePosition",
+        "type": "STRING",
+        "description": "Position of the image block relative to content.",
+        "value": "top|middle|bottom"
+      },
+      {
+        "name": "imageWrapperClass",
+        "type": "STRING",
+        "description": "Additional CSS classes for the image wrapper.",
+        "value": ""
+      },
+      {
+        "name": "contentPosition",
+        "type": "STRING",
+        "description": "Position of the content block relative to the image.",
+        "value": "top|left|right|bottom"
+      },
+      {
+        "name": "width",
+        "type": "STRING",
+        "description": "Card width (e.g. px, %, rem).",
+        "value": ""
+      },
+      {
+        "name": "rating",
+        "type": "NUMBER",
+        "description": "Optional rating value (e.g. 0–5) shown next to the title.",
+        "value": ""
+      },
+      {
+        "name": "overlays",
+        "type": "CUSTOM",
+        "description": "Array of overlay configs: content, position (e.g. top-left, bottom-full), bgClassName, textClassName, className.",
+        "value": ""
+      },
+      {
+        "name": "overlayIcons",
+        "type": "CUSTOM",
+        "description": "Array of corner/overlay icons: name (IconName), position, size, colorClassName, onClick, bgClassName, shapeClassName, className.",
+        "value": ""
+      },
+      {
+        "name": "actions",
+        "type": "CUSTOM",
+        "description": "Array of action icons: name (IconName), title, onClick, size, colorClassName.",
+        "value": ""
+      },
+      {
+        "name": "cardContentClassName",
+        "type": "STRING",
+        "description": "Additional CSS classes for the card content wrapper.",
+        "value": ""
+      },
+      {
+        "name": "showProfileIcon",
+        "type": "BOOLEAN",
+        "description": "When true, shows the profile/quote icon on the card image.",
+        "value": "true|false"
+      },
+      {
+        "name": "showShadow",
+        "type": "BOOLEAN",
+        "description": "When true, applies hfn-shadow-z8. Set to false to remove card shadow. Default true.",
+        "value": "true|false"
       },
       {
         "name": "className",
         "type": "STRING",
-        "description": "Lorem ipsum is a dummy text.",
+        "description": "Additional CSS classes for the card root.",
         "value": ""
       }
     ]
@@ -1056,80 +1140,92 @@
     "name" : "HFNModal",
     "importText": "import { HFNModal } from '@hfn-uicore/core';",
     "codeSnippet": "<HFNModal title=\"Sample Modal\" icon=\"info\" trigger={<button>Open Modal</button>}>\n  <p>This is modal content.</p>\n</HFNModal>",
-    "storybookUrl": "?path=/docs/components-alert-modal--docs",
+    "storybookUrl": "?path=/docs/components-modal--docs",
     "deprecated": false,
     "props": [
       {
         "name": "trigger",
-        "type": "STRING",
-        "description": "Custom trigger element that opens the modal.",
+        "type": "CUSTOM",
+        "description": "Custom trigger element (e.g. a button) to open the modal.",
         "value": ""
       },
       {
         "name": "title",
-        "type": "STRING",
-        "description": "The title text or ReactNode displayed in the modal header.",
+        "type": "CUSTOM",
+        "description": "Title or heading content shown in the header.",
         "value": ""
       },
       {
         "name": "icon",
-        "type": "STRING",
-        "description": "Optional icon name to display beside the title.",
+        "type": "CUSTOM",
+        "description": "Icon next to the title: icon name string (e.g. 'check-circle') or a custom React node.",
         "value": ""
       },
       {
         "name": "children",
-        "type": "STRING",
-        "description": "Content to display inside the modal.",
+        "type": "CUSTOM",
+        "description": "Main content of the modal.",
         "value": ""
       },
       {
         "name": "defaultHeader",
         "type": "BOOLEAN",
-        "description": "Whether to use the default modal header layout.",
+        "description": "Show the default header (title + optional close button). Default true.",
         "value": "true|false"
       },
       {
         "name": "open",
         "type": "BOOLEAN",
-        "description": "Controls the modal visibility (controlled mode).",
+        "description": "Controlled open state.",
         "value": "true|false"
       },
       {
         "name": "defaultOpen",
         "type": "BOOLEAN",
-        "description": "Initial open state (uncontrolled mode).",
+        "description": "Uncontrolled initial open state.",
         "value": "true|false"
       },
       {
         "name": "onOpenChange",
-        "type": "STRING",
-        "description": "Callback fired when open state changes.",
+        "type": "CUSTOM",
+        "description": "Called whenever the open state changes (open: boolean).",
         "value": ""
       },
       {
         "name": "onClose",
-        "type": "STRING",
-        "description": "Callback executed only when modal closes.",
+        "type": "CUSTOM",
+        "description": "Called only when the modal actually closes.",
         "value": ""
       },
       {
         "name": "closeOnInteractOutside",
         "type": "BOOLEAN",
-        "description": "Prevents closing when clicking outside if set to false.",
+        "description": "Whether clicking outside closes the modal. Default true.",
         "value": "true|false"
       },
       {
         "name": "closeOnEscapeKeyDown",
         "type": "BOOLEAN",
-        "description": "Prevents closing when pressing Escape key if set to false.",
+        "description": "Whether pressing Escape closes the modal. Default true.",
         "value": "true|false"
       },
       {
         "name": "showCloseButton",
         "type": "BOOLEAN",
-        "description": "Whether to show the close button in the header.",
+        "description": "Whether to show the close button in the header. Default true.",
         "value": "true|false"
+      },
+      {
+        "name": "width",
+        "type": "STRING",
+        "description": "Modal width (e.g. '400px', '90%', '32rem'). Default: 90% with max-width 28rem.",
+        "value": ""
+      },
+      {
+        "name": "height",
+        "type": "STRING",
+        "description": "Modal height (e.g. '400px', '80vh', 'auto'). Omit for auto height.",
+        "value": ""
       }
     ]
   },

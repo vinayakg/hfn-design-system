@@ -44,6 +44,20 @@ const meta: Meta<CardProps> = {
     className: { control: 'text' },
     imageWrapperClass: { control: 'text' },
     cardContentClassName: { control: 'text' },
+    showProfileIcon: {
+      control: 'boolean',
+      description: 'When true, shows the profile/quote icon on the card image.',
+    },
+    showShadow: {
+      control: 'boolean',
+      description:
+        'When true, applies hfn-shadow-z8. Set to false to remove card shadow. Default true.',
+    },
+    moreContent: {
+      control: false,
+      description:
+        'Additional React node rendered below description and actions.',
+    },
   },
   tags: ['autodocs'],
   parameters: {
@@ -125,5 +139,7 @@ export const Demo: Story = {
         description.
       </p>
     ),
+    showProfileIcon: false,
+    showShadow: true,
   },
 };
