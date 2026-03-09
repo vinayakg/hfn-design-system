@@ -409,14 +409,17 @@ export interface ActionBtnOption {
   variant?: 'default' | 'outline' | 'ghost' | 'link'; // Button variant
   size?: 'default' | 'sm' | 'lg' | 'icon'; // Button size
 }
-
+export interface ActionOptions {
+  moreMenu?: ActionBtnOption[];
+  custom?: (rowData: any) => React.ReactNode;
+}
 /**
  * Toolbar Configuration Options
  * Controls the display and behavior of the data table toolbar
  */
 export interface ToolBarBtnOptions {
   // Title Configuration
-  title?: string;
+  title?: string | React.ReactNode;
   showTitle?: boolean; // Default: true. Controls visibility of the title section
 
   // Tabs Configuration
@@ -627,7 +630,7 @@ export interface DataTableOptions {
   // ============================================================================
   enableActionColumn?: boolean; // Show/hide the actions column (default: true)
   actionHeaderStyle?: React.CSSProperties; // Custom styles for action column header (default: { minWidth: '100px' })
-  actionBtnOptions?: ActionBtnOption[]; // Array of action buttons for each row (default: [])
+  actionBtnOptions?: ActionOptions; // Array of action buttons for each row (default: [])
 
   // ============================================================================
   // TOOLBAR CONFIGURATION
@@ -751,7 +754,7 @@ export const optionsDefaultValue: DataTableOptions = {
   // Action Column Defaults
   enableActionColumn: true,
   actionHeaderStyle: { minWidth: '100px' },
-  actionBtnOptions: [],
+  actionBtnOptions: {},
 
   // Toolbar Defaults
   toolBarBtnOptions: {

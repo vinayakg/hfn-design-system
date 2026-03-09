@@ -10,6 +10,8 @@ import { CalendarDays } from 'lucide-react';
 import type { DateRange } from 'react-day-picker';
 import './style.scss';
 import { formatDate } from '@/lib/date';
+import { useEffect } from 'react';
+import { HFNIcon } from '../icon';
 
 type SingleValue = string;
 type RangeValue = [string, string];
@@ -30,25 +32,36 @@ export interface InputCalendarProps {
   mode?: 'single' | 'range';
   readonly?: boolean;
   headerVariant?: string;
+  headerBgColor?: string;
 }
+
+const colorStyles = {
+  auto: 'bg-[var(--theme-color-primary)]',
+  gray: 'bg-[var(--color-gray-800)]',
+  primary: 'bg-[var(--color-primary-500)]',
+  red: 'bg-[var(--color-error-500)]',
+  green: 'bg-[var(--color-accent-500)]',
+  yellow: 'bg-[var(--color-warning-500)]',
+};
 
 const Header = ({
   date,
   variant = 'top',
+  colorBg = 'auto',
 }: {
   date?: Date;
   variant?: string;
+  colorBg?: string;
 }) => {
   if (!date) return null;
-
   if (variant === 'left') {
     return (
-      <div className="flex flex-col justify-start justify-between bg-[#0B3AA4] text-white px-4 py-5 min-w-[170px] rounded-l-lg">
-        <div className="text-xs opacity-80">SELECT DATE</div>
+      <div
+        className={`${colorBg} flex flex-col justify-start justify-between text-white px-4 py-5 min-w-[170px] rounded-l-lg`}
+      >
+        <div className="text-xs text-gray-50">SELECT DATE</div>
         <div className="hfn-mt-16">
-          <div className="text-lg font-medium">
-            {formatDate(date, 'EEE, MMM')}
-          </div>
+          <div className="text-lg font-medium">{formatDate(date, 'dd/MM')}</div>
 
           <div className="text-3xl font-medium mt-1">
             {formatDate(date, 'dd')}
@@ -59,10 +72,12 @@ const Header = ({
   }
 
   return (
-    <div className="flex flex-col px-4 py-3 border-b bg-[#0B3AA4] text-white rounded-t-lg">
-      <div className="text-xs opacity-90">SELECT DATE</div>
+    <div
+      className={`${colorBg} flex flex-col px-4 py-3 border-b text-white rounded-t-lg`}
+    >
+      <div className="text-xs text-gray-50 hfn-mt-2">SELECT DATE</div>
       <div className="text-lg font-medium hfn-mt-4">
-        {formatDate(date, 'EEE, MMM dd')}
+        {formatDate(date, 'dd/MM')} {formatDate(date, 'dd')}
       </div>
     </div>
   );
@@ -83,12 +98,25 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, InputCalendarProps>(
       formatStr = 'MM/dd/yyyy',
       mode = 'single',
       headerVariant = 'top',
+      headerBgColor = 'auto',
     },
     ref
   ) => {
     const isControlled = value !== undefined;
     const [isOpen, setIsOpen] = React.useState(false);
+    const colorBg = colorStyles[headerBgColor] || colorStyles.auto;
+    const [isMobile, setIsMobile] = React.useState(false);
+    const effectiveHeaderVariant = isMobile ? 'top' : headerVariant;
+    useEffect(() => {
+      const checkMobile = () => {
+        setIsMobile(window.innerWidth < 768);
+      };
 
+      checkMobile();
+      window.addEventListener('resize', checkMobile);
+
+      return () => window.removeEventListener('resize', checkMobile);
+    }, []);
     const initialValue = React.useMemo<Date | DateRange | undefined>(() => {
       if (!defaultValue) return undefined;
       if (Array.isArray(defaultValue)) {
@@ -174,6 +202,15 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, InputCalendarProps>(
         ? (selected as Date | undefined)
         : (selected as DateRange | undefined)?.from;
 
+    const handleClear = (e: React.MouseEvent) => {
+      e.stopPropagation();
+      if (!isControlled) {
+        setInternal(undefined);
+      }
+      onChange?.(['', '']);
+      setIsOpen(false);
+    };
+
     return (
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger
@@ -191,18 +228,29 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, InputCalendarProps>(
             ].join(' ')}
           >
             <span>{displayValue}</span>
-            <CalendarDays className="w-4 h-4 opacity-70" />
+            <div className="flex gap-2">
+              <span onClick={handleClear}>
+                {mode !== 'single' && (
+                  <HFNIcon color="#000000" name="x" size={14} />
+                )}
+              </span>
+              <CalendarDays className="w-4 h-4 opacity-70" />
+            </div>
           </div>
         </PopoverTrigger>
         <PopoverContent
           side="bottom"
           className={[
             'bg-white p-0 calendar-wrapper border-0',
-            headerVariant === 'left' ? 'flex' : 'block',
+            effectiveHeaderVariant === 'left' ? 'flex' : 'block',
           ].join(' ')}
         >
           {mode === 'single' && (
-            <Header date={headerDate} variant={headerVariant} />
+            <Header
+              date={headerDate}
+              variant={effectiveHeaderVariant}
+              colorBg={colorBg}
+            />
           )}
           <div className="p-2">
             {mode === 'single' ? (
@@ -213,6 +261,7 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, InputCalendarProps>(
                 onSelect={(d) => handleSelect(d as Date)}
                 disabled={isDateDisabled}
                 captionLayout="dropdown"
+                headerBgColor={colorBg}
               />
             ) : (
               <Calendar
@@ -223,6 +272,7 @@ const InputCalendar = React.forwardRef<HTMLButtonElement, InputCalendarProps>(
                 disabled={isDateDisabled}
                 numberOfMonths={2}
                 captionLayout="dropdown"
+                headerBgColor=""
               />
             )}
           </div>

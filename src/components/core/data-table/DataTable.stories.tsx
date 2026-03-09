@@ -2,7 +2,9 @@
 import React from 'react';
 import type { Meta } from '@storybook/react';
 import { HFNDataTable } from './index';
-import { Edit, Trash2, Eye } from 'lucide-react';
+import { Eye, Move } from 'lucide-react';
+import { HFNIcon } from '../icon';
+
 // import DataTableDocs from './DataTable.docs.mdx';
 
 /**
@@ -195,33 +197,46 @@ const DemoWrapper = ({
   }, [columnFilters, customColumns, hideToolbar]);
 
   const actionBtnOptions = React.useMemo(() => {
-    if (!actionButtons) return [];
-    return [
-      {
-        label: 'View',
-        icon: <Eye className="h-4 w-4" />,
-        onClick: (event: any, rowData: any) =>
-          alert(`Viewing: ${rowData.name}`),
-        visibility: true,
-      },
-      {
-        label: 'Edit',
-        icon: <Edit className="h-4 w-4" />,
-        onClick: (event: any, rowData: any) =>
-          alert(`Editing: ${rowData.name}`),
-        visibility: true,
-      },
-      {
-        label: 'Delete',
-        icon: <Trash2 className="h-4 w-4" />,
-        onClick: (event: any, rowData: any) => {
-          if (confirm(`Delete ${rowData.name}?`))
-            alert(`Deleted: ${rowData.name}`);
+    if (!actionButtons) return {};
+    return {
+      moreMenu: [
+        {
+          label: 'View',
+          icon: <Eye className="h-4 w-4" />,
+          onClick: (event: any, rowData: any) =>
+            alert(`Viewing: ${rowData.name}`),
+          visibility: true,
         },
-        visibility: (rowData: any) => rowData.role !== 'Admin',
-        className: 'text-red-600',
-      },
-    ];
+        {
+          label: 'Move',
+          icon: <Move className="h-4 w-4" />,
+          onClick: (event: any, rowData: any) => {
+            alert(`Moving: ${rowData.name}`);
+          },
+          visibility: true,
+        },
+      ],
+      custom: (rowData: any) => (
+        <div className="flex gap-4">
+          <span
+            className="cursor-pointer"
+            onClick={() => {
+              alert(`Editing: ${rowData.name}`);
+            }}
+          >
+            <HFNIcon color="#000000" name="edit" size={14} />
+          </span>
+          <span
+            className="cursor-pointer"
+            onClick={() => {
+              alert(`Delete: ${rowData.name}`);
+            }}
+          >
+            <HFNIcon color="#e61f1fff" name="trash-2" size={14} />
+          </span>
+        </div>
+      ),
+    };
   }, [actionButtons]);
 
   // Only change key when structure changes (columns, actions, toolbar visibility)

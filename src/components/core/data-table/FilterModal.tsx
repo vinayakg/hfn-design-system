@@ -186,7 +186,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({ config, isOpen }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900 bg-opacity-10 p-2 sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-2 sm:p-4">
       <div className="max-h-[95vh] w-full max-w-4xl overflow-y-auto rounded-lg bg-white shadow-xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-gray-200 p-4 sm:p-6">
@@ -195,7 +195,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({ config, isOpen }) => {
           </h2>
           <button
             onClick={handleClose}
-            className="p-2 text-gray-400 transition-colors hover:text-gray-600"
+            className="p-2 text-gray-400 transition-colors hover:text-gray-600 cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>

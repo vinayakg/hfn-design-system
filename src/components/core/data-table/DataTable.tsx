@@ -82,7 +82,7 @@ export const DataTable: React.FC<DataTableProps> = ({
       options.enableActionColumn !== undefined
         ? options.enableActionColumn
         : true,
-    actionBtnOptions: options.actionBtnOptions || [],
+    actionBtnOptions: options.actionBtnOptions || {},
     loading: false,
     lazyParams: options.lazyParams || optionsDefaultValue.lazyParams!,
     first: options.lazyParams?.first || 0,
