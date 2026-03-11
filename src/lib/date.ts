@@ -37,6 +37,8 @@ export function formatDate(date: Date, pattern: string = 'MM/dd/yyyy'): string {
       return `${yyyy}/${mm}/${dd} ${hh}:${mmn} ${a}`;
     case 'full-datetime':
       return `${EEEE}, ${dd} ${mmmm} ${yyyy} ${hh}:${mmn}:${ss} ${a}`;
+    case 'dd/MM':
+      return `${EEE}, ${mmm}`;
     default:
       // fallback simple tokens replacement
       return pattern

@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
-import { ColumnConfig } from './options';
+import { ActionOptions, ColumnConfig } from './options';
 import { Checkbox } from '../checkbox';
 
 interface GridViewProps {
   data: any[] | null;
   columns: ColumnConfig[];
   enableActionColumn: boolean;
-  actionBtnOptions: any[];
+  actionBtnOptions: ActionOptions;
   loading: boolean;
   emptyMessage?: string;
   transformBodyTemplate: (rowData: any, column: ColumnConfig) => any;
@@ -173,10 +173,10 @@ export const GridView: React.FC<GridViewProps> = ({
                 );
               })}
 
-              {enableActionColumn && actionBtnOptions.length > 0 && (
-                <div className="mt-4 flex gap-2 border-t border-gray-100 pt-3">
-                  {actionColumnTemplate(item)}
-                </div>
+              {enableActionColumn && (
+                <td className="mt-4 flex gap-2 border-t border-gray-100 pt-3">
+                  {actionBtnOptions && actionColumnTemplate(item)}
+                </td>
               )}
             </div>
           </div>

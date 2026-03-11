@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
 import { ChevronUp, ChevronDown } from 'lucide-react';
-import { ColumnConfig } from './options';
+import { ActionOptions, ColumnConfig } from './options';
 import FilterElement from './FilterElement';
 import { Checkbox } from '../checkbox';
 
@@ -9,7 +9,7 @@ interface ListViewProps {
   data: any[] | null;
   columns: ColumnConfig[];
   enableActionColumn: boolean;
-  actionBtnOptions: any[];
+  actionBtnOptions: ActionOptions;
   loading: boolean;
   emptyMessage?: string;
   lazyParams: any;
@@ -63,15 +63,6 @@ export const ListView: React.FC<ListViewProps> = ({
   onSelectAll,
   enableSelectAll = true,
 }) => {
-  const actions = enableActionColumn
-    ? actionBtnOptions.map((option) => ({
-        label: option.label,
-        icon: option.icon,
-        onClick: (row: any) => option.onClick(null, row),
-        className: option.className,
-      }))
-    : [];
-
   // Check if all rows are selected
   const allSelected =
     enableSelection &&
@@ -219,7 +210,7 @@ export const ListView: React.FC<ListViewProps> = ({
                   )}
                 </th>
               ))}
-              {enableActionColumn && actions.length > 0 && (
+              {enableActionColumn && (
                 <th className="px-6 py-3 text-left text-sm font-bold text-[#212529]"></th>
               )}
             </tr>
@@ -239,9 +230,7 @@ export const ListView: React.FC<ListViewProps> = ({
                     )}
                   </td>
                 ))}
-                {enableActionColumn && actions.length > 0 && (
-                  <th className="px-6 py-2"></th>
-                )}
+                {enableActionColumn && <th className="px-6 py-2"></th>}
               </tr>
             )}
           </thead>
@@ -252,7 +241,7 @@ export const ListView: React.FC<ListViewProps> = ({
                   colSpan={
                     (enableSelection ? 1 : 0) +
                     columns.length +
-                    (enableActionColumn && actions.length > 0 ? 1 : 0)
+                    (enableActionColumn ? 1 : 0)
                   }
                   className="px-6 py-12 text-center text-gray-500"
                 >
@@ -271,7 +260,7 @@ export const ListView: React.FC<ListViewProps> = ({
                   colSpan={
                     (enableSelection ? 1 : 0) +
                     columns.length +
-                    (enableActionColumn && actions.length > 0 ? 1 : 0)
+                    (enableActionColumn ? 1 : 0)
                   }
                   className="px-6 py-12 text-center text-gray-500"
                 >
@@ -311,9 +300,9 @@ export const ListView: React.FC<ListViewProps> = ({
                       </td>
                     );
                   })}
-                  {enableActionColumn && actions.length > 0 && (
+                  {enableActionColumn && (
                     <td className="whitespace-nowrap px-6 py-4 text-sm">
-                      {actionColumnTemplate(row)}
+                      {actionBtnOptions && actionColumnTemplate(row)}
                     </td>
                   )}
                 </tr>

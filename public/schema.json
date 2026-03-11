@@ -632,6 +632,12 @@
         "type": "CUSTOM",
         "description": "Header position (Eg. \"top\" or \"left\")",
         "value": "top | left"
+      },
+      {
+        "name": "headerBgColor",
+        "type": "STRING",
+        "description": "Header background color",
+        "value": ""
       }
     ]
   },
@@ -4489,6 +4495,52 @@
       "name": "isDisable",
       "type": "BOOLEAN",
       "description": "Applies a visually disabled style to indicate inactive or non-interactive content.",
+      "value": "true | false"
+    }
+  ]
+},
+{
+  "label": "Drawer",
+  "name": "HFNDrawer",
+  "importText": "import { HFNDrawer } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNDrawer title=\"Drawer Title\" content={<div>Drawer Content</div>} drawerSides=\"right\" open={true} onClose={() => {}} closeOnOutsideClick={true} />",
+  "storybookUrl": "/play/?path=/docs/components-drawer--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "content",
+      "type": "STRING",
+      "description": "The main body content displayed inside the drawer. Supports text, JSX elements, or custom React components.",
+      "value": ""
+    },
+    {
+      "name": "title",
+      "type": "STRING",
+      "description": "The header content displayed at the top of the drawer. Can be plain text or a custom component such as a heading.",
+      "value": ""
+    },
+    {
+      "name": "drawerSides",
+      "type": "CUSTOM",
+      "description": "Defines the direction from which the drawer slides into view. Accepted values: top, bottom, left, right.",
+      "value": "top | bottom | left | right"
+    },
+    {
+      "name": "open",
+      "type": "BOOLEAN",
+      "description": "Controls the visibility of the drawer. When set to true the drawer is displayed, and when false it is hidden.",
+      "value": "true | false"
+    },
+    {
+      "name": "onClose",
+      "type": "string",
+      "description": "Callback triggered when the drawer is closed. This can occur when the close icon is clicked or when the drawer state changes programmatically.",
+      "value": ""
+    },
+    {
+      "name": "closeOnOutsideClick",
+      "type": "BOOLEAN",
+      "description": "Determines whether the drawer should close when the user interacts outside the drawer or drags it toward the closing direction.",
       "value": "true | false"
     }
   ]
