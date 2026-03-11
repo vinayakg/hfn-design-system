@@ -36,7 +36,7 @@ export function DrawerModule({
           }
         }}
       >
-        <div className="flex flex-row justify-between items-center">
+        <div className="flex flex-row justify-between items-start gap-2">
           <span className="break-all">{title}</span>
           <span
             onClick={onClose}

@@ -91,7 +91,13 @@ export const Demo: Story = {
         </div>
       </>
     ),
-    title: <HFNHeading content="Heading" size="lg" isInverse={false} />,
+    title: (
+      <HFNHeading
+        content="Lorem ipsum dolor sit amet."
+        size="lg"
+        isInverse={false}
+      />
+    ),
     drawerSides: 'right',
     closeOnOutsideClick: true,
     open: false,
