@@ -236,3 +236,8 @@ export {
 } from './components/core/sub-heading';
 
 export { Image as HFNImage, type ImageProps } from './components/core/image';
+
+export {
+  DrawerModule as HFNDrawer,
+  type DrawerProps,
+} from './components/core/drawer';
