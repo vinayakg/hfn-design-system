@@ -630,7 +630,7 @@ export interface DataTableOptions {
   // ============================================================================
   enableActionColumn?: boolean; // Show/hide the actions column (default: true)
   actionHeaderStyle?: React.CSSProperties; // Custom styles for action column header (default: { minWidth: '100px' })
-  actionBtnOptions?: ActionOptions; // Array of action buttons for each row (default: [])
+  actionBtnOptions?: ActionOptions; // Object which has following parameter - moreMenu : Array of action buttons for each row and custom: function which returns React node (eg: {moreMenu: [], custom: () => {<></>}})
 
   // ============================================================================
   // TOOLBAR CONFIGURATION

@@ -203,35 +203,22 @@ const DemoWrapper = ({
         {
           label: 'View',
           icon: <Eye className="h-4 w-4" />,
-          onClick: (event: any, rowData: any) =>
-            alert(`Viewing: ${rowData.name}`),
+          onClick: () => {},
           visibility: true,
         },
         {
           label: 'Move',
           icon: <Move className="h-4 w-4" />,
-          onClick: (event: any, rowData: any) => {
-            alert(`Moving: ${rowData.name}`);
-          },
+          onClick: () => {},
           visibility: true,
         },
       ],
-      custom: (rowData: any) => (
+      custom: () => (
         <div className="flex gap-4">
-          <span
-            className="cursor-pointer"
-            onClick={() => {
-              alert(`Editing: ${rowData.name}`);
-            }}
-          >
+          <span className="cursor-pointer" onClick={() => {}}>
             <HFNIcon color="#000000" name="edit" size={14} />
           </span>
-          <span
-            className="cursor-pointer"
-            onClick={() => {
-              alert(`Delete: ${rowData.name}`);
-            }}
-          >
+          <span className="cursor-pointer" onClick={() => {}}>
             <HFNIcon color="#e61f1fff" name="trash-2" size={14} />
           </span>
         </div>
@@ -544,7 +531,8 @@ const meta: Meta<typeof HFNDataTable> = {
     },
     'options.actionBtnOptions': {
       control: 'object',
-      description: 'Array of action buttons for each row',
+      description:
+        'Object which has following parameter - moreMenu : Array of action buttons for each row and custom: function which returns React node (eg: {moreMenu: [], custom: () => {<></>}})',
       table: { category: 'Action Column' },
     },
 
