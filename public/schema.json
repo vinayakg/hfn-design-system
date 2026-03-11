@@ -632,6 +632,12 @@
         "type": "CUSTOM",
         "description": "Header position (Eg. \"top\" or \"left\")",
         "value": "top | left"
+      },
+      {
+        "name": "headerBgColor",
+        "type": "STRING",
+        "description": "Header background color",
+        "value": ""
       }
     ]
   },

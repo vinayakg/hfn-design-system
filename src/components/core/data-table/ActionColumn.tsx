@@ -7,10 +7,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { ActionOptions } from './options';
 
 interface ActionColumnProps {
   rowData: any;
-  actionBtnOptions: any[];
+  actionBtnOptions: ActionOptions;
 }
 
 export const ActionColumn: React.FC<ActionColumnProps> = ({
@@ -31,39 +32,46 @@ export const ActionColumn: React.FC<ActionColumnProps> = ({
   }, []);
 
   // Filter and prepare actions
-  const availableActions = actionBtnOptions
-    .map((option) => {
-      let actionBtnCheck = option.visibility !== false;
+  const availableActions = Array.isArray(actionBtnOptions?.moreMenu)
+    ? actionBtnOptions?.moreMenu
+        .map((option) => {
+          let actionBtnCheck = option.visibility !== false;
 
-      if (typeof option.visibility === 'function') {
-        actionBtnCheck = option.visibility(rowData);
-      }
+          if (typeof option.visibility === 'function') {
+            actionBtnCheck = option.visibility(rowData);
+          }
 
-      if (
-        actionBtnCheck === true &&
-        typeof option.visibilityCheck === 'function'
-      ) {
-        actionBtnCheck = option.visibilityCheck(rowData);
-      }
+          if (
+            actionBtnCheck === true &&
+            typeof option.visibilityCheck === 'function'
+          ) {
+            actionBtnCheck = option.visibilityCheck(rowData);
+          }
 
-      if (actionBtnCheck) {
-        return {
-          label: option.label,
-          icon: option.icon,
-          onClick: () => option.onClick(null, rowData),
-          className:
-            option.className ||
-            (option.label?.toLowerCase().includes('delete')
-              ? 'text-red-600'
-              : ''),
-        };
-      }
-      return null;
-    })
-    .filter((action): action is NonNullable<typeof action> => action !== null);
+          if (actionBtnCheck) {
+            return {
+              label: option.label,
+              icon: option.icon,
+              onClick: () => option.onClick(null, rowData),
+              className:
+                option.className ||
+                (option.label?.toLowerCase().includes('delete')
+                  ? 'text-red-600'
+                  : ''),
+            };
+          }
+          return null;
+        })
+        .filter(
+          (action): action is NonNullable<typeof action> => action !== null
+        )
+    : [];
 
   // Don't render anything if no actions are available
-  if (availableActions.length === 0) {
+  if (
+    Array.isArray(actionBtnOptions?.moreMenu) &&
+    availableActions.length === 0
+  ) {
     return null;
   }
 
@@ -71,49 +79,61 @@ export const ActionColumn: React.FC<ActionColumnProps> = ({
   if (isMobile) {
     return (
       <div className="flex items-center gap-2">
-        {availableActions.map((action, index) => (
-          <button
-            key={index}
-            onClick={action?.onClick}
-            className={`rounded-md border p-2 transition-colors hover:bg-gray-50 ${action?.className || 'border-gray-300 text-gray-600 hover:text-gray-800'}`}
-            title={action?.label}
-          >
-            {action?.icon && <span className="h-4 w-4">{action.icon}</span>}
-          </button>
-        ))}
+        {actionBtnOptions && typeof actionBtnOptions?.custom === 'function' && (
+          <>{actionBtnOptions?.custom(rowData)}</>
+        )}
+        {Array.isArray(availableActions) &&
+          availableActions?.map((action, index) => (
+            <button
+              key={index}
+              onClick={action?.onClick}
+              className={`rounded-md border p-2 transition-colors hover:[#f5f5f5] ${action?.className || 'border-gray-300 text-gray-600 hover:text-gray-800'}`}
+              title={action?.label}
+            >
+              {action?.icon && <span className="h-4 w-4">{action.icon}</span>}
+            </button>
+          ))}
       </div>
     );
   }
 
   // Desktop view: Show dropdown
   return (
-    <div className="flex items-center justify-end relative">
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <button className="p-1 text-gray-400 cursor-pointer transition-colors hover:text-gray-600">
-            <MoreVertical className="h-4 w-4" />
-          </button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          align="end"
-          className="w-40 min-w-[120px] z-[9999] bg-white border-gray-200 shadow-lg"
-          sideOffset={8}
-        >
-          {availableActions.map((action, index) => (
-            <DropdownMenuItem
-              key={index}
-              onClick={action.onClick}
-              className={`cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-gray-100 ${action.className || ''}`}
-              onSelect={(e) => e.preventDefault()}
+    <div className="flex items-center justify-end relative gap-2">
+      {actionBtnOptions && typeof actionBtnOptions?.custom === 'function' && (
+        <>{actionBtnOptions?.custom(rowData)}</>
+      )}
+      {actionBtnOptions &&
+        Array.isArray(actionBtnOptions?.moreMenu) &&
+        actionBtnOptions?.moreMenu?.length > 0 && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button className="p-1 text-gray-400 cursor-pointer transition-colors hover:text-gray-600">
+                <MoreVertical className="h-4 w-4" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              align="end"
+              className="w-40 min-w-[120px] z-[9999] bg-white border-gray-200 shadow-lg"
+              sideOffset={8}
             >
-              {action.icon && (
-                <span className="mr-2 h-4 w-4">{action.icon}</span>
-              )}
-              {action.label}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
+              {Array.isArray(availableActions) &&
+                availableActions?.map((action, index) => (
+                  <DropdownMenuItem
+                    key={index}
+                    onClick={action.onClick}
+                    className={`cursor-pointer focus:bg-gray-100 !bg-white hover:!bg-[#f5f5f5] ${action.className || ''}`}
+                    onSelect={(e) => e.preventDefault()}
+                  >
+                    {action.icon && (
+                      <span className="mr-2 h-4 w-4">{action.icon}</span>
+                    )}
+                    {action.label}
+                  </DropdownMenuItem>
+                ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
     </div>
   );
 };
