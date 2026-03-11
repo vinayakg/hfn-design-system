@@ -20,6 +20,7 @@ export type InputOtpProps = {
   onVerifyOtp?: (otp: string) => void;
   onCancel?: () => void;
   onResendOtp?: () => void;
+  enableResentOtp?: boolean;
   headerBgColor?: string;
   otpExpirySeconds?: number;
 };
@@ -39,6 +40,7 @@ export const InputOtp = ({
   onVerifyOtp,
   onCancel,
   onResendOtp,
+  enableResentOtp = true,
   headerBgColor = 'auto',
   otpExpirySeconds = 120,
 }: InputOtpProps) => {
@@ -85,7 +87,7 @@ export const InputOtp = ({
     }
   };
   return (
-    <div className="w-full rounded-2xl shadow-xl overflow-hidden">
+    <div className="w-full shadow-xl overflow-hidden">
       <div
         className={`${colorBg} text-white flex flex-col items-center gap-3 py-8`}
       >
@@ -156,19 +158,23 @@ export const InputOtp = ({
           onClick={onCancel}
         />
 
-        <p className="hfn-display-3 text-center">
-          Didn&apos;t receive the code?
-        </p>
+        {enableResentOtp && (
+          <>
+            <p className="hfn-display-3 text-center">
+              Didn&apos;t receive the code?
+            </p>
 
-        <HFNButton
-          label="Resend Code"
-          iconName="rotate-ccw"
-          iconPosition="left"
-          variant="text"
-          size="sm"
-          onClick={handleResendOtp}
-          disabled={!hasVerified || timeLeft > 0}
-        />
+            <HFNButton
+              label="Resend Code"
+              iconName="rotate-ccw"
+              iconPosition="left"
+              variant="text"
+              size="sm"
+              onClick={handleResendOtp}
+              disabled={!hasVerified || timeLeft > 0}
+            />
+          </>
+        )}
         {timeLeft > 0 && (
           <p className="text-sm text-gray-500 text-center">
             {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}

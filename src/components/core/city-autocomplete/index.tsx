@@ -56,7 +56,7 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
   const [cities, setCities] = useState<City[]>([]);
   const [loading, setLoading] = useState(false);
 
-  // ✅ Caches (per component instance)
+  //  Caches (per component instance)
   const cityByIdCache = useRef<Record<string | number, City>>({});
   const searchCache = useRef<Record<string, City[]>>({});
 
@@ -77,13 +77,13 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
   };
 
   /* -------------------------------------------------------------------------- */
-  /*                     ✅ Load by ID (avoid duplicate calls)                  */
+  /*                      Load by ID (avoid duplicate calls)                  */
   /* -------------------------------------------------------------------------- */
   const fetchCityById = useCallback(
     async (cityId: string | number) => {
       if (!cityId) return null;
 
-      // ✅ Use cache if available
+      //  Use cache if available
       if (cityByIdCache.current[cityId]) {
         return cityByIdCache.current[cityId];
       }
@@ -92,7 +92,7 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
         const res = await fetch(`${dataFetchUrl}/cities/id/${cityId}.json`);
         const fullCity = (await res.json()) as City;
 
-        // ✅ cache it
+        //  cache it
         cityByIdCache.current[cityId] = fullCity;
         return fullCity;
       } catch {
@@ -103,7 +103,7 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
   );
 
   /* -------------------------------------------------------------------------- */
-  /*                   ✅ Sync when value or defaultValue changes               */
+  /*                    Sync when value or defaultValue changes               */
   /* -------------------------------------------------------------------------- */
   useEffect(() => {
     const citySource = value ?? defaultValue;
@@ -111,12 +111,12 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
 
     setSearchTerm('');
 
-    // ✅ Already has full details → no need to fetch
+    //  Already has full details → no need to fetch
     if (citySource.complete_name && citySource.state) {
       return;
     }
 
-    // ✅ Otherwise fetch details by ID
+    //  Otherwise fetch details by ID
     if (citySource.id) {
       setLoading(true);
 
@@ -131,8 +131,9 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
   }, [value, defaultValue, displayCity, onChange, fetchCityById]);
 
   /* -------------------------------------------------------------------------- */
-  /*                        ✅ Debounced Search (cached)                        */
+  /*                        Debounced Search (cached)                        */
   /* -------------------------------------------------------------------------- */
+
   useDebounce(
     async () => {
       if (searchTerm.length < 3) {
@@ -143,7 +144,7 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
       const prefix = searchTerm.slice(0, 3).toLowerCase();
       const key = `${defaultCountry ?? ''}_${prefix}`;
 
-      // ✅ Use cached results
+      // Use cached results
       if (searchCache.current[key]) {
         setCities(searchCache.current[key]);
         return;
@@ -156,8 +157,9 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
           `${dataFetchUrl}/cities/${countrySegment}${prefix}.json`
         );
         const list = (await res.json()) as City[];
+        console.log(list);
 
-        // ✅ Cache results
+        // Cache results
         searchCache.current[key] = list;
         setCities(list);
       } catch {
@@ -171,7 +173,7 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
   );
 
   /* -------------------------------------------------------------------------- */
-  /*                           ✅ Select City                                   */
+  /*                            Select City                                   */
   /* -------------------------------------------------------------------------- */
   const handleSelect = useCallback(
     (city: City) => {

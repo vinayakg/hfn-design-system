@@ -80,6 +80,10 @@ export const Demo: Story = {
     onLocaleChange: () => {},
     onSignIn: () => {},
     onSignOut: () => {},
+    myAccountButtonProps: {
+      label: 'User Profile',
+      variant: 'outline',
+    },
     actionButtonCallback: () => {},
     user: null,
   },

@@ -24,6 +24,7 @@ interface PhoneInputChange {
   countryCode: CountryCode;
   phoneNumber: string;
   isValid: boolean;
+  dialCode: string;
 }
 
 interface CountryData {
@@ -121,17 +122,32 @@ export const PhoneInput = React.forwardRef<HTMLInputElement, PhoneInputProps>(
     const validatePhoneNumber = (number: string, countryCode: CountryCode) => {
       if (number.length === 0) {
         setIsValid(true);
-        onChange?.({ countryCode, phoneNumber: number, isValid: false });
+        onChange?.({
+          countryCode,
+          phoneNumber: number,
+          isValid: false,
+          dialCode: getCountryCallingCode(countryCode),
+        });
         return;
       }
       try {
         const phoneNumber = parsePhoneNumberFromString(number, countryCode);
         const valid = phoneNumber ? phoneNumber.isValid() : false;
         setIsValid(valid);
-        onChange?.({ countryCode, phoneNumber: number, isValid: valid });
+        onChange?.({
+          countryCode,
+          phoneNumber: number,
+          isValid: valid,
+          dialCode: getCountryCallingCode(countryCode),
+        });
       } catch {
         setIsValid(false);
-        onChange?.({ countryCode, phoneNumber: number, isValid: false });
+        onChange?.({
+          countryCode,
+          phoneNumber: number,
+          isValid: false,
+          dialCode: getCountryCallingCode(countryCode),
+        });
       }
     };
 

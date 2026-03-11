@@ -1,5 +1,15 @@
 export const releaseData = [
   {
+    version: '1.0.8',
+    releaseDate: '2026-03-11',
+    enhancements: ['Released a new UI component: Drawer (sidebar panel).'],
+    bugFixes: [
+      'Resend OTP option should be controllable.',
+      'Header: My Account Button visibility should be controllable.',
+      'Country code is missing when sending mobile fields.',
+    ],
+  },
+  {
     version: '1.0.7',
     releaseDate: '2026-03-04',
     enhancements: [

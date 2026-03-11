@@ -952,6 +952,12 @@
         "value": ""
       },
       {
+        "name": "myAccountButtonProps",
+        "type": "STRING",
+        "description": "props for customizing the “My Account” button",
+        "value": ""
+      },
+      {
         "name": "locales",
         "type": "CUSTOM",
         "description": "List of available locales for the language selector.",
@@ -4159,7 +4165,7 @@
   "label": "InputOtp",
   "name": "HFNInputOtp",
   "importText": "import { HFNInputOtp } from '@hfn-uicore/core';",
-  "codeSnippet": "<HFNInputOtp maxOtpLength={5} variant=\"mail\" onVerifyOtp={(otp) => {}} onCancel={() => {}} onResendOtp={() => {}} />",
+  "codeSnippet": "<HFNInputOtp maxOtpLength={5} variant=\"mail\" onVerifyOtp={(otp) => {}} enableResentOtp onCancel={() => {}} onResendOtp={() => {}} />",
   "storybookUrl": "?path=/docs/components-inputotp--docs",
   "deprecated": false,
   "props": [
@@ -4174,6 +4180,12 @@
       "type": "CUSTOM",
       "description": "Specifies the OTP variant type (e.g., mail, phone).",
       "value": "mail|phone"
+    },
+    {
+      "name": "enableResentOtp",
+      "type": "BOOLEAN",
+      "description": "Whether to enable or disable the resend OTP button.",
+      "value": "true|false"
     },
     {
       "name": "onVerifyOtp",
