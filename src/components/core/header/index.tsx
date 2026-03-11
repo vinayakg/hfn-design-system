@@ -58,6 +58,7 @@ export type HeaderProps = {
   containerSize?: ContainerProps['size'];
   singInAvailable?: boolean;
   headerButton?: ButtonProps | null;
+  myAccountButtonProps?: ButtonProps | null;
   enableNotification?: boolean;
   enableSearch?: boolean;
   isAdmin?: boolean;
@@ -162,6 +163,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
       containerSize = 'lg',
       singInAvailable = true,
       headerButton = null,
+      myAccountButtonProps = null,
       enableNotification = null,
       enableSearch = false,
       isAdmin = false,
@@ -272,7 +274,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
                   <UserProfile
                     user={user}
                     onSignOut={() => onSignOut?.()}
-                    onMyAccount={() => {}}
+                    myAccountButton={myAccountButtonProps}
                   />
                 ))}
               {headerButton && (
