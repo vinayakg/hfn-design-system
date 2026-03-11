@@ -83,7 +83,7 @@ The main configuration interface for the DataTable component. All properties are
 | `pagination` | `PaginationConfig` | See PaginationConfig section | Pagination display options |
 | `enableActionColumn` | `boolean` | `true` | Show/hide the actions column |
 | `actionHeaderStyle` | `React.CSSProperties` | `{ minWidth: '100px' }` | Custom styles for action column header |
-| `actionBtnOptions` | `ActionBtnOption[]` | `[]` | Array of action buttons for each row |
+| `actionBtnOptions` | `ActionOptions` | `{}` | Object which has following parameter - moreMenu : Array of action buttons for each row and custom: function which returns React node (eg: {moreMenu: [], custom: () => {<></>}}) |
 | `toolBarBtnOptions` | `ToolBarBtnOptions` | See ToolBarBtnOptions section | Toolbar display and behavior options |
 | `enableSelection` | `boolean` | `false` | Enable row selection feature |
 | `selectionMode` | `'single' \| 'multiple'` | - | Selection mode (currently supports multiple) |
@@ -703,7 +703,7 @@ interface DataTableOptions {
 | `pagination` | `PaginationConfig` | See PaginationConfig section | Pagination display options |
 | `enableActionColumn` | `boolean` | `true` | Show/hide the actions column |
 | `actionHeaderStyle` | `React.CSSProperties` | `{ minWidth: '100px' }` | Custom styles for action column header |
-| `actionBtnOptions` | `ActionBtnOption[]` | `[]` | Array of action buttons for each row |
+| `actionBtnOptions` |`ActionOptions` | `{}` | Object which has following parameter - moreMenu : Array of action buttons for each row and custom: function which returns React node (eg: {moreMenu: [], custom: () => {<></>}}) |
 | `toolBarBtnOptions` | `ToolBarBtnOptions` | See ToolBarBtnOptions section | Toolbar display and behavior options |
 | `enableSelection` | `boolean` | `false` | Enable row selection feature |
 | `selectionMode` | `'single' \| 'multiple'` | - | Selection mode (currently supports multiple) |

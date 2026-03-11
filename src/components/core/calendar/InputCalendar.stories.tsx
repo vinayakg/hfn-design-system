@@ -50,7 +50,7 @@ const meta: Meta<typeof InputCalendar> = {
     placeholder: 'Select a date',
     disabled: false,
     minDate: new Date(2020, 0, 1),
-    maxDate: new Date(2025, 11, 31),
+    maxDate: new Date(2026, 6, 30),
     formatStr: 'MM/dd/yyyy',
   },
 };
@@ -63,6 +63,7 @@ export const SingleDate: Story = {
     mode: 'single',
     defaultValue: new Date(),
     headerVariant: 'top',
+    headerBgColor: 'auto',
   },
 };
 

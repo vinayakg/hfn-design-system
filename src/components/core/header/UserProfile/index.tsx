@@ -1,7 +1,7 @@
 import React from 'react';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
-import { HFNButton } from '../../button';
+import { ButtonProps, HFNButton } from '../../button';
 
 export interface UserProfileDropdownProps {
   user: {
@@ -11,12 +11,13 @@ export interface UserProfileDropdownProps {
     abhyas_stage?: string;
   };
   onSignOut: () => void;
-  onMyAccount: () => void;
+  myAccountButton?: ButtonProps | null;
 }
 
 export default function UserProfile({
   user,
   onSignOut,
+  myAccountButton,
 }: UserProfileDropdownProps) {
   const initials = user.name
     .split(' ')
@@ -65,14 +66,16 @@ export default function UserProfile({
 
         {/* Actions */}
         <div className="flex flex-col gap-2 pt-3">
-          <DropdownMenu.Item>
-            <HFNButton
-              label="My Account"
-              variant="solid"
-              className="w-full"
-              onClick={() => {}}
-            />
-          </DropdownMenu.Item>
+          {myAccountButton && (
+            <DropdownMenu.Item>
+              <HFNButton
+                label="My Account"
+                variant="solid"
+                className="w-full"
+                {...myAccountButton}
+              />
+            </DropdownMenu.Item>
+          )}
 
           <DropdownMenu.Item>
             <HFNButton
