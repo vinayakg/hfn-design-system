@@ -120,6 +120,16 @@ export const coreData = [
     route: '?path=/docs/components-datatable--docs',
   },
   {
+    id: 'drawer',
+    title: 'Drawer',
+    description:
+      'The Drawer component provides a sliding panel that appears from the edge of the screen to display additional content.',
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Carousel_3110a9268a.png',
+    imageAlt: 'Drawer',
+    route: '?path=/docs/components-drawer--docs',
+  },
+  {
     id: 'footer',
     title: 'Footer',
     description:

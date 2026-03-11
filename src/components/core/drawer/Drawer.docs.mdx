@@ -1,0 +1,62 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs'
+import { DrawerModule } from './index'
+
+<Meta
+  title="Components/Drawer"
+  component={DrawerModule}
+  parameters={{
+    docs: {
+      content: {
+        component: 'The drawer can slide in from the **top, bottom, left, or right** side of the viewport and is commonly used for tasks such as viewing details, editing data, displaying filters, or presenting supplementary navigation.',
+      },
+    },
+  }}
+/>
+
+# Drawer
+
+## Props
+
+- **content** (`ReactNode | string`)  
+  The main body content displayed inside the drawer. This can include plain text, JSX elements, or custom React components.
+
+- **title** (`ReactNode | string`)  
+  The header content displayed at the top of the drawer. Supports text or custom components such as headings or formatted elements.
+
+- **drawerSides** (`'top' | 'bottom' | 'left' | 'right'`)  
+  Defines the direction from which the drawer slides into view.
+  - `top` → Drawer appears from the top of the screen  
+  - `bottom` → Drawer appears from the bottom of the screen  
+  - `left` → Drawer appears from the left side  
+  - `right` → Drawer appears from the right side  
+
+- **open** (`boolean`)  
+  Controlled prop that determines whether the drawer is visible.
+  - `true` → Drawer is open  
+  - `false` → Drawer is closed  
+
+- **onClose** (`() => void`)  
+  Callback fired when the drawer is closed. This can occur when:
+  
+  - The close icon inside the drawer is clicked  
+  - The drawer state changes programmatically  
+  - An outside interaction closes the drawer (if enabled)
+
+- **closeOnOutsideClick** (`boolean`)  
+  Controls whether the drawer should close when the user interacts outside of it.
+  - `true` → Clicking outside the drawer or dragging it will close it  
+  - `false` → Outside interactions and drag gestures will not close the drawer
+---
+
+## Import
+
+To use the `HFNDrawer` in your application, import it like this:
+
+ `import { HFNDrawer } from '@hfn-uicore/core';`
+
+
+## Example
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>
