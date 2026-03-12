@@ -1,5 +1,12 @@
 export const releaseData = [
   {
+    version: '1.0.9',
+    releaseDate: '2026-03-12',
+    bugFixes: [
+      'Fixed issues with the Heading, SubHeading, and Content components.',
+    ],
+  },
+  {
     version: '1.0.8',
     releaseDate: '2026-03-11',
     enhancements: ['Released a new UI component: Drawer (sidebar panel).'],

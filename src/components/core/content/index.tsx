@@ -1,8 +1,8 @@
 export interface ContentProps {
   content: string;
   size: string;
-  isInverse: boolean;
-  isDisable: boolean;
+  isInverse?: boolean;
+  isDisable?: boolean;
 }
 
 const contentSize = {
@@ -18,13 +18,17 @@ export const Content = ({
   isDisable = false,
 }: ContentProps) => {
   return (
-    <span
+    <p
       className={`${contentSize[size]} ${
-        isDisable ? 'text-black/50' : isInverse ? 'text-white' : 'hfn-text-dark'
+        isDisable
+          ? 'text-black/50'
+          : isInverse
+            ? 'text-white'
+            : 'hfn-text-normal'
       }`}
     >
       {content}
-    </span>
+    </p>
   );
 };
 
