@@ -1224,6 +1224,7 @@ const communityTestimonialPreset: Story['args'] = {
   showDots: true,
   showArrows: false,
   loop: true,
+  displayAvatar: true,
 };
 
 // ============= Player Testimonials Carousel =============

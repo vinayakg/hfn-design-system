@@ -18,6 +18,7 @@ const myMenu: NavItem[] = [
   { title: 'Elements', url: '/elements' },
   { title: 'Inspiration', url: '/inspiration' },
   { title: 'Quick Start', url: '/quick-start' },
+  { title: 'Logo', url: '/logo' },
   { title: 'VSCode', url: '/vscode-extension' },
   { title: 'Help', url: '/help' },
 ];
