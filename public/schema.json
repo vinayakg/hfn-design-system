@@ -732,6 +732,12 @@
         "type": "STRING",
         "description": "Applies custom CSS classes to the carousel wrapper.",
         "value": ""
+      },
+      {
+        "name": "displayAvatar",
+        "type": "BOOLEAN",
+        "description": "Displays the avatar in the community testimonial carousel based on the boolean.",
+        "value": "true | false"
       }
     ]
   },

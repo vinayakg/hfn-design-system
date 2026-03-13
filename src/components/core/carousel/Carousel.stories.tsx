@@ -106,6 +106,11 @@ const meta: Meta<typeof HFNCarousel> = {
       description:
         'Generic variant only: number of cards to show (4, 3, or 2). Default 4.',
     },
+    displayAvatar: {
+      control: 'boolean',
+      description:
+        'Displays the avatar in the community testimonial carousel, based on the boolean.',
+    },
   },
 };
 
