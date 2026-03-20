@@ -53,6 +53,7 @@ export interface FormSection {
    */
   gridClass?: string;
   sectionFields: SectionField[];
+  sectionSubTitle?: string | React.ReactNode;
 }
 
 export type FormSchema = FormSection[];

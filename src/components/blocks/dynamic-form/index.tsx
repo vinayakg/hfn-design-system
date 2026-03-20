@@ -17,6 +17,7 @@ import {
   HFNIcon,
   HFNTooltip,
   ButtonProps,
+  HFNSubHeading,
 } from '@/index';
 import {
   Condition,
@@ -41,6 +42,8 @@ export interface DynamicFormProps {
   verified?: Record<string, Record<string, boolean>>;
   columns?: 1 | 2 | 3;
   buttonGroupProps?: React.HTMLAttributes<HTMLDivElement>;
+  border?: boolean;
+  footer?: string | React.ReactNode;
 }
 
 const defaultRulesByType: Record<string, string[]> = {
@@ -79,6 +82,8 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
   cancelButtonProps,
   submitButtonProps,
   buttonGroupProps = {},
+  border = false,
+  footer,
 }) => {
   const {
     className: buttonGroupClassName,
@@ -423,15 +428,17 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
         );
     }
   };
+  const isValidStringFooter =
+    typeof footer === 'string' && footer.trim() !== '';
 
   return (
-    <form onSubmit={handleSubmit} className={`space-y-4 `}>
+    <form
+      onSubmit={handleSubmit}
+      className={`space-y-4 hfn-pb-4 hfn-container-flex ${sectionSeparator === 'block' ? `bg-white hfn-shadow-z8` : ``} ${border === true && sectionSeparator === 'block' ? 'border border-[var(--color-border)]' : ''}`}
+    >
       {formSchema.map((section) => {
         return (
-          <div
-            key={section.sectionKey}
-            className={`hfn-py-4  space-y-4 hfn-container-flex ${sectionSeparator === 'block' ? `bg-white hfn-shadow-z8` : ``}`}
-          >
+          <div key={section.sectionKey} className={`hfn-py-4  space-y-4`}>
             {section.sectionTitle && (
               <div className="flex items-center gap-2 border-b border-[var(--color-border)] pb-4">
                 {section?.sectionIcon && (
@@ -441,6 +448,13 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
                 )}
                 <h3 className="hfn-h4">{section.sectionTitle}</h3>
               </div>
+            )}
+            {typeof section.sectionSubTitle === 'string' ? (
+              <div className="hfn-mb-1">
+                <HFNSubHeading size="lg" content={section.sectionSubTitle} />
+              </div>
+            ) : (
+              <div className="hfn-mb-1">{section.sectionSubTitle}</div>
             )}
             {section.sectionDesc && (
               <p className="text-sm hfn-text-normal">{section.sectionDesc}</p>
@@ -618,6 +632,15 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
           )}
         </div>
       </div>
+      {isValidStringFooter ? (
+        <p className="text-sm hfn-text-normal hfn-pt-4 border-t border-[var(--color-border)] hfn-mt-4">
+          {footer}
+        </p>
+      ) : (
+        <div className="hfn-pt-4 border-t border-[var(--color-border)] hfn-mt-4">
+          {footer}
+        </div>
+      )}
     </form>
   );
 };
