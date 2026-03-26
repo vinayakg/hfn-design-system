@@ -732,6 +732,12 @@
         "type": "STRING",
         "description": "Applies custom CSS classes to the carousel wrapper.",
         "value": ""
+      },
+      {
+        "name": "displayAvatar",
+        "type": "BOOLEAN",
+        "description": "Displays the avatar in the community testimonial carousel based on the boolean.",
+        "value": "true | false"
       }
     ]
   },
@@ -4186,12 +4192,6 @@
       "type": "CUSTOM",
       "description": "Specifies the OTP variant type (e.g., mail, phone).",
       "value": "mail|phone"
-    },
-    {
-      "name": "enableResentOtp",
-      "type": "BOOLEAN",
-      "description": "Whether to enable or disable the resend OTP button.",
-      "value": "true|false"
     },
     {
       "name": "onVerifyOtp",

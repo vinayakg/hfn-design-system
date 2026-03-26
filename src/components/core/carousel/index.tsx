@@ -125,6 +125,7 @@ export interface HFNCarouselProps
   backgroundColorClassName?: string;
   /** Generic variant only: number of cards to show (4, 3, or 2). Default 4. Overrides cardsPerView when set. */
   cardsToShow?: 4 | 3 | 2;
+  displayAvatar?: boolean;
 }
 
 // ============= Main Carousel Component =============
@@ -151,6 +152,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
       sectionTitleText,
       backgroundColorClassName,
       cardsToShow = 4,
+      displayAvatar = false,
     },
     ref
   ) => {
@@ -730,6 +732,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
             <CommunityTestimonialSlideComponent
               slide={slide as CommunityTestimonialSlide}
               key={index}
+              displayAvatar={displayAvatar}
             />
           );
         case 'playerTestimonial':
@@ -1797,7 +1800,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                     'h-11 w-11 md:h-12 md:w-12 border bg-white',
                     !loop && !canScrollPrev
                       ? 'border-gray-400 text-gray-400 cursor-not-allowed opacity-40'
-                      : 'border-black text-black hover:bg-gray-50'
+                      : 'border-black text-black'
                   )}
                   disabled={!loop && !canScrollPrev}
                   aria-label="Previous Slide"
@@ -1812,7 +1815,7 @@ const HFNCarousel = React.forwardRef<HTMLDivElement, HFNCarouselProps>(
                     'h-11 w-11 md:h-12 md:w-12 border bg-white',
                     !loop && !canScrollNext
                       ? 'border-gray-400 text-gray-400 cursor-not-allowed opacity-40'
-                      : 'border-black text-black hover:bg-gray-50'
+                      : 'border-black text-black'
                   )}
                   disabled={!loop && !canScrollNext}
                   aria-label="Next Slide"
