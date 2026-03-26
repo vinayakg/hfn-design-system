@@ -5,8 +5,8 @@ export interface SubHeadingProps {
 }
 
 const subHeadingConfig = {
-  lg: { className: 'hfn-title-lg' },
-  sm: { className: 'hfn-title-md' },
+  lg: { className: 'hfn-title-lg', margin: 'hfn-mb-1' },
+  sm: { className: 'hfn-title-md', margin: 'hfn-mb-1' },
 };
 
 export const SubHeading = ({
@@ -14,11 +14,13 @@ export const SubHeading = ({
   size,
   isInverse = false,
 }: SubHeadingProps) => {
+  const margin = subHeadingConfig[size].margin;
+
   return (
     <div
       className={`${subHeadingConfig[size].className} ${
         isInverse ? 'text-white' : 'hfn-text-dark'
-      }`}
+      } ${margin}`}
     >
       {content}
     </div>
