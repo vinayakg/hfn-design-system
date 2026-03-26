@@ -21,6 +21,8 @@ export interface SelectOption {
   value: string;
   label: string;
   icon?: string;
+  complete_name?: string;
+  name?: string;
 }
 
 export interface AutocompleteProps {
@@ -113,9 +115,48 @@ export const Autocomplete: FC<AutocompleteProps> = ({
     setTimeout(() => inputRef.current?.focus(), 0);
   };
 
+  const getOptionValue = (opt: SelectOption) =>
+    opt?.complete_name && opt?.name ? opt.name : opt.value;
+
   const removeMulti = (opt: SelectOption) => {
-    const next = multiValue.filter((o) => o.value !== opt.value);
+    const optValue = getOptionValue(opt);
+    const next = multiValue.filter((o) => getOptionValue(o) !== optValue);
     onChange(next);
+  };
+
+  const getCityOption = (option) => {
+    if (!option) return '';
+    const completeName = option?.complete_name
+      ? option.complete_name
+          ?.split('/')
+          .reverse()
+          .slice(1)
+          .map((str) => str.trim())
+      : [];
+    return (
+      <div className="flex flex-col">
+        <div>{option?.name}</div>
+        <div>
+          <p>{completeName?.join(', ')}</p>
+        </div>
+      </div>
+    );
+  };
+
+  const getSingleLabel = (value) => {
+    if (!value) return '';
+    if (value?.complete_name && value?.name) {
+      const completeName = value?.complete_name
+        ? value.complete_name
+            ?.split('/')
+            .reverse()
+            .slice(1)
+            .map((str) => str.trim())
+        : [];
+      return `${value?.name}, ${completeName?.join(', ')}`;
+    } else {
+      return value?.label;
+    }
   };
 
   //
@@ -143,7 +184,7 @@ export const Autocomplete: FC<AutocompleteProps> = ({
                   className="flex items-center text-sm bg-[#efefef] rounded px-2 py-0.5"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  {opt.label}
+                  {getSingleLabel(opt)}
                   <X
                     className="ml-1 w-3 h-3 cursor-pointer"
                     onClick={() => removeMulti(opt)}
@@ -158,7 +199,7 @@ export const Autocomplete: FC<AutocompleteProps> = ({
                 singleValue ? 'text-black' : 'text-gray-400'
               )}
             >
-              {singleValue ? singleValue.label : placeholder}
+              {singleValue ? getSingleLabel(singleValue) : placeholder}
             </span>
           )}
 
@@ -212,22 +253,42 @@ export const Autocomplete: FC<AutocompleteProps> = ({
               {shouldFetch && (
                 <CommandGroup>
                   {(isMulti
-                    ? options.filter(
-                        (opt) =>
-                          !multiValue.some((sel) => sel.value === opt.value)
-                      )
+                    ? options.filter((opt) => {
+                        const optValue =
+                          fetchProps?.labelType === 'city'
+                            ? opt?.name
+                            : opt?.value;
+
+                        return !multiValue.some((sel) => {
+                          const selValue =
+                            fetchProps?.labelType === 'city'
+                              ? sel?.name
+                              : sel?.value;
+                          return selValue === optValue;
+                        });
+                      })
                     : options
-                  ).map((opt) => (
-                    <CommandItem
-                      key={opt.value}
-                      onSelect={() =>
-                        isMulti ? selectMulti(opt) : selectSingle(opt)
-                      }
-                      className="flex items-center px-3 py-2 cursor-pointer hover:bg-gray-100"
-                    >
-                      {opt.label}
-                    </CommandItem>
-                  ))}
+                  ).map((opt) => {
+                    const isCity = fetchProps?.labelType === 'city';
+
+                    const key = isCity ? opt.name : opt.value;
+                    const value = isCity
+                      ? opt?.complete_name || opt?.name
+                      : opt?.label;
+
+                    return (
+                      <CommandItem
+                        key={key}
+                        value={value}
+                        onSelect={() =>
+                          isMulti ? selectMulti(opt) : selectSingle(opt)
+                        }
+                        className="flex items-center px-3 py-2 cursor-pointer hover:bg-gray-100"
+                      >
+                        {isCity ? getCityOption(opt) : opt?.label}
+                      </CommandItem>
+                    );
+                  })}
                 </CommandGroup>
               )}
             </CommandList>
