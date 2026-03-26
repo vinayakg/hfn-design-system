@@ -3965,6 +3965,18 @@
       "type": "STRING",
       "description": "Field disabled rules. Configure when to disable this field dynamically.",
       "value": ""
+    },
+    {
+      "name": "footer",
+      "type": "STRING",
+      "description": "To display Footer content.",
+      "value": ""
+    },
+    {
+      "name": "border",
+      "type": "BOOLEAN",
+      "description": "Enable the border to the form wrapper.",
+      "value": "true|false"
     }
   ],
 
