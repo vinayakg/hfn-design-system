@@ -13,6 +13,7 @@ export interface FieldConfig {
   type: string;
   label: string;
   validations?: ValidationRule[];
+  gridClass?: string;
 }
 
 export interface ContactFormProps {
@@ -32,6 +33,8 @@ export interface ContactFormProps {
   /** Number of columns for the form layout */
   fieldSet: Array<FieldConfig>;
   columns?: 1 | 2;
+  border?: boolean;
+  footer?: string | React.ReactNode;
 }
 
 export const ContactForm: React.FC<ContactFormProps> = ({
@@ -44,6 +47,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   buttonPosition = 'center',
   fieldSet,
   columns = 1,
+  border = false,
+  footer,
 }) => {
   const buttonClass = buttonFullWidth ? 'w-full' : '';
   // Map our position prop to CSS flex alignment
@@ -76,6 +81,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       sectionTitle: title,
       sectionDesc: description,
       sectionFields: transformedFields,
+      sectionSubTitle: 'Contact sub title',
     },
   ];
 
@@ -104,6 +110,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       buttonGroupProps={{
         className: `flex ${justifyMap[buttonPosition]}`,
       }}
+      border={border}
+      footer={footer}
       submitButton={
         <HFNButton
           color="auto"

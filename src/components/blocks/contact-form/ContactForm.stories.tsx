@@ -26,6 +26,9 @@ export const Demo: Story = {
       'Please fill out the form, and we will get back to you shortly.',
     buttonFullWidth: true,
     buttonPosition: 'right',
+    border: false,
+    footer:
+      'Disclaimer : Lorem Ipsum is simply dummy text of the printing and typesetting industry',
     fieldSet: [
       {
         type: 'text',
@@ -51,11 +54,13 @@ export const Demo: Story = {
         type: 'textarea',
         label: 'Address',
         validations: ['required'],
+        gridClass: 'hfn-col-12 hfn-col-md-12',
       },
       {
         type: 'textarea',
         label: 'Comments / Message',
         validations: ['required'],
+        gridClass: 'hfn-col-12 hfn-col-md-12',
       },
     ],
   },

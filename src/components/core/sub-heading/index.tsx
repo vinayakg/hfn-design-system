@@ -18,7 +18,7 @@ export const SubHeading = ({
     <div
       className={`${subHeadingConfig[size].className} ${
         isInverse ? 'text-white' : 'hfn-text-dark'
-      }`}
+      } hfn-mb-2`}
     >
       {content}
     </div>

@@ -67,7 +67,7 @@ const ImpactCardSlideComponent: React.FC<ImpactCardSlideComponentProps> = ({
   return (
     <div className="h-full">
       {/* Mobile Version - Compact image card */}
-      <div className="md:hidden text-card-foreground shadow-md hover:shadow-lg transition-shadow overflow-hidden rounded-xl border border-gray-200 bg-white h-[260px]">
+      <div className="md:hidden text-card-foreground shadow-md hover:shadow-lg transition-shadow overflow-hidden rounded-xl border border-[#e9e9ee] bg-white h-[260px]">
         <div className="flex h-full flex-col p-0">
           {slide?.image && (
             <div className="relative w-[300px] flex-shrink-0 h-[130px]">
@@ -98,7 +98,7 @@ const ImpactCardSlideComponent: React.FC<ImpactCardSlideComponentProps> = ({
       </div>
 
       {/* Desktop Version - Full-featured image card */}
-      <div className="hidden md:block text-card-foreground shadow-md hover:shadow-lg transition-shadow overflow-hidden rounded-[16px] border border-gray-200 bg-white w-full min-h-[250px]">
+      <div className="hidden md:block text-card-foreground shadow-md hover:shadow-lg transition-shadow overflow-hidden rounded-[16px] border border-[#e9e9ee] bg-white w-full min-h-[250px]">
         <div className="flex h-full flex-col p-0">
           {slide?.image && (
             <div className="relative w-full flex-shrink-0 min-h-[180px]">
