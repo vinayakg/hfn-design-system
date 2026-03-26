@@ -53,8 +53,8 @@ export const Logo = () => {
   const handleCopy = async (imageLink) => {
     try {
       await navigator.clipboard.writeText(imageLink);
-    } catch (err) {
-      console.error('Failed to copy:', err);
+    } catch {
+      // error
     }
   };
 
@@ -72,8 +72,8 @@ export const Logo = () => {
 
       a.remove();
       window.URL.revokeObjectURL(url);
-    } catch (err) {
-      console.error('Download failed:', err);
+    } catch {
+      // error
     }
   };
 

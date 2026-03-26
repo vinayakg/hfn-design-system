@@ -59,4 +59,17 @@ export const validations: Record<string, ValidationRule> = {
     pattern: /^[^\s]+(?:[\s]+[^\s]+)*$/,
     message: 'Extra whitespace not allowed.',
   },
+
+  name: {
+    pattern:
+      /^[^ <>'\\"/;^`~_=+|?!@#$%^&*()[\]{}][^<>'\\"/;^`~_=+|?!@#$%^&*()[\]{}]*$/,
+    message:
+      'Whitespaces are not allowed at the start & Special characters are not allowed.',
+  },
+
+  alphabet: {
+    pattern:
+      /^[^ <>'\\"/;^`~_=+|?!@#$%^&*()[\]{}0-9][^<>'\\"/;^`~_=+|?!@#$%^&*()[\]{}0-9]*$/,
+    message: 'Only alphabets are allowed',
+  },
 };
