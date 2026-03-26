@@ -3,6 +3,8 @@ import { useState, useEffect, useRef } from 'react';
 import { fetchData } from '@/lib/utils';
 
 export interface SelectOption {
+  name?: string;
+  complete_name?: string;
   label: string;
   value: string;
 }
@@ -18,6 +20,7 @@ export interface UseFetchOptionsProps {
   optionValueKey?: string; // e.g. "id"
   transform?: (data: unknown) => SelectOption[];
   enabled?: boolean; // default: true
+  labelType?: string;
 }
 
 /** Safely drill into `obj` by a dot‐separated `path`. */
@@ -70,10 +73,12 @@ export function useFetchOptions({
     if (!baseUrl || !enabled) return;
 
     const fetchOptions = async () => {
+      const trimSearchTerm = debouncedTerm ? debouncedTerm?.trim() : '';
+
       let url = baseUrl;
-      if (debouncedTerm) {
+      if (trimSearchTerm) {
         const sep = baseUrl.includes('?') ? '&' : '?';
-        url = `${baseUrl}${sep}${queryParam}=${encodeURIComponent(debouncedTerm)}`;
+        url = `${baseUrl}${sep}${queryParam}=${encodeURIComponent(trimSearchTerm)}`;
       }
 
       // avoid duplicate in-flight calls
@@ -112,6 +117,7 @@ export function useFetchOptions({
             return {
               label: labelVal != null ? String(labelVal) : '',
               value: valueVal != null ? String(valueVal) : '',
+              ...item,
             };
           });
 

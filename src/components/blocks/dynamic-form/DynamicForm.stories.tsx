@@ -89,8 +89,16 @@ export const Demo: Story = {
         sectionKey: 'event',
         sectionTitle: 'Event',
         sectionIcon: 'globe',
-        sectionDesc: '',
-
+        sectionDesc: 'Lorem Ipsum is simply dummy text',
+        sectionSubTitle: (
+          <>
+            <p className="text-sm">
+              Lorem Ipsum is simply dummy text of the printing and typesetting
+              industry. Lorem Ipsum is simply dummy text of the printing and
+              typesetting industry.{' '}
+            </p>
+          </>
+        ),
         sectionFields: [
           {
             fieldName: 'name',
@@ -348,6 +356,10 @@ export const Demo: Story = {
     submitButtonProps: {
       label: 'Next',
     },
+    border: false,
+    //footer: <><p>Footer </p></>,
+    footer:
+      'Disclaimer : Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
     onSubmit: (data) => console.log('Form Submitted:', data), // eslint-disable-line no-console
   },
 };

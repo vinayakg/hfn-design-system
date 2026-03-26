@@ -19,7 +19,7 @@ export const Content = ({
 }: ContentProps) => {
   return (
     <p
-      className={`${contentSize[size]} ${
+      className={`hfn-mb-4 ${contentSize[size]} ${
         isDisable
           ? 'text-black/50'
           : isInverse
