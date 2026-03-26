@@ -5,6 +5,7 @@ import { HFNIcon } from '../../icon';
 
 interface CommunityTestimonialSlideComponentProps {
   slide: CommunityTestimonialSlide;
+  displayAvatar: boolean;
 }
 
 const CommunityTestimonialSlideComponent: React.FC<
