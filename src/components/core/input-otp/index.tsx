@@ -155,6 +155,10 @@ export const InputOtp = ({
           onClick={onCancel}
         />
 
+        <p className="hfn-display-3 text-center">
+          Didn&apos;t receive the code?
+        </p>
+
         <HFNButton
           label="Resend Code"
           iconName="rotate-ccw"
@@ -162,6 +166,7 @@ export const InputOtp = ({
           variant="text"
           size="sm"
           onClick={handleResendOtp}
+          disabled={timeLeft > 0}
         />
 
         {timeLeft > 0 && (
