@@ -40,7 +40,6 @@ export const InputOtp = ({
   onVerifyOtp,
   onCancel,
   onResendOtp,
-  enableResentOtp = true,
   headerBgColor = 'auto',
   otpExpirySeconds = 120,
 }: InputOtpProps) => {
@@ -49,7 +48,6 @@ export const InputOtp = ({
   const colorBg = colorStyles[headerBgColor] || colorStyles.auto;
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [timeLeft, setTimeLeft] = useState<number>(0);
-  const [hasVerified, setHasVerified] = useState(false);
 
   useEffect(() => {
     if (!isTimerRunning || timeLeft <= 0) return;
@@ -70,8 +68,6 @@ export const InputOtp = ({
   const handleVerifyOtp = () => {
     onVerifyOtp?.(otp);
 
-    setHasVerified(true);
-
     if (otpExpirySeconds && otpExpirySeconds > 0) {
       setTimeLeft(otpExpirySeconds);
       setIsTimerRunning(true);
@@ -86,6 +82,7 @@ export const InputOtp = ({
       setIsTimerRunning(true);
     }
   };
+
   return (
     <div className="w-full shadow-xl overflow-hidden">
       <div
@@ -158,23 +155,15 @@ export const InputOtp = ({
           onClick={onCancel}
         />
 
-        {enableResentOtp && (
-          <>
-            <p className="hfn-display-3 text-center">
-              Didn&apos;t receive the code?
-            </p>
+        <HFNButton
+          label="Resend Code"
+          iconName="rotate-ccw"
+          iconPosition="left"
+          variant="text"
+          size="sm"
+          onClick={handleResendOtp}
+        />
 
-            <HFNButton
-              label="Resend Code"
-              iconName="rotate-ccw"
-              iconPosition="left"
-              variant="text"
-              size="sm"
-              onClick={handleResendOtp}
-              disabled={!hasVerified || timeLeft > 0}
-            />
-          </>
-        )}
         {timeLeft > 0 && (
           <p className="text-sm text-gray-500 text-center">
             {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}

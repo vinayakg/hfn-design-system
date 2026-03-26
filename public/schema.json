@@ -4194,12 +4194,6 @@
       "value": "mail|phone"
     },
     {
-      "name": "enableResentOtp",
-      "type": "BOOLEAN",
-      "description": "Whether to enable or disable the resend OTP button.",
-      "value": "true|false"
-    },
-    {
       "name": "onVerifyOtp",
       "type": "STRING",
       "description": "Callback triggered when the OTP is submitted for verification.",
