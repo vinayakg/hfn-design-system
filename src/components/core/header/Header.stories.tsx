@@ -68,7 +68,7 @@ export const Demo: Story = {
     },
     enableNotification: true,
     enableSearch: true,
-    isAdmin: true,
+    isAdmin: false,
     headerText: 'COMMUNICATION MANAGEMENT',
     menuItems,
     locales,
@@ -80,6 +80,10 @@ export const Demo: Story = {
     onLocaleChange: () => {},
     onSignIn: () => {},
     onSignOut: () => {},
+    showMobileToggleMenu: true,
+    onMenuToggle: (_res) => {
+      // console.log(res)
+    },
     myAccountButtonProps: {
       label: 'User Profile',
       variant: 'outline',
