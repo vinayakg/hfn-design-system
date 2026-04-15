@@ -27,6 +27,7 @@ export type PrinciplesGridProps = {
   className?: string;
   /** Optional bottom note text for statistics layout */
   bottomNote?: string;
+  contentPosition?: 'center' | 'left';
 };
 
 export const PrinciplesGrid: FC<PrinciplesGridProps> = ({
@@ -36,6 +37,7 @@ export const PrinciplesGrid: FC<PrinciplesGridProps> = ({
   sectionDescription = 'Guided by the values of Heartfulness, We Help Aspiring Champions to Achieve Their Dreams',
   className = '',
   bottomNote,
+  contentPosition = 'left',
 }: PrinciplesGridProps) => {
   if (!items || items.length === 0) return null;
 
@@ -120,13 +122,13 @@ export const PrinciplesGrid: FC<PrinciplesGridProps> = ({
               return (
                 <div
                   key={item.id}
-                  className={`hfn-grid-col-12 hfn-grid-col-sm-6 hfn-grid-col-md-3 bg-white flex flex-col items-left box-border m-0 hfn-py-6 hfn-px-4 ${
+                  className={`hfn-grid-col-12 hfn-grid-col-sm-6 hfn-grid-col-md-3 bg-white flex flex-col ${contentPosition === 'center' ? 'items-center' : 'items-left'} box-border m-0 hfn-py-6 hfn-px-4 ${
                     currentRow === 0 ? '' : 'border-t hfn-border-stroke-subtle'
                   } ${isLastInRow ? '' : 'border-r hfn-border-stroke-subtle'} ${
                     isInLastRow ? '' : 'border-b hfn-border-stroke-subtle'
                   } ${isFirstInRow ? '' : 'border-l hfn-border-stroke-subtle'}`}
                 >
-                  <div className="flex items-left hfn-p-2 justify-start hfn-mb-4">
+                  <div className="flex items-left hfn-py-2 justify-start hfn-mb-4">
                     <img
                       alt={item.title || ''}
                       loading="lazy"
@@ -142,7 +144,9 @@ export const PrinciplesGrid: FC<PrinciplesGridProps> = ({
                     </h3>
                   )}
                   {item.description && (
-                    <p className="text-sm hfn-grey-300 leading-[22px]">
+                    <p
+                      className={`text-sm hfn-grey-300 leading-[22px] ${contentPosition === 'center' ? 'text-center' : 'text-left'}`}
+                    >
                       {item.description}
                     </p>
                   )}

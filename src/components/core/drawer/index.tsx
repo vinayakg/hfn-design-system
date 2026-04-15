@@ -9,6 +9,7 @@ export interface DrawerProps {
   onClose: () => void;
   title: React.ReactNode | string;
   closeOnOutsideClick: boolean;
+  drawerWidth: 'sm' | 'md' | 'lg';
 }
 
 export function DrawerModule({
@@ -18,6 +19,7 @@ export function DrawerModule({
   onClose,
   title,
   closeOnOutsideClick,
+  drawerWidth,
 }: DrawerProps) {
   return (
     <Drawer
@@ -35,6 +37,7 @@ export function DrawerModule({
             e.preventDefault();
           }
         }}
+        drawerWidth={drawerWidth}
       >
         <div className="flex flex-row justify-between items-start gap-2">
           <span className="break-all">{title}</span>

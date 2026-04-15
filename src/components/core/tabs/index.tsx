@@ -216,7 +216,10 @@ export const Tabs = forwardRef<
           key={item.id}
           value={item.id}
           {...item.contentProps}
-          className={clsx(contentCN, item.contentProps?.className)}
+          className={clsx(
+            item?.content ? contentCN : '',
+            item.contentProps?.className
+          )}
         >
           {item.content}
         </RadixTabs.Content>

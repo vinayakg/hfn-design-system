@@ -43,6 +43,7 @@ export interface AutocompleteProps {
   multiple?: boolean;
   invalid?: boolean;
   onSearch?: (term: string) => void;
+  optionLabelPattern?: string;
 }
 
 export const Autocomplete: FC<AutocompleteProps> = ({
@@ -57,6 +58,7 @@ export const Autocomplete: FC<AutocompleteProps> = ({
   readonly = false,
   multiple = false,
   invalid = false,
+  optionLabelPattern,
 }) => {
   const isMulti = multiple === true;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -124,6 +126,33 @@ export const Autocomplete: FC<AutocompleteProps> = ({
     onChange(next);
   };
 
+  const getValueByPath = (
+    obj: SelectOption,
+    path: string
+  ): string | undefined => {
+    return path?.split('.')?.reduce<unknown>((acc, key) => {
+      if (acc && typeof acc === 'object') {
+        return (acc as Record<string, unknown>)[key];
+      }
+      return undefined;
+    }, obj) as string | undefined;
+  };
+
+  const generateLabelFromPattern = (
+    item: SelectOption,
+    pattern: string
+  ): string => {
+    if (!pattern) return item.label;
+    return pattern
+      .replace(/{(.*?)}/g, (_, key) => {
+        const value = getValueByPath(item, key.trim());
+        return value ?? '';
+      })
+      .replace(/,\s*,/g, ',')
+      .replace(/(^,|,$)/g, '')
+      .trim();
+  };
+
   const getCityOption = (option) => {
     if (!option) return '';
     const completeName = option?.complete_name
@@ -145,7 +174,7 @@ export const Autocomplete: FC<AutocompleteProps> = ({
 
   const getSingleLabel = (value) => {
     if (!value) return '';
-    if (value?.complete_name && value?.name) {
+    if (value?.complete_name && value?.name && !optionLabelPattern) {
       const completeName = value?.complete_name
         ? value.complete_name
             ?.split('/')
@@ -155,7 +184,9 @@ export const Autocomplete: FC<AutocompleteProps> = ({
         : [];
       return `${value?.name}, ${completeName?.join(', ')}`;
     } else {
-      return value?.label;
+      const label =
+        generateLabelFromPattern(value, optionLabelPattern) || value?.label;
+      return label;
     }
   };
 
@@ -283,9 +314,13 @@ export const Autocomplete: FC<AutocompleteProps> = ({
                         onSelect={() =>
                           isMulti ? selectMulti(opt) : selectSingle(opt)
                         }
-                        className="flex items-center px-3 py-2 cursor-pointer hover:bg-gray-100"
+                        className="flex items-center px-3 py-2 cursor-pointer hover:bg-gray-50"
                       >
-                        {isCity ? getCityOption(opt) : opt?.label}
+                        {isCity
+                          ? getCityOption(opt)
+                          : optionLabelPattern
+                            ? generateLabelFromPattern(opt, optionLabelPattern)
+                            : opt?.label}
                       </CommandItem>
                     );
                   })}

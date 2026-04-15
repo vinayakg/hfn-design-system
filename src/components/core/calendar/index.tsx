@@ -53,7 +53,6 @@ const Header = ({
   variant?: string;
   colorBg?: string;
 }) => {
-  if (!date) return null;
   if (variant === 'left') {
     return (
       <div
@@ -61,10 +60,12 @@ const Header = ({
       >
         <div className="text-xs text-gray-50">SELECT DATE</div>
         <div className="hfn-mt-16">
-          <div className="text-lg font-medium">{formatDate(date, 'dd/MM')}</div>
+          <div className="text-lg font-medium">
+            {date ? formatDate(date, 'dd/MM') : formatDate(new Date(), 'dd/MM')}
+          </div>
 
           <div className="text-3xl font-medium mt-1">
-            {formatDate(date, 'dd')}
+            {date ? formatDate(date, 'dd') : formatDate(new Date(), 'dd')}
           </div>
         </div>
       </div>
@@ -77,7 +78,15 @@ const Header = ({
     >
       <div className="text-xs text-gray-50 hfn-mt-2">SELECT DATE</div>
       <div className="text-lg font-medium hfn-mt-4">
-        {formatDate(date, 'dd/MM')} {formatDate(date, 'dd')}
+        {date ? (
+          <>
+            {formatDate(date, 'dd/MM')} {formatDate(date, 'dd')}
+          </>
+        ) : (
+          <>
+            {formatDate(new Date(), 'dd/MM')} {formatDate(new Date(), 'dd')}
+          </>
+        )}
       </div>
     </div>
   );

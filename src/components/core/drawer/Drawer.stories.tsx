@@ -20,7 +20,13 @@ const meta: Meta<typeof DrawerModule> = {
 export default meta;
 type Story = StoryObj<typeof DrawerModule>;
 
-const HFNDrawer = ({ content, drawerSides, title, closeOnOutsideClick }) => {
+const HFNDrawer = ({
+  content,
+  drawerSides,
+  title,
+  closeOnOutsideClick,
+  drawerWidth,
+}) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -42,6 +48,7 @@ const HFNDrawer = ({ content, drawerSides, title, closeOnOutsideClick }) => {
         onClose={() => setOpen(false)}
         title={title}
         closeOnOutsideClick={closeOnOutsideClick}
+        drawerWidth={drawerWidth}
       />
     </>
   );
@@ -102,6 +109,7 @@ export const Demo: Story = {
     closeOnOutsideClick: true,
     open: false,
     onClose: () => {},
+    drawerWidth: 'md',
   },
 
   render: (args) => <HFNDrawer {...args} />,

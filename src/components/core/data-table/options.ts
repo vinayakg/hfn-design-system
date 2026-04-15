@@ -662,6 +662,7 @@ export interface DataTableOptions {
       defaultValue?: any; // Default value for the field
     }>;
   };
+  actionColumnHeader?: string;
 }
 
 /**

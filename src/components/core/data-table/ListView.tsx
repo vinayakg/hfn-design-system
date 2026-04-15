@@ -40,6 +40,7 @@ interface ListViewProps {
   onSelectionChange?: (event: { value: any[] }) => void;
   onSelectAll?: (checked: boolean) => void;
   enableSelectAll?: boolean;
+  actionColumnHeader?: string;
 }
 
 export const ListView: React.FC<ListViewProps> = ({
@@ -62,6 +63,7 @@ export const ListView: React.FC<ListViewProps> = ({
   onSelectionChange,
   onSelectAll,
   enableSelectAll = true,
+  actionColumnHeader = 'Actions',
 }) => {
   // Check if all rows are selected
   const allSelected =
@@ -211,7 +213,9 @@ export const ListView: React.FC<ListViewProps> = ({
                 </th>
               ))}
               {enableActionColumn && (
-                <th className="px-6 py-3 text-left text-sm font-bold text-[#212529]"></th>
+                <th className="px-6 py-3 text-left text-[#454950] font-publicSans text-sm not-italic font-semibold leading-[15px]">
+                  {actionColumnHeader}
+                </th>
               )}
             </tr>
             {/* Filter Row - only render if at least one column has filters */}
