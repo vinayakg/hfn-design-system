@@ -5,6 +5,14 @@ import { Drawer as DrawerPrimitive } from 'vaul';
 
 import { cn } from '@/lib/utils';
 
+type DrawerWidth = 'sm' | 'md' | 'lg';
+
+const drawerWidthMap: Record<DrawerWidth, string> = {
+  sm: '30vw',
+  md: '50vw',
+  lg: '70vw',
+};
+
 function Drawer({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
@@ -48,13 +56,21 @@ function DrawerOverlay({
 function DrawerContent({
   className,
   children,
+  drawerWidth = 'sm',
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Content>) {
+}: React.ComponentProps<typeof DrawerPrimitive.Content> & {
+  drawerWidth?: DrawerWidth;
+}) {
   return (
     <DrawerPortal data-slot="drawer-portal">
       <DrawerOverlay />
       <DrawerPrimitive.Content
         data-slot="drawer-content"
+        style={
+          {
+            '--drawer-width': drawerWidthMap[drawerWidth],
+          } as React.CSSProperties
+        }
         className={cn(
           'bg-background flex h-auto flex-col text-sm',
 
@@ -69,18 +85,18 @@ function DrawerContent({
           // Left drawer
           'data-[vaul-drawer-direction=left]:inset-y-0',
           'data-[vaul-drawer-direction=left]:left-0',
-          'data-[vaul-drawer-direction=left]:w-3/4',
+          'data-[vaul-drawer-direction=left]:w-full',
           'data-[vaul-drawer-direction=left]:rounded-r-xl',
           'data-[vaul-drawer-direction=left]:border-r',
-          'data-[vaul-drawer-direction=left]:sm:max-w-[450px]',
+          'data-[vaul-drawer-direction=left]:sm:max-w-[var(--drawer-width)]',
 
           // Right drawer
           'data-[vaul-drawer-direction=right]:inset-y-0',
           'data-[vaul-drawer-direction=right]:right-0',
-          'data-[vaul-drawer-direction=right]:w-3/4',
+          'data-[vaul-drawer-direction=right]:w-full',
           'data-[vaul-drawer-direction=right]:rounded-l-xl',
           'data-[vaul-drawer-direction=right]:border-l',
-          'data-[vaul-drawer-direction=right]:sm:max-w-[450px]',
+          'data-[vaul-drawer-direction=right]:sm:max-w-[var(--drawer-width)]',
 
           // Top drawer
           'data-[vaul-drawer-direction=top]:inset-x-0',

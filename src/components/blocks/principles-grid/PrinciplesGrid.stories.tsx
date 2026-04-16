@@ -107,6 +107,7 @@ export const PrinciplesLayout: Story = {
     sectionTitle: 'Our Principles',
     sectionDescription:
       'Guided by the values of Heartfulness, We Help Aspiring Champions to Achieve Their Dreams',
+    contentPosition: 'center',
   },
 };
 

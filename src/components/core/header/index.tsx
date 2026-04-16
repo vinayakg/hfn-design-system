@@ -15,6 +15,7 @@ type MenuItem = {
   url: string;
   newTab?: boolean;
   subItems?: MenuItem[];
+  onMenuItemClick?: (item: MenuItem) => void;
 };
 
 export interface User {
@@ -22,6 +23,7 @@ export interface User {
   email: string;
   photo_url?: string;
   abhyas_stage?: string;
+  display_avatar?: boolean;
 }
 
 export type LinkComponentProps = {
@@ -54,6 +56,8 @@ export type HeaderProps = {
   onLocaleChange?: (code: SelectOption) => void;
   onSignIn?: () => void;
   onSignOut?: () => void;
+  onMenuToggle?: (isOpen: boolean) => void;
+  showMobileToggleMenu?: boolean;
   user?: User | null;
   containerSize?: ContainerProps['size'];
   singInAvailable?: boolean;
@@ -86,10 +90,16 @@ const DesktopMenu: React.FC<{
       ) : (
         <SmartLink
           key={item.id}
-          href={item.url}
+          href={item.url || '#'}
           newTab={item.newTab || false}
           className="block px-3 py-2 text-base font-medium hover:bg-[#c0daee]"
           LinkComponent={LinkComponent}
+          onClick={(e) => {
+            if (!item.url) {
+              e.preventDefault();
+              item.onMenuItemClick?.(item);
+            }
+          }}
         >
           {item.text}
         </SmartLink>
@@ -103,7 +113,8 @@ const MobileMenu: React.FC<{
   openSubMenus: string[];
   toggleSubMenu: (id: string) => void;
   LinkComponent?: ComponentType<LinkComponentProps>;
-}> = ({ items, openSubMenus, toggleSubMenu, LinkComponent }) => (
+  closeMenu: () => void;
+}> = ({ items, openSubMenus, toggleSubMenu, LinkComponent, closeMenu }) => (
   <>
     {items.map((item) =>
       item.subItems && item.subItems.length > 0 ? (
@@ -126,6 +137,7 @@ const MobileMenu: React.FC<{
                 openSubMenus={openSubMenus}
                 toggleSubMenu={toggleSubMenu}
                 LinkComponent={LinkComponent}
+                closeMenu={closeMenu}
               />
             </div>
           )}
@@ -133,10 +145,17 @@ const MobileMenu: React.FC<{
       ) : (
         <SmartLink
           key={item.id}
-          href={item.url}
+          href={item.url || '#'}
           newTab={item.newTab || false}
           className="block px-4 py-2 text-base hover:bg-[#c0daee]"
           LinkComponent={LinkComponent}
+          onClick={(e) => {
+            if (!item.url) {
+              e.preventDefault();
+              item.onMenuItemClick?.(item);
+            }
+            closeMenu();
+          }}
         >
           {item.text}
         </SmartLink>
@@ -158,6 +177,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
       onLocaleChange,
       onSignIn,
       onSignOut,
+      onMenuToggle,
       user,
       LinkComponent,
       containerSize = 'lg',
@@ -169,7 +189,7 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
       isAdmin = false,
       headerText = null,
       actionButtonCallback,
-
+      showMobileToggleMenu = true,
       ...props
     },
     ref
@@ -284,11 +304,17 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
               )}
 
               {/* Mobile toggle */}
-              {!isAdmin && (
+              {showMobileToggleMenu && (
                 <button
                   type="button"
                   className="lg:hidden p-2 hover:bg-[#c0daee] rounded"
-                  onClick={() => setIsMenuOpen((prev) => !prev)}
+                  onClick={() => {
+                    setIsMenuOpen((prev) => {
+                      const next = !prev;
+                      onMenuToggle?.(next);
+                      return next;
+                    });
+                  }}
                 >
                   <Menu className="h-6 w-6" />
                 </button>
@@ -298,13 +324,14 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(
         </Container>
 
         {/* Mobile nav */}
-        {!isAdmin && isMenuOpen && (
+        {isMenuOpen && (
           <div className="lg:hidden border-t border-[var(--color-border-primary)] bg-white">
             <MobileMenu
               items={menuItems}
               openSubMenus={openSubMenus}
               toggleSubMenu={toggleSubMenu}
               LinkComponent={LinkComponent}
+              closeMenu={() => setIsMenuOpen(false)}
             />
           </div>
         )}

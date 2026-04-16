@@ -18,6 +18,7 @@ interface GridViewProps {
   onSelectionChange?: (event: { value: any[] }) => void;
   onSelectAll?: (checked: boolean) => void;
   enableSelectAll?: boolean;
+  actionColumnHeader?: string;
 }
 
 export const GridView: React.FC<GridViewProps> = ({
@@ -35,6 +36,7 @@ export const GridView: React.FC<GridViewProps> = ({
   onSelectionChange,
   onSelectAll,
   enableSelectAll = true,
+  actionColumnHeader = 'Actions',
 }) => {
   // Handle individual row selection
   const handleRowSelection = (row: any, checked: boolean) => {
@@ -174,7 +176,10 @@ export const GridView: React.FC<GridViewProps> = ({
               })}
 
               {enableActionColumn && (
-                <td className="mt-4 flex gap-2 border-t border-gray-100 pt-3">
+                <td className="mt-4 flex items-center gap-2 border-t border-gray-100 pt-3">
+                  <p className="text-left font-publicSans text-sm not-italic font-semibold leading-[15px]">
+                    {actionColumnHeader}:
+                  </p>{' '}
                   {actionBtnOptions && actionColumnTemplate(item)}
                 </td>
               )}

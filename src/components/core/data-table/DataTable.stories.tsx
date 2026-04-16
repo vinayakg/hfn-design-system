@@ -250,6 +250,7 @@ const DemoWrapper = ({
         enableActionColumn: actionButtons,
         actionBtnOptions,
         enableSelection,
+        actionColumnHeader: 'Actions',
         toolBarBtnOptions: {
           title: 'User Management',
           showTabs,
@@ -310,7 +311,6 @@ const DemoWrapper = ({
                   action: 'delete' as const,
                   idField: 'id', // Extract only IDs
                   onClick: (selectedIds: number[]) => {
-                    console.log('Selected IDs:', selectedIds);
                     if (
                       confirm(
                         `Are you sure you want to delete ${selectedIds?.length || 0} item(s)?`
@@ -527,6 +527,11 @@ const meta: Meta<typeof HFNDataTable> = {
     'options.enableActionColumn': {
       control: 'boolean',
       description: 'Show/hide the actions column',
+      table: { category: 'Action Column' },
+    },
+    'options.actionColumnHeader': {
+      control: 'string',
+      description: 'Dynamic Action column header',
       table: { category: 'Action Column' },
     },
     'options.actionBtnOptions': {
@@ -897,6 +902,7 @@ pagination.currentPageReport.isPageNavigator: false
       description: `
 enableActionColumn: true
 actionHeaderStyle: { minWidth: '100px' }
+actionColumnHeader: 'Actions'
 actionBtnOptions: []
       `.trim(),
     },

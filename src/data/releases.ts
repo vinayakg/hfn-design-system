@@ -1,5 +1,12 @@
 export const releaseData = [
   {
+    version: '1.0.11',
+    releaseDate: '2026-04-15',
+    bugFixes: [
+      'Fixed issues with the Auto complete, Drawer, Header, Principle Grid and Input text component.',
+    ],
+  },
+  {
     version: '1.0.10',
     releaseDate: '2026-03-26',
     bugFixes: ['Fixed issues with the Carousel component.'],

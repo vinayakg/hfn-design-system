@@ -247,7 +247,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
                     <CommandItem
                       key={opt.value}
                       onSelect={() => selectOption(opt)}
-                      className="flex items-center px-3 py-2 cursor-pointer hoverStyles"
+                      className="hover:bg-gray-50 flex items-center px-3 py-2 cursor-pointer hoverStyles"
                     >
                       {opt.icon && (
                         <HFNIcon
