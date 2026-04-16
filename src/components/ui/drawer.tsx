@@ -5,7 +5,7 @@ import { Drawer as DrawerPrimitive } from 'vaul';
 
 import { cn } from '@/lib/utils';
 
-type DrawerWidth = string;
+type DrawerWidth = 'sm' | 'md' | 'lg';
 
 const drawerWidthMap: Record<DrawerWidth, string> = {
   sm: '30vw',

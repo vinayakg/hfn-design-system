@@ -9,7 +9,7 @@ export interface DrawerProps {
   onClose: () => void;
   title: React.ReactNode | string;
   closeOnOutsideClick: boolean;
-  drawerWidth: 'sm' | 'md' | 'lg';
+  drawerWidth?: 'sm' | 'md' | 'lg';
 }
 
 export function DrawerModule({

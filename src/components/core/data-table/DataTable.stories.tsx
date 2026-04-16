@@ -311,7 +311,6 @@ const DemoWrapper = ({
                   action: 'delete' as const,
                   idField: 'id', // Extract only IDs
                   onClick: (selectedIds: number[]) => {
-                    console.log('Selected IDs:', selectedIds);
                     if (
                       confirm(
                         `Are you sure you want to delete ${selectedIds?.length || 0} item(s)?`
@@ -903,7 +902,7 @@ pagination.currentPageReport.isPageNavigator: false
       description: `
 enableActionColumn: true
 actionHeaderStyle: { minWidth: '100px' }
-actionColumnHeader: 'Actionsfsadfasdfas'
+actionColumnHeader: 'Actions'
 actionBtnOptions: []
       `.trim(),
     },

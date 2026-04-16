@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from '@storybook/react';
-import { DrawerModule } from './index';
+import { DrawerModule, DrawerProps } from './index';
 import DrawerTemplate from './Drawer.docs.mdx';
 import { useState } from 'react';
 import { HFNButton } from '../button';
@@ -26,7 +26,7 @@ const HFNDrawer = ({
   title,
   closeOnOutsideClick,
   drawerWidth,
-}) => {
+}: Omit<DrawerProps, 'open' | 'onClose'>) => {
   const [open, setOpen] = useState(false);
 
   return (
