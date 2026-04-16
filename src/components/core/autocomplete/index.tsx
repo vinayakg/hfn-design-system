@@ -183,10 +183,11 @@ export const Autocomplete: FC<AutocompleteProps> = ({
             .map((str) => str.trim())
         : [];
       return `${value?.name}, ${completeName?.join(', ')}`;
-    } else {
-      const label =
-        generateLabelFromPattern(value, optionLabelPattern) || value?.label;
+    } else if (optionLabelPattern) {
+      const label = generateLabelFromPattern(value, optionLabelPattern);
       return label;
+    } else {
+      return value?.label || '';
     }
   };
 
@@ -320,7 +321,7 @@ export const Autocomplete: FC<AutocompleteProps> = ({
                           ? getCityOption(opt)
                           : optionLabelPattern
                             ? generateLabelFromPattern(opt, optionLabelPattern)
-                            : opt?.label}
+                            : (opt?.label ?? '')}
                       </CommandItem>
                     );
                   })}
