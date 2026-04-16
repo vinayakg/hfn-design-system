@@ -48,6 +48,7 @@ export const Single: Story = {
     fetchProps: mockFetchProps,
     placeholder: 'Select a product…',
     allowClear: true,
+    optionLabelPattern: '{title}',
   },
 };
 

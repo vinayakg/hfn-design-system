@@ -66,6 +66,9 @@ const InputText = React.forwardRef<HTMLInputElement, InputTextProps>(
             id={name}
             name={name}
             type={inputType}
+            onWheel={
+              inputType === 'number' ? (e) => e.currentTarget.blur() : undefined
+            }
             ref={ref}
             required={required}
             onChange={handleChange}

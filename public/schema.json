@@ -346,6 +346,12 @@
         "type": "STRING",
         "description": "Custom CSS class names applied to the wrapper.",
         "value": ""
+      },
+      {
+        "name": "optionLabelPattern",
+        "type": "STRING",
+        "description": "A string pattern used to format the display label for each option",
+        "value": ""
       }
     ]
   },
@@ -1009,6 +1015,18 @@
         "name": "LinkComponent",
         "type": "CUSTOM",
         "description": "Custom link renderer for overriding default <SmartLink> behavior.",
+        "value": ""
+      },
+      {
+        "name": "showMobileToggleMenu",
+        "type": "BOOLEAN",
+        "description": "controls whether the mobile hamburger menu toggle button is rendered. Defaults to 'true'.",
+        "value": "true | false"
+      },
+      {
+        "name": "onMenuToggle",
+        "type": "STRING",
+        "description": "controls whether the mobile hamburger menu toggle button is rendered. Defaults to 'true'.",
         "value": ""
       }
     ]
@@ -4554,6 +4572,12 @@
       "type": "BOOLEAN",
       "description": "Determines whether the drawer should close when the user interacts outside the drawer or drags it toward the closing direction.",
       "value": "true | false"
+    },
+    {
+      "name": "drawerWidth",
+      "type": "CUSTOM",
+      "description": "Controls the width of the left and right drawer. Accepts 'sm', 'md', or 'lg'.",
+      "value": "sm | md | lg"
     }
   ]
 }

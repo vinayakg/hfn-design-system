@@ -102,6 +102,7 @@ export const DataTable: React.FC<DataTableProps> = ({
 
   const pageLevelClientSort = options.pageLevelClientSort || false;
   const _actionHeaderStyle = options.actionHeaderStyle;
+  const _actionColumnHeader = options.actionColumnHeader || 'Actions';
 
   // Helper functions
   const getStateValues = useCallback(
@@ -679,6 +680,7 @@ export const DataTable: React.FC<DataTableProps> = ({
         onSelectionChange={_onSelectionChange}
         onSelectAll={handleSelectAll}
         enableSelectAll={enableSelectAll}
+        actionColumnHeader={_actionColumnHeader}
       />
     );
   };
@@ -720,6 +722,7 @@ export const DataTable: React.FC<DataTableProps> = ({
         onSelectionChange={_onSelectionChange}
         onSelectAll={handleSelectAll}
         enableSelectAll={enableSelectAll}
+        actionColumnHeader={_actionColumnHeader}
       />
     );
   };
