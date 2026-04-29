@@ -63,6 +63,8 @@ export const SingleSelect: StoryObj<typeof InputSelect> = {
     options,
     multiple: false,
     placeholder: 'Select a fruit',
+    optionLabelPattern: '{label}, {name}, {id}',
+    selected: { value: 'date', label: 'Date' },
   },
   argTypes: {
     multiple: { control: false }, // Disable the switch in UI
@@ -83,6 +85,8 @@ export const MultiSelect: StoryObj<typeof InputSelect> = {
       optionValueKey: 'id',
       headers: {},
     },
+    selected: { value: 'date', label: 'Date' },
+    optionLabelPattern: '{label}, {name}, {id}',
   },
   argTypes: {
     multiple: { control: false }, // Disable the switch in UI

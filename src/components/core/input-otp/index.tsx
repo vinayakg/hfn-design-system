@@ -88,19 +88,17 @@ export const InputOtp = ({
       <div
         className={`${colorBg} text-white flex flex-col items-center gap-3 py-8`}
       >
-        <div className="h-12 w-12 rounded-full bg-white/20 flex items-center justify-center">
+        <div className="h-[64px] w-[64px] rounded-full bg-white/20 flex items-center justify-center">
           <HFNIcon
             color="#ffffff"
             name={variants[variant].icon as keyof typeof ICONS}
-            size={22}
+            size={24}
           />
         </div>
 
-        <h2 className="text-xl font-semibold">
-          Verify Your {variants[variant].text}
-        </h2>
+        <h2 className="hfn-title-lg">Verify Your {variants[variant].text}</h2>
 
-        <p className="text-sm text-blue-100 text-center max-w-xs">
+        <p className="hfn-display-3 text-blue-100 text-center max-w-xs">
           We’ve sent a One-Time Password (OTP) to your {variants[variant].text}
           {variant === 'mail' ? ' address' : ''}. Please enter the {maxLength}
           -digit code below to verify your {variants[variant].text}.
@@ -108,7 +106,7 @@ export const InputOtp = ({
       </div>
 
       <div className="py-8 flex flex-col items-center gap-4">
-        <p className="text-sm text-gray-300">
+        <p className="hfn-display-3 text-gray-300">
           Enter the verification code below
         </p>
 

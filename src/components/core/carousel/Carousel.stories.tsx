@@ -285,8 +285,14 @@ const eventHeroSlides: EventHeroSlide[] = [
     date: 'October 10-12, 2025',
     location: 'Kanha Shanti Vanam, Hyderabad, India',
     image: 'https://heartfulness.org/in-en/celebrations/Bhandara2.png',
-    buttonLabel: 'Register Now',
-    onButtonClick: () => {},
+
+    buttonProps: {
+      buttonLabel: 'Register Now',
+      onButtonClick: () => {},
+      variant: 'solid',
+      color: 'primary',
+      disabled: false,
+    },
   },
   {
     id: 2,
@@ -294,7 +300,13 @@ const eventHeroSlides: EventHeroSlide[] = [
     date: 'November 15-17, 2025',
     location: 'Kanha Shanti Vanam, Hyderabad, India',
     image: 'https://heartfulness.org/in-en/celebrations/Bhandara2.png',
-    buttonLabel: 'Register Now',
+    buttonProps: {
+      buttonLabel: 'Register Now',
+      onButtonClick: () => {},
+      variant: 'solid',
+      color: 'primary',
+      disabled: false,
+    },
   },
   {
     id: 3,
@@ -302,7 +314,13 @@ const eventHeroSlides: EventHeroSlide[] = [
     date: 'December 5-7, 2025',
     location: 'Kanha Shanti Vanam, Hyderabad, India',
     image: 'https://heartfulness.org/in-en/celebrations/Bhandara2.png',
-    buttonLabel: 'Register Now',
+    buttonProps: {
+      buttonLabel: 'Register Now',
+      onButtonClick: () => {},
+      variant: 'solid',
+      color: 'primary',
+      disabled: true,
+    },
   },
 ];
 

@@ -241,3 +241,5 @@ export {
   DrawerModule as HFNDrawer,
   type DrawerProps,
 } from './components/core/drawer';
+
+export { SidebarModule as HFNSidebar } from './components/core/sidebar';

@@ -86,8 +86,20 @@ export interface EventHeroSlide {
   location: string;
   image: string;
   imageAlt?: string;
-  buttonLabel?: string;
-  onButtonClick?: () => void;
+  buttonProps?: {
+    buttonLabel?: string;
+    onButtonClick?: () => void;
+    variant?: 'solid' | 'outline' | 'text';
+    color?:
+      | 'auto'
+      | 'primary'
+      | 'secondary'
+      | 'warning'
+      | 'success'
+      | 'error'
+      | 'default';
+    disabled?: boolean;
+  };
   buttonUrl?: string;
   buttonNewTab?: boolean;
 }

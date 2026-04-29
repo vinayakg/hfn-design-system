@@ -234,7 +234,7 @@ function Sidebar({
           // Adjust the padding for floating and inset variants.
           variant === 'floating' || variant === 'inset'
             ? 'p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]'
-            : 'group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l',
+            : 'group-data-[collapsible=icon]:w-(--sidebar-width-icon) border-gray-50 group-data-[side=left]:border-r group-data-[side=right]:border-l',
           className
         )}
         {...props}
@@ -274,6 +274,17 @@ function SidebarTrigger({
       <Menu className={cn('text-black-500 border-black-500', className)} />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
+    // <HFNButton
+    //   className='border rounded bg-gray-100'
+    //   color="#000"
+    //   iconName="chevron-right"
+    //   variant="text"
+    //   onClick={(event) => {
+    //     onClick?.(event);
+    //     toggleSidebar();
+    //   }}
+    //   size="md"
+    // />
   );
 }
 
@@ -644,7 +655,7 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<'ul'>) {
       data-slot="sidebar-menu-sub"
       data-sidebar="menu-sub"
       className={cn(
-        'border-sidebar-border mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l px-2.5 py-0.5',
+        'border-sidebar-border mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 px-2.5 py-0.5',
         'group-data-[collapsible=icon]:hidden',
         className
       )}

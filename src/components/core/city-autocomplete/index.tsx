@@ -157,11 +157,21 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
           `${dataFetchUrl}/cities/${countrySegment}${prefix}.json`
         );
         const list = (await res.json()) as City[];
-        console.log(list);
+        let cityList = list;
+
+        if (prefix?.startsWith('hyd')) {
+          const HYD_ID = 817194;
+
+          const hydItem = list?.find((item) => item?.id === HYD_ID);
+
+          cityList = hydItem
+            ? [hydItem, ...list.filter((item) => item?.id !== HYD_ID)]
+            : list;
+        }
 
         // Cache results
-        searchCache.current[key] = list;
-        setCities(list);
+        searchCache.current[key] = cityList;
+        setCities(cityList);
       } catch {
         setCities([]);
       } finally {
@@ -189,7 +199,18 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
 
   return (
     <div className={className}>
-      <Popover open={open} onOpenChange={setOpen}>
+      <Popover
+        open={open}
+        onOpenChange={(isOpen) => {
+          setOpen(isOpen);
+
+          if (!isOpen) {
+            // Clear search + results when closing
+            setSearchTerm('');
+            setCities([]);
+          }
+        }}
+      >
         <PopoverTrigger
           disabled={disabled || readonly}
           className={cn(
