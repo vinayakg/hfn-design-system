@@ -210,6 +210,16 @@ export const coreData = [
     route: '?path=/docs/components-modal--docs',
   },
   {
+    id: 'sidebar',
+    title: 'Sidebar',
+    description:
+      'A responsive sidebar built on shadcn Sidebar primitives. Supports collapsible icon mode, nested menu items, a brand switcher header, and a user profile footer.',
+    imageSrc:
+      'https://primary-assets.heartfulness.org/strapi-assets/Skeleton_8d9b95cff1.png',
+    imageAlt: 'Sidebar',
+    route: '?path=/docs/components-sidebar--docs',
+  },
+  {
     id: 'skeleton',
     title: 'Skeleton',
     description:

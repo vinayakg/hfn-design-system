@@ -47,14 +47,12 @@ type Story = StoryObj<ModalProps>;
 export const Demo: Story = {
   args: {
     trigger: <HFNButton>Open Modal</HFNButton>,
-    // title: 'Modal Title',
     title: (
       <div className="flex flex-col gap-4 justify-center">
         <h2>Modal title</h2>
         <p>Description</p>
       </div>
     ),
-    // icon: 'check-circle',
     children: (
       <p className="hfn-p-6">
         Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo

@@ -64,7 +64,6 @@ export const SingleSelect: StoryObj<typeof InputSelect> = {
     multiple: false,
     placeholder: 'Select a fruit',
     optionLabelPattern: '{label}, {name}, {id}',
-    selected: { value: 'date', label: 'Date' },
   },
   argTypes: {
     multiple: { control: false }, // Disable the switch in UI

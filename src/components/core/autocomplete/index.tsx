@@ -44,6 +44,7 @@ export interface AutocompleteProps {
   invalid?: boolean;
   onSearch?: (term: string) => void;
   optionLabelPattern?: string;
+  shouldFilter?: boolean;
 }
 
 export const Autocomplete: FC<AutocompleteProps> = ({
@@ -59,6 +60,7 @@ export const Autocomplete: FC<AutocompleteProps> = ({
   multiple = false,
   invalid = false,
   optionLabelPattern,
+  shouldFilter = true,
 }) => {
   const isMulti = multiple === true;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -268,7 +270,7 @@ export const Autocomplete: FC<AutocompleteProps> = ({
           className="w-full max-w-none p-0 bg-white rounded-md shadow-md border-[var(--color-border)]"
           style={{ minWidth: 'var(--radix-popover-trigger-width)' }}
         >
-          <Command>
+          <Command shouldFilter={shouldFilter}>
             <CommandInput
               placeholder="Search..."
               value={searchTerm}

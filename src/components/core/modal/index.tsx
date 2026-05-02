@@ -94,9 +94,8 @@ export const Modal: React.FC<ModalProps> = ({
             ${size ? SIZE_CLASS_MAP[size] : 'w-[90%] max-w-md'}
           `}
           style={{
-            // width: width ?? '90%',
             width: isMobile
-              ? '90vw'
+              ? '95vw'
               : (width ?? (size ? SIZE_CLASS_MAP[size] : '90%')),
             maxWidth: isMobile ? '90vw' : '80vw',
             maxHeight: '90vh',

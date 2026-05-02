@@ -274,17 +274,6 @@ function SidebarTrigger({
       <Menu className={cn('text-black-500 border-black-500', className)} />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
-    // <HFNButton
-    //   className='border rounded bg-gray-100'
-    //   color="#000"
-    //   iconName="chevron-right"
-    //   variant="text"
-    //   onClick={(event) => {
-    //     onClick?.(event);
-    //     toggleSidebar();
-    //   }}
-    //   size="md"
-    // />
   );
 }
 

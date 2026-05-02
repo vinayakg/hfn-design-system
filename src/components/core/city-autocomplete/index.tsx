@@ -157,21 +157,10 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
           `${dataFetchUrl}/cities/${countrySegment}${prefix}.json`
         );
         const list = (await res.json()) as City[];
-        let cityList = list;
-
-        if (prefix?.startsWith('hyd')) {
-          const HYD_ID = 817194;
-
-          const hydItem = list?.find((item) => item?.id === HYD_ID);
-
-          cityList = hydItem
-            ? [hydItem, ...list.filter((item) => item?.id !== HYD_ID)]
-            : list;
-        }
 
         // Cache results
-        searchCache.current[key] = cityList;
-        setCities(cityList);
+        searchCache.current[key] = list;
+        setCities(list);
       } catch {
         setCities([]);
       } finally {
