@@ -1,5 +1,11 @@
 export const releaseData = [
   {
+    version: '1.0.12',
+    releaseDate: '2026-05-02',
+    enhancements: ['Released a new UI component: Sidebar.'],
+    bugFixes: ['Fixed issues with the Auto complete, Modal component.'],
+  },
+  {
     version: '1.0.11',
     releaseDate: '2026-04-15',
     bugFixes: [

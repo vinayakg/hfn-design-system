@@ -352,6 +352,12 @@
         "type": "STRING",
         "description": "A string pattern used to format the display label for each option",
         "value": ""
+      },
+      {
+        "name": "shouldFilter",
+        "type": "BOOLEAN",
+        "description": "Controls whether the internal Command component performs client-side filtering of options based on the search input. When set to true, the list is filtered locally using the input value. When false, filtering is expected to be handled externally (e.g., via API-driven search results), and all provided options are displayed as-is.",
+        "value": "true | false"
       }
     ]
   },
@@ -1261,6 +1267,12 @@
         "name": "height",
         "type": "STRING",
         "description": "Modal height (e.g. '400px', '80vh', 'auto'). Omit for auto height.",
+        "value": ""
+      },
+      {
+        "name": "size",
+        "type": "STRING",
+        "description": "Modal size (e.g. `'lg'`, `'md'`, `'sm'`).",
         "value": ""
       }
     ]
@@ -4578,6 +4590,34 @@
       "type": "CUSTOM",
       "description": "Controls the width of the left and right drawer. Accepts 'sm', 'md', or 'lg'.",
       "value": "sm | md | lg"
+    }
+  ]
+},
+{
+  "label": "Sidebar",
+  "name": "HFNSidebar",
+  "importText": "import { HFNSidebar } from '@hfn-uicore/core';",
+  "codeSnippet": "<HFNSidebar menuItems={menuItems} defaultOpen={true} topOffset={0} />",
+  "storybookUrl": "/play/?path=/docs/components-sidebar--docs",
+  "deprecated": false,
+  "props": [
+    {
+      "name": "menuItems",
+      "type": "STRING",
+      "description": "Defines the navigation structure of the sidebar. Each item includes id, text, url, optional icon, optional subItems (nested menu), and click handlers.",
+      "value": ""
+    },
+    {
+      "name": "defaultOpen",
+      "type": "BOOLEAN",
+      "description": "Controls whether the sidebar is expanded or collapsed by default when initially rendered.",
+      "value": "true | false"
+    },
+    {
+      "name": "topOffset",
+      "type": "STRING",
+      "description": "Specifies the top offset (in pixels) for the sidebar when using sticky positioning. Useful when aligning below headers or navbars.",
+      "value": ""
     }
   ]
 }

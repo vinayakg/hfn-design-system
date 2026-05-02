@@ -47,6 +47,7 @@ export interface InputSelectProps {
   className?: string;
   error?: boolean;
   searchIsAvailable?: boolean;
+  optionLabelPattern?: string;
 }
 
 export const InputSelect: React.FC<InputSelectProps> = ({
@@ -62,6 +63,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
   className,
   error = false,
   searchIsAvailable = false,
+  optionLabelPattern,
 }) => {
   const valueArr: SelectOption[] = React.useMemo(() => {
     if (!onChange) return [];
@@ -138,7 +140,39 @@ export const InputSelect: React.FC<InputSelectProps> = ({
       setOpen(false);
     }
   };
-
+  const getValueByPath = (
+    obj: SelectOption,
+    path: string
+  ): string | undefined => {
+    return path?.split('.')?.reduce<unknown>((acc, key) => {
+      if (acc && typeof acc === 'object') {
+        return (acc as Record<string, unknown>)[key];
+      }
+      return undefined;
+    }, obj) as string | undefined;
+  };
+  const hasOnlyLabelAndValue = (obj) => {
+    const keys = Object.keys(obj);
+    return (
+      keys.length === 2 && keys.includes('label') && keys.includes('value')
+    );
+  };
+  const generateLabelFromPattern = (
+    item: SelectOption,
+    pattern: string
+  ): string => {
+    if (!pattern) return item.label;
+    const isOnlyLabelValue = hasOnlyLabelAndValue(item);
+    if (isOnlyLabelValue) return item?.label || '';
+    return pattern
+      .replace(/{(.*?)}/g, (_, key) => {
+        const value = getValueByPath(item, key.trim());
+        return value ?? '';
+      })
+      .replace(/,\s*,/g, ',')
+      .replace(/(^,|,$)/g, '')
+      .trim();
+  };
   //
   // 4) render
   //
@@ -148,7 +182,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
         <PopoverTrigger
           disabled={disabled || readonly}
           className={cn(
-            'w-full trigger-wrapper text-[#333] text-sm h-[40px] min-w-[60px] rounded-[8px] border border-[var(--color-border)] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer',
+            'w-full trigger-wrapper text-[#333] text-sm min-h-[40px] min-w-[60px] rounded-[8px] border border-[var(--color-border)] bg-white px-2 py-2 !text-base text-[#4C4748] cursor-pointer',
             error ? 'border-red-500' : 'border-[var(--color-border)]',
             className
           )}
@@ -176,7 +210,9 @@ export const InputSelect: React.FC<InputSelectProps> = ({
                           className="mr-1"
                         />
                       )}
-                      <span className="mr-1 cursor-default">{v.label}</span>
+                      <span className="mr-1 cursor-default">
+                        {generateLabelFromPattern(v, optionLabelPattern)}
+                      </span>
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
@@ -192,7 +228,7 @@ export const InputSelect: React.FC<InputSelectProps> = ({
                 </div>
               ) : (
                 // single: just the label + optional icon
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 min-w-0">
                   {valueArr[0].icon && (
                     <HFNIcon
                       name={valueArr[0].icon}
@@ -200,7 +236,9 @@ export const InputSelect: React.FC<InputSelectProps> = ({
                       color="currentColor"
                     />
                   )}
-                  <span className="selectedValue">{valueArr[0].label}</span>
+                  <span className="selectedValue truncate">
+                    {generateLabelFromPattern(valueArr[0], optionLabelPattern)}
+                  </span>
                 </div>
               )
             ) : (
@@ -257,7 +295,9 @@ export const InputSelect: React.FC<InputSelectProps> = ({
                           className="mr-2"
                         />
                       )}
-                      <span>{opt.label}</span>
+                      <span>
+                        {generateLabelFromPattern(opt, optionLabelPattern)}
+                      </span>
                       <Check
                         className={cn(
                           'ml-auto h-4 w-4 transition-opacity',

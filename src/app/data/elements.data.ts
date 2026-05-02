@@ -6,7 +6,7 @@ export const elementsData = [
       'Text input that suggests options as the user types, helping them find items.',
     imageSrc:
       'https://primary-assets.heartfulness.org/strapi-assets/Auto_Complete_e3aef62378.png',
-    route: 'path=/docs/elements-autocomplete--docs',
+    route: '?path=/docs/elements-autocomplete--docs',
     imageAlt: 'AutoComplete',
   },
   {

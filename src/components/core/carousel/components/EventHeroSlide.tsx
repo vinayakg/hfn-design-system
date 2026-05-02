@@ -8,7 +8,7 @@ import type { EventHeroSlide as EventHeroSlideType } from '../types';
 const EventHeroSlideComponent: React.FC<{
   slide: EventHeroSlideType;
 }> = ({ slide }) => {
-  const ctaButton = slide.buttonLabel ? (
+  const ctaButton = slide.buttonProps ? (
     slide.buttonUrl ? (
       <SmartLink
         href={slide.buttonUrl}
@@ -16,18 +16,21 @@ const EventHeroSlideComponent: React.FC<{
         className="block"
       >
         <HFNButton
-          label={slide.buttonLabel}
-          variant="solid"
-          color="primary"
+          label={slide?.buttonProps?.buttonLabel}
+          variant={slide?.buttonProps?.variant || 'solid'}
+          color={slide?.buttonProps?.color || 'primary'}
+          onClick={slide?.buttonProps?.onButtonClick}
+          disabled={slide?.buttonProps?.disabled || false}
           className="hfn-py-3 hfn-px-8 rounded-lg"
         />
       </SmartLink>
     ) : (
       <HFNButton
-        label={slide.buttonLabel}
-        variant="solid"
-        color="primary"
-        onClick={slide.onButtonClick}
+        label={slide?.buttonProps?.buttonLabel}
+        variant={slide?.buttonProps?.variant || 'solid'}
+        color={slide?.buttonProps?.color || 'primary'}
+        onClick={slide?.buttonProps?.onButtonClick}
+        disabled={slide?.buttonProps?.disabled || false}
         className="hfn-py-3 hfn-px-8 rounded-lg"
       />
     )

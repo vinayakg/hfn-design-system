@@ -1,0 +1,48 @@
+import { Meta, Canvas, Story } from '@storybook/addon-docs'
+import { SidebarModule } from './index'
+
+<Meta
+  title="Components/Sidebar"
+  component={SidebarModule}
+  parameters={{
+    docs: {
+      description: {
+        component: 'A responsive sidebar built on shadcn Sidebar primitives. Supports **collapsible icon mode**, nested menu items, a brand switcher header, and a user profile footer.',
+      },
+    },
+  }}
+/>
+
+# Sidebar
+
+## Props
+
+- **menuItems** (`MenuItem[]`)  
+  Array of navigation items. Each item supports:
+  - `id` → Unique numeric identifier  
+  - `text` → Label displayed in the sidebar  
+  - `url` → Navigation href  
+  - `icon` → Lucide icon component rendered to the left of the label  
+  - `newTab` → Opens the link in a new tab when `true`  
+  - `subItems` → Nested `MenuItem[]` — renders an expandable sub-list with a chevron toggle  
+  - `onMenuItemClick` → Callback fired when `url` is empty
+
+- **defaultOpen** (`boolean`)  
+  Sets the initial open state of the sidebar. Defaults to `true`.
+
+- **topOffset** (`number`)  
+  Specifies the top offset (in pixels) for the sidebar when using sticky positioning. Useful when aligning below headers or navbars.
+
+---
+
+## Import
+
+`import { HFNSidebar } from '@hfn-uicore/core';`
+
+---
+
+## Example
+
+<Canvas>
+  <Story name="Default" />
+</Canvas>

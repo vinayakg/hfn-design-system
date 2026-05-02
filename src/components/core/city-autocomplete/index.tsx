@@ -157,7 +157,6 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
           `${dataFetchUrl}/cities/${countrySegment}${prefix}.json`
         );
         const list = (await res.json()) as City[];
-        console.log(list);
 
         // Cache results
         searchCache.current[key] = list;
@@ -189,7 +188,18 @@ export const CityAutocomplete: React.FC<CityAutocompleteProps> = ({
 
   return (
     <div className={className}>
-      <Popover open={open} onOpenChange={setOpen}>
+      <Popover
+        open={open}
+        onOpenChange={(isOpen) => {
+          setOpen(isOpen);
+
+          if (!isOpen) {
+            // Clear search + results when closing
+            setSearchTerm('');
+            setCities([]);
+          }
+        }}
+      >
         <PopoverTrigger
           disabled={disabled || readonly}
           className={cn(
