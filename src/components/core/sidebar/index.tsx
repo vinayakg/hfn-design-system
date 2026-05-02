@@ -317,7 +317,7 @@ export const SidebarModule = ({
   });
   const [isMobile, setIsMobile] = useState(false);
 
-  // ✅ Re-sync when pathname prop changes (SPA navigation)
+  // Re-sync when pathname prop changes (SPA navigation)
   useEffect(() => {
     const syncFromUrl = () => {
       const idFromUrl = findActiveId(menuItems, window.location.pathname);
