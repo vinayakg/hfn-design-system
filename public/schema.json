@@ -1268,12 +1268,6 @@
         "type": "STRING",
         "description": "Modal height (e.g. '400px', '80vh', 'auto'). Omit for auto height.",
         "value": ""
-      },
-      {
-        "name": "size",
-        "type": "STRING",
-        "description": "Modal size (e.g. `'lg'`, `'md'`, `'sm'`).",
-        "value": ""
       }
     ]
   },

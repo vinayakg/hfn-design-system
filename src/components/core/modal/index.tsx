@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import * as RadixDialog from '@radix-ui/react-dialog';
 import { HFNIcon, IconName } from '../icon';
 
-export type ModalSize = 'sm' | 'md' | 'lg';
 export type ModalProps = {
   trigger?: React.ReactNode;
   title?: React.ReactNode;
@@ -21,14 +20,8 @@ export type ModalProps = {
   width?: string;
   /** Modal height (e.g. '400px', '80vh', 'auto'). Default: auto */
   height?: string;
-  size?: ModalSize;
 };
 
-const SIZE_CLASS_MAP: Record<ModalSize, string> = {
-  sm: '40vw',
-  md: '60vw',
-  lg: '80vw',
-};
 export const Modal: React.FC<ModalProps> = ({
   trigger,
   title,
@@ -44,25 +37,12 @@ export const Modal: React.FC<ModalProps> = ({
   closeOnEscapeKeyDown = true,
   width,
   height,
-  size = 'sm',
 }) => {
-  const [isMobile, setIsMobile] = useState(false);
-
   // Handle controlled/uncontrolled open  fire onClose when it actually closes.
   const handleOpenChange = (isOpen: boolean) => {
     onOpenChange?.(isOpen);
     if (!isOpen) onClose?.();
   };
-
-  useEffect(() => {
-    const media = window.matchMedia(`(max-width: 640px)`);
-
-    const listener = () => setIsMobile(media.matches);
-    listener();
-
-    media.addEventListener('change', listener);
-    return () => media.removeEventListener('change', listener);
-  }, []);
 
   return (
     <RadixDialog.Root
@@ -88,17 +68,12 @@ export const Modal: React.FC<ModalProps> = ({
             shadow-lg
             transform -translate-x-1/2 -translate-y-1/2
             focus:outline-none
-            overflow-hidden         
-            flex flex-col          
+            overflow-hidden
             z-50
-            ${size ? SIZE_CLASS_MAP[size] : 'w-[90%] max-w-md'}
           `}
           style={{
-            width: isMobile
-              ? '95vw'
-              : (width ?? (size ? SIZE_CLASS_MAP[size] : '90%')),
-            maxWidth: isMobile ? '90vw' : '80vw',
-            maxHeight: '80vh',
+            width: width ?? '90%',
+            maxWidth: width ? undefined : '28rem',
             ...(height && { height }),
           }}
         >
@@ -136,11 +111,9 @@ export const Modal: React.FC<ModalProps> = ({
           )}
 
           {/* CONTENT */}
-          <div className="overflow-auto flex-1">
-            <RadixDialog.Description asChild>
-              <div className="text-sm hfn-text-normal">{children}</div>
-            </RadixDialog.Description>
-          </div>
+          <RadixDialog.Description asChild>
+            <div className="text-sm hfn-text-normal">{children}</div>
+          </RadixDialog.Description>
         </RadixDialog.Content>
       </RadixDialog.Portal>
     </RadixDialog.Root>
