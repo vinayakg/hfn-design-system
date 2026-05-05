@@ -17,7 +17,8 @@ export interface DataLoaderResult {
 export const loadTableData = async (
   config: DataLoaderConfig,
   lazyParams: LazyParams,
-  additionalPayload?: any
+  additionalPayload?: any,
+  signal?: AbortSignal
 ): Promise<DataLoaderResult> => {
   try {
     if (config.url && config.method) {
@@ -38,7 +39,7 @@ export const loadTableData = async (
       }`;
 
       const tableResponse = await config.url[config.method](
-        { lazyEvent: lazyEvent },
+        { lazyEvent: lazyEvent, signal },
         config.urlPath || serviceParams,
         config.payload,
         additionalPayload

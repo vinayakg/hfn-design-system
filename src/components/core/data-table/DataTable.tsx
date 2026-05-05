@@ -51,6 +51,9 @@ export const DataTable: React.FC<DataTableProps> = ({
 
   const toolBarRef = useRef<ToolbarHandle>(null);
   const searchTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const isMounted = useRef(false);
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const filterDebounceRef = useRef<NodeJS.Timeout | null>(null);
 
   // State
   const [state, setState] = useState({
@@ -175,6 +178,11 @@ export const DataTable: React.FC<DataTableProps> = ({
   // Load data function
   const loadData = useCallback(
     async (additionalPayload?: any) => {
+      // Abort any in-flight API request before starting a new one
+      abortControllerRef.current?.abort();
+      abortControllerRef.current = new AbortController();
+      const { signal } = abortControllerRef.current;
+
       setState((prev) => ({ ...prev, loading: true }));
 
       // Check if static data is provided
@@ -271,8 +279,12 @@ export const DataTable: React.FC<DataTableProps> = ({
             payload: state.payload,
           },
           state.lazyParams,
-          { ...propPayload, ...additionalPayload }
+          { ...propPayload, ...additionalPayload },
+          signal
         );
+
+        // Discard response if a newer request has already been fired
+        if (signal.aborted) return;
 
         setState((prev) => ({
           ...prev,
@@ -502,10 +514,21 @@ export const DataTable: React.FC<DataTableProps> = ({
           matchMode = 'contains';
       }
 
-      // Trigger filter with complete lazyParams
-      const filters = { ...state.lazyParams.filters };
-      filters[filterField] = { value: value, matchMode };
-      onFilter({ ...state.lazyParams, filters });
+      const trimmedValue = typeof value === 'string' ? value.trim() : value;
+
+      const applyFilter = () => {
+        const filters = { ...state.lazyParams.filters };
+        filters[filterField] = { value: trimmedValue, matchMode };
+        onFilter({ ...state.lazyParams, filters });
+      };
+
+      // Debounce free-text inputs to avoid firing on every keystroke
+      if (type === 'text' || type === 'autoComplete') {
+        if (filterDebounceRef.current) clearTimeout(filterDebounceRef.current);
+        filterDebounceRef.current = setTimeout(applyFilter, 400);
+      } else {
+        applyFilter();
+      }
     },
     [state.lazyParams, onFilter]
   );
@@ -609,9 +632,9 @@ export const DataTable: React.FC<DataTableProps> = ({
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      if (searchTimeoutRef.current) {
-        clearTimeout(searchTimeoutRef.current);
-      }
+      if (searchTimeoutRef.current) clearTimeout(searchTimeoutRef.current);
+      if (filterDebounceRef.current) clearTimeout(filterDebounceRef.current);
+      abortControllerRef.current?.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); // Only run on mount
@@ -643,7 +666,12 @@ export const DataTable: React.FC<DataTableProps> = ({
   }, [state.lazyParams, state.first, state.rows, state.currentPage]);
 
   // Effect to reload data when activeTab or searchValue changes
+  // isMounted skips the first execution — the mount effect already handles initial load
   useEffect(() => {
+    if (!isMounted.current) {
+      isMounted.current = true;
+      return;
+    }
     loadData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.activeTab, state.searchValue]);
