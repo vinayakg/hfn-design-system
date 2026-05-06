@@ -4612,6 +4612,12 @@
       "type": "STRING",
       "description": "Specifies the top offset (in pixels) for the sidebar when using sticky positioning. Useful when aligning below headers or navbars.",
       "value": ""
+    },
+    {
+      "name": "LinkComponent",
+      "type": "CUSTOM",
+      "description": "Custom link renderer for overriding default <SmartLink> behavior.",
+      "value": ""
     }
   ]
 }
