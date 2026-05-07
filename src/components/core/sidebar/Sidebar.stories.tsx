@@ -19,13 +19,13 @@ const menu = [
   {
     id: 1,
     text: 'Playground',
-    url: '/page-one',
+    url: '',
     icon: 'package',
   },
   {
     id: 2,
     text: 'Models',
-    url: '/page-one',
+    url: '',
     icon: 'user',
     subItems: [
       { id: 21, text: 'Genesis', url: '', icon: 'user' },
@@ -35,13 +35,13 @@ const menu = [
   {
     id: 3,
     text: 'Documentation',
-    url: '/page-one',
+    url: '',
     icon: 'file-text',
   },
   {
     id: 4,
     text: 'Settings',
-    url: '/page-one',
+    url: '',
     icon: 'settings',
     newTab: true,
   },
