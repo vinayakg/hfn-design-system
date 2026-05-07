@@ -4,7 +4,7 @@ import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 import { CheckIcon } from 'lucide-react';
 
 const checkboxStyles = cva(
-  ['rounded', 'focus:outline-none', 'cursor-pointer'],
+  ['rounded', 'focus:outline-none', 'cursor-pointer', 'shrink-0'],
   {
     variants: {
       size: {
@@ -70,7 +70,7 @@ export const Checkbox = React.forwardRef<
     ref
   ) => {
     const wrapperClasses = [
-      'inline-flex items-center space-x-2',
+      'inline-flex items-start space-x-2 cursor-pointer',
       disabled && 'cursor-not-allowed opacity-60',
     ]
       .filter(Boolean)

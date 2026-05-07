@@ -109,10 +109,17 @@ const typographyTableData = [
     textStyle: 'Sample Text',
     className: 'hfn-h1',
     description: (
-      <div>
-        Used for prominent page titles that represent
-        <br />
-        the main topic or purpose of the page.
+      <div className="flex flex-col gap-2">
+        <div>
+          Used for prominent page titles that represent
+          <br />
+          the main topic or purpose of the page.
+        </div>
+        <div>
+          <p>lg / Font Weight: 700 / Size: 64px / Line Height: 80px</p>
+          <p>md / Font Weight: 700 / Size: 44px / Line Height: 60px</p>
+          <p>sm / Font Weight: 700 / Size: 24px / Line Height: 34px</p>
+        </div>
       </div>
     ),
   },
@@ -120,10 +127,17 @@ const typographyTableData = [
     textStyle: 'Sample Text',
     className: 'hfn-h2',
     description: (
-      <div>
-        Typically used for key section headings that
-        <br />
-        introduce major content areas within a page.
+      <div className="flex flex-col gap-2">
+        <div>
+          Typically used for key section headings that
+          <br />
+          introduce major content areas within a page.
+        </div>
+        <div>
+          <p>lg / Font Weight: 700 / Size: 48px / Line Height: 64px</p>
+          <p>md / Font Weight: 600 / Size: 34px / Line Height: 46px</p>
+          <p>sm / Font Weight: 600 / Size: 22px / Line Height: 30px</p>
+        </div>
       </div>
     ),
   },
@@ -131,10 +145,17 @@ const typographyTableData = [
     textStyle: 'Sample Text',
     className: 'hfn-h3',
     description: (
-      <div>
-        Used for organizing related information within
-        <br />
-        sections and improving content readability.
+      <div className="flex flex-col gap-2">
+        <div>
+          Used for organizing related information within
+          <br />
+          sections and improving content readability.
+        </div>
+        <div>
+          <p>lg / Font Weight: 700 / Size: 32px / Line Height: 48px</p>
+          <p>md / Font Weight: 600 / Size: 24px / Line Height: 34px</p>
+          <p>sm / Font Weight: 600 / Size: 18px / Line Height: 24px</p>
+        </div>
       </div>
     ),
   },
@@ -142,10 +163,17 @@ const typographyTableData = [
     textStyle: 'Sample Text',
     className: 'hfn-h4',
     description: (
-      <div>
-        Suitable for highlighting smaller content blocks
-        <br />
-        such as feature headings or grouped information.
+      <div className="flex flex-col gap-2">
+        <div>
+          Suitable for highlighting smaller content blocks
+          <br />
+          such as feature headings or grouped information.
+        </div>
+        <div>
+          <p>lg / Font Weight: 700 / Size: 24px / Line Height: 36px</p>
+          <p>md / Font Weight: 600 / Size: 20px / Line Height: 24px</p>
+          <p>sm / Font Weight: 600 / Size: 20px / Line Height: 24px</p>
+        </div>
       </div>
     ),
   },
@@ -153,10 +181,17 @@ const typographyTableData = [
     textStyle: 'Sample Text',
     className: 'hfn-h5',
     description: (
-      <div>
-        Often used for titles in components like cards,
-        <br />
-        panels, or smaller UI modules.
+      <div className="flex flex-col gap-2">
+        <div>
+          Often used for titles in components like cards,
+          <br />
+          panels, or smaller UI modules.
+        </div>
+        <div>
+          <p>lg / Font Weight: 700 / Size: 20px / Line Height: 30px</p>
+          <p>md / Font Weight: 600 / Size: 18px / Line Height: 24px</p>
+          <p>sm / Font Weight: 600 / Size: 18px / Line Height: 24px</p>
+        </div>
       </div>
     ),
   },
@@ -164,10 +199,17 @@ const typographyTableData = [
     textStyle: 'Sample Text',
     className: 'hfn-h6',
     description: (
-      <div>
-        Used for subtle headings, labels, or supporting
-        <br />
-        text within compact interface elements.
+      <div className="flex flex-col gap-2">
+        <div>
+          Used for subtle headings, labels, or supporting
+          <br />
+          text within compact interface elements.
+        </div>
+        <div>
+          <p>lg / Font Weight: 700 / Size: 18px / Line Height: 26px</p>
+          <p>md / Font Weight: 600 / Size: 16px / Line Height: 24px</p>
+          <p>sm / Font Weight: 600 / Size: 16px / Line Height: 24px</p>
+        </div>
       </div>
     ),
   },
@@ -182,6 +224,7 @@ const dataTable = (tableData, title) => {
         enableCardsView: true,
         layout: 'list',
         columns,
+        enableActionColumn: false,
         toolBarBtnOptions: {
           title,
           showTabs: false,
@@ -246,12 +289,19 @@ const textVariantsTableData = [
     textStyle: 'Sample Text',
     className: 'hfn-title-lg',
     description: (
-      <div>
-        Large sub-heading style used for section titles
-        <br />
-        or prominent sub-titles within a page to
-        <br />
-        structure content clearly.
+      <div className="flex flex-col gap-2">
+        <div>
+          Large sub-heading style used for section titles
+          <br />
+          or prominent sub-titles within a page to
+          <br />
+          structure content clearly.
+        </div>
+        <div>
+          <p>lg / Font Weight: 600 / Size: 16px / Line Height: 24px</p>
+          <p>md / Font Weight: 600 / Size: 16px / Line Height: 24px</p>
+          <p>sm / Font Weight: 600 / Size: 16px / Line Height: 24px</p>
+        </div>
       </div>
     ),
   },
@@ -259,12 +309,19 @@ const textVariantsTableData = [
     textStyle: 'Sample Text',
     className: 'hfn-title-md',
     description: (
-      <div>
-        Medium sub-heading style used for smaller
-        <br />
-        section titles or supporting headings to
-        <br />
-        organize content hierarchy.
+      <div className="flex flex-col gap-2">
+        <div>
+          Medium sub-heading style used for smaller
+          <br />
+          section titles or supporting headings to
+          <br />
+          organize content hierarchy.
+        </div>
+        <div>
+          <p>lg / Font Weight: 600 / Size: 14px / Line Height: 22px</p>
+          <p>md / Font Weight: 600 / Size: 14px / Line Height: 22px</p>
+          <p>sm / Font Weight: 600 / Size: 14px / Line Height: 22px</p>
+        </div>
       </div>
     ),
   },
@@ -272,12 +329,19 @@ const textVariantsTableData = [
     textStyle: 'Sample Text',
     className: 'hfn-display-1',
     description: (
-      <div>
-        Primary display text used within content areas
-        <br />
-        (paragraphs) to highlight key information
-        <br />
-        or important messages.
+      <div className="flex flex-col gap-2">
+        <div>
+          Primary display text used within content areas
+          <br />
+          (paragraphs) to highlight key information
+          <br />
+          or important messages.
+        </div>
+        <div>
+          <p>lg / Font Weight: 400 / Size: 16px / Line Height: 24px</p>
+          <p>md / Font Weight: 400 / Size: 16px / Line Height: 24px</p>
+          <p>sm / Font Weight: 400 / Size: 16px / Line Height: 24px</p>
+        </div>
       </div>
     ),
   },
@@ -285,12 +349,19 @@ const textVariantsTableData = [
     textStyle: 'Sample Text',
     className: 'hfn-display-2',
     description: (
-      <div>
-        Secondary display text used in body content
-        <br />
-        to emphasize important statements or
-        <br />
-        supporting highlights.
+      <div className="flex flex-col gap-2">
+        <div>
+          Secondary display text used in body content
+          <br />
+          to emphasize important statements or
+          <br />
+          supporting highlights.
+        </div>
+        <div>
+          <p>lg / Font Weight: 600 / Size: 16px / Line Height: 24px</p>
+          <p>md / Font Weight: 600 / Size: 16px / Line Height: 24px</p>
+          <p>sm / Font Weight: 600 / Size: 16px / Line Height: 24px</p>
+        </div>
       </div>
     ),
   },
@@ -298,12 +369,19 @@ const textVariantsTableData = [
     textStyle: 'Sample Text',
     className: 'hfn-display-3',
     description: (
-      <div>
-        Compact display text used within content
-        <br />
-        to draw attention to smaller but
-        <br />
-        meaningful information.
+      <div className="flex flex-col gap-2">
+        <div>
+          Compact display text used within content
+          <br />
+          to draw attention to smaller but
+          <br />
+          meaningful information.
+        </div>
+        <div>
+          <p>lg / Font Weight: 400 / Size: 14px / Line Height: 24px</p>
+          <p>md / Font Weight: 400 / Size: 14px / Line Height: 24px</p>
+          <p>sm / Font Weight: 400 / Size: 14px / Line Height: 24px</p>
+        </div>
       </div>
     ),
   },
@@ -311,12 +389,19 @@ const textVariantsTableData = [
     textStyle: 'Sample Text',
     className: 'hfn-display-4',
     description: (
-      <div>
-        Subtle display text used in content areas
-        <br />
-        for low emphasis highlights within
-        <br />
-        paragraphs or components.
+      <div className="flex flex-col gap-2">
+        <div>
+          Subtle display text used in content areas
+          <br />
+          for low emphasis highlights within
+          <br />
+          paragraphs or components.
+        </div>
+        <div>
+          <p>lg / Font Weight: 600 / Size: 14px / Line Height: 24px</p>
+          <p>md / Font Weight: 600 / Size: 14px / Line Height: 24px</p>
+          <p>sm / Font Weight: 600 / Size: 14px / Line Height: 24px</p>
+        </div>
       </div>
     ),
   },
@@ -324,12 +409,19 @@ const textVariantsTableData = [
     textStyle: 'Sample Text',
     className: 'hfn-caption',
     description: (
-      <div>
-        Small text used for captions, helper text,
-        <br />
-        annotations, or additional context
-        <br />
-        within content.
+      <div className="flex flex-col gap-2">
+        <div>
+          Small text used for captions, helper text,
+          <br />
+          annotations, or additional context
+          <br />
+          within content.
+        </div>
+        <div>
+          <p>lg / Font Weight: 500 / Size: 12px / Line Height: 24px</p>
+          <p>md / Font Weight: 500 / Size: 12px / Line Height: 24px</p>
+          <p>sm / Font Weight: 500 / Size: 12px / Line Height: 24px</p>
+        </div>
       </div>
     ),
   },
@@ -337,12 +429,19 @@ const textVariantsTableData = [
     textStyle: 'Sample Text',
     className: 'hfn-overline',
     description: (
-      <div>
-        Uppercase label text used above headings
-        <br />
-        or sections to indicate categories
-        <br />
-        or contextual grouping.
+      <div className="flex flex-col gap-2">
+        <div>
+          Uppercase label text used above headings
+          <br />
+          or sections to indicate categories
+          <br />
+          or contextual grouping.
+        </div>
+        <div>
+          <p>lg / Font Weight: 600 / Size: 12px / Line Height: 18px</p>
+          <p>md / Font Weight: 600 / Size: 12px / Line Height: 18px</p>
+          <p>sm / Font Weight: 600 / Size: 12px / Line Height: 64px</p>
+        </div>
       </div>
     ),
   },

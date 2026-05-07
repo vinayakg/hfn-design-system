@@ -5,35 +5,39 @@ import { HFNDataTable } from './index';
 import { Eye, Move } from 'lucide-react';
 import { HFNIcon } from '../icon';
 
-// import DataTableDocs from './DataTable.docs.mdx';
+// ============================================================================
+// Data Generation
+// ============================================================================
 
-/**
- * HFN DataTable Component
- *
- * A powerful, feature-rich data table component supporting both client-side
- * and server-side data management with extensive customization options.
- *
- * Check the Controls panel below for comprehensive documentation organized by sections:
- * - Feature Toggles: Interactive controls to enable/disable features
- * - Default Options: Default configuration values for all features
- * - Component Props: Top-level props documentation
- * - Bulk Actions: Configuration guide for bulk action dropdown
- * - Usage Examples: Client-side and server-side examples
- */
+const STATUSES = ['active', 'inactive', 'pending'] as const;
+const ROLES = ['Admin', 'User', 'Manager', 'Guest'] as const;
+const DEPARTMENTS = ['Engineering', 'Sales', 'Marketing', 'Support'] as const;
 
-// Static data for demo
-const generateUsers = (count: number = 50) => {
-  const statuses = ['active', 'inactive', 'pending'];
-  const roles = ['Admin', 'User', 'Manager', 'Guest'];
-  const departments = ['Engineering', 'Sales', 'Marketing', 'Support'];
+type UserStatus = (typeof STATUSES)[number];
+type UserRole = (typeof ROLES)[number];
 
-  return Array.from({ length: count }, (_, i) => ({
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  role: UserRole;
+  department: string;
+  status: UserStatus;
+  phone: string;
+  joinDate: string;
+}
+
+const pick = <T,>(arr: readonly T[]): T =>
+  arr[Math.floor(Math.random() * arr.length)];
+
+const generateUsers = (count: number): User[] =>
+  Array.from({ length: count }, (_, i) => ({
     id: i + 1,
     name: `User ${i + 1}`,
     email: `user${i + 1}@example.com`,
-    role: roles[Math.floor(Math.random() * roles.length)],
-    department: departments[Math.floor(Math.random() * departments.length)],
-    status: statuses[Math.floor(Math.random() * statuses.length)],
+    role: pick(ROLES),
+    department: pick(DEPARTMENTS),
+    status: pick(STATUSES),
     phone: `+1 (555) ${String(Math.floor(Math.random() * 900) + 100).padStart(3, '0')}-${String(Math.floor(Math.random() * 9000) + 1000).padStart(4, '0')}`,
     joinDate: new Date(
       2020 + Math.floor(Math.random() * 4),
@@ -43,23 +47,39 @@ const generateUsers = (count: number = 50) => {
       .toISOString()
       .split('T')[0],
   }));
+
+// Fixed dataset generated once at module level
+const STATIC_USERS = generateUsers(50);
+
+// ============================================================================
+// Shared Option Sets
+// ============================================================================
+
+const ROLE_OPTIONS = ROLES.map((r) => ({ label: r, value: r }));
+const STATUS_OPTIONS = STATUSES.map((s) => ({
+  label: s.charAt(0).toUpperCase() + s.slice(1),
+  value: s,
+}));
+const DEPARTMENT_OPTIONS = DEPARTMENTS.map((d) => ({ label: d, value: d }));
+
+const ROLE_COLORS: Record<UserRole, string> = {
+  Admin: 'text-purple-600 font-semibold',
+  Manager: 'text-blue-600 font-semibold',
+  User: 'text-gray-600',
+  Guest: 'text-gray-400',
 };
 
-// Generate static data once at module level to ensure consistency
-const staticData = generateUsers(50);
+const STATUS_COLORS: Record<UserStatus, string> = {
+  active: 'bg-green-100 text-green-800',
+  inactive: 'bg-red-100 text-red-800',
+  pending: 'bg-yellow-100 text-yellow-800',
+};
 
-// Wrapper component for Demo with feature toggles
-const DemoWrapper = ({
-  showTabs = true,
-  actionButtons = true,
-  showSearch = true,
-  columnFilters = true,
-  showFilter = true,
-  layoutToggle = true,
-  customColumns = false,
-  hideToolbar = false,
-  enableSelection = false,
-}: {
+// ============================================================================
+// DemoWrapper — client-side demo with feature toggles
+// ============================================================================
+
+interface DemoWrapperProps {
   showTabs?: boolean;
   actionButtons?: boolean;
   showSearch?: boolean;
@@ -69,173 +89,156 @@ const DemoWrapper = ({
   customColumns?: boolean;
   hideToolbar?: boolean;
   enableSelection?: boolean;
+}
+
+const DemoWrapper: React.FC<DemoWrapperProps> = ({
+  showTabs = true,
+  actionButtons = true,
+  showSearch = true,
+  columnFilters = true,
+  showFilter = true,
+  layoutToggle = true,
+  customColumns = false,
+  hideToolbar = false,
+  enableSelection = false,
 }) => {
+  const tableData = React.useMemo(() => [...STATIC_USERS], []);
+
   const columns = React.useMemo(() => {
-    // Base columns
-    const baseColumns: any[] = [
-      { field: 'id', header: 'ID', sortable: true },
-      { field: 'name', header: 'Name', sortable: true },
-      { field: 'email', header: 'Email', sortable: true },
-    ];
-
-    // Add role column with optional custom rendering
-    if (customColumns) {
-      baseColumns.push({
-        field: 'role',
-        header: 'Role',
-        sortable: true,
-        body: (rowData: any) => {
-          const roleColors: Record<string, string> = {
-            Admin: 'text-purple-600 font-semibold',
-            Manager: 'text-blue-600 font-semibold',
-            User: 'text-gray-600',
-            Guest: 'text-gray-400',
-          };
-          return (
-            <span className={roleColors[rowData.role] || 'text-gray-600'}>
-              {rowData.role}
-            </span>
-          );
-        },
-      });
-    } else {
-      baseColumns.push({
-        field: 'role',
-        header: 'Role',
-        sortable: true,
-        ...(columnFilters && {
-          filterElementOptions: {
-            type: 'Dropdown' as const,
-            primeFieldProps: {
-              options: [
-                { label: 'Admin', value: 'Admin' },
-                { label: 'User', value: 'User' },
-                { label: 'Manager', value: 'Manager' },
-                { label: 'Guest', value: 'Guest' },
-              ],
+    const nameFilterOpts =
+      columnFilters && !customColumns
+        ? {
+            filterElementOptions: {
+              type: 'Input' as const,
+              primeFieldProps: { placeholder: 'Filter by name...' },
             },
-          },
-        }),
-      });
-    }
+          }
+        : {};
 
-    // Add department
-    if (!hideToolbar) {
-      baseColumns.push({
-        field: 'department',
-        header: 'Department',
-        sortable: true,
-      });
-    }
-
-    // Add status column with optional custom rendering
-    if (customColumns) {
-      baseColumns.push({
-        field: 'status',
-        header: 'Status',
-        sortable: true,
-        body: (rowData: any) => {
-          const statusColors: Record<string, string> = {
-            active: 'bg-green-100 text-green-800',
-            inactive: 'bg-red-100 text-red-800',
-            pending: 'bg-yellow-100 text-yellow-800',
-          };
-          return (
+    const roleCol = customColumns
+      ? {
+          field: 'role',
+          header: 'Role',
+          sortable: true,
+          body: (row: any) => (
             <span
-              className={`px-2 py-1 rounded-full text-xs font-medium ${statusColors[rowData.status] || 'bg-gray-100 text-gray-800'}`}
+              className={ROLE_COLORS[row.role as UserRole] || 'text-gray-600'}
             >
-              {rowData.status.charAt(0).toUpperCase() + rowData.status.slice(1)}
+              {row.role}
             </span>
-          );
-        },
-      });
-    } else {
-      baseColumns.push({
-        field: 'status',
-        header: 'Status',
-        sortable: true,
-        ...(columnFilters && {
-          filterElementOptions: {
-            type: 'Dropdown' as const,
-            primeFieldProps: {
-              options: [
-                { label: 'Active', value: 'active' },
-                { label: 'Inactive', value: 'inactive' },
-                { label: 'Pending', value: 'pending' },
-              ],
+          ),
+        }
+      : {
+          field: 'role',
+          header: 'Role',
+          sortable: true,
+          ...(columnFilters && {
+            filterElementOptions: {
+              type: 'Dropdown' as const,
+              primeFieldProps: { options: ROLE_OPTIONS },
             },
-          },
-        }),
-      });
-    }
-
-    // Add additional columns for full view
-    if (!hideToolbar) {
-      baseColumns.push({ field: 'phone', header: 'Phone' });
-      baseColumns.push({
-        field: 'joinDate',
-        header: 'Join Date',
-        sortable: true,
-      });
-    }
-
-    // Add name filter if needed
-    if (columnFilters && !customColumns) {
-      const nameColIndex = baseColumns.findIndex((col) => col.field === 'name');
-      if (nameColIndex !== -1) {
-        baseColumns[nameColIndex] = {
-          ...baseColumns[nameColIndex],
-          filterElementOptions: {
-            type: 'Input' as const,
-            primeFieldProps: { placeholder: 'Filter by name...' },
-          },
+          }),
         };
-      }
-    }
 
-    return baseColumns;
+    const statusCol = customColumns
+      ? {
+          field: 'status',
+          header: 'Status',
+          sortable: true,
+          body: (row: any) => (
+            <span
+              className={`px-2 py-1 rounded-full text-xs font-medium ${STATUS_COLORS[row.status as UserStatus] || 'bg-gray-100 text-gray-800'}`}
+            >
+              {row.status.charAt(0).toUpperCase() + row.status.slice(1)}
+            </span>
+          ),
+        }
+      : {
+          field: 'status',
+          header: 'Status',
+          sortable: true,
+          ...(columnFilters && {
+            filterElementOptions: {
+              type: 'Dropdown' as const,
+              primeFieldProps: { options: STATUS_OPTIONS },
+            },
+          }),
+        };
+
+    return [
+      { field: 'id', header: 'ID', sortable: true },
+      { field: 'name', header: 'Name', sortable: true, ...nameFilterOpts },
+      { field: 'email', header: 'Email', sortable: true },
+      roleCol,
+      ...(!hideToolbar
+        ? [{ field: 'department', header: 'Department', sortable: true }]
+        : []),
+      statusCol,
+      ...(!hideToolbar
+        ? [
+            { field: 'phone', header: 'Phone' },
+            { field: 'joinDate', header: 'Join Date', sortable: true },
+          ]
+        : []),
+    ];
   }, [columnFilters, customColumns, hideToolbar]);
 
-  const actionBtnOptions = React.useMemo(() => {
-    if (!actionButtons) return {};
-    return {
-      moreMenu: [
-        {
-          label: 'View',
-          icon: <Eye className="h-4 w-4" />,
-          onClick: () => {},
-          visibility: true,
-        },
-        {
-          label: 'Move',
-          icon: <Move className="h-4 w-4" />,
-          onClick: () => {},
-          visibility: true,
-        },
-      ],
-      custom: () => (
-        <div className="flex gap-4">
-          <span className="cursor-pointer" onClick={() => {}}>
-            <HFNIcon color="#000000" name="edit" size={14} />
-          </span>
-          <span className="cursor-pointer" onClick={() => {}}>
-            <HFNIcon color="#e61f1fff" name="trash-2" size={14} />
-          </span>
-        </div>
-      ),
-    };
-  }, [actionButtons]);
-
-  // Only change key when structure changes (columns, actions, toolbar visibility)
-  // Don't change key for features that DataTable handles internally (tabs, search, filters)
-  const key = React.useMemo(
+  const actionBtnOptions = React.useMemo(
     () =>
-      `${actionButtons}-${columnFilters}-${customColumns}-${hideToolbar}-${enableSelection}`,
-    [actionButtons, columnFilters, customColumns, hideToolbar, enableSelection]
+      actionButtons
+        ? {
+            moreMenu: [
+              {
+                label: 'View',
+                icon: <Eye className="h-4 w-4" />,
+                onClick: () => {},
+                visibility: true,
+              },
+              {
+                label: 'Move',
+                icon: <Move className="h-4 w-4" />,
+                onClick: () => {},
+                visibility: true,
+              },
+            ],
+            custom: () => (
+              <div className="flex gap-4">
+                <span className="cursor-pointer" onClick={() => {}}>
+                  <HFNIcon color="#000000" name="edit" size={14} />
+                </span>
+                <span className="cursor-pointer" onClick={() => {}}>
+                  <HFNIcon color="#e61f1fff" name="trash-2" size={14} />
+                </span>
+              </div>
+            ),
+          }
+        : {},
+    [actionButtons]
   );
 
-  // Use slice to ensure a fresh array reference that won't cause stale filter issues
-  const tableData = React.useMemo(() => [...staticData], []);
+  const tabs = React.useMemo(
+    () => [
+      { label: 'All', value: '', count: tableData.length },
+      {
+        label: 'Active',
+        value: 'active',
+        count: tableData.filter((u) => u.status === 'active').length,
+      },
+      {
+        label: 'Inactive',
+        value: 'inactive',
+        count: tableData.filter((u) => u.status === 'inactive').length,
+      },
+      {
+        label: 'Pending',
+        value: 'pending',
+        count: tableData.filter((u) => u.status === 'pending').length,
+      },
+    ],
+    [tableData]
+  );
+
+  const key = `${actionButtons}-${columnFilters}-${customColumns}-${hideToolbar}-${enableSelection}`;
 
   return (
     <HFNDataTable
@@ -254,27 +257,7 @@ const DemoWrapper = ({
         toolBarBtnOptions: {
           title: 'User Management',
           showTabs,
-          tabs: showTabs
-            ? [
-                { label: 'All', value: '', count: tableData.length },
-                {
-                  label: 'Active',
-                  value: 'active',
-                  count: tableData.filter((u) => u.status === 'active').length,
-                },
-                {
-                  label: 'Inactive',
-                  value: 'inactive',
-                  count: tableData.filter((u) => u.status === 'inactive')
-                    .length,
-                },
-                {
-                  label: 'Pending',
-                  value: 'pending',
-                  count: tableData.filter((u) => u.status === 'pending').length,
-                },
-              ]
-            : undefined,
+          tabs: showTabs ? tabs : undefined,
           tabSelectionParam: showTabs ? 'status' : undefined,
           enableSearch: showSearch,
           searchPlaceholder: 'Search users...',
@@ -297,28 +280,21 @@ const DemoWrapper = ({
               enableUpdate: false,
               enableDelete: true,
               enableReport: true,
-              // Select All Feature Configuration
-              enableSelectAll: true, // Enable/disable select all checkbox
-              // Bulk Actions Button Configuration
-              enableBulkActions: true, // Show/hide bulk actions dropdown button
-              bulkActionsButtonLabel: 'Bulk Actions', // Custom label for bulk actions button
-              // Dynamic Bulk Action Items
+              enableSelectAll: true,
+              enableBulkActions: true,
+              bulkActionsButtonLabel: 'Bulk Actions',
               bulkActionItems: [
                 {
                   key: 'delete',
                   label: 'Delete',
                   icon: 'Trash2',
                   action: 'delete' as const,
-                  idField: 'id', // Extract only IDs
+                  idField: 'id',
                   onClick: (selectedIds: number[]) => {
                     if (
-                      confirm(
-                        `Are you sure you want to delete ${selectedIds?.length || 0} item(s)?`
-                      )
+                      confirm(`Delete ${selectedIds?.length || 0} item(s)?`)
                     ) {
-                      alert(
-                        `Deleted items with IDs: ${selectedIds?.join(', ')}`
-                      );
+                      alert(`Deleted IDs: ${selectedIds?.join(', ')}`);
                     }
                   },
                 },
@@ -346,9 +322,7 @@ const DemoWrapper = ({
                 label: 'Delete',
                 onClick: (data: any) => {
                   if (
-                    confirm(
-                      `Are you sure you want to delete ${data.selections?.length || 0} item(s)?`
-                    )
+                    confirm(`Delete ${data.selections?.length || 0} item(s)?`)
                   ) {
                     alert(`Deleted ${data.selections?.length || 0} item(s)`);
                   }
@@ -361,7 +335,7 @@ const DemoWrapper = ({
                 fileExtension: '.csv',
                 headers: columns.map((col) => ({
                   label: col.header,
-                  key: col.field,
+                  key: (col as any).field,
                 })),
                 generateReportData: (data: any[]) => data,
               },
@@ -389,33 +363,19 @@ const DemoWrapper = ({
                   key: 'role',
                   label: 'Role',
                   type: 'select' as const,
-                  options: [
-                    { label: 'Admin', value: 'Admin' },
-                    { label: 'User', value: 'User' },
-                    { label: 'Manager', value: 'Manager' },
-                    { label: 'Guest', value: 'Guest' },
-                  ],
+                  options: ROLE_OPTIONS,
                 },
                 {
                   key: 'department',
                   label: 'Department',
                   type: 'select' as const,
-                  options: [
-                    { label: 'Engineering', value: 'Engineering' },
-                    { label: 'Sales', value: 'Sales' },
-                    { label: 'Marketing', value: 'Marketing' },
-                    { label: 'Support', value: 'Support' },
-                  ],
+                  options: DEPARTMENT_OPTIONS,
                 },
                 {
                   key: 'status',
                   label: 'Status',
                   type: 'select' as const,
-                  options: [
-                    { label: 'Active', value: 'active' },
-                    { label: 'Inactive', value: 'inactive' },
-                    { label: 'Pending', value: 'pending' },
-                  ],
+                  options: STATUS_OPTIONS,
                 },
               ],
             }
@@ -425,22 +385,257 @@ const DemoWrapper = ({
   );
 };
 
+// ============================================================================
+// Skills API Service — calls https://profile.srcm.net/api/v2/skills/
+//
+// API envelope: { count, next, previous, results: [...] }
+// Skill fields: id | name | code | skill_type | complete_name | parent
+//
+// Supported server-side features:
+//   ✓ Pagination  (?page=N&page_size=N)
+//   ✓ Sorting     (?ordering=field or ?ordering=-field)
+//   ✓ Column filters (field=value query params)
+// ============================================================================
+
+// Replace these with real values — do NOT commit live tokens to source control
+const SKILLS_API_TOKEN = '';
+const SKILLS_API_CLIENT_ID = '';
+const SKILLS_API_URL = '';
+
+const skillsApiService = {
+  async getSkills({
+    lazyEvent,
+    signal,
+  }: {
+    lazyEvent: any;
+    signal?: AbortSignal;
+  }) {
+    const params = new URLSearchParams({
+      page: String(lazyEvent?.page ?? 1),
+      page_size: String(lazyEvent?.rows ?? 10),
+    });
+
+    // Map column filters → query params
+    if (lazyEvent?.filters) {
+      for (const [field, filter] of Object.entries(lazyEvent.filters) as [
+        string,
+        any,
+      ][]) {
+        const val = filter?.value;
+        if (val !== null && val !== undefined && val !== '') {
+          params.set(field, val);
+        }
+      }
+    }
+
+    // DRF ordering param
+    if (lazyEvent?.sortField) {
+      params.set(
+        'ordering',
+        lazyEvent.sortOrder === -1
+          ? `-${lazyEvent.sortField}`
+          : lazyEvent.sortField
+      );
+    }
+
+    try {
+      const res = await fetch(`${SKILLS_API_URL}?${params}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${SKILLS_API_TOKEN}`,
+          'x-client-id': SKILLS_API_CLIENT_ID,
+        },
+        signal,
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      return {
+        data: {
+          results: json.results ?? [],
+          count: json.count ?? 0,
+          isError: false,
+        },
+      };
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') {
+        return { data: { results: [], count: 0, isError: false } };
+      }
+      return { data: { results: [], count: 0, isError: true } };
+    }
+  },
+};
+
+// ============================================================================
+// SkillsApiDemoWrapper — live API demo using profile.srcm.net
+// ============================================================================
+
+const SkillsApiDemoWrapper: React.FC = () => {
+  const [apiLog, setApiLog] = React.useState<string[]>([]);
+
+  const columns = React.useMemo(
+    () => [
+      { field: 'id', header: 'ID', sortable: true },
+      {
+        field: 'name',
+        header: 'Name',
+        sortable: true,
+        filterElementOptions: {
+          type: 'Input' as const,
+          primeFieldProps: { placeholder: 'Filter name...' },
+        },
+      },
+      {
+        field: 'code',
+        header: 'Code',
+        sortable: true,
+        filterElementOptions: {
+          type: 'Input' as const,
+          primeFieldProps: { placeholder: 'Filter code...' },
+        },
+      },
+      {
+        field: 'skill_type',
+        header: 'Skill Type',
+        sortable: true,
+        body: (row: any) => (
+          <span className="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700">
+            {row.skill_type}
+          </span>
+        ),
+      },
+      {
+        field: 'complete_name',
+        header: 'Complete Name',
+        sortable: true,
+      },
+      {
+        field: 'parent',
+        header: 'Parent',
+        body: (row: any) =>
+          row.parent != null ? (
+            <span className="text-sm text-slate-600">{row.parent}</span>
+          ) : (
+            <span className="text-xs italic text-slate-400">—</span>
+          ),
+      },
+    ],
+    []
+  );
+
+  const handleLoad = React.useCallback((data: any[], success: boolean) => {
+    const entry = `[${new Date().toLocaleTimeString()}] ${success ? '✓' : '✗'} ${data?.length ?? 0} rows`;
+    setApiLog((prev) => [entry, ...prev].slice(0, 5));
+  }, []);
+
+  return (
+    <div className="space-y-3">
+      {/* API Activity Log */}
+      <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+        <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          API Activity Log (last 5 calls)
+        </p>
+        {apiLog.length === 0 ? (
+          <p className="text-xs italic text-slate-400">
+            Waiting for first call…
+          </p>
+        ) : (
+          <ul className="space-y-0.5">
+            {apiLog.map((entry, i) => (
+              <li key={i} className="font-mono text-xs text-slate-700">
+                {entry}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* Info banner */}
+      <div className="rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-xs text-green-800">
+        <strong>Live API:</strong>{' '}
+        <code className="font-mono">
+          https://profile.srcm.net/api/v2/skills/
+        </code>{' '}
+        — 29 total records. Pagination, column filters, and sorting are handled
+        server-side.
+      </div>
+
+      <HFNDataTable
+        options={{
+          url: skillsApiService,
+          method: 'getSkills',
+          tablePrimeConfig: { lazy: true },
+          responsive: true,
+          enableCardsView: true,
+          layout: 'list',
+          columns,
+          enableActionColumn: true,
+          actionBtnOptions: {
+            moreMenu: [
+              {
+                label: 'View',
+                icon: <Eye className="h-4 w-4" />,
+                onClick: (_e: any, row: any) =>
+                  alert(`Viewing skill: ${row.name}`),
+                visibility: true,
+              },
+            ],
+          },
+          actionColumnHeader: 'Actions',
+          lazyParams: { first: 0, rows: 10, page: 1, filters: {} },
+          toolBarBtnOptions: {
+            title: 'Skills Directory',
+            showTabs: false,
+            enableSearch: false,
+            enableFilter: true,
+            showLayoutToggle: true,
+            rightBtnsOptions: [
+              {
+                type: 'create',
+                label: 'Add Skill',
+                icon: 'pi pi-plus',
+                classNames: 'primary',
+                visibility: true,
+                onClick: () => alert('Add new skill'),
+              },
+            ],
+          },
+          filterModal: {
+            title: 'Filter Skills',
+            layout: { rows: 1, columns: 3 },
+            fields: [
+              {
+                key: 'name',
+                label: 'Name',
+                type: 'text' as const,
+                placeholder: 'Enter name...',
+              },
+              // { key: 'code', label: 'Code', type: 'text' as const, placeholder: 'Enter code...' },
+              // { key: 'skill_type', label: 'Skill Type', type: 'text' as const, placeholder: 'e.g. skill' },
+            ],
+          },
+        }}
+        onLoad={handleLoad}
+      />
+    </div>
+  );
+};
+
+// ============================================================================
+// Meta
+// ============================================================================
+
 const meta: Meta<typeof HFNDataTable> = {
   title: 'Components/DataTable',
   component: HFNDataTable,
   tags: ['autodocs'],
   parameters: {
-    // docs: {
-    //   page: DataTableDocs,
-    // },
     layout: 'padded',
   },
   argTypes: {
-    // Main props
     options: {
       control: 'object',
-      description:
-        'Complete DataTable configuration object. See documentation for all available options.',
+      description: 'Complete DataTable configuration object.',
     },
     payload: {
       control: 'object',
@@ -467,7 +662,6 @@ const meta: Meta<typeof HFNDataTable> = {
       description: 'Additional CSS classes',
     },
 
-    // Nested options properties - Using dot notation to expose nested properties
     // Data Source
     'options.staticData': {
       control: 'object',
@@ -495,7 +689,7 @@ const meta: Meta<typeof HFNDataTable> = {
       table: { category: 'Data Source' },
     },
 
-    // Layout & Responsive
+    // Layout
     'options.responsive': {
       control: 'boolean',
       description: 'Enable responsive table behavior',
@@ -524,6 +718,8 @@ const meta: Meta<typeof HFNDataTable> = {
       description: 'Array of column configurations',
       table: { category: 'Columns' },
     },
+
+    // Action Column
     'options.enableActionColumn': {
       control: 'boolean',
       description: 'Show/hide the actions column',
@@ -531,13 +727,13 @@ const meta: Meta<typeof HFNDataTable> = {
     },
     'options.actionColumnHeader': {
       control: 'string',
-      description: 'Dynamic Action column header',
+      description: 'Action column header label',
       table: { category: 'Action Column' },
     },
     'options.actionBtnOptions': {
       control: 'object',
       description:
-        'Object which has following parameter - moreMenu : Array of action buttons for each row and custom: function which returns React node (eg: {moreMenu: [], custom: () => {<></>}})',
+        '{ moreMenu: ActionBtnOption[], custom: (row) => ReactNode }',
       table: { category: 'Action Column' },
     },
 
@@ -554,7 +750,7 @@ const meta: Meta<typeof HFNDataTable> = {
       table: { category: 'Selection' },
     },
 
-    // Toolbar - Title
+    // Toolbar
     'options.toolBarBtnOptions.title': {
       control: 'text',
       description: 'Toolbar title text',
@@ -565,8 +761,6 @@ const meta: Meta<typeof HFNDataTable> = {
       description: 'Show/hide title section',
       table: { category: 'Toolbar' },
     },
-
-    // Toolbar - Tabs
     'options.toolBarBtnOptions.tabs': {
       control: 'object',
       description: 'Tabs for filtering data',
@@ -579,14 +773,12 @@ const meta: Meta<typeof HFNDataTable> = {
     },
     'options.toolBarBtnOptions.tabSelectionParam': {
       control: 'text',
-      description: 'Parameter key for tab filtering (e.g., "status")',
+      description: 'Parameter key for tab filtering (e.g. "status")',
       table: { category: 'Toolbar' },
     },
-
-    // Toolbar - Search
     'options.toolBarBtnOptions.enableSearch': {
       control: 'boolean',
-      description: 'Enable the search functionality',
+      description: 'Enable search functionality',
       table: { category: 'Toolbar' },
     },
     'options.toolBarBtnOptions.showSearch': {
@@ -596,7 +788,7 @@ const meta: Meta<typeof HFNDataTable> = {
     },
     'options.toolBarBtnOptions.searchPlaceholder': {
       control: 'text',
-      description: 'Placeholder text for search input',
+      description: 'Placeholder for search input',
       table: { category: 'Toolbar' },
     },
     'options.toolBarBtnOptions.searchParam': {
@@ -604,8 +796,6 @@ const meta: Meta<typeof HFNDataTable> = {
       description: 'Parameter key for search',
       table: { category: 'Toolbar' },
     },
-
-    // Toolbar - Filter
     'options.toolBarBtnOptions.enableFilter': {
       control: 'boolean',
       description: 'Enable the filter button',
@@ -618,7 +808,7 @@ const meta: Meta<typeof HFNDataTable> = {
     },
     'options.toolBarBtnOptions.showLayoutToggle': {
       control: 'boolean',
-      description: 'Show/hide grid/list layout toggle buttons',
+      description: 'Show/hide grid/list layout toggle',
       table: { category: 'Toolbar' },
     },
     'options.toolBarBtnOptions.showActionButtons': {
@@ -688,29 +878,24 @@ const meta: Meta<typeof HFNDataTable> = {
     'options.lazyParams.sortOrder': {
       control: { type: 'inline-radio' },
       options: [-1, 1],
-      description: 'Sort order: 1 for ascending, -1 for descending',
+      description: 'Sort order: 1 asc, -1 desc',
       table: { category: 'Lazy Loading' },
     },
 
     // Table Config
     'options.tablePrimeConfig.emptyMessage': {
       control: 'text',
-      description: 'Message displayed when table is empty',
+      description: 'Message when table is empty',
       table: { category: 'Table Config' },
     },
     'options.tablePrimeConfig.lazy': {
       control: 'boolean',
-      description: 'Enable lazy loading for server-side operations',
+      description: 'Enable lazy loading (server-side)',
       table: { category: 'Table Config' },
     },
     'options.tablePrimeConfig.className': {
       control: 'text',
-      description: 'Additional CSS classes for the table',
-      table: { category: 'Table Config' },
-    },
-    'options.tablePrimeConfig.enableSelection': {
-      control: 'boolean',
-      description: 'Enable row selection in PrimeReact table',
+      description: 'CSS classes for the table',
       table: { category: 'Table Config' },
     },
 
@@ -722,21 +907,21 @@ const meta: Meta<typeof HFNDataTable> = {
     },
     'options.filterModal.title': {
       control: 'text',
-      description: 'Modal title text',
+      description: 'Modal title',
       table: { category: 'Filter Modal' },
     },
     'options.filterModal.layout': {
       control: 'object',
-      description: 'Layout configuration for filter form',
+      description: 'Grid layout for filter form',
       table: { category: 'Filter Modal' },
     },
     'options.filterModal.fields': {
       control: 'object',
-      description: 'Array of filter field configurations',
+      description: 'Filter field configurations',
       table: { category: 'Filter Modal' },
     },
 
-    // Privilege
+    // Access Control
     'options.privilege': {
       control: 'object',
       description: 'Access control configuration',
@@ -749,316 +934,165 @@ const meta: Meta<typeof HFNDataTable> = {
     },
     'options.privilege.moduleName.module': {
       control: 'text',
-      description: 'Module name to check privileges for',
+      description: 'Module name for privilege check',
       table: { category: 'Access Control' },
     },
     'options.privilege.moduleName.access': {
       control: 'object',
-      description: 'Array of required access permissions',
+      description: 'Required access permissions',
       table: { category: 'Access Control' },
     },
-  } as any, // Type assertion needed for dot notation in argTypes keys
-};
 
-export default meta;
-
-/**
- * Interactive demo with all features available via controls.
- * Toggle features on/off to see how they work together.
- */
-export const Demo = {
-  render: (args: any) => <DemoWrapper {...args} />,
-  argTypes: {
-    showTabs: {
-      control: 'boolean',
-      description: 'Show tabs for filtering',
-      table: { category: 'Feature Toggles' },
-    },
-    actionButtons: {
-      control: 'boolean',
-      description: 'Enable action buttons',
-      table: { category: 'Feature Toggles' },
-    },
-    showSearch: {
-      control: 'boolean',
-      description: 'Show search box',
-      table: { category: 'Feature Toggles' },
-    },
-    columnFilters: {
-      control: 'boolean',
-      description: 'Enable column filters',
-      table: { category: 'Feature Toggles' },
-    },
-    showFilter: {
-      control: 'boolean',
-      description: 'Show filter button',
-      table: { category: 'Feature Toggles' },
-    },
-    layoutToggle: {
-      control: 'boolean',
-      description: 'Show layout toggle button',
-      table: { category: 'Feature Toggles' },
-    },
-    customColumns: {
-      control: 'boolean',
-      description: 'Use custom column rendering with styled badges',
-      table: { category: 'Feature Toggles' },
-    },
-    hideToolbar: {
-      control: 'boolean',
-      description: 'Hide toolbar completely (minimal mode)',
-      table: { category: 'Feature Toggles' },
-    },
-    enableSelection: {
-      control: 'boolean',
-      description: 'Enable row selection with checkboxes and bulk actions',
-      table: { category: 'Feature Toggles' },
-    },
-
-    // ===== DEFAULT OPTIONS DOCUMENTATION =====
-    _defaultOptions_accessControl: {
-      table: {
-        category: 'Default Options - Access Control',
-        disable: true,
-      },
-      description: `
-privilege.isActive: false
-privilege.moduleName.module: ''
-privilege.moduleName.access: []
-      `.trim(),
-    },
-    _defaultOptions_tableConfig: {
-      table: {
-        category: 'Default Options - Table Configuration',
-        disable: true,
-      },
-      description: `
-tablePrimeConfig.emptyMessage: 'No data are found.'
-tablePrimeConfig.lazy: true
-tablePrimeConfig.className: ''
-tablePrimeConfig.enableSelection: false
-      `.trim(),
-    },
+    // Default Options documentation
     _defaultOptions_dataSource: {
-      table: {
-        category: 'Default Options - Data Source',
-        disable: true,
-      },
-      description: `
-url: null
-method: null
-urlPath: ''
-payload: null
-staticData: undefined
-      `.trim(),
+      table: { category: 'Default Options — Data Source', disable: true },
+      description:
+        'url: null | method: null | urlPath: "" | payload: null | staticData: undefined',
     },
     _defaultOptions_lazyLoading: {
-      table: {
-        category: 'Default Options - Lazy Loading',
-        disable: true,
-      },
-      description: `
-lazyParams.first: 0
-lazyParams.rows: 10
-lazyParams.page: 1
-lazyParams.filters: {}
-lazyParams.sortField: undefined
-lazyParams.sortOrder: undefined
-      `.trim(),
+      table: { category: 'Default Options — Lazy Loading', disable: true },
+      description:
+        'first: 0 | rows: 10 | page: 1 | filters: {} | sortField: undefined | sortOrder: undefined',
     },
     _defaultOptions_layout: {
-      table: {
-        category: 'Default Options - Layout & Responsive',
-        disable: true,
-      },
-      description: `
-responsive: false
-pageLevelClientSort: false
-enableCardsView: false
-layout: 'list' (desktop), 'grid' (mobile <768px)
-      `.trim(),
+      table: { category: 'Default Options — Layout', disable: true },
+      description:
+        'responsive: false | pageLevelClientSort: false | enableCardsView: false | layout: "list" (desktop) / "grid" (mobile)',
     },
     _defaultOptions_pagination: {
-      table: {
-        category: 'Default Options - Pagination',
-        disable: true,
-      },
-      description: `
-pagination.prevPageLink.isPrevPageLink: true
-pagination.nextPageLink.isNextPageLink: true
-pagination.pageLinks.isPageLinks: true
-pagination.rowsPerPageDropdown.isRowPerPage: true
-pagination.rowsPerPageDropdown.dropdownOptions: [10, 20, 50, 100, 200]
-pagination.currentPageReport.isPageResult: true
-pagination.currentPageReport.shortResult: false
-pagination.currentPageReport.isPageNavigator: false
-      `.trim(),
+      table: { category: 'Default Options — Pagination', disable: true },
+      description:
+        'prevPageLink: true | nextPageLink: true | pageLinks: true | rowsPerPage: [10,20,50,100,200] | pageResult: true',
     },
     _defaultOptions_actionColumn: {
-      table: {
-        category: 'Default Options - Action Column',
-        disable: true,
-      },
-      description: `
-enableActionColumn: true
-actionHeaderStyle: { minWidth: '100px' }
-actionColumnHeader: 'Actions'
-actionBtnOptions: []
-      `.trim(),
+      table: { category: 'Default Options — Action Column', disable: true },
+      description:
+        'enableActionColumn: true | actionColumnHeader: "Actions" | actionHeaderStyle: { minWidth: "100px" }',
     },
     _defaultOptions_toolbar: {
-      table: {
-        category: 'Default Options - Toolbar',
-        disable: true,
-      },
-      description: `
-toolBarBtnOptions.showTitle: true
-toolBarBtnOptions.showTabs: true
-toolBarBtnOptions.showLayoutToggle: true
-toolBarBtnOptions.showSearch: true
-toolBarBtnOptions.showFilter: true
-toolBarBtnOptions.showActionButtons: true
-toolBarBtnOptions.enableSearch: true
-toolBarBtnOptions.enableFilter: true
-toolBarBtnOptions.searchPlaceholder: 'Search...'
-toolBarBtnOptions.tabSelectionParam: undefined
-toolBarBtnOptions.searchParam: undefined
-      `.trim(),
+      table: { category: 'Default Options — Toolbar', disable: true },
+      description:
+        'showTitle: true | showTabs: true | showLayoutToggle: true | showSearch: true | showFilter: true | showActionButtons: true | enableSearch: true | enableFilter: true | searchPlaceholder: "Search..."',
     },
     _defaultOptions_selection: {
-      table: {
-        category: 'Default Options - Selection',
-        disable: true,
-      },
-      description: `
-enableSelection: false
-selectionMode: 'multiple'
-filterModal: undefined
-      `.trim(),
+      table: { category: 'Default Options — Selection', disable: true },
+      description:
+        'enableSelection: false | selectionMode: "multiple" | filterModal: undefined',
     },
 
-    // ===== COMPONENT PROPS DOCUMENTATION =====
-    _componentProps: {
-      table: {
-        category: 'Component Props (Top-level)',
-        disable: true,
-      },
+    // Bulk Actions documentation
+    _bulkActions_guide: {
+      table: { category: 'Bulk Actions Guide', disable: true },
       description: `
-options: DataTableOptions (required) - Main configuration object
-payload?: any - Additional payload for API calls
-onLoad?: (data: any, success: boolean) => void - Callback when data loads
-onSelection?: (event: any) => void - Callback when selection changes
-onFilterApply?: (filters: Record<string, any>) => void - Callback when filters applied
-hideToolbar?: boolean - Hide the entire toolbar (default: false)
-className?: string - Additional CSS classes for the component wrapper
-      `.trim(),
-    },
-
-    // ===== BULK ACTIONS DOCUMENTATION =====
-    _bulkActions_structure: {
-      table: {
-        category: 'Bulk Actions Configuration',
-        disable: true,
-      },
-      description: `
-STRUCTURE:
 bulkActionItems: [
   {
-    key: 'delete',              // Unique identifier
-    label: 'Delete',            // Display label
-    icon: 'Trash2',             // Icon name
-    action: 'delete',           // Action type
-    onClick?: (selections) => void,  // Optional custom handler
-    idField?: 'id'              // Optional: Extract only IDs (e.g., 'id', 'userId')
+    key: 'delete',           // unique key
+    label: 'Delete',         // display label
+    icon: 'Trash2',          // lucide icon name
+    action: 'delete',        // 'delete' | 'export-pdf' | 'export-excel' | 'export-csv' | 'custom'
+    idField: 'id',           // optional: extracts IDs instead of full objects
+    onClick: (ids) => void   // receives ids[] (if idField set) or row[] (if not)
   }
 ]
-
-CALLBACK BEHAVIOR:
-- If idField is NOT specified: onClick receives array of full row objects
-  Example: onClick: (rows) => console.log(rows) // [{id: 1, name: 'User 1', ...}, ...]
-  
-- If idField IS specified: onClick receives array of IDs only
-  Example: onClick: (ids) => console.log(ids) // [1, 2, 3, ...]
-  
-EXAMPLE WITH IDs:
-{
-  key: 'delete',
-  label: 'Delete',
-  icon: 'Trash2',
-  action: 'delete',
-  idField: 'id',  // Extract IDs from selected rows
-  onClick: (selectedIds: number[]) => {
-    console.log('Selected IDs:', selectedIds); // [1, 2, 3]
-    deleteUsers(selectedIds);
-  }
-}
-
-EXAMPLE WITH FULL OBJECTS:
-{
-  key: 'export',
-  label: 'Export',
-  icon: 'Download',
-  action: 'custom',
-  // No idField specified
-  onClick: (selectedRows: any[]) => {
-    console.log('Full rows:', selectedRows); // [{id: 1, name: '...'}, ...]
-    exportData(selectedRows);
-  }
-}
-
-AVAILABLE ICONS:
-Trash2, FileText, FileSpreadsheet, Download, Plus, Filter, Search, List, Grid3x3, ChevronDown
-
-AVAILABLE ACTIONS:
-'delete' | 'export-pdf' | 'export-excel' | 'export-csv' | 'custom'
+Available icons: Trash2, FileText, FileSpreadsheet, Download, Plus, Filter, Search, List, Grid3x3, ChevronDown
       `.trim(),
     },
 
-    // ===== USAGE EXAMPLES DOCUMENTATION =====
+    // Usage examples documentation
     _usage_clientSide: {
-      table: {
-        category: 'Usage Examples - Client-Side',
-        disable: true,
-      },
+      table: { category: 'Usage — Client-Side', disable: true },
       description: `
 <HFNDataTable
   options={{
     staticData: myData,
-    columns: [
-      { field: "name", header: "Name", sortable: true },
-      { field: "email", header: "Email" }
-    ],
-    toolBarBtnOptions: {
-      title: "Users",
-      enableSearch: true
-    }
+    columns: [{ field: "name", header: "Name", sortable: true }],
+    toolBarBtnOptions: { title: "Users", enableSearch: true }
   }}
 />
       `.trim(),
     },
     _usage_serverSide: {
-      table: {
-        category: 'Usage Examples - Server-Side',
-        disable: true,
-      },
+      table: { category: 'Usage — Server-Side', disable: true },
       description: `
+// Service must return: { data: { results: [...], count: N, isError: false } }
+// Service receives:    ({ lazyEvent }, urlPath, payload, additionalPayload)
+
 <HFNDataTable
   options={{
     url: userService,
     method: 'getUsers',
     tablePrimeConfig: { lazy: true },
     columns: [...],
-    lazyParams: {
-      first: 0,
-      rows: 10,
-      page: 1,
-      filters: {}
-    }
+    lazyParams: { first: 0, rows: 10, page: 1, filters: {} }
   }}
-  payload={{ organizationId: '123' }}
   onLoad={(data, success) => console.log(data)}
 />
       `.trim(),
+    },
+  } as any,
+};
+
+export default meta;
+
+// ============================================================================
+// Stories
+// ============================================================================
+
+/**
+ * Interactive client-side demo with feature toggles in the Controls panel.
+ * All 50 records are loaded up front and filtered/sorted/paginated in the browser.
+ */
+/**
+ * Interactive client-side demo with feature toggles in the Controls panel.
+ * All 50 records are loaded up front and filtered/sorted/paginated in the browser.
+ */
+export const Demo = {
+  render: (args: any) => <DemoWrapper {...args} />,
+  argTypes: {
+    showTabs: {
+      control: 'boolean',
+      description: 'Show status tabs',
+      table: { category: 'Feature Toggles' },
+    },
+    actionButtons: {
+      control: 'boolean',
+      description: 'Enable row action buttons',
+      table: { category: 'Feature Toggles' },
+    },
+    showSearch: {
+      control: 'boolean',
+      description: 'Show global search box',
+      table: { category: 'Feature Toggles' },
+    },
+    columnFilters: {
+      control: 'boolean',
+      description: 'Enable per-column filter inputs',
+      table: { category: 'Feature Toggles' },
+    },
+    showFilter: {
+      control: 'boolean',
+      description: 'Show advanced filter button',
+      table: { category: 'Feature Toggles' },
+    },
+    layoutToggle: {
+      control: 'boolean',
+      description: 'Show list / grid layout toggle',
+      table: { category: 'Feature Toggles' },
+    },
+    customColumns: {
+      control: 'boolean',
+      description: 'Use styled badge renderers for Role and Status',
+      table: { category: 'Feature Toggles' },
+    },
+    hideToolbar: {
+      control: 'boolean',
+      description: 'Hide the entire toolbar (minimal mode)',
+      table: { category: 'Feature Toggles' },
+    },
+    enableSelection: {
+      control: 'boolean',
+      description: 'Enable row checkboxes and bulk actions',
+      table: { category: 'Feature Toggles' },
     },
   },
   args: {
@@ -1071,5 +1105,26 @@ AVAILABLE ACTIONS:
     customColumns: false,
     hideToolbar: false,
     enableSelection: false,
+  },
+};
+
+/**
+ * Live demo against the real `https://profile.srcm.net/api/v2/skills/` API.
+ *
+ * The `skillsApiService` wraps the DRF paginated envelope
+ * (`count` + `results`) into the format `DataLoader` expects
+ * (`data.results` + `data.count`).
+ *
+ * Features demonstrated:
+ * - Live pagination across 29 real records
+ * - Server-side sorting via `?ordering=field`
+ * - Column filters (Name / Code) mapped directly to query params
+ * - Filter modal for Name / Code / Skill Type
+ * - Grid / List layout toggle
+ */
+export const SkillsApiDemo = {
+  render: () => <SkillsApiDemoWrapper />,
+  parameters: {
+    controls: { disable: true },
   },
 };

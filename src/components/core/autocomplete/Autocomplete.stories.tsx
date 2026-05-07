@@ -34,7 +34,10 @@ type Story = StoryObj<AutocompleteProps>;
 export const Single: Story = {
   render: (args) => {
     // single‐select should be a single SelectOption or null
-    const [value, setValue] = useState<SelectOption | null>(null);
+    const [value, setValue] = useState<SelectOption | null>({
+      label: 'UNIQPRODUCT-40a85d2e-bcec-4103-bd75-4167ca9530cf',
+      value: '98',
+    });
 
     return (
       <Autocomplete
@@ -48,7 +51,7 @@ export const Single: Story = {
     fetchProps: mockFetchProps,
     placeholder: 'Select a product…',
     allowClear: true,
-    optionLabelPattern: '{title}',
+    optionLabelPattern: '{title}, {id}',
   },
 };
 

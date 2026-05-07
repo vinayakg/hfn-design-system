@@ -46,7 +46,7 @@ interface ListViewProps {
 export const ListView: React.FC<ListViewProps> = ({
   data,
   columns,
-  enableActionColumn,
+  enableActionColumn = false,
   actionBtnOptions,
   loading,
   emptyMessage,

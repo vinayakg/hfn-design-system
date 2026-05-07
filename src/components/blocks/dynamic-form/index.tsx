@@ -434,11 +434,14 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`space-y-4 hfn-pb-4 hfn-container-flex ${sectionSeparator === 'block' ? `bg-white hfn-shadow-z8` : ``} ${border === true && sectionSeparator === 'block' ? 'border border-[var(--color-border)]' : ''}`}
+      className={`space-y-4 hfn-pb-4 hfn-container-flex`}
     >
-      {formSchema.map((section) => {
+      {formSchema.map((section, index) => {
         return (
-          <div key={section.sectionKey} className={`hfn-py-4  space-y-4`}>
+          <div
+            key={section.sectionKey}
+            className={`hfn-p-4 space-y-4 ${sectionSeparator === 'block' ? `bg-white hfn-shadow-z8` : ``} ${border === true && sectionSeparator === 'block' ? 'border border-[var(--color-border)]' : ''}`}
+          >
             {section.sectionTitle && (
               <div className="flex items-center gap-2 border-b border-[var(--color-border)] pb-4">
                 {section?.sectionIcon && (
@@ -608,39 +611,44 @@ export const DynamicForm: React.FC<DynamicFormProps> = ({
                 );
               })}
             </div>
+            {formSchema?.length - 1 === index && (
+              <>
+                <div
+                  className={buttonGroupClassNames}
+                  style={buttonGroupStyles}
+                  {...restButtonGroupProps}
+                >
+                  <div>
+                    {enableCancelButton && <HFNButton {...cancelButtonProps} />}
+                  </div>
+                  <div className="ml-auto">
+                    {enableResetButton && <HFNButton {...resetButtonProps} />}
+                    {submitButton ?? (
+                      <HFNButton
+                        color="auto"
+                        label="Submit"
+                        onClick={() => {}}
+                        size="md"
+                        variant="solid"
+                        {...submitButtonProps}
+                      />
+                    )}
+                  </div>
+                </div>
+                {isValidStringFooter ? (
+                  <p className="text-sm hfn-text-normal hfn-pt-4 border-t border-[var(--color-border)] hfn-mt-4">
+                    {footer}
+                  </p>
+                ) : (
+                  <div className="hfn-pt-4 border-t border-[var(--color-border)] hfn-mt-4">
+                    {footer}
+                  </div>
+                )}
+              </>
+            )}
           </div>
         );
       })}
-
-      <div
-        className={buttonGroupClassNames}
-        style={buttonGroupStyles}
-        {...restButtonGroupProps}
-      >
-        <div>{enableCancelButton && <HFNButton {...cancelButtonProps} />}</div>
-        <div className="ml-auto">
-          {enableResetButton && <HFNButton {...resetButtonProps} />}
-          {submitButton ?? (
-            <HFNButton
-              color="auto"
-              label="Submit"
-              onClick={() => {}}
-              size="md"
-              variant="solid"
-              {...submitButtonProps}
-            />
-          )}
-        </div>
-      </div>
-      {isValidStringFooter ? (
-        <p className="text-sm hfn-text-normal hfn-pt-4 border-t border-[var(--color-border)] hfn-mt-4">
-          {footer}
-        </p>
-      ) : (
-        <div className="hfn-pt-4 border-t border-[var(--color-border)] hfn-mt-4">
-          {footer}
-        </div>
-      )}
     </form>
   );
 };
