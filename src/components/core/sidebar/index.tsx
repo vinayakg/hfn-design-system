@@ -1,6 +1,6 @@
 'use client';
 
-import * as React from 'react';
+import React, { ComponentType } from 'react';
 import { useState, useEffect } from 'react';
 import {
   Sidebar,
@@ -16,7 +16,7 @@ import {
   SidebarProvider,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { SmartLink } from '@/components/shared/SmartLink';
+import { LinkComponentProps, SmartLink } from '@/components/shared/SmartLink';
 import { HFNIcon, IconName } from '../icon';
 import { HFNTooltip } from '@/index';
 
@@ -36,6 +36,7 @@ export type SidebarPropsType = {
   menuItems?: SidebarMenuItem[];
   defaultOpen?: boolean;
   topOffset?: number;
+  LinkComponent?: ComponentType<LinkComponentProps>;
 };
 
 // ─── Nav Item ─────────────────────────────────────────────────────────────────
@@ -44,9 +45,15 @@ type NavItemProps = {
   item: SidebarMenuItem;
   activeId: number | null;
   setActiveId: (id: number) => void;
+  LinkComponent?: ComponentType<LinkComponentProps>;
 };
 
-const NavItem = ({ item, activeId, setActiveId }: NavItemProps) => {
+const NavItem = ({
+  item,
+  activeId,
+  setActiveId,
+  LinkComponent,
+}: NavItemProps) => {
   const [open, setOpen] = useState(false);
   const { state } = useSidebar();
   const collapsed = state === 'collapsed';
@@ -62,12 +69,19 @@ const NavItem = ({ item, activeId, setActiveId }: NavItemProps) => {
           data-active={isActive}
           style={{ backgroundColor: isActive ? '#e6ebf5' : undefined }}
           className={`!data-[active=true]:bg-[#e6ebf5] rounded-lg hfn-mb-2 hover:bg-[#e6ebf5]`}
-          onClick={() => {
+          onClick={(e) => {
+            if (!item.url) {
+              e.preventDefault();
+              item.onMenuItemClick?.(item);
+            }
             setActiveId(item.id);
-            if (item.url) window.location.href = item.url;
           }}
         >
-          <SmartLink href={item.url || '/'}>
+          <SmartLink
+            href={item.url || '/'}
+            newTab={item.newTab || false}
+            LinkComponent={LinkComponent}
+          >
             {Icon && collapsed ? (
               <HFNTooltip
                 side="right"
@@ -90,9 +104,13 @@ const NavItem = ({ item, activeId, setActiveId }: NavItemProps) => {
   return (
     <SidebarMenuItem>
       <SidebarMenuButton
-        onClick={() => {
+        onClick={(e) => {
           setOpen((v) => !v);
           setActiveId(item.id);
+          if (!item.url) {
+            e.preventDefault();
+            item.onMenuItemClick?.(item);
+          }
         }}
         data-active={isActive}
         isActive={isActive}
@@ -140,12 +158,19 @@ const NavItem = ({ item, activeId, setActiveId }: NavItemProps) => {
                   backgroundColor: activeId === sub.id ? '#e6ebf5' : undefined,
                 }}
                 className={`!data-[active=true]:bg-[#e6ebf5] rounded-lg`}
-                onClick={() => {
+                onClick={(e) => {
                   setActiveId(sub.id);
-                  if (item.url) window.location.href = sub.url;
+                  if (!sub.url) {
+                    e.preventDefault();
+                    sub.onMenuItemClick?.(sub);
+                  }
                 }}
               >
-                <SmartLink href={sub.url || '/'}>
+                <SmartLink
+                  href={sub.url || '/'}
+                  newTab={sub.newTab || false}
+                  LinkComponent={LinkComponent}
+                >
                   {sub.icon && (
                     <HFNIcon
                       color="auto"
@@ -185,14 +210,15 @@ const SidebarBorderToggle = ({ isMobile }: SidebarBorderToggleProps) => {
         style={{
           position: 'fixed',
           top: 100,
-          left: openMobile ? 'calc(16rem - 2px)' : 0,
-          zIndex: 99,
+          left: openMobile ? 'calc(16rem - 2px)' : '0px',
+          zIndex: 9999,
           background: '#e6ebf5',
           width: '25px',
+          height: '40px',
           transition: 'left 0.2s ease-linear',
-          // borderRadius: '0 9999px 9999px 0',
+          pointerEvents: 'auto',
         }}
-        className="hfn-py-4 hfn-px-2 size-8 flex items-center justify-center border border-white rounded-tr-md rounded-br-md cursor-pointer"
+        className="flex items-center justify-center border border-white rounded-tr-md rounded-br-md cursor-pointer"
       >
         <HFNIcon
           color="auto"
@@ -209,7 +235,7 @@ const SidebarBorderToggle = ({ isMobile }: SidebarBorderToggleProps) => {
       onClick={toggleSidebar}
       style={{
         position: 'absolute',
-        top: 2,
+        top: 6,
         right: -14,
         zIndex: 18,
         background: '#e6ebf5',
@@ -232,6 +258,7 @@ type SidebarLayoutProps = Pick<SidebarPropsType, 'menuItems'> & {
   activeId: number | null;
   setActiveId: (id: number) => void;
   topOffset?: number;
+  LinkComponent?: ComponentType<LinkComponentProps>;
 };
 
 const SidebarLayout = ({
@@ -240,6 +267,7 @@ const SidebarLayout = ({
   activeId,
   setActiveId,
   topOffset,
+  LinkComponent,
 }: SidebarLayoutProps) => (
   <>
     {/* CHANGED: relative wrapper so SidebarBorderToggle (absolute) anchors to the sidebar gap's right edge */}
@@ -268,6 +296,7 @@ const SidebarLayout = ({
                   item={item}
                   activeId={activeId}
                   setActiveId={setActiveId}
+                  LinkComponent={LinkComponent}
                 />
               ))}
             </SidebarMenu>
@@ -309,6 +338,7 @@ export const SidebarModule = ({
   menuItems = [],
   defaultOpen = true,
   topOffset = 0,
+  LinkComponent,
 }: SidebarPropsType) => {
   const [activeId, setActiveIdState] = useState<number | null>(() => {
     if (typeof window === 'undefined') return null;
@@ -360,6 +390,7 @@ export const SidebarModule = ({
         activeId={activeId}
         setActiveId={setActiveId}
         topOffset={topOffset}
+        LinkComponent={LinkComponent}
       />
     </SidebarProvider>
   );

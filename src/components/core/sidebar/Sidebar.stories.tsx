@@ -43,6 +43,7 @@ const menu = [
     text: 'Settings',
     url: '',
     icon: 'settings',
+    newTab: true,
   },
 ];
 
