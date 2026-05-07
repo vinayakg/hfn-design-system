@@ -210,14 +210,15 @@ const SidebarBorderToggle = ({ isMobile }: SidebarBorderToggleProps) => {
         style={{
           position: 'fixed',
           top: 100,
-          left: openMobile ? 'calc(16rem - 2px)' : 0,
-          zIndex: 99,
+          left: openMobile ? 'calc(16rem - 2px)' : '0px',
+          zIndex: 9999,
           background: '#e6ebf5',
           width: '25px',
+          height: '40px',
           transition: 'left 0.2s ease-linear',
-          // borderRadius: '0 9999px 9999px 0',
+          pointerEvents: 'auto',
         }}
-        className="hfn-py-4 hfn-px-2 size-8 flex items-center justify-center border border-white rounded-tr-md rounded-br-md cursor-pointer"
+        className="flex items-center justify-center border border-white rounded-tr-md rounded-br-md cursor-pointer"
       >
         <HFNIcon
           color="auto"
